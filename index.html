@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkipNight — Pause Anywhere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident, premium daytime escape — never "cheap rooms".
+   IDEA: a sundial. Every slot is a stretch of the sun's arc across a day.
+   PICTURE: a villa scene with a pool under a sun arc; the chosen slot lights up on the arc.
+   COLOUR and TYPE: white ground, ink, pool teal support, tangerine accent; Manrope + Inter.
+   LAYOUT: Airbnb-style flow — sticky header, search, category chips, grid, detail sheet; host mode swaps the body. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1414);--ink:light-dark(#141414,#f1f1ee);--mut:light-dark(#62625f,#a3a8a6);
+--line:light-dark(#e6e4df,#263130);--card:light-dark(#ffffff,#151c1c);--soft:light-dark(#f6f5f1,#18211f);
+--teal:light-dark(#0f5b57,#4fb6ad);--acc:#f2542d;--acc-ink:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font:800 22px Manrope,sans-serif;color:var(--acc);text-decoration:none;letter-spacing:-.02em}
+.sp{flex:1}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:hover{background:var(--soft)}
+.ava{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.hero p{color:var(--mut);font-size:17px;max-width:46ch;margin:14px 0 0}
+.scene{aspect-ratio:16/10;border-radius:28px;overflow:hidden;background:var(--soft)}
+.scene svg{width:100%;height:100%;display:block}
+#sunDot{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+
+/* search */
+.search{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 8px 28px rgba(0,0,0,.08)}
+.f{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.f:nth-child(odd){border-right:1px solid var(--line)}
+.f label{font-size:13px;font-weight:600}
+.f select,.f input{border:0;background:transparent;font-size:16px;padding:2px 0;color:var(--mut);width:100%}
+.seg{display:flex;gap:4px;margin-top:2px}
+.seg button{flex:1;min-height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.go{grid-column:1/-1;margin:8px;min-height:52px;border-radius:16px;border:0;background:var(--acc);color:var(--acc-ink);font-weight:700;padding:0 22px}
+
+/* chips */
+.chips{display:flex;gap:10px;padding:4px 0 6px}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--mut)}
+.chip[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px;margin-top:18px}
+.cardL{background:none;border:0;padding:0;text-align:left;opacity:0;transform:translateY(12px);animation:up .6s forwards}
+.ph{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;transition:transform .3s}
+.cardL:hover .ph{transform:translateY(-3px)}
+.ph svg{width:100%;height:100%;display:block}
+.tag{position:absolute;left:12px;top:12px;background:#fff;color:#141414;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px}
+.heart{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center}
+.heart svg{width:24px;height:24px}
+.meta{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-weight:600}
+.sub{color:var(--mut);font-size:15px}
+.price b{font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px}
+.note{color:var(--mut);font-size:13px;margin-top:22px}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:40;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.sheet{background:var(--bg);border-radius:24px;width:min(980px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.sheet .ph{border-radius:0;aspect-ratio:auto;min-height:320px}
+.sd{padding:24px}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#141414;font-size:20px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.row span:last-child{white-space:nowrap}
+.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:700}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.times button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;white-space:nowrap}
+.times button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.times button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.add{display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;margin:6px 0}
+.add input{width:20px;height:20px;accent-color:var(--acc)}
+.add span:last-child{margin-left:auto;white-space:nowrap;color:var(--mut)}
+.lbl{font-weight:700;margin:16px 0 4px}
+.wide{width:100%;margin-top:14px;min-height:52px;font-weight:700;border-radius:14px}
+.ok{text-align:center;padding:32px 24px}
+.ok svg{width:72px;height:72px}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.trust span{font-size:13px;background:var(--soft);padding:4px 10px;border-radius:999px}
+
+/* host */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.st{background:var(--soft);border-radius:18px;padding:18px}
+.st b{display:block;font:800 clamp(26px,3vw,34px) Manrope,sans-serif;margin-top:4px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:20px}
+.sch{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sch:last-child{border:0}
+.sch time{font:700 18px Manrope,sans-serif;white-space:nowrap}
+.pill{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.sw{position:relative;width:52px;height:30px;border-radius:999px;border:0;background:var(--line)}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s}
+.sw[aria-pressed=true]{background:var(--teal)}
+.sw[aria-pressed=true]::after{transform:translateX(22px)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+td.n{text-align:right;white-space:nowrap}
+.ava{position:relative}.ava[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;background:#C73D1C;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.stars{display:flex;gap:4px;flex-direction:row}.stars label{cursor:pointer;font-size:30px;color:var(--line)}.stars input{position:absolute;opacity:0}.stars label:has(~ label input:checked),.stars label:has(input:checked){color:#C73D1C}.stars input:focus-visible+span{outline:2px solid #C73D1C;border-radius:4px}.vh{position:absolute;left:-9999px}
+.rd{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-top:1px solid var(--line)}.lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;color:var(--ink);align-self:flex-start;margin-top:4px}
+.li2{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;cursor:pointer;color:var(--ink);text-align:left}
+#docv{position:fixed;inset:0;background:var(--bg);z-index:90;overflow:auto}.dvbar{position:sticky;top:0;display:flex;justify-content:space-between;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line)}.dvdoc{max-width:760px;margin:0 auto;padding:24px 20px 60px}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.dbox{border:1px solid var(--line);border-radius:12px;padding:16px}.dbox p{margin:6px 0}@media(max-width:640px){.dg{grid-template-columns:1fr}}
+@media print{body.docopen>*:not(#docv){display:none!important}#docv{position:static;overflow:visible}.dvbar{display:none}.dvdoc{padding:0}body{background:#fff;color:#000}}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;margin-top:40px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:60;transition:transform .35s}
+.toast.on{transform:translateX(-50%)}
+[hidden]{display:none!important}
+
+@media(max-width:900px){.hero{grid-template-columns:1fr}.sheet{grid-template-columns:1fr}.hdS{display:none}}
+@media(max-width:600px){.search{grid-template-columns:1fr}.f:nth-child(odd){border-right:0}.stats{grid-template-columns:1fr}.sch{grid-template-columns:1fr auto}.sch .pill{grid-column:1/-1;justify-self:start}.hd .btn.ghost{padding:0 10px;font-size:14px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em}}
+
+.gnav{display:flex;gap:4px}
+.gnav a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.gnav a:hover{background:var(--soft)}.gnav a[aria-current=page]{background:var(--soft);color:#c73d1c}
+.pg h1{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:800;margin-bottom:6px}
+.tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);margin:18px 0}
+.tabs button{border:0;background:none;min-height:44px;font-weight:600;color:var(--mut);border-bottom:2px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.trip{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:18px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px;background:var(--card);text-align:left;width:100%;cursor:pointer}
+.trip .ph{aspect-ratio:4/3;border-radius:12px}
+.trip h3{font-size:18px}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid currentColor;white-space:nowrap;display:inline-block}
+.p-ok{color:var(--teal)}.p-off{color:var(--mut)}.p-in{color:#c73d1c}
+.emp{border:1px dashed var(--line);border-radius:18px;padding:36px 20px;text-align:center}
+.emp b{display:block;font:700 20px Manrope,sans-serif;margin-bottom:4px}
+.td{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.box{border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;background:var(--card)}
+.box h2{font-size:20px;margin-bottom:10px}
+.cnt{font:800 clamp(26px,4vw,36px) Manrope,sans-serif}
+.sup{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn.sec{background:var(--card)}
+.btn.tl{background:var(--teal);border-color:var(--teal);color:#fff}
+.cfwrap{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;z-index:60}.cfwrap .cf{background:var(--bg);border-color:var(--line);margin:0;padding:20px}.cfwrap label.lbl{display:block;margin:14px 0 6px}.cfwrap select{display:block;width:100%;min-height:44px;font:inherit;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit}
+.cf{border:1px solid #b42318;border-radius:14px;padding:14px;margin-top:12px}
+.chat{display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;height:min(640px,calc(100vh - 230px));min-height:440px}
+.cl{border-right:1px solid var(--line);overflow-y:auto}
+.cth{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--card);padding:12px;cursor:pointer}
+.cth[aria-current=true]{background:var(--soft)}.cth small{display:block;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvw{display:flex;flex-direction:column;min-height:0}
+.cms{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.bb{max-width:78%;padding:10px 14px;border-radius:18px;overflow-wrap:anywhere}.bb small{display:block;font-size:12px;opacity:.75}
+.me{background:var(--teal);color:#fff;align-self:flex-end}.th2{background:var(--soft);align-self:flex-start}
+.cmp{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.cmp textarea{flex:1;min-height:44px;border:1px solid #8a8984;border-radius:12px;padding:10px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.bk{display:none}
+@media(max-width:900px){.td{grid-template-columns:1fr}.gnav a{padding:0 8px;font-size:14px}}
+@media(max-width:700px){.hd .ava{display:none}.trip{grid-template-columns:96px minmax(0,1fr)}.trip .pill{grid-column:2;justify-self:start}.chat{grid-template-columns:1fr}.chat.open .cl{display:none}.chat:not(.open) .cvw{display:none}.bk{display:inline-flex}
+.hd{flex-wrap:wrap}.gnav{order:3;width:100%;justify-content:space-around}}
+
+.list{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;cursor:pointer;font-size:16px}
+.li:last-child{border-bottom:0}.li:hover{background:var(--soft)}.li small{display:block;color:var(--mut);font-size:14px}
+.li .chev{color:var(--mut)}
+.pc{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px;background:var(--card)}
+.pc .big{width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:800 26px Manrope,sans-serif;flex:none}
+.fld{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.fld label{font-weight:600;font-size:14px}
+.fld input,.fld select{min-height:44px;border:1px solid #8a8984;border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.fld [aria-invalid=true]{border-color:#b42318}.fe{color:#b42318;font-size:14px}
+.otp{letter-spacing:.5em;font-size:22px!important;text-align:center}
+.pi{border-bottom:1px solid var(--line);padding:16px 0}
+.pi .row{align-items:flex-start}.pi button{background:none;border:0;text-decoration:underline;font-weight:600;cursor:pointer;min-height:44px}
+.nt{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.nt .dot{width:10px;height:10px;border-radius:50%;background:#c73d1c;margin-top:7px;flex:none}.nt.read .dot{background:transparent}
+.sw2{position:relative;width:52px;height:30px;border-radius:99px;border:0;background:#8a8984;cursor:pointer;flex:none}
+.sw2::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s}
+.sw2[aria-pressed=true]{background:var(--teal)}.sw2[aria-pressed=true]::after{transform:translateX(22px)}
+.steps{display:grid;gap:12px}
+.vchoice{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card);cursor:pointer;width:100%;text-align:left}
+.vchoice:hover{border-color:var(--ink)}
+.narrow{max-width:560px}
+
+/* listing page (Day 27) */
+.ov:has(.lp){padding:0}
+.sheet:has(.lp){display:block;width:min(760px,100%);max-height:100vh;height:100%;border-radius:0;position:relative}
+@media(min-width:780px){.ov:has(.lp){padding:24px}.sheet:has(.lp){border-radius:24px;max-height:94vh;height:auto}}
+.lp{position:relative;padding-bottom:96px}
+.gwrap{position:relative;margin-top:-68px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3.4;background:#e9dccb}
+.gal::-webkit-scrollbar{display:none}
+.gi{flex:0 0 100%;scroll-snap-align:start}.gi img,.gi svg{width:100%;height:100%;object-fit:cover;display:block}
+.gcount{position:absolute;right:14px;bottom:34px;background:rgba(20,20,20,.75);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:8px}
+.tbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 14px;height:68px;transition:background .2s}
+.tbar .tbt{flex:1;opacity:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .2s}
+.tbar.solid{background:var(--bg);border-bottom:1px solid var(--line)}.tbar.solid .tbt{opacity:1}.tbar.solid .cb{background:transparent}
+.cb{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;flex:none}
+.cb svg{width:20px;height:20px;fill:none;stroke:#141414;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lpb{position:relative;background:var(--bg);border-radius:24px 24px 0 0;margin-top:-24px;padding:28px 22px 8px}
+.lt{text-align:center;font-size:clamp(24px,6vw,32px);line-height:1.15;margin:0}
+.ls{text-align:center;color:var(--text-muted,#6b6b6b);margin:12px 0 18px;line-height:1.5}
+.s3{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;text-align:center;padding:8px 0 22px;border-bottom:1px solid var(--line)}
+.s3>div{display:flex;flex-direction:column;gap:2px}.s3>div+div{border-left:1px solid var(--line)}.s3 b{font-size:20px}.s3 small{font-size:11px;letter-spacing:1px}.s3m{font-size:15px}.s3m b{font-size:16px!important}
+.sec{padding:22px 0;border-bottom:1px solid var(--line)}.sec h3{font-size:22px;margin:0 0 14px}
+.hlr{display:flex;gap:16px;align-items:flex-start;padding:8px 0}.hlr p{margin:2px 0 0;color:var(--text-muted,#6b6b6b)}
+.hli{font-size:28px;width:44px;flex:none;text-align:center;line-height:1.2}
+.desc{font-size:17px;line-height:1.55;margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}.desc.open{display:block}
+.am{display:flex;gap:16px;align-items:center;padding:10px 0;font-size:17px}.am span{width:30px;text-align:center;font-size:22px}
+details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>summary::-webkit-details-marker{display:none}
+.big{text-align:center;padding:6px 0 10px}.big b{display:block;font-size:64px;line-height:1}.big span{display:block;font-size:22px;font-weight:700;margin-top:8px}
+.rvs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.rv{flex:0 0 82%;scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;padding:16px}.rv p{margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.mapbox{height:180px;border-radius:18px;background:linear-gradient(135deg,#cfe6e3,#e9dccb);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin-bottom:12px}
+.pin{width:54px;height:54px;border-radius:50%;background:#141414;color:#fff;display:grid;place-items:center;font-size:26px;margin-bottom:4px}
+.hcard{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;border-radius:22px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:22px;margin-bottom:12px}
+.hl2{display:flex;flex-direction:column;align-items:center;gap:4px}.hnm{font-size:26px}
+.hav{position:relative;width:96px;height:96px;border-radius:50%;background:#141414;color:#fff;display:grid;place-items:center;font-size:40px;font-weight:700}.hav img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.vb{position:absolute;right:-2px;bottom:4px;width:30px;height:30px;border-radius:50%;background:var(--accent,#f2542d);color:#fff;display:grid;place-items:center;font-size:15px;border:3px solid #fff}
+.hst>div{padding:8px 0}.hst>div+div{border-top:1px solid var(--line)}.hst b{display:block;font-size:20px}.hst small{font-size:12px}
+.kd summary{cursor:pointer;list-style:none}.rules{white-space:pre-line;margin:0 0 8px 60px}
+.rep{display:inline-block;margin-top:14px;color:inherit;font-weight:600}
+.sbar{position:sticky;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.sbar>div:first-child{flex:1;min-width:0}.sbar b{font-size:20px;text-decoration:underline}.sbar .btn{min-width:128px;padding:0 18px;min-height:52px;border-radius:14px;font-size:17px}
+.chipok{display:inline-block;margin-top:6px;background:#f1efe9;border-radius:999px;padding:3px 10px;font-size:13px}
+.mapbox.live{display:block;padding:0;overflow:hidden;z-index:0}.mapbox .leaflet-container{height:100%;width:100%;border-radius:18px}
+.skc{display:flex;flex-direction:column;gap:10px}.sk{background:linear-gradient(90deg,#eee8df 25%,#f6f2ec 50%,#eee8df 75%);background-size:200% 100%;animation:shim 1.2s infinite;border-radius:14px}.skp{aspect-ratio:1}.skl{height:14px;width:70%}.skl.s2{width:45%}
+@keyframes shim{to{background-position:-200% 0}}
+#netb{position:sticky;top:0;z-index:60;background:#141414;color:#fff;text-align:center;padding:10px 14px;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cardL{opacity:1;transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="hd">
+  <a class="logo" href="#" id="home" aria-label="SkipNight home">
+   <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 22a12 12 0 0 1 24 0" fill="none" stroke="#f2542d" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="12" r="4" fill="#f2542d"/><path d="M3 26h24" stroke="#0f5b57" stroke-width="3" stroke-linecap="round"/></svg>skipnight</a>
+  <span class="sp"></span>
+  <nav class="gnav" aria-label="Your account"><a href="#explore" data-g="explore">Explore</a><a href="#trips" data-g="trips">Trips</a><a href="#wishlists" data-g="wishlists">Wishlists</a><a href="#inbox" data-g="inbox">Messages</a><a href="#menu" data-g="menu">Profile</a></nav><span class="sub hdS" id="modeHint" hidden>Pause Anywhere</span>
+  <button class="btn ghost" id="modeBtn">Switch to hosting</button>
+  <a class="ava" href="#menu" id="ava" aria-label="Account menu" style="text-decoration:none">?</a>
+ </div>
+</header>
+
+<main id="guest">
+ <section class="band"><div class="wrap hero">
+  <div>
+   <h1>Pause anywhere.</h1>
+   <p>Claim a private home for 3, 6, or 12 hours. Whether it’s a sunlit pool day, a creative shoot, a birthday surprise, or a quiet workday, the space is yours on your clock. Every guest and host, verified.</p>
+   <form class="search" id="sForm">
+    <div class="f"><label for="city">Where</label><select id="city"><option value="">Any city</option></select></div>
+    <div class="f"><label for="date">Date</label><input type="date" id="date"></div>
+    <div class="f"><label for="at">Start</label><select id="at"><option value="">Any time</option><option value="07:00">7 am</option><option value="08:00">8 am</option><option value="09:00">9 am</option><option value="10:00">10 am</option><option value="11:00">11 am</option><option value="12:00">12 pm</option><option value="13:00">1 pm</option><option value="14:00">2 pm</option><option value="15:00">3 pm</option><option value="16:00">4 pm</option><option value="17:00">5 pm</option><option value="18:00">6 pm</option><option value="19:00">7 pm</option><option value="20:00">8 pm</option><option value="21:00">9 pm</option></select></div>
+    <div class="f"><label>Slot</label><div class="seg" id="seg"><button type="button" data-h="3" aria-pressed="false">3h</button><button type="button" data-h="6" aria-pressed="true">6h</button><button type="button" data-h="12" aria-pressed="false">12h</button></div></div>
+    <div class="f"><label for="guests">Guests</label><select id="guests"><option>2</option><option>4</option><option>6</option><option>10</option></select></div>
+    <button class="go" type="submit">Search</button>
+   </form>
+  </div>
+  <div class="scene" aria-hidden="true"><svg viewBox="0 0 640 400" id="heroSvg">
+   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9b8"/><stop offset="1" stop-color="#fff4e6"/></linearGradient>
+   <linearGradient id="pool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc1c6"/><stop offset="1" stop-color="#0f5b57"/></linearGradient></defs>
+   <rect width="640" height="400" fill="url(#sky)"/>
+   <path d="M60 300 A260 240 0 0 1 580 300" fill="none" stroke="#f2542d" stroke-opacity=".25" stroke-width="3" stroke-dasharray="4 8"/>
+   <path id="arcOn" d="" fill="none" stroke="#f2542d" stroke-width="6" stroke-linecap="round"/>
+   <g id="sunDot"><circle r="26" fill="#f2542d"/><circle r="40" fill="#f2542d" opacity=".15"/></g>
+   <text id="arcLbl" x="28" y="44" text-anchor="start" font-family="Manrope, Inter, sans-serif" font-weight="800" font-size="22" fill="#141414"></text>
+   <rect x="0" y="300" width="640" height="100" fill="#e9dccb"/>
+   <g transform="translate(150 170)"><rect width="300" height="130" fill="#fbf7f1"/><rect y="-10" width="320" height="16" x="-10" fill="#141414"/>
+    <rect x="24" y="34" width="70" height="96" fill="#0f5b57"/><rect x="118" y="34" width="150" height="60" fill="#bfe3df"/><rect x="118" y="34" width="150" height="60" fill="none" stroke="#141414" stroke-width="4"/><line x1="193" y1="34" x2="193" y2="94" stroke="#141414" stroke-width="4"/></g>
+   <rect x="100" y="320" width="440" height="56" rx="10" fill="url(#pool)"/>
+   <path d="M130 340q20-8 40 0t40 0 40 0 40 0" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none"/>
+   <g transform="translate(520 300)"><rect x="-3" y="-90" width="6" height="90" fill="#6b4f3a"/><path d="M0-90q-40-10-60 14M0-90q40-10 60 14M0-90q-10-36-40-44M0-90q14-36 44-40" stroke="#2f7a4f" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+  </svg></div>
+ </div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="chips scroll" id="chips" role="toolbar" aria-label="Filter by occasion"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Sample homes and prices for preview.</p>
+ </div></section>
+</main>
+
+<main id="page" class="band pg" hidden tabindex="-1"><div class="wrap" id="pageIn"></div></main>
+<main id="host" hidden>
+ <section class="band"><div class="wrap">
+  <h2 style="font-size:clamp(28px,4vw,40px)">Good afternoon, Priyanshu</h2>
+  <p class="sub">Your homes are earning from hours that used to sit empty.</p>
+  <div class="stats">
+   <div class="st">Today's slots<b id="hToday">0</b></div>
+   <div class="st">Earned this month<b id="hMonth">₹0</b></div>
+   <div class="st">Upsell sales<b id="hUp">₹0</b></div>
+  </div>
+  <div class="panel"><h3>Today</h3><div id="sched"></div></div>
+  <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Your listings</h3><button class="btn pri" id="addHome">Add a home</button></div>
+   <table class="stack"><thead><tr><th>Home</th><th>City</th><th>6h price</th><th>Open for hours</th></tr></thead><tbody id="hList"></tbody></table></div>
+  <p class="note">Sample host data for preview.</p>
+ </div></section>
+</main>
+
+<footer class="band"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+ <span>© 2026 SkipNight · A brand of Red Flag Homes Network Pvt Ltd</span>
+ <span>Verified guests · Verified hosts · Secure payments</span>
+ <span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refunds.html">Refunds</a> · <a href="/contact.html">Contact</a></span>
+ <button class="btn ghost" id="rgB" style="min-height:40px">🌐 English · INR</button>
+</div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const HOMES=[
+ {id:"1",name:"Palm Court Villa",city:"Lucknow",tags:["Pool","Birthday"],rate:4.92,price:{3:1800,6:2999,12:4200},hue:["#ffd9b8","#4fc1c6"],guests:10},
+ {id:"2",name:"Skyline Loft",city:"Delhi",tags:["Rooftop","Shoots"],rate:4.88,price:{3:2200,6:3600,12:5200},hue:["#cfe3ff","#f2542d"],guests:6},
+ {id:"3",name:"The Glasshouse",city:"Goa",tags:["Pool","Couples"],rate:4.97,price:{3:2600,6:4200,12:6100},hue:["#ffe7c2","#0f5b57"],guests:4},
+ {id:"4",name:"Studio Neel",city:"Mumbai",tags:["Shoots","Workday"],rate:4.81,price:{3:1500,6:2499,12:3600},hue:["#e6e0ff","#3b4fd8"],guests:6},
+ {id:"5",name:"Courtyard House",city:"Jaipur",tags:["Birthday","Workday"],rate:4.9,price:{3:1700,6:2799,12:3900},hue:["#ffe0d1","#c0563b"],guests:10},
+ {id:"6",name:"Runway Rest",city:"Delhi",tags:["Layover"],rate:4.86,price:{3:1400,6:2299,12:3300},hue:["#dff3f0","#0f5b57"],guests:2},
+ {id:"7",name:"Lakeview Cabin",city:"Udaipur",tags:["Couples","Pool"],rate:4.95,price:{3:2400,6:3900,12:5600},hue:["#fde3e1","#4fc1c6"],guests:4},
+ {id:"8",name:"Terrace 21",city:"Lucknow",tags:["Rooftop","Birthday"],rate:4.84,price:{3:1600,6:2599,12:3700},hue:["#fff1cc","#f2542d"],guests:8}
+];
+const ADDONS=[["Birthday decor",1500],["Cake (1 kg)",900],["Early start (+1h)",600],["Snacks & drinks basket",800]];
+const CHIPS=["All","Pool","Rooftop","Shoots","Birthday","Workday","Couples","Layover"];
+const FEE=.08;
+const $=s=>document.querySelector(s);
+/* ---- world-ready: language, currency, time zone ---- */
+const LANGS=[["en-IN","English (India)"],["en-US","English (United States)"],["en-GB","English (United Kingdom)"],["en-AU","English (Australia)"],["en-AE","English (UAE)"]];
+const CURS=[["INR","Indian rupee","₹"],["USD","US dollar","$"],["EUR","Euro","€"],["GBP","British pound","£"],["AED","UAE dirham","AED"],["SGD","Singapore dollar","S$"],["AUD","Australian dollar","A$"]];
+let FX={INR:1,USD:.012,EUR:.011,GBP:.0094,AED:.044,SGD:.016,AUD:.018};
+const PREF={locale:"en-IN",cur:"INR"};
+try{Object.assign(PREF,JSON.parse(localStorage.getItem("sn_pref")||"{}"))}catch(e){}
+const fmt=(n,cur,loc)=>new Intl.NumberFormat(loc||PREF.locale,{style:"currency",currency:cur,maximumFractionDigits:cur==="INR"||n*(FX[cur]||1)>=1000?0:2}).format(n);
+/* prices are stored in each home's own currency (INR for India). inr() shows them in the guest's chosen currency. */
+const inr=(n,from="INR")=>{const v=n/(FX[from]||1)*(FX[PREF.cur]||1);return fmt(v,PREF.cur)};
+const charged=(n,from="INR")=>fmt(n,from,from==="INR"?"en-IN":PREF.locale);
+const tzOf=h=>(h&&h.tz)||"Asia/Kolkata";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={slot:6,chip:"All",city:"",fav:new Set(),open:{}};
+HOMES.forEach(h=>st.open[h.id]=true);
+try{JSON.parse(localStorage.getItem("sn_fav")||"[]").forEach(i=>st.fav.add(i))}catch(e){}
+
+function art(h,big){if(h&&h.photo)return `<img src="${esc(h.photo)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`;
+ const [a,b]=h.hue;const g="g"+h.id+(big?"b":"");
+ return `<svg viewBox="0 0 400 400" preserveAspectRatio="${big?"xMidYMid meet":"xMidYMid slice"}" style="background:#e9dccb" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="#fff8ef"/></linearGradient></defs>
+ <rect width="400" height="400" fill="url(#${g})"/><circle cx="${90+((h.seq||0)*30)%220}" cy="110" r="34" fill="#f2542d" opacity=".9"/>
+ <rect x="70" y="170" width="260" height="130" fill="#fbf7f1"/><rect x="60" y="160" width="280" height="14" fill="#141414"/>
+ <rect x="96" y="206" width="56" height="94" fill="${b}"/><rect x="176" y="206" width="128" height="58" fill="#cfe6e3" stroke="#141414" stroke-width="4"/>
+ <rect x="0" y="300" width="400" height="100" fill="#e9dccb"/>${h.tags.includes("Pool")?`<rect x="60" y="318" width="280" height="52" rx="8" fill="${b}" opacity=".85"/>`:`<rect x="40" y="330" width="320" height="10" fill="#d3c2ad"/>`}</svg>`;
+}
+function renderChips(){
+ $("#chips").innerHTML=CHIPS.map(c=>`<button class="chip" aria-pressed="${c===st.chip}" data-c="${c}">${c}</button>`).join("");
+}
+function list(){return HOMES.filter(h=>(st.chip==="All"||h.tags.includes(st.chip))&&(!st.city||h.city===st.city)&&st.open[h.id]&&h.guests>=+$("#guests").value&&(!st.free||st.free.has(String(h.id))))}
+function renderGrid(){
+ const L=list();
+ $("#grid").innerHTML=L.length?L.map((h,i)=>`<button class="cardL" data-id="${h.id}" style="animation-delay:${i*60}ms" aria-label="${esc(h.name)}, ${esc(h.city)}">
+  <div class="ph">${art(h)}<span class="tag">${esc(h.tags[0])}</span><span class="heart" data-fav="${h.id}" role="button" tabindex="0" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${st.fav.has(h.id)?"#f2542d":"rgba(0,0,0,.35)"}" stroke="#fff" stroke-width="2"/></svg></span></div>
+  <div class="meta"><span>${esc(h.name)}</span><span>★ ${h.rate}</span></div>
+  <div class="sub">${h.top?`<b style="color:var(--ink)">Top host</b> · `:""}${esc(h.city)} · up to ${h.guests} guests</div>
+  <div class="price"><b>${inr(h.price[st.slot])}</b> <span class="sub">for ${st.slot} hours</span></div></button>`).join(""):`<div class="empty">No homes match yet. Try another city or occasion.</div>`;
+}
+const arcPt=t=>{const a=Math.PI*(1-t);return[320+260*Math.cos(a),300-240*Math.sin(a)]};
+function renderSun(){
+ const s=.12, e=Math.min(.95,s+st.slot/14);
+ const p1=arcPt(s),p2=arcPt(e);
+ $("#arcOn").setAttribute("d",`M${p1[0]} ${p1[1]} A260 240 0 0 1 ${p2[0]} ${p2[1]}`);
+ $("#sunDot").setAttribute("transform",`translate(${p2[0]} ${p2[1]})`);
+ $("#arcLbl").textContent=st.slot+" hours of sunshine";
+}
+const TIMES=["9:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00"];
+function sheet(h){
+ let slot=st.slot,time=null,adds=new Set();if(!LIVE&&st.at){const p=st.at.replace(/^0/,"");if(TIMES.includes(p))time=p}
+ const booked=LIVE?new Set():new Set([((h.seq||0)*2)%8,((h.seq||0)*3+1)%8]);const AD=h.addons||ADDONS;let free=null;
+ const loadFree=async()=>{if(!LIVE)return;free=null;draw();const d=$("#date").value||new Date().toISOString().slice(0,10);const {data,error}=await sb.rpc("available_starts",{p_listing:h.id,p_date:d,p_hours:slot});free=error?[]:data.map(r=>r.start_at);if(st.at&&!time){const m=free.find(iso=>new Date(iso).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:tzOf(h)})===st.at);if(m){time=new Date(m).toLocaleTimeString(PREF.locale,{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:tzOf(h)});h._iso=m}}draw()};
+ let REQ=false,NRP=0,NR=false,CPN=null,CPD=0,USECR=false;if(LIVE)sb.from("listings").select("nonref_discount_pct").eq("id",h.id).single().then(({data})=>{if(data?.nonref_discount_pct){NRP=data.nonref_discount_pct;draw()}});if(LIVE)sb.rpc("needs_approval",{p_listing:h.id}).then(({data})=>{if(data){REQ=true;draw()}});
+ let LOC=null;const CITYLL={Lucknow:[26.85,80.95],Delhi:[28.61,77.21],"New Delhi":[28.61,77.21],Mumbai:[19.08,72.88],Bengaluru:[12.97,77.59],Bangalore:[12.97,77.59],Goa:[15.49,73.83],Jaipur:[26.91,75.79],Pune:[18.52,73.86],Hyderabad:[17.39,78.49],Chennai:[13.08,80.27],Kolkata:[22.57,88.36],Gurugram:[28.46,77.03],Noida:[28.54,77.39],Udaipur:[24.59,73.71],Rishikesh:[30.09,78.27],Manali:[32.24,77.19]};
+  if(LIVE)sb.rpc("approx_location",{p_listing:h.id}).then(({data})=>{if(data&&data[0]){LOC=[data[0].lat,data[0].lng];draw()}});
+  let MAP=null,MAPEL=null,MAPLL=null;const drawMap=()=>{const el=$("#lmap");const ll=LOC||CITYLL[h.city];if(!el||!ll)return;if(MAPEL&&MAPLL===ll){el.replaceWith(MAPEL);setTimeout(()=>MAP.invalidateSize(),0);return}
+   loadLeaflet().then(L=>{if(!document.body.contains(el))return;try{MAP&&MAP.remove()}catch(e){}el.innerHTML="";el.classList.add("live");MAP=L.map(el,{zoomControl:false,attributionControl:true,dragging:!L.Browser.mobile,scrollWheelZoom:false,tap:false}).setView(ll,LOC?14:12);MAPEL=el;MAPLL=ll;
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenStreetMap"}).addTo(MAP);L.circle(ll,{radius:LOC?600:2500,color:"#141414",weight:1,fillColor:"#f2542d",fillOpacity:.18}).addTo(MAP);L.marker(ll,{icon:L.divIcon({className:"",html:'<span class="pin">⌂</span>',iconSize:[54,54],iconAnchor:[27,27]})}).addTo(MAP)}).catch(()=>{})};
+  let HC=null;if(LIVE)sb.rpc("host_card",{p_listing:h.id}).then(({data})=>{if(data){HC=data;draw()}});let RV=null;const loadRv=async()=>{if(!LIVE){RV=[];return}const {data}=await sb.from("reviews").select("rating,body,created_at,host_reply,categories").eq("listing_id",h.id).eq("target","listing").not("published_at","is",null).order("created_at",{ascending:false}).limit(6);RV=data||[];draw()};loadRv();
+ const rvHTML=()=>!RV||!RV.length?"":`<details class="box" style="margin:12px 0"><summary><b>★ ${esc(h.rate)} · guest reviews</b></summary>${RV.map(r=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div>${"★".repeat(r.rating)}<span class="sub">${"★".repeat(5-r.rating)} · ${new Date(r.created_at).toLocaleDateString(PREF.locale,{month:"short",year:"numeric"})}</span></div><p style="margin:4px 0">${esc(r.body)}</p>${r.host_reply?`<p class="sub" style="margin:0"><b>Host:</b> ${esc(r.host_reply)}</p>`:""}</div>`).join("")}</details>`;
+ const draw=()=>{
+  const base=h.price[slot]*(NR&&NRP?(1-NRP/100):1),add=[...adds].reduce((a,i)=>a+AD[i][1],0),fee=base*FEE,gross=base+add+fee,crUse=USECR?Math.min(CREDIT,Math.max(gross-CPD-1,0)):0,tot=gross-CPD-crUse;
+  const endOk=t=>{const hh=+t.split(":")[0]+slot;return hh<=22};
+  const PH=(h.photos&&h.photos.length?h.photos:[null]),HL={peaceful:["🌿","Peaceful","A calm, quiet space to switch off."],unique:["✨","One of a kind","A home with real character you won't find elsewhere."],family:["👨‍👩‍👧","Family-friendly","Space and comfort for all ages."],stylish:["🛋️","Stylish design","Thoughtfully designed rooms that look great."],central:["📍","Central location","Easy to reach, close to the action."],spacious:["🏡","Spacious","Plenty of room to spread out."],party:["🎉","Great for celebrations","Set up for birthdays and get-togethers."],shoot:["📸","Shoot-ready","Great light and backdrops for photo and video shoots."]};
+  const AM={ac:["❄️","Air conditioning"],wifi:["📶","Wi-Fi"],kitchen:["🍳","Kitchen"],parking:["🚗","Free parking"],pool:["🏊","Pool"],jacuzzi:["♨️","Hot tub"],projector:["📽️","Projector"],music:["🔊","Music system"],terrace:["🌇","Terrace"],garden:["🌳","Garden"],bbq:["🍖","BBQ grill"],workspace:["💻","Work desk"],tv:["📺","TV"],washer:["🧺","Washer"],gym:["🏋️","Gym"]};
+  const amen=(h.amen||[]).map(k=>AM[k]||["✓",String(k).replace(/_/g," ")]),hl=(h.hl||[]).map(k=>HL[k]).filter(Boolean).slice(0,3);
+  const facts=[`${h.guests} guests`,h.rooms!=null?`${h.rooms} bedroom${h.rooms==1?"":"s"}`:"",h.beds!=null?`${h.beds} bed${h.beds==1?"":"s"}`:"",h.baths!=null?`${h.baths} bathroom${h.baths==1?"":"s"}`:""].filter(Boolean).join(" · ");
+  const ptype=({entire:"Entire home",villa:"Entire villa",apartment:"Entire apartment",room:"Private room",farmhouse:"Entire farmhouse",studio:"Entire studio"})[h.ptype]||"Entire home";
+  const rnum=h.rc?(+h.ravg).toFixed(2):null,hrs=t=>t?String(t).slice(0,5):"",FV=st.fav.has(String(h.id));
+  $("#sheet").innerHTML=`<div class="lp">
+  <div class="tbar" id="tbar"><button class="cb" id="x" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><span class="tbt">${esc(h.name)}</span><button class="cb" id="shr" aria-label="Share this home"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg></button><button class="cb" id="sfav" aria-label="${FV?"Remove from wishlist":"Save to wishlist"}" aria-pressed="${FV}"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" ${FV?'fill="#f2542d" stroke="#f2542d"':""}/></svg></button></div>
+  <div class="gwrap"><div class="gal" id="gal" tabindex="0" aria-label="Photos">${PH.map(u=>`<div class="gi">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:art(h,1)}</div>`).join("")}</div>${PH.length>1?`<span class="gcount" id="gc">1 / ${PH.length}</span>`:""}</div>
+  <div class="lpb">
+  <h2 id="dTitle" class="lt">${esc(h.name)}</h2>
+  <p class="ls">${ptype} in ${esc(h.area||h.city)}<br>${facts}</p>
+  <div class="s3"><div><b>${rnum||"New"}</b><small>${rnum?"★★★★★":"No reviews yet"}</small></div><div class="s3m">${h.top?"🏅 <b>Top host</b>":"✔ <b>Verified host</b>"}</div><div><b>${h.rc||0}</b><small>Reviews</small></div></div>
+  ${hl.length?`<div class="sec">${hl.map(([i,t,d])=>`<div class="hlr"><span class="hli">${i}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}</div>`:""}
+  <div class="sec hlr"><span class="hli">👤</span><div><b>Hosted by ${HC?esc(HC.name):"a verified host"}</b><p>${HC?`${HC.top?"Top host · ":""}Hosting since ${HC.since}`:"ID-checked by SkipNight"}</p></div></div>
+  ${h.desc?`<div class="sec"><p class="desc" id="desc">${esc(h.desc)}</p>${h.desc.length>260?'<button class="btn sec wide" id="more">Show more</button>':""}</div>`:""}
+  <section class="sec" id="bk"><h3>Book your slot</h3>
+  
+${NRP?`<fieldset class="box" style="margin:12px 0"><legend class="lbl" style="padding:0 4px">Choose a rate</legend>${[[false,"Refundable",polOf(h)],[true,`Non-refundable · ${NRP}% off the slot`,"No refund if you cancel. The host can still cancel with a full refund to you."]].map(([v,n,d])=>`<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer"><input type="radio" name="rate" value="${v?1:0}" ${NR===v?"checked":""} style="margin-top:4px;accent-color:#C73D1C"><span><b>${n}</b><br><span class="sub">${esc(d)}</span></span></label>`).join("")}</fieldset>`:""}
+  <div class="lbl">Choose your slot</div><div class="seg" id="dSeg">${[3,6,12].map(n=>`<button type="button" data-h="${n}" aria-pressed="${n===slot}">${n}h · ${inr(h.price[n])}</button>`).join("")}</div>
+  <div class="lbl">Start time</div><div class="times">${LIVE?(free==null?'<span class="sub">Checking free times…</span>':free.length?free.map(iso=>{const t=new Date(iso).toLocaleTimeString(PREF.locale,{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:tzOf(h)});return `<button data-t="${t}" data-iso="${iso}" aria-pressed="${t===time}">${t}</button>`}).join(""):'<span class="sub">No free start times on this date. Try another date.</span>'):TIMES.map((t,i)=>`<button data-t="${t}" aria-pressed="${t===time}" ${booked.has(i)||!endOk(t)?"disabled":""}>${t}</button>`).join("")}</div>
+  <div class="lbl">Make it special</div>${AD.map((a,i)=>`<label class="add"><input type="checkbox" data-a="${i}" ${adds.has(i)?"checked":""}><span>${a[0]}</span><span>${inr(a[1])}</span></label>`).join("")}
+  <div style="margin-top:14px"><div class="row"><span>${slot}-hour escape</span><span>${inr(base)}</span></div>
+  ${add?`<div class="row"><span>Extras</span><span>${inr(add)}</span></div>`:""}
+  <div class="row"><span>Service fee</span><span>${inr(fee)}</span></div>
+  ${CPD?`<div class="row"><span>Code ${esc(CPN)}</span><span>−${inr(CPD)}</span></div>`:""}${crUse?`<div class="row"><span>SkipNight credit</span><span>−${inr(crUse)}</span></div>`:""}
+  <div class="row tot"><span>Total</span><span>${inr(tot)}</span></div>
+  ${USER.signedIn?`<details style="margin-top:6px" ${CPN?"open":""}><summary class="sub" style="cursor:pointer">Have a code?</summary><div style="display:flex;gap:8px;margin-top:6px"><label class="vh" for="cpi">Coupon code</label><input id="cpi" value="${esc(CPN||"")}" placeholder="e.g. LAUNCH20" style="flex:1;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;text-transform:uppercase"><button type="button" class="btn sec" id="cpa">${CPN?"Remove":"Apply"}</button></div></details>
+  ${CREDIT>0?`<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="ucr" ${USECR?"checked":""} style="accent-color:#C73D1C"> Use my ${inr(CREDIT)} credit</label>`:""}`:""}${PREF.cur!=="INR"?`<p class="sub">You'll be charged ${charged(tot)} (INR). Your bank sets the final exchange rate.</p>`:""}<p class="sub">Times are local to the home (${tzOf(h).split("/")[1].replace("_"," ")}).</p></div>
+  <button class="btn pri wide" id="book" ${time?"":"disabled"} style="${time?"":"opacity:.5"}">${time?(REQ?`Request to book ${time}`:`Verify ID &amp; reserve ${time}`):"Pick a start time"}</button>${REQ?`<p class="sub" style="font-size:13px;margin-top:6px">This host approves new bookings. You won't be charged unless they accept (usually within 24 hours).</p>`:""}<button hidden></button>
+  <p class="sub" style="font-size:13px;margin-top:8px">No deposit. ${esc(polOf(h))} By booking you agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms</a>.</p><button class="btn sec wide" id="ask" style="margin-top:8px">Message the host</button></div></section>
+  ${amen.length?`<div class="sec"><h3>What this place offers</h3>${amen.slice(0,6).map(([i,t])=>`<div class="am"><span>${i}</span>${esc(t)}</div>`).join("")}${amen.length>6?`<details><summary class="btn sec wide">Show all ${amen.length} amenities</summary>${amen.slice(6).map(([i,t])=>`<div class="am"><span>${i}</span>${esc(t)}</div>`).join("")}</details>`:""}</div>`:""}
+  <div class="sec"><div class="big">${rnum?`<b>${rnum}</b><span>${h.top?"A Top host's home":"Guest rating"}</span><p class="sub">From ${h.rc} review${h.rc==1?"":"s"} by guests who booked on SkipNight.</p>`:`<b>New</b><span>No reviews yet</span><p class="sub">Be one of the first to stay. Only guests who booked can leave a review.</p>`}</div>
+  ${RV&&RV.length?`<div class="rvs">${RV.map(r=>`<article class="rv"><div>${"★".repeat(r.rating)}<span class="sub"> · ${new Date(r.created_at).toLocaleDateString(PREF.locale,{month:"short",year:"numeric"})}</span></div><p>${esc(r.body)}</p>${r.host_reply?`<p class="sub"><b>Host:</b> ${esc(r.host_reply)}</p>`:""}</article>`).join("")}</div>`:""}</div>
+  <div class="sec"><h3>Where you'll be</h3><div class="mapbox" id="lmap" role="img" aria-label="Approximate area of ${esc(h.area||h.city)}"><span class="pin">⌂</span><b>${esc(h.area||h.city)}</b>${h.area&&h.area!==h.city?`<span class="sub">${esc(h.city)}</span>`:""}</div><p>Map shows the general area. The exact address is shared after you book.</p></div>
+  <div class="sec"><h3>Meet your host</h3><div class="hcard"><div class="hl2"><div class="hav">${HC&&HC.photo?`<img src="${esc(HC.photo)}" alt="">`:esc((HC?HC.name:"H")[0])}${HC&&HC.verified?'<span class="vb" aria-label="ID verified">✓</span>':""}</div><b class="hnm">${HC?esc(HC.name):"Your host"}</b><span class="sub">${HC&&HC.top?"🏅 Top host":"Verified host"}</span></div>
+   <div class="hst"><div><b>${HC?HC.reviews:0}</b><small>Reviews</small></div><div><b>${HC&&HC.rating?(+HC.rating).toFixed(2)+" ★":"New"}</b><small>Rating</small></div><div><b>${HC?HC.homes:1}</b><small>Home${HC&&HC.homes==1?"":"s"} on SkipNight</small></div></div></div>
+   <p class="sub">To protect your payment, always pay and message through SkipNight.</p></div>
+  <div class="sec"><h3>Things to know</h3>
+   <div class="hlr"><span class="hli">🚪</span><div><b>${h.ofrom&&h.oto?`Open ${hrs(h.ofrom)} – ${hrs(h.oto)}`:"Flexible hours"}</b><p>Your slot starts at the time you pick. Check-out is at the end of your slot.</p></div></div>
+   <details class="kd"><summary class="hlr"><span class="hli">📋</span><div><b>House rules</b><p>${h.rules?"Tap to read before you book.":"No smoking indoors. Respect the neighbours. Leave it as you found it."}</p></div></summary>${h.rules?`<p class="rules">${esc(h.rules)}</p>`:""}</details>
+   <div class="hlr"><span class="hli">🛡️</span><div><b>Safety &amp; property</b><p>${esc(h.safety&&(Array.isArray(h.safety)?h.safety.length:Object.keys(h.safety).length)?(Array.isArray(h.safety)?h.safety.join(" · "):Object.keys(h.safety).filter(k=>h.safety[k]).join(" · ")):"Every guest and host is ID-verified. No deposit.")}</p></div></div>
+   <div class="hlr"><span class="hli">📅</span><div><b>Cancellation</b><p>${esc(polOf(h))}</p></div></div>
+   <a class="rep" href="#help">⚑ Report this listing</a></div>
+  </div>
+  <div class="sbar"><div><b>${inr(h.price[slot]*(NR&&NRP?(1-NRP/100):1))}</b> <span class="sub">for ${slot} hours</span><div class="chipok">✓ ${h.pol==="strict"?"No deposit":"Free cancellation"}</div></div><div style="text-align:center"><button class="btn pri" id="rsv">${time?"Reserve "+time:"Reserve"}</button><div class="sub" style="font-size:12px;margin-top:4px">No deposit</div></div></div>
+  </div>`;
+
+  drawMap();
+  $("#x").onclick=close;$("#sfav").onclick=()=>{toggleFav(String(h.id));draw()};
+  $("#rsv").onclick=()=>{if(time)$("#book").click();else{$("#bk").scrollIntoView({behavior:"smooth",block:"start"});toast("Pick a start time")}};
+  $("#more")&&($("#more").onclick=()=>{$("#desc").classList.toggle("open");$("#more").textContent=$("#desc").classList.contains("open")?"Show less":"Show more"});
+  const G=$("#gal");G&&$("#gc")&&(G.onscroll=()=>{$("#gc").textContent=`${Math.round(G.scrollLeft/G.clientWidth)+1} / ${PH.length}`});
+  const SC=$("#sheet");SC.onscroll=()=>$("#tbar").classList.toggle("solid",SC.scrollTop>220);$("#tbar").classList.toggle("solid",SC.scrollTop>220);
+
+  $("#shr").onclick=async()=>{const base=location.protocol==="file:"||location.origin==="null"?"https://skipnightapp.pages.dev":location.origin;let ref="";try{ref=USER.signedIn&&window._myRef?"&ref="+window._myRef:""}catch(e){}
+   const url=`${base}/?home=${h.id}&src=share${ref}`;try{if(navigator.share){await navigator.share({title:h.name,text:`${h.name} on SkipNight — book it by the hour`,url});return}await navigator.clipboard.writeText(url);toast("Link copied")}catch(e){toast("Couldn't share — try again")}};
+  $("#ask").onclick=async()=>{if(!USER.signedIn){close();after="#inbox";location.hash="#login";toast("Log in to message the host");return}if(!LIVE){close();location.hash="#inbox";return}const {data,error}=await sb.rpc("open_thread",{p_listing:h.id});if(error){toast(error.message);return}close();location.hash="#inbox?t="+data};
+  $("#dSeg").onclick=e=>{const b=e.target.closest("button");if(b){slot=+b.dataset.h;time=null;draw();loadFree()}};
+  $("#sheet .times").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled){time=b.dataset.t;h._iso=b.dataset.iso;draw()}};
+  $("#cpa")&&($("#cpa").onclick=async()=>{if(CPN){CPN=null;CPD=0;return draw()}const c=$("#cpi").value.trim().toUpperCase();if(!c)return;
+   if(!LIVE){if(c==="LAUNCH20"){CPN=c;CPD=Math.min(Math.round(gross*.2),500);toast("Code applied")}else toast("That code doesn't exist");return draw()}
+   const {data,error}=await sb.rpc("check_coupon",{p_code:c,p_total:Math.round(gross*100)});if(error){toast(error.message);return}CPN=c;CPD=data/100;toast("Code applied");draw()});
+  $("#ucr")&&($("#ucr").onchange=e=>{USECR=e.target.checked;draw()});
+  $("#sheet").querySelectorAll("[name=rate]").forEach(r=>r.onchange=()=>{NR=r.value==="1";draw()});
+  $("#sheet").querySelectorAll("[data-a]").forEach(c=>c.onchange=()=>{c.checked?adds.add(+c.dataset.a):adds.delete(+c.dataset.a);draw()});
+  $("#book").onclick=()=>{if(!time)return;
+   if(!USER.signedIn||USER.id!=="verified"){close();after="#explore";location.hash=USER.signedIn?"#verify":"#login";toast(USER.signedIn?"Verify your ID to book":"Log in to book");return}
+   if(LIVE){const bt=$("#book");bt.disabled=true;bt.textContent="Holding your slot…";
+    sb.rpc("create_booking_v3",{p_listing:h.id,p_start:h._iso,p_hours:slot,p_guests:+$("#guests").value,p_addons:[...adds].map(i=>AD[i][2]),p_nonref:NR,p_coupon:CPN,p_use_credit:USECR}).then(async({data:bid,error})=>{
+     if(error){toast(error.message);loadFree();bt.disabled=false;bt.textContent="Reserve";return}
+     const paid=()=>{$("#sheet").innerHTML=`<div class="ok" style="grid-column:1/-1"><h2>You're booked</h2><p class="sub">${esc(h.name)} · ${slot} hours from ${time} · ${charged(tot)}</p><p class="sub">Check-in details are on their way to your WhatsApp.</p><button class="btn pri" id="done">See my trips</button></div>`;$("#done").onclick=()=>{close();location.hash="#trips"};$("#done").focus();loadTrips()};
+     const held=msg=>{$("#sheet").innerHTML=`<div class="ok" style="grid-column:1/-1"><h2>Slot held for 15 minutes</h2><p class="sub">${esc(h.name)} · ${slot} hours from ${time} · ${charged(tot)}</p><p class="sub">${msg}</p><button class="btn pri" id="done">See my trips</button></div>`;$("#done").onclick=()=>{close();location.hash="#trips"};$("#done").focus()};
+     const {data:bs}=await sb.from("bookings").select("status").eq("id",bid).single();
+     if(bs?.status==="requested"){$("#sheet").innerHTML=`<div class="ok" style="grid-column:1/-1"><h2>Request sent</h2><p class="sub">${esc(h.name)} · ${slot} hours from ${time}</p><p class="sub">The host has up to 24 hours to reply. You won't be charged unless they accept.</p>
+       <form id="rqm"><label class="lbl" for="rqt">Say hello to your host (recommended)</label><textarea id="rqt" maxlength="2000" placeholder="Who's coming and what's the occasion?" style="width:100%;min-height:80px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px"></textarea><button class="btn pri" style="margin-top:8px">Send message</button> <button type="button" class="btn sec" id="done">See my trips</button></form></div>`;
+      $("#done").onclick=()=>{close();location.hash="#trips"};
+      $("#rqm").onsubmit=async e=>{e.preventDefault();const body=$("#rqt").value.trim();if(!body){$("#done").click();return}const {data:tid}=await sb.rpc("open_thread",{p_listing:h.id});const cb=contactBits(body);if(cb.length){blockedModal(cb,()=>$("#rqt").focus());return}if(tid){const {error}=await sb.from("messages").insert({thread_id:tid,sender_id:UID,body});const b=dbBlocked(error);if(b){blockedModal(b,()=>$("#rqt").focus());return}}toast("Message sent");close();location.hash="#trips"};
+      loadTrips();return}
+     bt.textContent="Opening payment…";
+     const r=await payBooking(bid,h);
+     r==="paid"?paid():held(r==="closed"?"Payment not finished. Pay from Trips within 15 minutes to keep this slot.":r);
+    });return}
+   $("#sheet").innerHTML=`<div class="ok" style="grid-column:1/-1"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#0f5b57"/><path d="M22 37l9 9 19-20" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+   <h2 style="margin-top:12px">You're booked</h2><p class="sub">${esc(h.name)} · ${slot} hours from ${time} · ${inr(tot)}</p><p class="sub">Check-in details are on their way to your WhatsApp.</p>
+   <button class="btn pri" id="done" style="margin-top:10px">Done</button></div>`;
+   TRIPS.unshift({id:"T"+Date.now(),home:h.id,start:(()=>{const d=new Date();d.setDate(d.getDate()+1);const [H0,M0]=time.split(":");d.setHours(+H0,+M0,0,0);return d})(),hours:slot,guests:2,addons:[...adds],status:"confirmed"});
+   $("#done").textContent="See my trips";$("#done").onclick=()=>{close();location.hash="#trips"};$("#done").focus();
+  };
+ };
+ draw();loadFree();$("#ov").classList.add("on");$("#x").focus();
+}
+let _LL=null;function loadLeaflet(){if(window.L&&L.map)return Promise.resolve(L);return _LL||(_LL=new Promise((ok,no)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(c);const j=document.createElement("script");j.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";j.onload=()=>ok(window.L);j.onerror=()=>{_LL=null;no()};document.head.appendChild(j)}))}
+function close(){$("#ov").classList.remove("on")}
+/* ---- contact details can't be shared before a confirmed booking (checked here and by the database) ---- */
+const contactBits=t=>[...(t.match(/\+?\d[\d\s-]{8,}\d/g)||[]),...(t.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)||[]),...(t.match(/(?:https?:\/\/|www\.)\S+/gi)||[])];
+function blockedModal(bits,onEdit){const d=document.createElement("div");d.className="cfwrap";d.innerHTML=`<div class="cf" role="alertdialog" aria-modal="true" aria-labelledby="bmT" style="max-width:460px;width:calc(100% - 32px);text-align:center;padding:28px 22px">
+ <button class="btn ghost" id="bmX" aria-label="Close" style="float:right;margin:-12px -8px 0 0">✕</button><h2 id="bmT" style="clear:both;font-size:26px;margin:8px 0 12px">Sorry, we can't send your message yet</h2>
+ <p class="sub">Links and contact details can't be shared until a booking is confirmed.</p><p class="sub">Please remove this before sending:</p>
+ ${bits.map(b=>`<p style="font-size:18px;color:var(--mut)">“${esc(b.trim())}”</p>`).join("")}<button class="btn pri" id="bmE" style="width:100%;margin-top:12px">Edit message</button></div>`;
+ document.body.append(d);const c=()=>{d.remove();onEdit&&onEdit()};$("#bmE").focus();$("#bmE").onclick=c;$("#bmX").onclick=c;d.onkeydown=e=>{if(e.key==="Escape")c()}}
+const dbBlocked=err=>{const m=/CONTACT_BLOCKED:(.*)/.exec(err?.message||"");return m?m[1].split("|"):null};
+/* ---- payments: Razorpay in India (UPI, cards, net banking, international cards) ---- */
+function loadRzp(){return window.Razorpay?Promise.resolve(true):new Promise(ok=>{const sc=document.createElement("script");sc.src="https://checkout.razorpay.com/v1/checkout.js";sc.onload=()=>ok(true);sc.onerror=()=>ok(false);document.head.append(sc)})}
+async function payBooking(bid,h){
+ const o=await sb.functions.invoke("pay",{body:{action:"order",booking_id:bid}});
+ if(o.error){let m="Payment could not start. Your slot is held — try again from Trips.";try{const j=await o.error.context.json();if(j.error)m=j.error==="Payments are not set up yet"?"Payments open soon. Unpaid holds expire after 15 minutes.":j.error}catch(e){}return m}
+ if(!await loadRzp())return "Couldn't load the payment window. Check your connection and pay from Trips.";
+ return new Promise(done=>{const rz=new Razorpay({key:o.data.key,order_id:o.data.order_id,amount:o.data.amount,currency:o.data.currency,name:"SkipNight",description:(h&&h.name)||"Booking",
+  prefill:{email:USER.email||"",contact:USER.phone||""},theme:{color:"#C73D1C"},
+  handler:async r=>{const v=await sb.functions.invoke("pay",{body:{action:"verify",booking_id:bid,...r}});done(!v.error&&["confirmed","already_done"].includes(v.data?.result)?"paid":"We got your payment and are confirming it. Check Trips in a minute.")},
+  modal:{ondismiss:()=>done("closed")}});rz.on("payment.failed",()=>{});rz.open()})
+}
+function regionModal(){
+ const d=document.createElement("div");d.className="cfwrap";d.innerHTML=`<div class="cf" role="dialog" aria-modal="true" aria-labelledby="rgT" style="max-width:520px;width:calc(100% - 32px)">
+ <div class="row"><b id="rgT" style="font-size:20px">Language and region</b><button class="btn ghost" id="rgX" aria-label="Close">✕</button></div>
+ <label class="lbl" for="rgL">Language</label><select id="rgL" class="inp">${LANGS.map(([k,n])=>`<option value="${k}" ${k===PREF.locale?"selected":""}>${n}</option>`).join("")}</select>
+ <label class="lbl" for="rgC" style="margin-top:12px">Currency</label><select id="rgC" class="inp">${CURS.map(([k,n,y])=>`<option value="${k}" ${k===PREF.cur?"selected":""}>${n} – ${y}</option>`).join("")}</select>
+ <p class="sub">Prices are shown in your currency. You pay in the home's local currency.</p>
+ <p class="sub">Now live in India. More countries coming soon.</p>
+ <div class="sup"><button class="btn pri" id="rgS">Save</button></div></div>`;
+ document.body.append(d);$("#rgL").focus();
+ const close=()=>{d.remove();$("#rgB")&&$("#rgB").focus()};$("#rgX").onclick=close;d.onkeydown=e=>{if(e.key==="Escape")close()};
+ $("#rgS").onclick=()=>{PREF.locale=$("#rgL").value;PREF.cur=$("#rgC").value;try{localStorage.setItem("sn_pref",JSON.stringify(PREF))}catch(e){}
+  if(LIVE&&UID)sb.from("profiles").update({locale:PREF.locale,currency_pref:PREF.cur}).eq("id",UID);
+  document.documentElement.lang=PREF.locale;close();rgLabel();renderGrid();groute();toast("Saved")}}
+const rgLabel=()=>{const b=$("#rgB");if(b)b.textContent="🌐 "+(LANGS.find(x=>x[0]===PREF.locale)||LANGS[0])[1].replace(/ \(.*/,"")+" · "+PREF.cur};
+const codeOf=t=>{if(t.code)return t.code;const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let h=7,o="";for(const c of String(t.id))h=(h*31+c.charCodeAt(0))>>>0;for(let i=0;i<10;i++){h=(h*1103515245+12345)>>>0;o+=A[(h>>>16)%32]}return o};
+function docView(html,printable,after){closeDoc();const d=document.createElement("div");d.id="docv";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+ d.innerHTML=`<div class="dvbar"><button class="btn ghost" id="dvx" aria-label="Close">✕</button>${printable?'<button class="btn pri" id="dvp">Download PDF</button>':""}</div><div class="dvdoc">${html}</div>`;document.body.append(d);document.body.classList.add("docopen");
+ $("#dvx").onclick=closeDoc;$("#dvp")&&($("#dvp").onclick=()=>window.print());d.onkeydown=e=>{if(e.key==="Escape")closeDoc()};($("#dvp")||$("#dvx")).focus();after&&after()}
+function closeDoc(){const d=$("#docv");if(d){d.remove();document.body.classList.remove("docopen")}}
+
+/* ---- referrals, campaign links and credit ---- */
+let CREDIT=0;
+(()=>{try{const q=new URLSearchParams(location.search);const ref=q.get("ref"),src=q.get("src")||q.get("utm_source")||q.get("utm_campaign");
+ if(ref)localStorage.setItem("sn_ref",ref.toUpperCase().slice(0,12));if(src&&!localStorage.getItem("sn_src"))localStorage.setItem("sn_src",src.slice(0,60));else if(ref&&!localStorage.getItem("sn_src"))localStorage.setItem("sn_src","invite")}catch(e){}})();
+async function syncReferral(){if(!LIVE||!UID)return;sb.from("profiles").select("ref_code").eq("id",UID).single().then(({data})=>{window._myRef=data?.ref_code});let ref="",src="";try{ref=localStorage.getItem("sn_ref")||"";src=localStorage.getItem("sn_src")||""}catch(e){}
+ if(ref||src){const {data}=await sb.rpc("claim_referral",{p_code:ref,p_source:src});if(data==="ok")toast("Invite applied — ₹200 off your first booking");try{localStorage.removeItem("sn_ref")}catch(e){}}
+ const {data:c}=await sb.rpc("my_credit");CREDIT=(c||0)/100}
+async function invite(){
+ let code="SKIP7A2",hist=[];if(LIVE&&UID){const {data:p}=await sb.from("profiles").select("ref_code").eq("id",UID).single();code=p?.ref_code||code;const {data:h}=await sb.from("credits").select("amount_paise,reason,created_at").eq("user_id",UID).order("created_at",{ascending:false}).limit(20);hist=h||[];await syncReferral()}
+ const link=`${location.origin==="null"||location.protocol==="file:"?"https://skipnightapp.pages.dev":location.origin}/?ref=${code}`;
+ page(`<h1>Invite friends, get ₹200</h1><p class="sub">Your friend gets ₹200 off their first booking. When they book, you get ₹200 SkipNight credit. Credit lasts 12 months.</p>
+ <section class="box"><b>Your credit</b><div style="font:800 34px Manrope,sans-serif;margin:4px 0">${inr(CREDIT)}</div><p class="sub">Use it at checkout on any home.</p></section>
+ <section class="box"><b>Your invite link</b><div style="display:flex;gap:8px;align-items:center;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(link)}</span><button class="btn pri" id="ivs">Share</button></div><p class="sub">Code: <b style="letter-spacing:.08em">${esc(code)}</b></p></section>
+ ${hist.length?`<section class="box"><b>History</b>${hist.map(x=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><span>${esc(x.reason)}<br><span class="sub">${new Date(x.created_at).toLocaleDateString(PREF.locale,{day:"numeric",month:"short"})}</span></span><span>${x.amount_paise>0?"+":"−"}${inr(Math.abs(x.amount_paise)/100)}</span></div>`).join("")}</section>`:""}
+ <p class="sub">Know a home owner? Send them <a href="/host.html?ref=${esc(code)}">the host page</a> — the same link tracks them.</p>`);
+ $("#ivs").onclick=async()=>{const text=`Book private homes by the hour on SkipNight — ₹200 off your first booking: ${link}`;
+  try{if(navigator.share){await navigator.share({title:"SkipNight",text,url:link});return}await navigator.clipboard.writeText(link);toast("Link copied")}catch(e){toast("Copy the link above")}};
+}
+/* ---- Help centre + support requests ---- */
+const FAQS=[["Booking","How do hourly slots work?","Pick 3, 6 or 12 hours and a start time. The home is yours for that time; a cleaning gap is kept after you leave."],
+ ["Booking","Why do I need to verify my ID?","Every guest is verified so hosts can open their homes safely. It takes about a minute and is checked once."],
+ ["Payments","When am I charged?","When you book (or, for request-to-book homes, only after the host accepts). The price you see is the full price."],
+ ["Payments","How do refunds work?","Refunds follow the home's cancellation policy and go back to your original payment method in 5–7 working days."],
+ ["Your stay","I can't get in / the home isn't as shown","Message the host, then open an urgent request below with photos. We respond within 15 minutes for safety issues."],
+ ["Hosting","How do I get paid?","Every week for slots that have ended, to the bank account or UPI ID in your listing."],
+ ["Hosting","Can I keep my home on Airbnb or Booking.com?","Yes. Connect their calendars in Pricing & availability → Calendars and your hours stay in sync."]];
+const TCAT=[["safety","Safety or urgent problem during a stay"],["refund","Refund or cancellation"],["payment","Payment problem"],["listing_issue","Home not as described"],["account","Account or ID verification"],["other","Something else"]];
+const TST={open:["Waiting for us","p-in"],pending:["We replied","p-ok"],solved:["Solved","p-off"]};
+let TK=[{id:"tk1",subject:"Refund for cancelled slot",category:"refund",status:"pending",created_at:new Date(Date.now()-2*864e5).toISOString(),notes:[{mine:true,body:"I cancelled 3 days before, when will I get my refund?",at:new Date(Date.now()-2*864e5).toISOString()},{mine:false,body:"Hi! Your refund of ₹4,739 was sent today. Banks take 5–7 working days.",at:new Date(Date.now()-864e5).toISOString()}]}],curTk=null;
+async function loadTickets(){if(!LIVE||!UID)return;const {data}=await sb.from("tickets").select("id,subject,category,status,created_at,booking_id,ticket_notes(body,author_id,created_at,internal)").eq("opened_by",UID).order("created_at",{ascending:false});
+ TK=(data||[]).map(t=>({...t,notes:(t.ticket_notes||[]).filter(n=>!n.internal).sort((a,b)=>a.created_at<b.created_at?-1:1).map(n=>({mine:n.author_id===UID,body:n.body,at:n.created_at}))}))}
+async function help(){
+ await loadTickets();
+ const want=new URLSearchParams(location.hash.split("?")[1]||"");if(want.get("t"))curTk=want.get("t");
+ if(curTk){const t=TK.find(x=>x.id===curTk);if(t)return ticketView(t);curTk=null}
+ const bk=want.get("b");
+ page(`<h1>Help</h1><p class="sub">Answers to common questions, or talk to the SkipNight team.</p>
+ <form id="hs" role="search" class="box" style="display:flex;gap:8px"><label class="vh" for="hq">Search help</label><input id="hq" placeholder="Search: refund, ID, payout…" style="flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit"></form>
+ <div id="faqs">${FAQS.map(([c,q,a])=>`<details class="box" data-q="${esc((q+a).toLowerCase())}"><summary><b>${esc(q)}</b> <span class="sub">· ${c}</span></summary><p class="sub">${esc(a)}</p></details>`).join("")}</div>
+ ${TK.length?`<h2 style="margin-top:24px">Your requests</h2>${TK.map(t=>`<button class="li2" data-tk="${t.id}"><span><b>${esc(t.subject||"Request")}</b><br><span class="sub">${new Date(t.created_at).toLocaleDateString(PREF.locale,{day:"numeric",month:"short"})}</span></span><span class="pill ${TST[t.status][1]}">${TST[t.status][0]}</span></button>`).join("")}`:""}
+ <h2 style="margin-top:24px">Contact support</h2>
+ ${USER.signedIn?`<form id="tf" class="box"><label class="lbl" for="tc">What's it about?</label><select id="tc" style="width:100%;min-height:44px;font:inherit;border:1px solid var(--line);border-radius:10px;padding:0 10px">${TCAT.map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</select>
+  <label class="lbl" for="tb" style="margin-top:12px">Booking (optional)</label><select id="tb" style="width:100%;min-height:44px;font:inherit;border:1px solid var(--line);border-radius:10px;padding:0 10px"><option value="">Not about a booking</option>${TRIPS.filter(t=>t.status!=="cancelled").map(t=>`<option value="${t.id}" ${bk===String(t.id)?"selected":""}>${esc((H(t.home)||{}).name||"Home")} · ${t.start.toLocaleDateString(PREF.locale,{day:"numeric",month:"short"})}</option>`).join("")}</select>
+  <label class="lbl" for="tm" style="margin-top:12px">Tell us what happened</label><textarea id="tm" maxlength="3000" style="width:100%;min-height:110px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px"></textarea>
+  <p class="sub">Safety issues get a reply within 15 minutes, today's bookings within 1 hour, everything else within 24 hours.</p><button class="btn pri">Send request</button>
+  <p class="sub" style="margin-top:10px">Prefer WhatsApp? <a href="https://wa.me/${SUPPORT.wa}">Message us</a>.</p></form>`:`<p class="sub"><a href="#login">Log in</a> to contact support, or <a href="https://wa.me/${SUPPORT.wa}">WhatsApp us</a>.</p>`}`);
+ $("#hs").onsubmit=e=>e.preventDefault();$("#hq").oninput=e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll("#faqs details").forEach(d=>{d.hidden=q&&!d.dataset.q.includes(q);if(q&&!d.hidden)d.open=true})};
+ $("#pageIn").querySelectorAll("[data-tk]").forEach(b=>b.onclick=()=>{curTk=b.dataset.tk;help()});
+ $("#tf")&&($("#tf").onsubmit=async e=>{e.preventDefault();const c=$("#tc").value,m=$("#tm").value.trim(),b=$("#tb").value||null;if(m.length<10){toast("Tell us a bit more (10+ characters)");$("#tm").focus();return}
+  const subj=(TCAT.find(x=>x[0]===c)||[])[1];
+  if(LIVE){const {data,error}=await sb.rpc("open_ticket",{p_category:c,p_subject:subj,p_body:m,p_booking:b});if(error){toast(error.message);return}curTk=data}
+  else{const id="tk"+Date.now();TK.unshift({id,subject:subj,category:c,status:"open",created_at:new Date().toISOString(),notes:[{mine:true,body:m,at:new Date().toISOString()}]});curTk=id}
+  toast(c==="safety"?"Urgent request sent — we're on it":"Request sent — we'll reply here and by email");help()});
+}
+function ticketView(t){
+ page(`<button class="btn ghost" id="tkb">‹ Help</button><h1 style="margin-top:8px">${esc(t.subject||"Request")}</h1><p><span class="pill ${TST[t.status][1]}">${TST[t.status][0]}</span></p>
+ <div class="cms" style="max-height:none">${t.notes.map(n=>`<div class="bb ${n.mine?"me":"th2"}">${n.mine?"":"<b>SkipNight support</b><br>"}${esc(n.body)}<small>${ptime(n.at)}</small></div>`).join("")}</div>
+ <form id="tr" class="cmp"><label for="trt" class="vh">Reply</label><textarea id="trt" maxlength="3000" placeholder="${t.status==="solved"?"Reply to reopen this request":"Write a reply"}"></textarea><button class="btn pri">Send</button></form>`);
+ $("#tkb").onclick=()=>{curTk=null;location.hash="#help";help()};
+ $("#tr").onsubmit=async e=>{e.preventDefault();const v=$("#trt").value.trim();if(v.length<2)return;
+  if(LIVE){const {error}=await sb.rpc("ticket_reply",{p_ticket:t.id,p_body:v});if(error){toast(error.message);return}await loadTickets();t=TK.find(x=>x.id===t.id)||t}else{t.notes.push({mine:true,body:v,at:new Date().toISOString()});t.status="open"}
+  ticketView(t)};
+}
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
+
+function renderHost(){
+ const today=[["10:00","Palm Court Villa","6h · Birthday decor"],["13:00","Terrace 21","3h · Shoot"],["16:00","Palm Court Villa","3h · Couple"]];
+ $("#sched").innerHTML=today.map(r=>`<div class="sch"><time>${r[0]}</time><span>${esc(r[1])}</span><span class="pill">${esc(r[2])}</span></div>`).join("");
+ $("#hToday").textContent=today.length;$("#hMonth").textContent=inr(84250);$("#hUp").textContent=inr(12600);
+ $("#hList").innerHTML=HOMES.filter(h=>h.city==="Lucknow").map(h=>`<tr><td>${esc(h.name)}</td><td>${esc(h.city)}</td><td class="n">${inr(h.price[6])}</td><td><button class="sw" data-sw="${h.id}" aria-pressed="${st.open[h.id]}" aria-label="Open ${esc(h.name)} for hourly bookings"></button></td></tr>`).join("");
+}
+let host=false;
+function setMode(m){host=m;$("#guest").hidden=m;$("#host").hidden=!m;$("#modeBtn").textContent=m?"Switch to booking":"Switch to hosting";$("#modeHint").textContent=m?"Host mode":"Pause Anywhere";if(m)renderHost();else renderGrid();window.scrollTo(0,0)}
+
+// events
+
+const d=new Date();$("#date").value=d.toISOString().slice(0,10);$("#date").min=$("#date").value;
+$("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.slot=+b.dataset.h;$("#seg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSun();renderGrid()};
+$("#sForm").onsubmit=async e=>{e.preventDefault();st.city=$("#city").value;st.free=null;
+ const btn=e.target.querySelector(".go"),d=$("#date").value,t=$("#at").value||null;st.at=t;
+ if(LIVE&&d){btn.disabled=true;btn.textContent="Searching…";
+  const {data,error}=await sb.rpc("search_available",{p_date:d,p_hours:st.slot,p_time:t});
+  btn.disabled=false;btn.textContent="Search";
+  if(error)toast("Couldn't check free times — showing all homes");else st.free=new Set(data.map(r=>String(r.listing_id)));}
+ renderGrid();if(st.free&&!list().length)$("#grid").innerHTML=`<div class="box" style="grid-column:1/-1"><b>No homes free then.</b><p class="sub">Try another start time, a shorter slot, or “Any time”.</p></div>`;$("#grid").scrollIntoView({behavior:"smooth",block:"start"})};
+$("#guests").onchange=renderGrid;
+$("#chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.chip=b.dataset.c;renderChips();renderGrid()};
+$("#grid").onclick=e=>{
+ const f=e.target.closest("[data-fav]");
+ if(f){e.stopPropagation();toggleFav(f.dataset.fav);return}
+ const c=e.target.closest(".cardL");if(c)sheet(HOMES.find(h=>h.id===c.dataset.id));
+};
+function toggleFav(id){if(LIVE&&!USER.signedIn){close();after="#explore";location.hash="#login";toast("Log in to save homes");return}
+ if(LIVE){const on=!st.fav.has(id);(on?sb.from("wishlists").insert({user_id:UID,listing_id:id}):sb.from("wishlists").delete().eq("user_id",UID).eq("listing_id",id)).then(({error})=>error&&toast("Couldn't save — try again"))}
+ st.fav.has(id)?st.fav.delete(id):st.fav.add(id);try{localStorage.setItem("sn_fav",JSON.stringify([...st.fav]))}catch(x){}renderGrid();toast(st.fav.has(id)?"Saved to wishlist":"Removed from wishlist")
+};
+$("#ov").onclick=e=>{if(e.target.id==="ov")close()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+$("#modeBtn").onclick=()=>setMode(!host);
+$("#home").onclick=e=>{e.preventDefault();location.hash="#explore";setMode(false)};
+$("#hList").onclick=e=>{const b=e.target.closest("[data-sw]");if(!b)return;const id=+b.dataset.sw;st.open[id]=!st.open[id];b.setAttribute("aria-pressed",st.open[id]);toast(st.open[id]?"Open for hourly bookings":"Paused for hourly bookings")};
+$("#addHome").onclick=()=>toast("Home setup opens here: photos, slot prices, open hours");
+
+
+/* ---------- guest account: trips, wishlists, messages ---------- */
+const SUPPORT={wa:"910000000000",tel:"+91 00000 00000"};   // replace with SkipNight support line
+const POLS={flexible:"Flexible: full refund up to 24 hours before your slot, 50% after that, none once it starts.",moderate:"Moderate: full refund up to 3 days before your slot, 50% after that, none once it starts.",strict:"Strict: 50% refund up to 7 days before your slot, no refund after that."};
+const polOf=h=>POLS[(h&&h.pol)||"flexible"]||POLS.flexible;
+const dayAt=(k,h)=>{const d=new Date();d.setHours(h,0,0,0);d.setDate(d.getDate()+k);return d};
+const TRIPS=[
+ {id:"T1",home:"1",start:dayAt(2,11),hours:6,guests:4,addons:[0],status:"confirmed"},
+ {id:"T2",home:"3",start:dayAt(9,14),hours:3,guests:2,addons:[],status:"confirmed"},
+ {id:"T3",home:"2",start:dayAt(-12,10),hours:12,guests:6,addons:[3],status:"completed"},
+ {id:"T4",home:"7",start:dayAt(-30,15),hours:3,guests:2,addons:[],status:"cancelled",refund:2808}
+];
+const THREADS={T1:[{me:true,t:"Hi! Can we bring a small speaker for a birthday?",at:-180},{me:false,t:"Of course — please keep it low after 9 pm. Decor will be ready by 11.",at:-150}],T2:[],T3:[{me:false,t:"Thanks for staying! Hope the shoot went well.",at:-17000}]};
+const H=id=>HOMES.find(h=>h.id===id);
+const tripMoney=t=>{if(t.db)return t.db;const h=H(t.home),slot=h.price[t.hours],ex=t.addons.reduce((a,i)=>a+ADDONS[i][1],0)+(t.extraHrs||0)*Math.round(h.price[3]/3),fee=Math.round(slot*FEE);return{slot,ex,fee,tot:slot+ex+fee}};
+const endT=t=>new Date(t.start.getTime()+(t.hours+(t.extraHrs||0))*36e5);
+const hhmm=d=>d.toLocaleTimeString(PREF.locale,{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Kolkata"});
+const dLong=d=>d.toLocaleDateString(PREF.locale,{weekday:"short",day:"numeric",month:"short",timeZone:"Asia/Kolkata"});
+const ST2={requested:["Waiting for host","p-in"],declined:["Declined","p-off"],held:["Awaiting payment","p-in"],confirmed:["Confirmed","p-ok"],completed:["Completed","p-off"],cancelled:["Cancelled","p-off"]};
+let tTab="upcoming",curTrip=null,curChat=null;
+function refundFor(t){const hrs=(t.start-new Date())/36e5,tot=tripMoney(t).tot,p=(H(t.home)||{}).pol||"flexible";if(t.status!=="confirmed"||hrs<=0)return 0;return Math.round(tot*(p==="strict"?(hrs>=168?.5:0):p==="moderate"?(hrs>=72?1:.5):(hrs>=24?1:.5)))}
+function page(html){$("#guest").hidden=true;$("#host").hidden=true;$("#page").hidden=false;$("#pageIn").innerHTML=html;window.scrollTo(0,0)}
+async function trips(){
+ if(LIVE){if(!USER.signedIn){after="#trips";location.hash="#login";return}page('<h1>Trips</h1><p class="sub" role="status">Loading your trips…</p>');await loadTrips()}
+ const groups={upcoming:TRIPS.filter(t=>["confirmed","held","requested"].includes(t.status)),past:TRIPS.filter(t=>t.status==="completed"),cancelled:TRIPS.filter(t=>t.status==="cancelled"||t.status==="declined")};
+ const draw=()=>{const L=groups[tTab];
+  $("#tl").innerHTML=L.length?L.map(t=>{const h=H(t.home),[sn,sc]=ST2[t.status];return `<button class="trip" data-trip="${t.id}"><div class="ph">${art(h)}</div><div><h3>${esc(h.name)}</h3><div class="sub">${esc(h.city)} · ${dLong(t.start)}, ${hhmm(t.start)}–${hhmm(endT(t))} · ${t.hours+(t.extraHrs||0)}h</div></div><span class="pill ${sc}">${sn}</span></button>`}).join("")
+  :`<div class="emp"><b>${tTab==="upcoming"?"No trips booked yet":"Nothing here"}</b><p class="sub">${tTab==="upcoming"?"Find a beautiful home for a few hours this weekend.":"Your "+tTab+" trips will show here."}</p>${tTab==="upcoming"?'<a class="btn pri" href="#explore" style="display:inline-flex;align-items:center;text-decoration:none">Explore homes</a>':""}</div>`;
+  $("#tt").innerHTML=[["upcoming","Upcoming"],["past","Past"],["cancelled","Cancelled"]].map(([k,n])=>`<button role="tab" aria-selected="${k===tTab}" data-tt="${k}">${n} (${groups[k].length})</button>`).join("")};
+ page(`<h1>Trips</h1><p class="sub">Your bookings, check-in details and extras.</p><div class="tabs" role="tablist" id="tt"></div><div id="tl"></div>`);draw();
+ $("#tt").onclick=e=>{const b=e.target.closest("[data-tt]");if(b){tTab=b.dataset.tt;draw();$(`[data-tt="${tTab}"]`).focus()}};
+ $("#tl").onclick=e=>{const b=e.target.closest("[data-trip]");if(b){curTrip=b.dataset.trip;location.hash="#trip"}};
+}
+function trip(){
+ const t=TRIPS.find(x=>x.id===curTrip);if(!t){location.hash="#trips";return}
+ const h=H(t.home)||{name:"Home",city:"",price:{3:0,6:0,12:0},hue:HUES[0],tags:["Home"]},m=tripMoney(t),up=t.status==="confirmed"||t.status==="held",[sn,sc]=ST2[t.status];
+ const hrsTo=(t.start-new Date())/36e5,canExtra=!LIVE&&up&&endT(t).getHours()<22&&(t.extraHrs||0)<3;
+ const perHr=Math.round(h.price[3]/3);
+ page(`<a class="sub" href="#trips">‹ All trips</a><h1 style="margin-top:8px">${esc(h.name)}</h1><p><span class="pill ${sc}">${sn}</span> <span class="sub">${esc(h.city)}</span></p>
+ <div class="td"><div>
+  <section class="box"><h2>${up?"Your slot":"Your stay"}</h2><div class="cnt">${dLong(t.start)}</div><p style="margin:4px 0 0;font-size:20px;font-weight:600">${hhmm(t.start)} – ${hhmm(endT(t))} <span class="sub">(${t.hours+(t.extraHrs||0)} hours, ${t.guests} guests)</span></p>
+  ${up?`<p class="sub">${hrsTo>3?"Check-in details (address, door code, Wi-Fi) arrive on WhatsApp 3 hours before.":"Check-in details have been sent to your WhatsApp."}</p>`:""}</section>
+  ${up?`<section class="box"><h2>Make it better</h2>
+   <div class="add" style="justify-content:space-between"><span>Add an extra hour</span><span>${canExtra?`<button class="btn sec" id="xh" style="min-height:40px">+1h · ${inr(Math.round(perHr*(1+FEE)))}</button>`:'<span class="sub">Not available</span>'}</span></div>
+   ${LIVE?(t.addonNames.length?t.addonNames.map(n=>`<div class="add"><span>${esc(n)}</span><span class="pill p-ok" style="margin-left:auto">Added</span></div>`).join(""):"")+'<p class="sub">Adding extras after booking opens once payments are live.</p>':ADDONS.map((a,i)=>t.addons.includes(i)?`<div class="add"><span>${esc(a[0])}</span><span class="pill p-ok" style="margin-left:auto">Added</span></div>`:`<div class="add"><span>${esc(a[0])}</span><button class="btn sec" data-ad="${i}" style="min-height:40px;margin-left:auto">Add · ${inr(a[1])}</button></div>`).join("")}</section>`:""}
+  ${t.status==="requested"?`<section class="box"><h2>Waiting for the host</h2><p class="sub">They have up to 24 hours to reply. You won't be charged unless they accept.</p><button class="btn sec" id="wd">Withdraw request</button></section>`:""}
+  ${t.status==="held"?`<section class="box"><h2>Pay to confirm</h2><p class="sub">Your slot is held. Pay now to lock it in — unpaid holds are released automatically.</p><button class="btn pri" id="pn">Pay now</button></section>`:""}
+  <div id="arrv"></div>
+  ${(t.status==="completed"||t.status==="confirmed")&&endT(t)<new Date()&&(new Date()-endT(t))<14*864e5?`<section class="box" id="rvb"><h2>How was it?</h2>${t.reviewed?`<p class="sub">Thanks — your review is in. It goes public when the host reviews you too, or after 14 days.</p>`:`<p class="sub">Your review stays hidden until the host reviews you too (or 14 days pass), so you can be honest.</p>
+   <form id="rvf"><fieldset style="border:0;padding:0;margin:0"><legend class="lbl">Overall</legend><div class="stars" role="radiogroup" aria-label="Overall rating">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="ov" value="${n}"><span aria-hidden="true">★</span><span class="vh">${n} star${n>1?"s":""}</span></label>`).join("")}</div></fieldset>
+   ${[["cleanliness","Cleanliness"],["accuracy","Matched the photos"],["checkin","Check-in"],["communication","Host communication"],["value","Value"]].map(([k,n])=>`<div class="row" style="padding:6px 0"><span>${n}</span><select class="inp" data-cat="${k}" aria-label="${n} rating" style="width:auto"><option value="">–</option>${[5,4,3,2,1].map(v=>`<option value="${v}">${"★".repeat(v)}</option>`).join("")}</select></div>`).join("")}
+   <label class="lbl" for="rvt">Tell other guests about it</label><textarea id="rvt" maxlength="1000" placeholder="What did you love? Anything to improve?" style="width:100%;min-height:90px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px"></textarea>
+   <button class="btn pri" style="margin-top:10px">Submit review</button></form>`}</section>`:""}
+ </div><div>
+  <section class="box"><h2>Reservation details</h2>
+   <div class="rd"><b>Who's coming</b><span>${t.guests} guest${t.guests>1?"s":""}${t.names?` · ${esc(t.names)}`:""}</span>${up||t.status==="requested"?`<button class="lnk" id="nm">${t.names?"Edit names":"Add names"}</button>`:""}</div>
+   <div class="rd"><b>Confirmation code</b><span style="letter-spacing:.06em">${esc(codeOf(t))}</span></div>
+   <div class="rd"><b>Cancellation policy</b><span>${t.nonref?"This reservation is non-refundable.":esc(polOf(h))}</span><button class="lnk" id="cpm">Read more</button></div>
+   <button class="li2" id="vpdf"><span>🌐 Get a PDF for visa purposes</span><span class="chev">›</span></button>
+  </section>
+  <section class="box"><h2>Payment</h2><div class="row"><span>${t.hours}-hour slot</span><span>${inr(m.slot)}</span></div>${m.ex?`<div class="row"><span>Extras</span><span>${inr(m.ex)}</span></div>`:""}<div class="row"><span>Service fee</span><span>${inr(m.fee)}</span></div><div class="row tot"><span>Total paid</span><span>${inr(m.tot)}</span></div><button class="li2" id="rcpt"><span>🧾 Get receipt</span><span class="chev">›</span></button>${t.status==="cancelled"?`<p class="sub">Refunded ${inr(t.refund||0)} to your original payment method.</p>`:'<p class="sub">No deposit. No cleaning fee.</p>'}</section>
+  <section class="box"><h2>Need help?</h2><p class="sub">Real people, usually within 10 minutes.</p><div class="sup"><a class="btn tl" href="https://wa.me/${SUPPORT.wa}" style="display:inline-flex;align-items:center;text-decoration:none">WhatsApp support</a><a class="btn sec" href="tel:${SUPPORT.tel.replace(/\s/g,"")}" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">Call</a></div><p class="sub">${esc(SUPPORT.tel)}</p><a class="btn sec" href="#help?b=${t.id}" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">Contact SkipNight</a><a class="btn sec" href="#inbox" data-chat="${t.id}" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">Message host</a></section>
+  ${up?`<section class="box"><h2>Cancel</h2><p class="sub">${t.nonref?"This reservation is non-refundable. You can still cancel, but nothing is refunded.":polOf(h)} <a href="/refunds.html" target="_blank" rel="noopener">Full policy</a></p><button class="btn sec" id="cx">Cancel booking</button><div id="cfz"></div></section>`:""}
+ </div></div>`);
+ $("#xh")&&($("#xh").onclick=()=>{t.extraHrs=(t.extraHrs||0)+1;toast("Extra hour added — ends "+hhmm(endT(t)));trip()});
+ $("#pageIn").querySelectorAll("[data-ad]").forEach(b=>b.onclick=()=>{t.addons.push(+b.dataset.ad);toast(ADDONS[+b.dataset.ad][0]+" added");trip()});
+ const code=codeOf(t);
+ const fmtD=d=>d.toLocaleDateString(PREF.locale,{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:tzOf(h)}),fmtT=d=>d.toLocaleTimeString(PREF.locale,{hour:"2-digit",minute:"2-digit",timeZone:tzOf(h)});
+ $("#cpm").onclick=()=>{const st=t.start,p=h.pol||"flexible",H=36e5,rows=t.nonref?[[new Date(t.booked||Date.now()),"No refund","This reservation is non-refundable."]]:
+   p==="strict"?[[new Date(st-168*H),"50% refund","Cancel before this time to get half back."],[new Date(st-168*H),"No refund","After this time nothing is refunded."]]:
+   p==="moderate"?[[new Date(st-72*H),"Full refund","Cancel before this time for a full refund."],[new Date(st-72*H),"50% refund","Until the slot starts."],[st,"No refund","Once the slot starts."]]:
+   [[new Date(st-24*H),"Full refund","Cancel before this time for a full refund."],[new Date(st-24*H),"50% refund","Until the slot starts."],[st,"No refund","Once the slot starts."]];
+  docView(`<h2 style="font-size:28px">Cancellation policy</h2>${rows.map(([d,a,b],i)=>`<div class="rd" style="display:grid;grid-template-columns:120px 1fr;gap:12px"><span><b>${i===0&&!t.nonref?"Before":"After"}</b><br>${d.toLocaleDateString(PREF.locale,{day:"numeric",month:"short",timeZone:tzOf(h)})}<br>${fmtT(d)}</span><span><b>${a}</b><br>${b}</span></div>`).join("")}<p class="sub">Times are local to the home. <a href="/refunds.html" target="_blank" rel="noopener">Understanding cancellation policies</a></p>`,false)};
+ const docHead=title=>`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font:800 22px Manrope,sans-serif;color:#C73D1C">skipnight</b><span class="sub">${title}</span></div>`;
+ $("#rcpt").onclick=()=>{const m2=tripMoney(t),cur=t.cur||"INR";docView(`${docHead("Receipt")}<h2 style="margin:18px 0 4px">Your receipt from SkipNight</h2><p class="sub">Receipt for ${esc(code)} · ${fmtD(new Date(t.booked||Date.now()))}</p>
+  <div class="dg"><div class="dbox"><b>${esc(h.city||"")}</b><p>${t.hours}-hour slot · ${esc(h.name)}</p><p class="sub">${fmtD(t.start)} · ${fmtT(t.start)}–${fmtT(endT(t))}<br>${t.guests} guest${t.guests>1?"s":""}<br>Confirmation code: ${esc(code)}${t.names?`<br>Travellers: ${esc(t.names)}`:""}</p><p class="sub"><b>Cancellation policy</b><br>${t.nonref?"This reservation is non-refundable.":esc(polOf(h))}</p></div>
+  <div class="dbox"><b>Price breakdown</b>${[[`${t.hours}-hour slot`,m2.slot],...(m2.ex?[["Extras",m2.ex]]:[]),["Service fee",m2.fee]].map(([a,v])=>`<div class="row"><span>${a}</span><span>${charged(v,cur)}</span></div>`).join("")}<div class="row tot"><span>Total (${cur})</span><span>${charged(m2.tot,cur)}</span></div>
+  <b style="display:block;margin-top:14px">Payment</b><div class="row"><span>Razorpay · ${fmtD(new Date(t.booked||Date.now()))}</span><span>${charged(m2.tot,cur)}</span></div>${t.status==="cancelled"?`<div class="row"><span>Refunded</span><span>−${charged(t.refund||0,cur)}</span></div>`:""}</div></div>
+  <p class="sub" style="margin-top:18px">Payment processed by Red Flag Homes Network Private Limited, Flat No. 985, GH 14, Paschim Vihar, Sunder Vihar, New Delhi 110087, India, on behalf of the host. Refunds follow the home's cancellation policy and our <a href="/refunds.html">Refund Policy</a>. A tax invoice for SkipNight's fees is emailed separately.</p>`,true)};
+ const visa=()=>docView(`${docHead("Reservation details")}<h2 style="margin:18px 0">${esc(h.name)}</h2><div class="dg"><div><span class="sub">Check-in</span><br><b>${fmtT(t.start)}</b><br>${fmtD(t.start)}</div><div style="text-align:right"><span class="sub">Checkout</span><br><b>${fmtT(endT(t))}</b><br>${fmtD(endT(t))}</div></div>
+  <div class="rd"><span class="sub">Who's coming</span><b>${t.guests} guest${t.guests>1?"s":""}</b><span>${esc(t.names||(USER.legal||USER.pref||""))}</span></div><div class="rd"><span class="sub">Confirmation code</span><b>${esc(code)}</b></div><div class="rd"><span class="sub">Address</span><span>${esc(h.area||h.city||"")}</span></div><div class="rd"><span class="sub">Amount paid</span><b>${charged(tripMoney(t).tot,t.cur||"INR")}</b></div>`,true);
+ const askNames=then=>docView(`<h2 style="font-size:28px">Who's coming?</h2><p class="sub">Add the first and last names of everyone in your group. Use a comma after each full name.</p><form id="nmf"><label class="vh" for="nmi">Names</label><textarea id="nmi" style="width:100%;min-height:90px;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px">${esc(t.names||(USER.legal||USER.pref||""))}</textarea><button class="btn pri" style="margin-top:12px;float:right">Next</button></form>`,false,()=>{
+  $("#nmf").onsubmit=async e=>{e.preventDefault();const v=$("#nmi").value.trim();if(!v){toast("Add at least one name");return}
+   if(LIVE){const {error}=await sb.rpc("set_traveler_names",{p_booking:t.id,p_names:v});if(error){toast(error.message);return}}t.names=v;closeDoc();then&&then()}});
+ $("#nm")&&($("#nm").onclick=()=>askNames(()=>trip()));
+ $("#vpdf").onclick=()=>t.names?visa():askNames(visa);
+ $("#wd")&&($("#wd").onclick=async()=>{if(LIVE){const {error}=await sb.rpc("guest_withdraw",{p_booking:t.id});if(error){toast(error.message);return}await loadTrips()}else t.status="cancelled";toast("Request withdrawn");trip()});
+ $("#pn")&&($("#pn").onclick=async()=>{if(!LIVE){t.status="confirmed";toast("Paid — you're booked");return trip()}const b=$("#pn");b.disabled=true;b.textContent="Opening payment…";const r=await payBooking(t.id,h);await loadTrips();
+  if(r==="paid"){toast("You're booked");curTrip=t.id;trip()}else{toast(r==="closed"?"Payment not finished":r);b.disabled=false;b.textContent="Pay now"}});
+ if(LIVE&&up&&t.status==="confirmed"){(async()=>{const [{data:A},{data:loc}]=await Promise.all([sb.from("listing_arrival").select("*").eq("listing_id",t.home).maybeSingle(),sb.rpc("home_location",{p_listing:t.home})]);
+  const el=$("#arrv");if(!el)return;const rows=[["Address",loc?.exact?loc.address:null],["Check-in",A?.checkin_method],["Directions",A?.directions],["Parking",A?.parking],["Wi-Fi",A?.wifi_name?A.wifi_name+(A.wifi_password?" · password: "+A.wifi_password:""):null],["House manual",A?.house_manual]].filter(r=>r[1]);
+  el.innerHTML=`<section class="box"><h2>Arrival guide</h2>${rows.length?rows.map(([k,v])=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><b>${k}</b><div class="sub" style="white-space:pre-wrap">${esc(v)}</div></div>`).join("")+(loc?.lat&&loc.exact?`<a class="btn sec" style="display:inline-flex;align-items:center;margin-top:8px;text-decoration:none;color:var(--ink)" href="https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}" target="_blank" rel="noopener">Get directions</a>`:""):'<p class="sub">Check-in details unlock 24 hours before your slot.</p>'}</section>`})()}
+ $("#rvf")&&($("#rvf").onsubmit=async e=>{e.preventDefault();const ov=+($("#rvf").querySelector("[name=ov]:checked")?.value||0),body=$("#rvt").value.trim();
+  if(!ov){toast("Pick a star rating");return}if(body.length<10){toast("Write a few words (10+ characters)");$("#rvt").focus();return}
+  const cats={};$("#rvf").querySelectorAll("[data-cat]").forEach(x=>{if(x.value)cats[x.dataset.cat]=+x.value});
+  if(LIVE){const {data,error}=await sb.rpc("submit_review",{p_booking:t.id,p_rating:ov,p_body:body,p_categories:cats});if(error){toast(error.message);return}toast(data==="published"?"Review published":"Review saved")}else toast("Review saved");
+  t.reviewed=true;trip()});
+ $("#pageIn").querySelector("[data-chat]").onclick=()=>{curChat=t.id};
+ $("#cx")&&($("#cx").onclick=()=>{const r=refundFor(t);$("#cfz").innerHTML=`<div class="cf" role="alertdialog" aria-labelledby="cft"><b id="cft">Cancel this booking?</b><p class="sub">You'll get ${inr(r)} back${r===m.tot?" — a full refund":""}.</p><div class="sup"><button class="btn pri" id="cy" style="background:#b42318;border-color:#b42318">Yes, cancel</button><button class="btn sec" id="cn">Keep booking</button></div></div>`;$("#cn").focus();
+  $("#cn").onclick=()=>{$("#cfz").innerHTML="";$("#cx").focus()};$("#cy").onclick=async()=>{if(LIVE){const {data,error}=await sb.rpc("cancel_booking",{p_booking:t.id});if(error){toast(error.message);return}toast("Cancelled — "+inr((data||0)/100)+" refund");await loadTrips();curTrip=t.id;return trip()}t.status="cancelled";t.refund=r;toast("Cancelled — "+inr(r)+" refund on its way");trip()}});
+}
+async function sharedWishlist(code){let ids=[],who="A friend";
+ if(LIVE){const {data}=await sb.rpc("public_wishlist",{p_code:code});ids=(data||[]).map(x=>x.listing_id);who=(data||[])[0]?.owner_name||who}else{ids=HOMES.slice(0,3).map(h=>h.id);who="Asha"}
+ const L=ids.map(H).filter(Boolean);
+ page(`<h1>${esc(who)}'s wishlist</h1><p class="sub">${L.length?"Homes they saved on SkipNight. Tap one to book.":"This wishlist is private or empty."}</p><div class="grid" id="wg">${L.map(h=>`<button class="cardL" data-id="${h.id}" style="opacity:1;transform:none;animation:none"><div class="ph">${art(h)}</div><div class="meta"><span>${esc(h.name)}</span><span>★ ${h.rate}</span></div><div class="sub">${esc(h.city)}</div></button>`).join("")}</div>`);
+ $("#wg").onclick=e=>{const c=e.target.closest(".cardL");if(c)sheet(H(c.dataset.id))}}
+function wishlists(){
+ const L=HOMES.filter(h=>st.fav.has(h.id));
+ page(`<h1>Wishlists</h1><p class="sub">Homes you saved with the heart.</p>${USER.signedIn&&L.length?`<div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>Share this list</b><br><span class="sub">Friends can see it — great for planning a group booking.</span></span><button class="btn sec" id="wsh">Share</button></div>`:""}<div class="grid" id="wg">${L.length?L.map(h=>`<button class="cardL" data-id="${h.id}" style="opacity:1;transform:none;animation:none"><div class="ph">${art(h)}<span class="tag">${esc(h.tags[0])}</span></div><div class="meta"><span>${esc(h.name)}</span><span>★ ${h.rate}</span></div><div class="sub">${esc(h.city)}</div><div class="price"><b>${inr(h.price[6])}</b> <span class="sub">all-in for 6 hours</span></div></button>`).join(""):`<div class="emp" style="grid-column:1/-1"><b>No saved homes yet</b><p class="sub">Tap the heart on any home to save it here.</p><a class="btn pri" href="#explore" style="display:inline-flex;align-items:center;text-decoration:none">Explore homes</a></div>`}</div>`);
+ $("#wg").onclick=e=>{const c=e.target.closest(".cardL");if(c)sheet(H(c.dataset.id))};
+ $("#wsh")&&($("#wsh").onclick=async()=>{let code=window._myRef||"PREVIEW";if(LIVE&&UID){const {error}=await sb.from("profiles").update({wishlist_public:true}).eq("id",UID);if(error){toast(error.message);return}}
+  const base=location.protocol==="file:"||location.origin==="null"?"https://skipnightapp.pages.dev":location.origin,url=`${base}/?wl=${code}&ref=${code}`;
+  try{if(navigator.share){await navigator.share({title:"My SkipNight wishlist",url});return}await navigator.clipboard.writeText(url);toast("Link copied — your list is now shareable")}catch(e){toast("Couldn't share — try again")}});
+}
+/* ---- live chat (Supabase Realtime) ---- */
+let LT=[],chan=null,LNOTES=[];
+const ptime=d=>new Date(d).toLocaleString(PREF.locale,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+async function liveInbox(){
+ const want=new URLSearchParams(location.hash.split("?")[1]||"").get("t");
+ const {data}=await sb.from("threads").select("id,listing_id,booking_id,host_id,last_message_at,listings(title),messages(id,sender_id,body,created_at,read_at,masked)").eq("guest_id",UID).order("last_message_at",{ascending:false,nullsFirst:false});
+ LT=(data||[]).map(t=>({...t,msgs:(t.messages||[]).sort((a,b)=>a.created_at<b.created_at?-1:1)}));
+ let cur=want&&LT.find(t=>t.id===want)?want:null;
+ page(`<h1>Messages</h1><p class="sub">Chat with your hosts. Phone numbers and emails stay hidden until you've booked.</p><div class="chat" id="ch"><div class="cl" id="cl"></div><section class="cvw" id="cv" aria-label="Conversation"></section></div>`);
+ const draw=()=>{if(!$("#cl"))return;
+  $("#cl").innerHTML=LT.length?LT.map(t=>{const last=t.msgs.at(-1),un=t.msgs.filter(m=>m.sender_id!==UID&&!m.read_at).length;return `<button class="cth" data-c="${t.id}" aria-current="${t.id===cur}"><b>${esc(t.listings?.title||"Home")}${un?` <span class="pill p-ok">${un} new</span>`:""}</b><small>${last?(last.sender_id===UID?"You: ":"")+esc(last.body):"No messages yet"}</small><small>${last?ptime(last.created_at):""}</small></button>`}).join(""):'<div class="emp" style="margin:16px"><b>No chats yet</b><p class="sub">Open any home and tap "Message the host".</p></div>';
+  if(!cur){$("#cv").innerHTML=`<div class="emp" style="margin:16px">Choose a chat.</div>`;return}
+  const t=LT.find(x=>x.id===cur);
+  $("#cv").innerHTML=`<div style="padding:12px 16px;border-bottom:1px solid var(--line)"><button class="btn ghost bk" id="bk">‹ Chats</button><b>${esc(t.listings?.title||"Home")}</b><div class="sub">${t.booking_id?"Booked — you can share contact details now":"Ask anything before you book"}</div></div>
+  <div class="cms" id="cms" aria-live="polite">${t.msgs.length?t.msgs.map(m=>`<div class="bb ${m.sender_id===UID?"me":"th2"}">${esc(m.body)}<small>${ptime(m.created_at)}${m.sender_id===UID&&m.read_at?" · Seen":""}${m.masked?" · details hidden":""}</small></div>`).join(""):'<p class="sub" style="text-align:center">Say hello — ask about parking, decor or timings.</p>'}</div>
+  <form class="cmp" id="cf"><label for="ct" style="position:absolute;left:-9999px">Message</label><textarea id="ct" placeholder="Write a message" maxlength="2000"></textarea><button class="btn pri" id="cs" disabled>Send</button></form>`;
+  const ms=$("#cms");ms.scrollTop=ms.scrollHeight;const ta=$("#ct");ta.oninput=()=>$("#cs").disabled=!ta.value.trim();
+  ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ta.value.trim()&&$("#cf").requestSubmit()}};
+  $("#cf").onsubmit=async e=>{e.preventDefault();const body=ta.value.trim();if(!body)return;$("#cs").disabled=true;
+   const booked=!!t.booking_id&&TRIPS.some(x=>x.home===t.listing_id&&["confirmed","completed"].includes(x.status));const bits=booked?[]:contactBits(body);
+   if(bits.length){$("#cs").disabled=false;blockedModal(bits,()=>$("#ct").focus());return}
+   const {data:m,error}=await sb.from("messages").insert({thread_id:t.id,sender_id:UID,body}).select().single();
+   if(error){$("#cs").disabled=false;const b=dbBlocked(error);if(b){blockedModal(b,()=>$("#ct").focus());return}toast("Not sent — "+error.message);return}
+   if(!t.msgs.some(x=>x.id===m.id))t.msgs.push(m);if(m.masked)toast("Contact details are hidden until you book");draw();$("#ct").focus()};
+  $("#bk").onclick=()=>{cur=null;$("#ch").classList.remove("open");draw()};
+  if(t.msgs.some(m=>m.sender_id!==UID&&!m.read_at)){sb.rpc("mark_thread_read",{p_thread:t.id});t.msgs.forEach(m=>{if(m.sender_id!==UID)m.read_at=m.read_at||new Date().toISOString()})}};
+ draw();if(cur)$("#ch").classList.add("open");
+ $("#cl").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cur=b.dataset.c;$("#ch").classList.add("open");draw();$("#ct")?.focus()}};
+ if(chan)sb.removeChannel(chan);
+ chan=sb.channel("guest-msgs").on("postgres_changes",{event:"*",schema:"public",table:"messages"},pl=>{const m=pl.new;const t=LT.find(x=>x.id===m.thread_id);if(!t)return;
+  const i=t.msgs.findIndex(x=>x.id===m.id);i>=0?t.msgs[i]=m:t.msgs.push(m);if(location.hash.startsWith("#inbox"))draw()}).subscribe();
+}
+async function loadNotes(){if(!LIVE||!UID)return;const {data}=await sb.from("notifications").select("id,title,body,link,read_at,created_at").eq("user_id",UID).order("created_at",{ascending:false}).limit(50);
+ LNOTES=data||[];NOTES.length=0;LNOTES.forEach(n=>NOTES.push({id:n.id,t:n.title+(n.body?" — "+n.body:""),at:ptime(n.created_at),read:!!n.read_at,link:n.link}));bell()}
+const bell=()=>{const n=NOTES.filter(x=>!x.read).length;const a=$("#ava");if(a){a.dataset.n=n||"";a.setAttribute("aria-label","Account menu"+(n?`, ${n} new notifications`:""))}};
+function listenNotes(){if(!LIVE||!UID)return;sb.channel("guest-notes").on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:"user_id=eq."+UID},pl=>{const n=pl.new;NOTES.unshift({id:n.id,t:n.title+(n.body?" — "+n.body:""),at:ptime(n.created_at),read:false,link:n.link});bell();toast(n.title);if(n.title.startsWith("You're booked")||n.title.startsWith("Booking cancelled"))loadTrips()}).subscribe()}
+function inbox(){if(LIVE&&USER.signedIn&&UID)return liveInbox();
+ const ids=TRIPS.filter(t=>t.status!=="cancelled").map(t=>t.id);
+ if(!curChat||!ids.includes(curChat))curChat=null;
+ page(`<h1>Messages</h1><p class="sub">Chat with your hosts.</p><div class="chat" id="ch"><div class="cl" id="cl"></div><section class="cvw" id="cv" aria-label="Conversation"></section></div>`);
+ const draw=()=>{$("#cl").innerHTML=ids.map(id=>{const t=TRIPS.find(x=>x.id===id),m=THREADS[id]||[],last=m.at(-1);return `<button class="cth" data-c="${id}" aria-current="${id===curChat}"><b>${esc(H(t.home).name)}</b><small>${last?(last.me?"You: ":"")+esc(last.t):"No messages yet"}</small><small>${dLong(t.start)}</small></button>`}).join("");
+  if(!curChat){$("#cv").innerHTML=`<div class="emp" style="margin:16px">Choose a chat.</div>`;return}
+  const t=TRIPS.find(x=>x.id===curChat),M=THREADS[curChat]=THREADS[curChat]||[];
+  $("#cv").innerHTML=`<div style="padding:12px 16px;border-bottom:1px solid var(--line)"><button class="btn ghost bk" id="bk">‹ Chats</button><b>${esc(H(t.home).name)}</b><div class="sub">Host replies usually within a few hours</div></div><div class="cms" id="cms" aria-live="polite">${M.length?M.map(x=>`<div class="bb ${x.me?"me":"th2"}">${esc(x.t)}<small>${new Date(Date.now()+x.at*6e4).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</small></div>`).join(""):'<p class="sub" style="text-align:center">Say hello — ask about parking, decor or timings.</p>'}</div>
+  <form class="cmp" id="cf"><label for="ct" style="position:absolute;left:-9999px">Message</label><textarea id="ct" placeholder="Write a message" maxlength="4000"></textarea><button class="btn pri" id="cs" disabled>Send</button></form>`;
+  const ms=$("#cms");ms.scrollTop=ms.scrollHeight;const ta=$("#ct");ta.oninput=()=>$("#cs").disabled=!ta.value.trim();
+  ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ta.value.trim()&&$("#cf").requestSubmit()}};
+  $("#cf").onsubmit=e=>{e.preventDefault();M.push({me:true,t:ta.value.trim(),at:0});draw();$("#ct").focus()};
+  $("#bk").onclick=()=>{curChat=null;$("#ch").classList.remove("open");draw()}};
+ draw();if(curChat)$("#ch").classList.add("open");
+ $("#cl").onclick=e=>{const b=e.target.closest("[data-c]");if(b){curChat=b.dataset.c;$("#ch").classList.add("open");draw();$("#ct").focus()}};
+}
+
+/* ---------- account: login, ID check, settings ---------- */
+const USER={signedIn:false,legal:"",pref:"",phone:"",email:"",address:"",emergency:"",id:"none",notif:{whatsapp:true,email:true,offers:false}};
+try{Object.assign(USER,JSON.parse(sessionStorage.getItem("sn_user")||"{}"))}catch(e){}
+const saveU=()=>{try{sessionStorage.setItem("sn_user",JSON.stringify(USER))}catch(e){}$("#ava").textContent=USER.signedIn?(USER.pref||USER.legal||"G")[0].toUpperCase():"?"};
+saveU();
+const NOTES=[{t:"Your booking at Palm Court Villa is confirmed.",at:"2 h ago",read:false},{t:"Check-in details arrive on WhatsApp 3 hours before your slot.",at:"2 h ago",read:false},{t:"Welcome to SkipNight. Verify your ID once and book any home.",at:"1 d ago",read:true}];
+let after=null,demoCode="";
+const back=(href,label)=>`<a class="sub" href="${href}">‹ ${label}</a>`;
+function login(){
+ if(USER.signedIn){location.hash=after||"#menu";return}
+ if(LIVE)return loginLive();
+ let step="who",who="";
+ const draw=()=>{page(`<div class="narrow">${back("#explore","Back")}<h1 style="margin-top:8px">Log in or sign up</h1><p class="sub">One account for booking and hosting.</p>
+  <form id="lf" novalidate>${step==="who"?`<div class="fld"><label for="who">Phone number or email</label><input id="who" autocomplete="username" inputmode="email" value="${esc(who)}" placeholder="98765 43210 or you@mail.com" aria-describedby="whoE"><span class="fe" id="whoE"></span></div><button class="btn pri wide">Continue</button>`
+  :`<p>We sent a 6-digit code to <b>${esc(who)}</b>. <button type="button" class="btn ghost" id="chg" style="min-height:36px">Change</button></p><div class="fld"><label for="code">Code</label><input id="code" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="codeE"><span class="fe" id="codeE"></span></div><p class="sub">Preview only: your code is <b>${demoCode}</b>. Real codes come by SMS or email once the backend is connected.</p><button class="btn pri wide">Verify</button>`}</form>
+  <p class="sub" style="margin-top:16px">By continuing you agree to the SkipNight terms and privacy policy.</p></div>`);
+  $("#lf").onsubmit=e=>{e.preventDefault();
+   if(step==="who"){who=$("#who").value.trim();const ph=/^(\+91)?\s?[6-9]\d{4}\s?\d{5}$/.test(who),em=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(who);
+    if(!ph&&!em){$("#who").setAttribute("aria-invalid","true");$("#whoE").textContent="Enter a 10-digit Indian mobile number or an email";$("#who").focus();return}
+    demoCode=String(Math.floor(100000+Math.random()*9e5));step="code";draw();$("#code").focus();$("#chg").onclick=()=>{step="who";draw();$("#who").focus()};return}
+   if($("#code").value.trim()!==demoCode){$("#code").setAttribute("aria-invalid","true");$("#codeE").textContent="That code doesn't match. Check and try again.";$("#code").focus();return}
+   USER.signedIn=true;if(who.includes("@"))USER.email=who;else USER.phone=who;saveU();toast("You're logged in");
+   location.hash=USER.legal?(after||"#menu"):"#personal"};
+  ($("#who")||$("#code")).focus()};
+ draw();
+}
+async function loginLive(){
+ let step="who",email="";
+ const draw=()=>{page(`<div class="narrow">${back("#explore","Back")}<h1 style="margin-top:8px">Log in or sign up</h1><p class="sub">One account for booking and hosting.</p>
+  <form id="lf" novalidate>${step==="who"?`<div class="fld"><label for="who">Email</label><input id="who" type="email" autocomplete="email" value="${esc(email)}" placeholder="you@mail.com" aria-describedby="whoE"><span class="fe" id="whoE"></span></div><p class="sub">Phone login is coming soon.</p><button class="btn pri wide">Send code</button>`
+  :`<p>We sent a 6-digit code to <b>${esc(email)}</b>. <button type="button" class="btn ghost" id="chg" style="min-height:36px">Change</button></p><div class="fld"><label for="code">Code</label><input id="code" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="codeE"><span class="fe" id="codeE"></span></div><button class="btn pri wide">Verify</button>`}</form></div>`);
+  ($("#who")||$("#code")).focus();$("#chg")&&($("#chg").onclick=()=>{step="who";draw()});
+  $("#lf").onsubmit=async e=>{e.preventDefault();const bt=$("#lf .btn.pri");
+   if(step==="who"){email=$("#who").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("#who").setAttribute("aria-invalid","true");$("#whoE").textContent="Enter a valid email";return}
+    bt.disabled=true;bt.textContent="Sending…";const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+    if(error){bt.disabled=false;bt.textContent="Send code";$("#whoE").textContent=error.message;return}step="code";draw();return}
+   bt.disabled=true;const {error}=await sb.auth.verifyOtp({email,token:$("#code").value.trim(),type:"email"});
+   if(error){bt.disabled=false;$("#code").setAttribute("aria-invalid","true");$("#codeE").textContent="That code doesn't match or has expired.";return}
+   await loadProfile();toast("You're logged in");location.hash=USER.legal?(after||"#menu"):"#personal"}};
+ draw();
+}
+function verify(){
+ if(!USER.signedIn){after="#verify";location.hash="#login";return}
+ const S={none:["Not verified","p-off"],pending:["Checking","p-in"],verified:["Verified","p-ok"],rejected:["Try again","p-in"]}[USER.id];
+ page(`<div class="narrow">${back("#account","Account")}<h1 style="margin-top:8px">Verify your ID</h1><p><span class="pill ${S[1]}">${S[0]}</span></p>
+ <p class="sub">One quick check before your first booking. Hosts only see “ID verified” — never your document.</p>
+ ${USER.id==="verified"?`<div class="box"><b>You're verified.</b><p class="sub">You can book any home.</p><a class="btn pri" href="${after||"#explore"}" style="display:inline-flex;align-items:center;text-decoration:none">${after?"Continue booking":"Explore homes"}</a></div>`
+ :USER.id==="pending"?`<div class="box"><b>We're checking your document.</b><p class="sub">Usually under 10 minutes. We'll send you a WhatsApp message.</p><button class="btn sec" id="demoOk">Preview: approve now</button></div>`
+ :`<div class="steps"><button class="vchoice" id="dl"><span class="big" style="width:44px;height:44px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800">D</span><span><b>Use DigiLocker</b><br><span class="sub">Fastest. Share your Aadhaar or driving licence with consent.</span></span></button>
+  <label class="vchoice" for="idf"><span style="width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:800">↑</span><span><b>Upload a photo of your ID</b><br><span class="sub">Aadhaar, passport, driving licence or voter ID. JPG or PNG under 5 MB.</span></span></label><input id="idf" type="file" accept="image/jpeg,image/png" hidden></div>`}</div>`);
+ const pend=()=>{USER.id="pending";saveU();toast("Sent for checking");verify()};
+ $("#dl")&&($("#dl").onclick=()=>{if(LIVE){toast("DigiLocker is coming soon — please upload a photo of your ID");return}toast("DigiLocker opens here once connected");pend()});
+ $("#idf")&&($("#idf").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>5e6){toast("That file is over 5 MB");return}
+  if(LIVE){const path=`${UID}/${Date.now()}.${f.type==="image/png"?"png":"jpg"}`;toast("Uploading…");const up=await sb.storage.from("id-docs").upload(path,f,{contentType:f.type});
+   if(up.error){toast("Upload failed — try again");return}const {error}=await sb.from("profiles").update({id_status:"pending",id_doc_path:path}).eq("id",UID);if(error){toast("Couldn't save — try again");return}}
+  pend()});
+ LIVE&&$("#demoOk")&&$("#demoOk").remove();
+ $("#demoOk")&&($("#demoOk").onclick=()=>{USER.id="verified";saveU();toast("ID verified");verify()});
+}
+function menu(){
+ if(!USER.signedIn){page(`<div class="narrow"><h1>Your account</h1><p class="sub">Log in to see trips, messages and settings.</p><a class="btn pri wide" href="#login" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Log in or sign up</a></div>`);return}
+ const nm=USER.pref||USER.legal||"Guest";const unread=NOTES.filter(n=>!n.read).length;
+ page(`<div class="narrow"><h1>Profile</h1><div class="pc"><span class="big">${esc(nm[0].toUpperCase())}</span><div><b style="font-size:20px">${esc(nm)}</b><div class="sub">${USER.id==="verified"?"ID verified":"ID not verified yet"}</div></div></div>
+ <div class="list">
+  <a class="li" href="#account"><span>Account settings</span><span class="chev">›</span></a>
+  <a class="li" href="#notifications"><span>Notifications${unread?` <span class="pill p-in">${unread} new</span>`:""}</span><span class="chev">›</span></a>
+  <a class="li" href="#payments"><span>Payments &amp; payouts</span><span class="chev">›</span></a>
+  <a class="li" href="#verify"><span>Verify your ID</span><span class="chev">›</span></a>
+  <a class="li" href="https://wa.me/${SUPPORT.wa}"><span>Get help<small>WhatsApp or call ${esc(SUPPORT.tel)}</small></span><span class="chev">›</span></a>
+  <button class="li" id="host2"><span>Switch to hosting</span><span class="chev">›</span></button>
+  <button class="li" id="out"><span>Log out</span><span></span></button></div></div>`);
+ $("#host2").onclick=()=>toast("Opens the SkipNight Hosting app");
+ $("#out").onclick=()=>{if(LIVE)sb.auth.signOut();Object.assign(USER,{signedIn:false,id:"none",legal:"",pref:"",phone:"",email:""});saveU();toast("Logged out");location.hash="#explore"};
+}
+function account(){
+ if(!USER.signedIn){after="#account";location.hash="#login";return}
+ page(`<div class="narrow">${back("#menu","Profile")}<h1 style="margin-top:8px">Account settings</h1><div class="list">
+  <a class="li" href="#personal"><span>Personal info<small>Name, phone, email, address</small></span><span class="chev">›</span></a>
+  <a class="li" href="#verify"><span>ID verification<small>${USER.id==="verified"?"Verified":"Not verified"}</small></span><span class="chev">›</span></a>
+  <a class="li" href="#notifications"><span>Notifications<small>WhatsApp, email, offers</small></span><span class="chev">›</span></a>
+  <a class="li" href="#invite"><span>Invite friends<small>Give ₹200, get ₹200 credit</small></span><span class="chev">›</span></a>
+  <a class="li" href="#help"><span>Help &amp; support<small>Questions, refunds, urgent problems</small></span><span class="chev">›</span></a>
+  <a class="li" href="#payments"><span>Payments &amp; payouts<small>Payment history, refunds, credits</small></span><span class="chev">›</span></a>
+  <button class="li" data-soon="Login & security"><span>Login &amp; security<small>Devices, sessions</small></span><span class="chev">›</span></button>
+  <button class="li" data-soon="Privacy"><span>Privacy<small>Profile visibility, download or delete your data</small></span><span class="chev">›</span></button>
+  <button class="li" data-soon="Taxes"><span>Taxes<small>GST details for invoices</small></span><span class="chev">›</span></button></div></div>`);
+ $("#pageIn").querySelectorAll("[data-soon]").forEach(b=>b.onclick=()=>toast(b.dataset.soon+" comes in a later build"));
+}
+function personal(){
+ if(!USER.signedIn){after="#personal";location.hash="#login";return}
+ const F=[["legal","Legal name","As on your ID","text"],["pref","Preferred first name","What hosts call you","text"],["phone","Phone number","For check-in details on WhatsApp","tel"],["email","Email","For receipts","email"],["address","Address","Not shown to hosts","text"],["emergency","Emergency contact","Name and phone","text"]];
+ let open=USER.legal?null:"legal";
+ const draw=()=>{page(`<div class="narrow">${back("#account","Account settings")}<h1 style="margin-top:8px">Personal info</h1>${!USER.legal?'<p class="sub">Add your legal name to finish setting up.</p>':""}
+  ${F.map(([k,l,h,t])=>`<div class="pi">${open===k?`<form data-f="${k}" novalidate><div class="fld"><label for="f-${k}">${l}</label><span class="sub">${h}</span><input id="f-${k}" type="${t}" value="${esc(USER[k])}" aria-describedby="e-${k}"><span class="fe" id="e-${k}"></span></div><div class="sup"><button class="btn pri">Save</button><button type="button" class="btn sec" data-x>Cancel</button></div></form>`
+  :`<div class="row"><div><b>${l}</b><div class="sub">${USER[k]?esc(k==="phone"?USER[k].replace(/\d(?=\d{4})/g,"•"):USER[k]):"Not provided"}</div></div><button data-e="${k}" aria-label="${USER[k]?"Edit":"Add"} ${l}">${USER[k]?"Edit":"Add"}</button></div>`}</div>`).join("")}</div>`);
+  if(open)$("#f-"+open).focus();
+  $("#pageIn").onclick=e=>{const b=e.target.closest("[data-e]");if(b){open=b.dataset.e;draw()}if(e.target.closest("[data-x]")){const k=open;open=null;draw();$(`[data-e="${k}"]`)?.focus()}};
+  $("#pageIn").onsubmit=e=>{e.preventDefault();const k=e.target.dataset.f,v=$("#f-"+k).value.trim();
+   const bad=(k==="legal"&&v.length<2)?"Enter your full legal name":(k==="email"&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))?"Enter a valid email":(k==="phone"&&v&&!/^(\+91)?\s?[6-9]\d{4}\s?\d{5}$/.test(v))?"Enter a 10-digit Indian mobile number":"";
+   if(bad){$("#f-"+k).setAttribute("aria-invalid","true");$("#e-"+k).textContent=bad;$("#f-"+k).focus();return}
+   if(LIVE){const col={legal:"full_name",pref:"preferred_name",phone:"phone",email:"email",address:"address",emergency:"emergency_contact"}[k];sb.from("profiles").update({[col]:v}).eq("id",UID).then(({error})=>error&&toast(error.code==="23505"?"That phone number is already used on another account":"Couldn't save — try again"))}
+   USER[k]=v;saveU();open=null;toast("Saved");if(k==="legal"&&after){const a=after;after=null;location.hash=USER.id==="verified"?a:"#verify";after=a;return}draw();$(`[data-e="${k}"]`)?.focus()}};
+ draw();
+}
+function notifications(){
+ if(!USER.signedIn){after="#notifications";location.hash="#login";return}
+ const draw=()=>{page(`<div class="narrow">${back("#menu","Profile")}<div class="row" style="margin-top:8px"><h1>Notifications</h1><button class="btn sec" id="mar" ${NOTES.some(n=>!n.read)?"":"disabled"}>Mark all read</button></div>
+  <div>${NOTES.length?NOTES.map((n,i)=>`<div class="nt ${n.read?"read":""}"><span class="dot" aria-hidden="true"></span><div><div>${esc(n.t)}</div><div class="sub">${n.at}${n.read?"":" · New"}</div></div></div>`).join(""):'<div class="emp"><b>No notifications</b></div>'}</div>
+  <h2 style="font-size:20px;margin:24px 0 8px">How we reach you</h2>
+  ${[["whatsapp","WhatsApp","Booking confirmations, check-in details, reminders"],["email","Email","Receipts and refunds"],["offers","Offers & tips","New homes and deals. You can stop anytime."]].map(([k,l,d])=>`<div class="row pi"><div><b id="nl-${k}">${l}</b><div class="sub">${d}</div></div><button class="sw2" data-n="${k}" aria-pressed="${USER.notif[k]}" aria-labelledby="nl-${k}"></button></div>`).join("")}</div>`);
+  $("#mar").onclick=async()=>{if(LIVE&&UID){const {error}=await sb.from("notifications").update({read_at:new Date().toISOString()}).eq("user_id",UID).is("read_at",null);if(error){toast("Couldn't update");return}}NOTES.forEach(n=>n.read=true);bell();draw();toast("All marked read")};
+  $("#pageIn").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const k=b.dataset.n;USER.notif[k]=!USER.notif[k];saveU();if(LIVE&&UID&&k!=="offers")sb.from("profiles").update({notify_email:USER.notif.email,notify_whatsapp:USER.notif.whatsapp}).eq("id",UID);draw();$(`[data-n="${k}"]`).focus()})};
+ draw();
+}
+function payments(){
+ if(!USER.signedIn){after="#payments";location.hash="#login";return}
+ const rows=TRIPS.map(t=>{const m=tripMoney(t),h=H(t.home);return{d:t.start,what:h.name+" · "+(t.hours+(t.extraHrs||0))+"h",amt:m.tot,st:t.status==="cancelled"?"Refunded "+inr(t.refund||0):"Paid"}}).sort((a,b)=>b.d-a.d);
+ page(`<div class="narrow" style="max-width:760px">${back("#menu","Profile")}<h1 style="margin-top:8px">Payments &amp; payouts</h1>
+ <section class="box"><h2>Payments</h2>${rows.length?`<table><thead><tr><th>Date</th><th>Booking</th><th>Status</th><th class="n">Amount</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${dLong(r.d)}</td><td>${esc(r.what)}</td><td>${esc(r.st)}</td><td class="n">${inr(r.amt)}</td></tr>`).join("")}</tbody></table>`:'<p class="sub">No payments yet.</p>'}<p class="sub">Pay by UPI, card or net banking at checkout. We never store your card.</p></section>
+ <section class="box"><h2>Credits &amp; coupons</h2><div class="emp" style="padding:20px"><b>No credits yet</b><p class="sub">Refunds and referral rewards show up here.</p></div></section>
+ <section class="box"><h2>Payouts</h2><p class="sub">Hosting earnings are paid every Monday to your regular Red Flag Homes payout method.</p><button class="btn sec" id="hp">Open hosting payouts</button></section></div>`);
+ $("#hp").onclick=()=>toast("Opens Payouts in the SkipNight Hosting app");
+}
+
+const GROUTES={trips,trip,wishlists,inbox,login,verify,menu,account,personal,notifications,payments,help,invite};
+function groute(){const r=(location.hash||"").slice(1).split("?")[0];document.querySelectorAll("[data-g]").forEach(a=>a.toggleAttribute("aria-current",false));
+ const a=document.querySelector(`[data-g="${r==="trip"?"trips":r}"]`);a&&a.setAttribute("aria-current","page");
+ if(GROUTES[r]){GROUTES[r]();$("#page").focus()}else{$("#page").hidden=true;$("#host").hidden=true;$("#guest").hidden=false;renderGrid()}}
+addEventListener("hashchange",groute);
+
+
+/* ---------- live data: Supabase (falls back to samples when offline or in previews) ---------- */
+const SB_URL="https://nohqxxsqeckqgegdoorb.supabase.co",SB_KEY="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn";
+let sb=null,LIVE=false,UID=null;
+HOMES.forEach((h,i)=>h.seq=i);
+const HUES=[["#ffd9b8","#4fc1c6"],["#cfe3ff","#f2542d"],["#ffe7c2","#0f5b57"],["#e6e0ff","#3b4fd8"],["#ffe0d1","#c0563b"],["#dff3f0","#0f5b57"],["#fde3e1","#4fc1c6"],["#fff1cc","#f2542d"]];
+async function loadProfile(){
+ const {data:{user}}=await sb.auth.getUser();if(!user){UID=null;USER.signedIn=false;saveU();return}
+ UID=user.id;const {data:p}=await sb.from("profiles").select("*").eq("id",UID).single();
+ if(p?.currency_pref&&!localStorage.getItem("sn_pref")){PREF.cur=p.currency_pref;PREF.locale=p.locale||PREF.locale;rgLabel()}
+ Object.assign(USER,{signedIn:true,legal:p?.full_name||"",pref:p?.preferred_name||"",phone:p?.phone||"",email:p?.email||user.email||"",address:p?.address||"",emergency:p?.emergency_contact||"",id:p?.id_status||"none"});
+ const {data:w}=await sb.from("wishlists").select("listing_id");st.fav=new Set((w||[]).map(x=>x.listing_id));
+ if(p){USER.notif.email=p.notify_email!==false;USER.notif.whatsapp=p.notify_whatsapp!==false}saveU();
+ loadNotes();syncReferral();if(!window._ln){window._ln=1;listenNotes()}
+}
+async function loadTrips(){
+ const {data,error}=await sb.from("bookings").select("id,listing_id,start_at,hours,guests,status,slot_price_paise,addons_paise,service_fee_paise,total_paise,conf_code,traveler_names,non_refundable,created_at,currency,booking_addons(addon_items(name))").eq("guest_id",UID).order("start_at",{ascending:false});
+ if(error){toast("Couldn't load trips");return}
+ TRIPS.length=0;(data||[]).forEach(b=>TRIPS.push({id:b.id,home:b.listing_id,start:new Date(b.start_at),hours:b.hours,guests:b.guests,addons:[],addonNames:(b.booking_addons||[]).map(x=>x.addon_items?.name).filter(Boolean),
+  status:{requested:"requested",declined:"declined",pending_payment:"held",confirmed:"confirmed",checked_in:"confirmed",completed:"completed",cancelled:"cancelled",expired:"cancelled"}[b.status],db:{slot:b.slot_price_paise/100,ex:b.addons_paise/100,fee:b.service_fee_paise/100,tot:b.total_paise/100},code:b.conf_code,names:b.traveler_names||"",nonref:b.non_refundable,booked:b.created_at,cur:b.currency}));
+ const {data:mr}=await sb.from("reviews").select("booking_id").eq("author_id",UID);const R=new Set((mr||[]).map(x=>x.booking_id));TRIPS.forEach(t=>{t.reviewed=R.has(t.id);if(t.status==="confirmed"&&endT(t)<new Date())t.status="completed"});
+}
+async function boot(){
+ try{
+  if(!window.supabase)throw new Error("offline");
+  sb=window.supabase.createClient(SB_URL,SB_KEY);
+  const {data,error}=await sb.from("listings").select("id,title,city,tags,max_guests,is_sample,timezone,currency,country,rating_avg,review_count,photos,cancellation_policy,top_host,amenities,highlights,place_type,bedrooms,bathrooms,beds,description,house_rules,open_from,open_to,safety,area_label,slot_prices(hours,price_paise),addon_items(id,name,price_paise,active)").eq("status","listed").order("created_at");
+  if(error)throw error;
+  HOMES.length=0;
+  data.forEach((l,i)=>{const pr={};(l.slot_prices||[]).forEach(p=>pr[p.hours]=p.price_paise/100);
+   if(!pr[3]||!pr[6]||!pr[12])return;
+   HOMES.push({id:l.id,seq:i,name:l.title,city:l.city,tags:l.tags?.length?l.tags:["Home"],rate:l.review_count?(+l.rating_avg).toFixed(2)+` (${l.review_count})`:"New",price:pr,hue:HUES[i%HUES.length],guests:l.max_guests,sample:l.is_sample,tz:l.timezone,cur:l.currency,photo:(l.photos||[])[0]||null,top:l.top_host,pol:l.cancellation_policy,amen:l.amenities||[],hl:l.highlights||[],area:l.area_label||l.city,rooms:l.bedrooms,baths:l.bathrooms,beds:l.beds,photos:l.photos||[],desc:l.description||"",rules:l.house_rules||"",ofrom:l.open_from,oto:l.open_to,ptype:l.place_type,safety:l.safety,rc:l.review_count||0,ravg:l.rating_avg,
+    addons:(l.addon_items||[]).filter(a=>a.active).map(a=>[a.name,a.price_paise/100,a.id])});st.open[l.id]=true});
+  const {data:fx}=await sb.from("settings").select("value").eq("key","fx_per_inr").maybeSingle();if(fx?.value)FX=fx.value;
+  LIVE=true;
+  sb.auth.onAuthStateChange(()=>{loadProfile()});
+  await loadProfile();
+ }catch(e){LIVE=false;const n=document.createElement("p");n.className="sub";n.style.cssText="text-align:center;margin:0;padding:6px;background:var(--soft)";n.textContent="Preview mode — showing sample homes. Live data loads when the app runs on its own site.";document.body.prepend(n)}
+ $("#city").innerHTML='<option value="">Any city</option>'+[...new Set(HOMES.map(h=>h.city))].sort().map(c=>`<option>${esc(c)}</option>`).join("");
+ renderChips();$("#grid").removeAttribute("aria-busy");renderGrid();groute();
+ const qs=new URLSearchParams(location.search),hid=qs.get("home");if(hid&&H(hid))sheet(H(hid));if(qs.get("wl"))sharedWishlist(qs.get("wl"));
+}
+
+renderSun();document.documentElement.lang=PREF.locale;rgLabel();$("#rgB").onclick=regionModal;
+$("#grid").innerHTML=Array.from({length:6},()=>'<div class="skc" aria-hidden="true"><div class="sk skp"></div><div class="sk skl"></div><div class="sk skl s2"></div></div>').join("");$("#grid").setAttribute("aria-busy","true");
+const netBar=on=>{let b=$("#netb");if(on){b&&b.remove();toast("Back online");return}if(!b){b=document.createElement("div");b.id="netb";b.setAttribute("role","status");b.textContent="You're offline. We'll reconnect when your internet is back — nothing you've booked is lost.";document.body.prepend(b)}};
+addEventListener("offline",()=>netBar(false));addEventListener("online",()=>netBar(true));if(navigator.onLine===false)netBar(false);
+boot();
+}
+</script>
+</body>
+</html>

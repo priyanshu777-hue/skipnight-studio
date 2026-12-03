@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /host/
+Disallow: /admin/
+Sitemap: https://skipnight.com/sitemap.xml

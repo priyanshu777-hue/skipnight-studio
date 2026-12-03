@@ -1,0 +1,114 @@
+# Legal pages content for SkipNight. Plain-English drafts — have a lawyer review before launch.
+# Fill the CONFIG values; anything in [BRACKETS] is still missing.
+CONFIG = dict(
+  company="Red Flag Homes Network Private Limited",
+  address="Flat No. 985, GH 14, Paschim Vihar, Sunder Vihar, New Delhi 110087, India",
+  email="support@[yourdomain]", whatsapp="[+91 WhatsApp number]",
+  grievance_name="[Grievance Officer name]", grievance_email="grievance@[yourdomain]",
+  updated="3 December 2026",
+)
+C = CONFIG
+def sec(h, *ps): return f"<h2>{h}</h2>" + "".join(p if p.startswith("<") else f"<p>{p}</p>" for p in ps)
+def ul(*items): return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+
+TERMS = ("Terms of Service", "The rules for using SkipNight to book or host homes by the hour.", [
+ sec("1. Who we are", f"SkipNight is run by {C['company']} (\"SkipNight\", \"we\"), {C['address']}. SkipNight is launching first in India and will open in more countries; where we operate through a local company, that company is named in your booking confirmation and invoice. SkipNight is an online marketplace. Homes are listed and provided by independent hosts, not by SkipNight. We connect guests and hosts, verify identities, collect payments on the host's behalf and pass them on."),
+ sec("2. Who can use SkipNight", "You must be at least 18 and able to enter a binding contract. You must give true information and keep your account secure. One person, one account."),
+ sec("3. Identity checks", "Guests must verify a government ID before booking. Hosts are checked before their home goes live. Verification lowers risk but is not a guarantee about anyone's behaviour."),
+ sec("4. Booking a slot", ul(
+   "Homes are booked in 3, 6 or 12-hour slots, inside the hours each host sets. A cleaning gap is kept after every booking.",
+   "The price you see before paying is the full price: the host's slot price, any extras you add, and SkipNight's 8% guest service fee on the slot. Taxes are included where they apply.",
+   "Prices are set by the host in the home's local currency. You may see an estimate in your own currency; you are charged in the home's currency and your bank sets the exchange rate.",
+   "Times shown are local to the home.",
+   "Some homes confirm instantly. Others need the host to accept your request first; you are not charged unless they accept, and you then have 12 hours to pay.",
+   "A booking is confirmed only when payment succeeds. Unpaid holds are released automatically.",
+   "The exact address and arrival details are shared after confirmation.")),
+ sec("5. Payments", "Payments are processed by Razorpay. SkipNight does not store your card or UPI details. SkipNight collects the payment as the host's agent and pays the host their share after the slot ends."),
+ sec("6. Cancellations and refunds", "Each home shows its cancellation policy before you book. Refunds follow our <a href=\"/refunds.html\">Cancellation &amp; Refund Policy</a>."),
+ sec("7. Your responsibilities as a guest", ul(
+   "Stay within the guest limit and the booked time. Leave on time so the next guest can arrive.",
+   "Follow the house rules and the law. No illegal activity, no events larger than the home allows, no smoking where it isn't allowed.",
+   "Treat the home with care. You are responsible for damage caused during your slot by you or your group.",
+   "Report problems to the host and to us during your slot so we can help.")),
+ sec("8. Messages and paying outside SkipNight", "Use SkipNight to message and pay. Phone numbers, emails and links are hidden until a booking is confirmed. Asking for or making payment outside SkipNight is not allowed and removes our protection for that booking."),
+ sec("9. Reviews", "Reviews must be honest and about your own stay. Both sides' reviews are published together, or after 14 days. We may remove reviews that are abusive, share personal information, are fake or break the law. We do not remove reviews just because they are negative."),
+ sec("10. Suspension", "We may suspend or close accounts that break these terms, put others at risk, or act fraudulently. We may cancel affected bookings and refund guests."),
+ sec("11. Our responsibility", "We work to keep SkipNight safe and running, but the homes are provided by hosts. To the extent the law allows, SkipNight is not liable for indirect losses, and our total liability for any booking is limited to the amount paid for that booking. Nothing here limits rights you have under Indian consumer law."),
+ sec("12. Law and disputes", "For bookings of homes in India, these terms are governed by the laws of India and the courts of New Delhi have jurisdiction. For homes in other countries, the law of the country where the home is located applies to the stay, and you keep any mandatory consumer rights of the country you live in (for example in the EU, UK or US states). Please contact us first — most problems can be fixed quickly."),
+ sec("12A. Local rules", "Hosts and guests must follow local laws where the home is, including short-stay registration, guest registration or ID checks, taxes and quiet hours. Some countries add extra terms, which we show before you book."),
+ sec("13. Changes", "We may update these terms. If changes are important we will tell you before they apply. Using SkipNight after that means you accept them."),
+ sec("14. Contact", f"{C['email']} · {C['address']}. See also the <a href=\"/privacy.html\">Privacy Policy</a> and the <a href=\"/host-agreement.html\">Host Agreement</a>."),
+])
+
+PRIVACY = ("Privacy Policy", "How SkipNight collects, uses and protects your personal data, under India's Digital Personal Data Protection Act, 2023.", [
+ sec("1. Who is responsible", f"{C['company']} ({C['address']}) is the Data Fiduciary (data controller) for SkipNight. This policy is written to meet India's Digital Personal Data Protection Act, 2023, and, for users outside India, the EU/UK GDPR and US state privacy laws such as the California Consumer Privacy Act. Questions or complaints: our Grievance Officer, {C['grievance_name']}, {C['grievance_email']}."),
+ sec("2. What we collect", ul(
+   "<b>Account:</b> name, email, phone number, profile photo (optional), language and currency choice.",
+   "<b>Identity check (guests):</b> a photo of your government ID and its verification result.",
+   "<b>Hosts:</b> home address and map location, photos, payout details (bank account and IFSC or UPI ID), PAN for tax records, optional GSTIN.",
+   "<b>Bookings and payments:</b> what you booked and paid, refunds, and the payment reference from Razorpay. We never receive your full card or UPI PIN.",
+   "<b>Messages and reviews</b> you send on SkipNight.",
+   "<b>Technical:</b> basic device and log information needed to run and secure the service.")),
+ sec("3. Why we use it", ul(
+   "To create your account, verify identities, and keep guests and hosts safe.",
+   "To take bookings, collect payments, pay hosts, and issue refunds.",
+   "To send booking messages, alerts and receipts (in the app, by email and, if you allow it, WhatsApp).",
+   "To prevent fraud, enforce our terms and meet legal, tax and accounting duties.",
+   "To improve SkipNight. We do not sell your personal data."),
+   "We process data on the basis of your consent and for the legitimate uses the DPDP Act allows, such as performing the booking you asked for and complying with law."),
+ sec("4. Who we share it with", ul(
+   "<b>The other side of your booking:</b> hosts see a guest's first name, group size and messages; guests see the host's first name, the home, and — after confirmation — the exact address and arrival guide.",
+   "<b>Service providers</b> who process data for us under contract: Supabase (database and storage, servers in Mumbai, India), Razorpay (payments), our email provider, Meta (WhatsApp messages, if you opt in), and OpenStreetMap (map display for hosts).",
+   "<b>Authorities</b> when the law requires it.")),
+ sec("4A. International transfers", "Our main database is in India. If you book or host in another country, your data may be processed there and by our service providers abroad. We use contracts with recognised safeguards (such as the EU Standard Contractual Clauses) when the law requires them."),
+ sec("5. How long we keep it", "We keep account data while your account is open. Booking, payment and tax records are kept for as long as Indian law requires (usually 8 years). ID images are kept only as long as needed for verification and safety, and deleted when you close your account unless the law requires otherwise. Messages are kept while the account is open."),
+ sec("6. Your rights", ul(
+   "Ask for a summary of your data and how we use it.",
+   "Correct or update your data (most of it you can edit in your profile).",
+   "Withdraw consent and ask us to erase your data, unless we must keep it by law. Withdrawing may mean you can no longer book or host.",
+   "Nominate someone to exercise your rights if you die or cannot act.",
+   "If you are in the EU or UK: you also have the right to object, to restrict processing and to data portability, and to complain to your local data protection authority.",
+   "If you are in California or another US state with a privacy law: you can ask to know, delete or correct your data, and we do not sell or share personal data for cross-context advertising. We will not treat you differently for using these rights.",
+   f"Complain to our Grievance Officer ({C['grievance_email']}). We reply within 30 days. If you are not satisfied, you may complain to the Data Protection Board of India.")),
+ sec("7. Security", "Data is encrypted in transit, access is limited by strict database rules so people only see what they need, ID images are private, and every staff action is logged. No system is perfectly secure; if a breach affects you, we will tell you and the authorities as the law requires."),
+ sec("8. Children", "SkipNight is for adults. We do not knowingly collect data from anyone under 18 (or the age of majority where you live, if higher)."),
+ sec("8A. Cookies", "We use only the storage needed to keep you logged in and remember your language and currency. If we add analytics or advertising cookies, we will ask for your consent first where the law requires it."),
+ sec("9. Changes", "We will post updates here and tell you about important changes."),
+])
+
+REFUNDS = ("Cancellation & Refund Policy", "What happens to your money if a booking is cancelled, changed or goes wrong.", [
+ sec("1. If you cancel (guest)", "Every home shows one of three policies before you book. The refund is a share of the total you paid (slot, extras and service fee):",
+  "<table><thead><tr><th>Policy</th><th>Full refund</th><th>50% refund</th><th>No refund</th></tr></thead><tbody>"
+  "<tr><td>Flexible</td><td>24 hours or more before the slot</td><td>Less than 24 hours before</td><td>After the slot starts</td></tr>"
+  "<tr><td>Moderate</td><td>3 days or more before</td><td>Less than 3 days before</td><td>After the slot starts</td></tr>"
+  "<tr><td>Strict</td><td>—</td><td>7 days or more before</td><td>Less than 7 days before</td></tr></tbody></table>"),
+ sec("2. Requests and unpaid holds", "If a host hasn't accepted your request yet, or you haven't paid, you can withdraw at no cost. Nothing is charged."),
+ sec("3. If the host cancels", "You get a full refund of everything you paid, whatever the policy. We will try to help you find another home."),
+ sec("4. If something is wrong when you arrive", "Tell the host and us (in the app or on WhatsApp) within the first hour of your slot, with photos. If the home is unsafe, can't be accessed, or is very different from the listing, we may give a full or partial refund. Problems reported after the slot ends can be harder to verify."),
+ sec("5. No-shows and late arrival", "If you don't arrive or arrive late, the slot still ends at the booked time and the normal policy applies."),
+ sec("6. How and when refunds arrive", "Refunds go back to the original payment method through our payment provider (Razorpay in India; local providers in other countries), in the currency you paid. After we send a refund, banks usually take 5–7 working days to show it. You can see refund status in Trips."),
+ sec("6A. Your legal rights", "This policy does not remove any rights you have under the consumer law of your country, such as statutory refund rights where a service is not provided as described."),
+ sec("7. Contact", f"{C['email']} · WhatsApp {C['whatsapp']}"),
+])
+
+HOST = ("Host Agreement", "The terms for listing a home on SkipNight. These apply in addition to the Terms of Service.", [
+ sec("1. Your right to host", "You confirm you are at least 18 and own the home or have written permission to rent it out by the hour, and that hosting doesn't break your lease, society rules, insurance or local law. You are responsible for any registrations, licences and permissions your city requires."),
+ sec("2. An accurate listing", "Photos, description, amenities, guest limit, prices and house rules must be true and current. Disclose outdoor security cameras, noise monitors and any safety hazards. Cameras or recording devices inside the home are not allowed."),
+ sec("3. Approval", "Every new home is reviewed by SkipNight before it goes live. We may ask for changes or decline a listing."),
+ sec("4. Fees", "Listing is free. SkipNight keeps a 13% host fee on each booking's slot price and on extras. Guests pay a separate 8% service fee to SkipNight. Fees may change with 30 days' notice and won't affect bookings already confirmed."),
+ sec("5. Getting paid", "Payouts are made in the home's local currency. Guests pay SkipNight, which collects on your behalf. We pay your share — slot price plus extras, minus the 13% fee and any refunds — weekly, for slots that have ended, to the bank account or UPI ID you provide. We may hold a payout while a reported problem is reviewed. Tax deductions (such as TDS) are made where the law requires."),
+ sec("6. Taxes", "You are responsible for declaring your hosting income and paying your own taxes. SkipNight charges GST, VAT or sales tax on its fees where applicable, and may collect or withhold taxes (such as TDS in India, or occupancy and tourist taxes elsewhere) where the law requires it."),
+ sec("7. Bookings and requests", "Reply to booking requests within 24 hours. Keep your calendar up to date so guests can't book times you can't host. Have the home clean and ready at the start of every slot."),
+ sec("8. If you cancel", "Cancelling a confirmed booking gives the guest a full refund. Repeated cancellations may lower your listing's ranking, and we may suspend hosts who cancel often without good reason."),
+ sec("9. Safety and conduct", "Treat all guests fairly. You may not refuse or treat guests differently based on religion, caste, gender, disability or similar grounds, other than as the law permits. Keep guest data private and use it only for the booking."),
+ sec("10. Damage", "There is no security deposit at launch. If a guest damages your home, report it with photos within 24 hours of the slot ending and we will help you claim the cost from the guest."),
+ sec("11. Ending this agreement", "You can unlist your home at any time; confirmed bookings must still be honoured. We may suspend or remove listings that break these terms."),
+ sec("12. Contact", f"{C['email']} · {C['address']}"),
+])
+
+CONTACT = ("Contact us", "Help with a booking, hosting, or your account.", [
+ sec("Support", ul(f"Email: {C['email']}", f"WhatsApp: {C['whatsapp']}", "In the app: Messages → Contact support"), "We reply within 24 hours, faster for bookings happening today."),
+ sec("Company", f"{C['company']}<br>{C['address']}<br>Company and tax registration numbers are printed on every invoice."),
+ sec("Grievance Officer", f"{C['grievance_name']} · {C['grievance_email']}. We acknowledge complaints within 24 hours and resolve them within 30 days."),
+])
+PAGES = {"terms":TERMS, "privacy":PRIVACY, "refunds":REFUNDS, "host-agreement":HOST, "contact":CONTACT}

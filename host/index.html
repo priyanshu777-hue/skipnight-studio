@@ -1,0 +1,1043 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkipNight Hosting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, capable host tool; the day at a glance.
+   IDEA: a sundial ledger — every booking is a stretch of daylight on a home.
+   PICTURE: the live Today list and the week calendar are the picture.
+   COLOUR and TYPE: SkipNight tokens (Day 4); Manrope + Inter.
+   LAYOUT: sidebar on desktop, bottom tabs on phones; one main column. */
+/* SkipNight tokens — generated from tokens.json */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1414);
+  --surface:light-dark(#ffffff,#151c1c);
+  --surface-2:light-dark(#f6f5f1,#18211f);
+  --border:light-dark(#e6e4df,#263130);
+  --border-input:light-dark(#8a8984,#6b7774);
+  --text:light-dark(#141414,#f1f1ee);
+  --text-muted:light-dark(#62625f,#a3a8a6);
+  --accent:light-dark(#c73d1c,#ff7a57);
+  --on-accent:light-dark(#ffffff,#141414);
+  --brand:light-dark(#f2542d,#f2542d);
+  --support:light-dark(#0f5b57,#4fb6ad);
+  --on-support:light-dark(#ffffff,#0f1414);
+  --danger:light-dark(#b42318,#ff8a80);
+  --success:light-dark(#0f5b57,#4fb6ad);
+  --warning:light-dark(#8a5a00,#f4c062);
+  --focus:light-dark(#c73d1c,#ff7a57);
+  --text-xs:13px;--lh-xs:1.4;
+  --text-sm:14px;--lh-sm:1.45;
+  --text-base:16px;--lh-base:1.55;
+  --text-lg:20px;--lh-lg:1.35;
+  --text-xl:28px;--lh-xl:1.15;
+  --text-2xl:40px;--lh-2xl:1.05;
+  --space-0:0px;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+  --space-7:32px;
+  --space-8:40px;
+  --space-9:48px;
+  --space-10:64px;
+  --radius-sm:10px;
+  --radius-md:14px;
+  --radius-lg:18px;
+  --radius-xl:24px;
+  --radius-pill:999px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 8px 28px rgba(0,0,0,.08);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.18);
+  --motion-fast:150ms cubic-bezier(.2,.8,.2,1);
+  --motion-base:250ms cubic-bezier(.2,.8,.2,1);
+  --motion-slow:600ms cubic-bezier(.2,.8,.2,1);
+  --font-display:Manrope, Inter, system-ui, sans-serif;--font-body:Inter, system-ui, sans-serif;--max:1240px;--header:68px;--tap:44px;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--text-base)/var(--lh-base) var(--font-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,var(--text-xl));line-height:var(--lh-xl);font-weight:800}
+h2{font-size:var(--text-lg);font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{border-right:1px solid var(--border);padding:var(--space-6) var(--space-4);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:var(--space-1)}
+.logo{display:flex;align-items:center;gap:8px;font:800 20px var(--font-display);color:var(--brand);margin:0 0 var(--space-6) var(--space-3);text-decoration:none}
+.nl{display:flex;align-items:center;gap:var(--space-3);min-height:var(--tap);padding:0 var(--space-3);border-radius:var(--radius-md);color:var(--text);text-decoration:none;font-weight:600}
+.nl:hover{background:var(--surface-2)}.nl[aria-current=page]{background:var(--surface-2);color:var(--accent)}
+.nl svg{width:20px;height:20px;flex:none}
+.main{padding:var(--space-7) max(4vw,var(--space-4)) 100px;max-width:var(--max);width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-6)}
+.mut{color:var(--text-muted);font-size:var(--text-sm)}
+.btn{min-height:var(--tap);padding:0 var(--space-5);border-radius:var(--radius-pill);border:1px solid transparent;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{filter:brightness(.95)}.btn:disabled{opacity:.45;cursor:not-allowed}
+a.btn{text-decoration:none;color:var(--text)}a.btn.pri{color:var(--on-accent)}
+.pri{background:var(--accent);color:var(--on-accent)}.sec{background:var(--surface);border-color:var(--border)}.gho{background:transparent}.gho:hover{background:var(--surface-2);filter:none}
+.sm{min-height:36px;padding:0 var(--space-4);font-size:var(--text-sm)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin-bottom:var(--space-6)}
+.stat{background:var(--surface-2);border-radius:var(--radius-lg);padding:var(--space-4)}
+.stat b{display:block;font:800 clamp(24px,3vw,30px) var(--font-display);margin-top:var(--space-1)}
+.tabs{display:flex;gap:var(--space-5);border-bottom:1px solid var(--border);margin-bottom:var(--space-4);overflow-x:auto}
+.tabs button{flex:none;border:0;background:none;min-height:var(--tap);font-weight:600;color:var(--text-muted);border-bottom:2px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--text);border-color:var(--text)}
+.tabs .ct{font-size:12px;background:var(--surface-2);border-radius:99px;padding:1px 7px;margin-left:6px}
+.res{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:var(--space-4);align-items:center;padding:var(--space-4);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:var(--space-3);background:var(--surface)}
+.res time{font:800 22px var(--font-display);white-space:nowrap}
+.res time small{display:block;font:500 13px var(--font-body);color:var(--text-muted)}
+.res h3{font-size:var(--text-base);font-weight:700;overflow-wrap:anywhere}
+.acts{display:flex;gap:var(--space-2);flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid currentColor;white-space:nowrap;display:inline-block}
+.p-ok{color:var(--support)}.p-wait{color:var(--warning)}.p-off{color:var(--text-muted)}.p-in{color:var(--accent)}
+.empty{border:1px dashed var(--border);border-radius:var(--radius-lg);padding:var(--space-7) var(--space-5);text-align:center}
+.empty b{display:block;font:700 var(--text-lg) var(--font-display);margin-bottom:var(--space-1)}
+.sk{background:linear-gradient(90deg,var(--surface-2),var(--border),var(--surface-2));background-size:200% 100%;animation:sh 1.2s infinite;border-radius:var(--radius-lg);height:84px;margin-bottom:var(--space-3)}
+@keyframes sh{to{background-position:-200% 0}}
+.err{border:1px solid var(--danger);color:var(--danger);border-radius:var(--radius-lg);padding:var(--space-4)}
+/* calendar */
+.calbar{display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap;margin-bottom:var(--space-4)}
+select.inp{min-height:var(--tap);border:1px solid var(--border-input);border-radius:var(--radius-md);padding:0 var(--space-3);background:var(--surface);font-size:16px}
+.cw{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-lg)}
+.cal{display:grid;grid-template-columns:64px repeat(7,minmax(92px,1fr));min-width:720px;font-size:13px}
+.cal .h{position:sticky;top:0;background:var(--bg);padding:var(--space-2);font-weight:600;border-bottom:1px solid var(--border);text-align:center}
+.cal .h.today{color:var(--accent)}
+.cal .t{padding:6px var(--space-2);color:var(--text-muted);border-right:1px solid var(--border);white-space:nowrap}
+.cell{min-height:34px;border:0;border-bottom:1px solid var(--border);border-right:1px solid var(--border);background:var(--surface);padding:2px 6px;text-align:left;cursor:pointer;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cell:hover{outline:2px solid var(--border-input);outline-offset:-2px}
+.c-book{background:var(--support);color:var(--on-support);cursor:default}
+.c-buf{background:light-dark(#e3f1ef,#1d2c2a);color:var(--text-muted);cursor:default}
+.c-air{background:var(--border);color:var(--text-muted);cursor:default}
+.c-host{background:repeating-linear-gradient(45deg,var(--surface-2),var(--surface-2) 6px,var(--border) 6px,var(--border) 12px)}
+.c-closed{background:var(--surface-2);cursor:not-allowed}
+.legend{display:flex;gap:var(--space-4);flex-wrap:wrap;margin-top:var(--space-3);font-size:13px;color:var(--text-muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--border)}
+/* listings */
+.search{min-height:var(--tap);border:1px solid var(--border-input);border-radius:var(--radius-pill);padding:0 var(--space-4);font-size:16px;background:var(--surface);width:min(320px,100%)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--space-5)}
+.lc{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface)}
+.lc .ph{height:150px;position:relative}
+.lc .ph svg{width:100%;height:100%;display:block}
+.lc .bd{padding:var(--space-4);display:grid;gap:var(--space-2)}
+.lc h3{font-size:var(--text-base);overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)}
+.tg{position:relative;width:52px;height:30px;border-radius:99px;border:0;background:var(--border-input);cursor:pointer;flex:none}
+.tg::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform var(--motion-base)}
+.tg[aria-pressed=true]{background:var(--support)}.tg[aria-pressed=true]::after{transform:translateX(22px)}
+.tg:disabled{opacity:.4;cursor:not-allowed}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(200px);background:var(--text);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;transition:transform var(--motion-base);z-index:30}
+.toast.on{transform:translateX(-50%)}
+.demo{margin-top:var(--space-8);font-size:13px;color:var(--text-muted);display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center}
+.demo button{min-height:36px;border-radius:99px;border:1px solid var(--border);background:var(--surface);padding:0 12px;cursor:pointer}
+@media(max-width:900px){.app{grid-template-columns:1fr}
+.nwfoot{bottom:64px}body:has(.nwbody) .side{display:none}body:has(.nwbody) .nwfoot{bottom:0}
+.side{position:fixed;inset:auto 0 0 0;height:auto;top:auto;flex-direction:row;justify-content:space-around;padding:6px;border-right:0;border-top:1px solid var(--border);background:var(--bg);z-index:20}
+.side .logo,.side .more{display:none}.nl{flex-direction:column;gap:2px;font-size:12px;padding:6px 8px}
+.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.res{grid-template-columns:72px minmax(0,1fr)}.res .acts{grid-column:1/-1;justify-content:flex-start}}
+
+/* messages */
+.msg{display:grid;grid-template-columns:320px minmax(0,1fr) 280px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;height:min(720px,calc(100vh - 220px));min-height:480px}
+.tl{border-right:1px solid var(--border);overflow-y:auto}
+.tlf{display:flex;gap:6px;padding:var(--space-3);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.tlf button{min-height:36px;border-radius:99px;border:1px solid var(--border);background:var(--surface);padding:0 12px;font-size:var(--text-sm);font-weight:600;cursor:pointer}
+.tlf button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.th{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:var(--space-3);width:100%;text-align:left;border:0;border-bottom:1px solid var(--border);background:var(--surface);padding:var(--space-3);cursor:pointer;align-items:center}
+.th[aria-current=true]{background:var(--surface-2)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--support);color:var(--on-support);display:grid;place-items:center;font-weight:700}
+.th b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.th .pv{display:block;color:var(--text-muted);font-size:var(--text-sm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.cv{display:flex;flex-direction:column;min-height:0}
+.ch{padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:var(--space-3);align-items:center}
+.ms{flex:1;overflow-y:auto;padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-2)}
+.bb{max-width:78%;padding:10px 14px;border-radius:18px;overflow-wrap:anywhere}
+.bb small{display:block;font-size:12px;opacity:.75;margin-top:2px}
+.in{background:var(--surface-2);align-self:flex-start;border-bottom-left-radius:6px}
+.out{background:var(--support);color:var(--on-support);align-self:flex-end;border-bottom-right-radius:6px}
+.sys{align-self:center;font-size:12px;color:var(--text-muted)}
+.qr{display:flex;gap:6px;overflow-x:auto;padding:0 var(--space-4) var(--space-2)}
+.qr button{flex:none;min-height:36px;border-radius:99px;border:1px solid var(--border);background:var(--surface);padding:0 12px;font-size:var(--text-sm);cursor:pointer}
+.cmp{display:flex;gap:var(--space-2);padding:var(--space-3);border-top:1px solid var(--border)}
+.cmp textarea{flex:1;min-height:44px;max-height:140px;resize:vertical;border:1px solid var(--border-input);border-radius:var(--radius-md);padding:10px 12px;font-size:16px;background:var(--surface)}
+.bp{border-left:1px solid var(--border);padding:var(--space-4);overflow-y:auto;font-size:var(--text-sm)}
+.bp dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:var(--space-3) 0}.bp dt{color:var(--text-muted)}.bp dd{margin:0;text-align:right}
+.rt{display:flex;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-4)}
+.rt .stat{min-width:170px}
+.back{display:none}
+@media(max-width:1100px){.msg{grid-template-columns:300px minmax(0,1fr)}.bp{display:none}}
+@media(max-width:700px){.msg{grid-template-columns:1fr;height:calc(100vh - 200px)}.msg.open .tl{display:none}.msg:not(.open) .cv{display:none}.back{display:inline-flex}}
+/* editor */
+.ed{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--space-6);align-items:start}
+.en{position:sticky;top:var(--space-4);display:flex;flex-direction:column;gap:2px}
+.en a{min-height:40px;display:flex;align-items:center;padding:0 var(--space-3);border-radius:var(--radius-md);color:var(--text);text-decoration:none;font-weight:600;font-size:var(--text-sm)}
+.en a:hover{background:var(--surface-2)}
+.sec2{border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-5);margin-bottom:var(--space-4);scroll-margin-top:var(--space-4)}
+.sec2 h2{margin-bottom:var(--space-3)}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:var(--space-4)}
+.f label{font-weight:600;font-size:var(--text-sm)}
+.f input,.f textarea,.f select{min-height:var(--tap);border:1px solid var(--border-input);border-radius:var(--radius-md);padding:8px 12px;font-size:16px;background:var(--surface)}
+.f textarea{min-height:110px;resize:vertical}
+.f [aria-invalid=true]{border-color:var(--danger)}.fe{color:var(--danger);font-size:var(--text-sm)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+.phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:var(--space-3)}
+.phs figure{margin:0;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}
+.phs img,.phs .ph0{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--surface-2)}
+.phs figcaption{padding:6px;display:flex;gap:6px}.phs figcaption input{flex:1;min-height:36px;border:1px solid var(--border-input);border-radius:8px;padding:0 8px;font-size:14px}
+.ao{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:var(--space-2);align-items:end;margin-bottom:var(--space-2)}
+.ao input{min-height:var(--tap);border:1px solid var(--border-input);border-radius:var(--radius-md);padding:0 10px;font-size:16px;background:var(--surface);width:100%}
+.savebar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--border);padding:var(--space-3) 0;display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);flex-wrap:wrap;z-index:4}
+@media(max-width:900px){.ed{grid-template-columns:1fr}.en{position:static;flex-direction:row;overflow-x:auto}.en a{flex:none}.savebar{bottom:64px}}
+@media(max-width:600px){.g3,.g2{grid-template-columns:1fr}.ao{grid-template-columns:1fr 1fr}.ao .nm{grid-column:1/-1}}
+
+/* earnings & reservations */
+.subnav{display:flex;gap:var(--space-2);margin-bottom:var(--space-5)}
+.subnav a{min-height:var(--tap);display:inline-flex;align-items:center;padding:0 var(--space-4);border-radius:99px;border:1px solid var(--border);color:var(--text);text-decoration:none;font-weight:600}
+.subnav a[aria-current=page]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-3);align-items:end;height:200px;padding:var(--space-3) 0;border-bottom:1px solid var(--border)}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:12px;color:var(--text-muted);gap:4px}
+.bar i{display:block;background:var(--support);border-radius:8px 8px 0 0;min-height:4px}
+.bar.cur i{background:var(--accent)}
+.bar b{font-size:12px;color:var(--text);white-space:nowrap}
+.panel{border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-5);margin-bottom:var(--space-5)}
+.panel h2{margin-bottom:var(--space-3)}
+table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:var(--text-muted);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover{background:var(--surface-2)}
+.scroll{overflow-x:auto}
+.drw{position:fixed;inset:0 0 0 auto;width:min(440px,100%);background:var(--bg);border-left:1px solid var(--border);box-shadow:var(--shadow-lg);z-index:40;padding:var(--space-5);overflow-y:auto;transform:translateX(100%);transition:transform var(--motion-base)}
+.drw.on{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:39;display:none}.scrim.on{display:block}
+.drw dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:var(--space-4) 0}.drw dt{color:var(--text-muted)}.drw dd{margin:0;text-align:right}
+.drw .tot{border-top:1px solid var(--border);padding-top:8px;font-weight:700}
+.cf{border:1px solid var(--danger);border-radius:var(--radius-md);padding:var(--space-4);margin-top:var(--space-4)}
+@media(max-width:600px){.bars{gap:6px}.bar b{font-size:11px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--border)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--text-muted)}.stack td.n{text-align:start}}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mh{font-size:13px;color:var(--text-muted);text-align:center;padding:6px 0}
+.mday{min-height:84px;border:1px solid var(--border);border-radius:10px;background:var(--surface);text-align:left;padding:6px;display:flex;flex-direction:column;gap:2px;cursor:pointer;font-size:12px}
+.mday b{font-size:15px}.mday small{color:var(--text-muted);margin-top:auto}
+.mday .mb{background:var(--support);color:var(--on-support);border-radius:6px;padding:1px 5px;align-self:flex-start}
+.mday .mk{color:var(--text-muted)}
+.m-full{background:repeating-linear-gradient(45deg,var(--surface-2),var(--surface-2) 6px,var(--border) 6px,var(--border) 12px)}
+.m-past{opacity:.5}.m-today{border:2px solid var(--accent)}
+@media(max-width:600px){.mday{min-height:60px;padding:4px}.mday small,.mday .mk{display:none}.mday .mb{font-size:0;width:8px;height:8px;padding:0;border-radius:50%}}
+.nwbar{display:flex;gap:6px;margin:0 0 20px}.nwbar span{flex:1;height:6px;border-radius:3px;background:var(--surface-2)}.nwbar span.on{background:var(--accent)}
+.nwtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.nwbody{max-width:640px;margin:0 auto;padding-bottom:140px}.nwbody h1{font-size:clamp(26px,4vw,34px);margin:8px 0}
+.nwfoot{position:sticky;bottom:0;background:var(--bg);padding:10px 0 14px;border-top:1px solid var(--border);margin-top:16px;z-index:5}.nwbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}.nwbar span{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}.nwbar i{display:block;height:100%;background:var(--text);transition:width .3s}
+.nwi{display:grid;gap:20px;align-items:center;min-height:50vh}.nwart{border-radius:20px;overflow:hidden;aspect-ratio:8/3}
+.opt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.opt{border:1px solid var(--border);border-radius:14px;background:var(--bg);padding:14px;text-align:left;font:inherit;font-weight:600;display:flex;flex-direction:column;gap:8px;cursor:pointer;min-height:64px;color:inherit}.opt svg{width:28px;height:28px}.opt[aria-pressed=true]{border:2px solid var(--text);background:var(--surface-2)}
+.optl{display:grid;gap:10px;margin-top:16px}.opt.row2{flex-direction:row}
+.ctr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}.cb{display:flex;align-items:center;gap:14px}.cb button{width:40px;height:40px;border-radius:50%;border:1px solid var(--border-input,var(--border));background:var(--bg);font-size:20px;cursor:pointer;color:inherit}.cb button:disabled{opacity:.35}.cb b{min-width:24px;text-align:center}
+.chips2{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.chip2{border:1px solid var(--border);border-radius:999px;padding:10px 16px;background:var(--bg);font:inherit;cursor:pointer;color:inherit}.chip2[aria-pressed=true]{border:2px solid var(--text);background:var(--surface-2)}
+.ares{list-style:none;padding:0;margin:8px 0}.ares button{width:100%;text-align:left;padding:10px;border:0;border-bottom:1px solid var(--border);background:none;font:inherit;cursor:pointer;color:inherit}.ares button:hover{background:var(--surface-2)}
+.map{height:340px;border-radius:16px;overflow:hidden;background:var(--surface-2);position:relative}.map::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-26px 0 0 -13px;background:#C73D1C;border-radius:50% 50% 50% 0;transform:rotate(-45deg);z-index:500;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.phs figure{position:relative}.pvcard{border:1px solid var(--border);border-radius:18px;overflow:hidden;max-width:360px}.pvph{aspect-ratio:4/3;background:var(--surface-2)}.pvph img{width:100%;height:100%;object-fit:cover}.big2{font-size:22px;font-weight:700}
+.nwdone{max-width:520px;margin:12vh auto;text-align:center}.nwdone h1{font-size:40px}
+@media(max-width:600px){.opt3{grid-template-columns:1fr 1fr}}
+.fcard{border:1px solid var(--border);border-radius:16px;margin:12px 0;overflow:hidden}.fhead{padding:16px 18px;display:flex;flex-direction:column;gap:4px}.frow{display:flex;gap:12px;align-items:center;width:100%;padding:14px 18px;border:0;border-top:1px solid var(--border);background:none;font:inherit;cursor:pointer;color:inherit;text-align:left}.frow:hover{background:var(--surface-2)}
+.cpy{display:flex;gap:10px;align-items:center;border:1px solid var(--border);border-radius:12px;padding:10px 10px 10px 14px}.cpyv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fgrp{border:1px solid var(--border-input,var(--border));border-radius:12px;overflow:hidden}.fgrp .inp{border:0;border-radius:0;width:100%;min-height:56px}.fgrp .inp+label+.inp,.fgrp .inp+.inp{border-top:1px solid var(--border)}.vh{position:absolute;left:-9999px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:200px;margin-top:12px;overflow-x:auto}.bar{flex:1;min-width:44px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px}.bar i{display:block;width:100%;max-width:48px;background:var(--support);border-radius:6px 6px 2px 2px}.bv{font-size:11px;color:var(--text-muted);white-space:nowrap}.vh{position:absolute;left:-9999px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="app">
+<nav class="side" aria-label="Hosting">
+ <a class="logo" href="#today"><svg width="26" height="26" viewBox="1 7 28 21" aria-hidden="true"><path d="M3 22a12 12 0 0 1 24 0" fill="none" stroke="#f2542d" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="12" r="4" fill="#f2542d"/><path d="M3 26h24" stroke="var(--support)" stroke-width="3" stroke-linecap="round"/></svg>skipnight</a>
+ <a class="nl" href="#today" data-r="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/></svg>Today</a>
+ <a class="nl more" href="#performance" data-r="performance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Performance</a>
+ <a class="nl more" href="#requests" data-r="requests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/><path d="M9 9l2 2 4-4"/></svg>Requests</a>
+ <a class="nl more" href="#reservations" data-r="reservations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Reservations</a>
+ <a class="nl" href="#calendar" data-r="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Calendar</a>
+ <a class="nl" href="#listings" data-r="listings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v11a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Listings</a>
+ <a class="nl" href="#messages" data-r="messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messages</a>
+ <a class="nl" href="#earnings" data-r="earnings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12M6 8h12M6 3c6 0 6 10 0 10l9 8"/></svg>Earnings</a>
+ <span class="more" style="flex:1"></span>
+ <a class="nl more" href="#switch" data-r="switch">Switch to booking</a>
+</nav>
+<main class="main" id="view" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" role="status"></div><div class="scrim" id="scrim"></div><aside class="drw" id="drw" role="dialog" aria-modal="true" aria-labelledby="dh"></aside>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+/* ---------- fake data layer: same names as architecture.md so Supabase swaps in later ---------- */
+const pad=n=>String(n).padStart(2,"0");
+const D0=new Date();D0.setHours(0,0,0,0);
+const day=k=>{const d=new Date(D0);d.setDate(d.getDate()+k);return d};
+const at=(k,h)=>{const d=day(k);d.setHours(h);return d.toISOString()};
+const STORE={
+ listings:[
+  {id:"l1",title:"Palm Court Villa",city:"Lucknow",status:"listed",open:true,open_from:9,open_to:22,buffer:1,prices:{3:1800,6:2999,12:4200},hue:["#ffd9b8","#0f5b57"],rating:4.92},
+  {id:"l2",title:"Terrace 21",city:"Lucknow",status:"listed",open:true,open_from:10,open_to:22,buffer:1,prices:{3:1600,6:2599,12:3700},hue:["#fff1cc","#c73d1c"],rating:4.84},
+  {id:"l3",title:"The Courtyard House with Garden Pavilion and Rooftop Plunge Pool",city:"Lucknow",status:"in_review",open:false,open_from:9,open_to:21,buffer:1,prices:{3:2000,6:3200,12:4600},hue:["#e3f1ef","#3b4fd8"],rating:null}
+ ],
+ bookings:[
+  {id:"b1",listing:"l1",guest:"Aarav Mehta",guests:6,start:at(0,10),hours:6,status:"confirmed",addons:["Birthday decor"],total:4739},
+  {id:"b2",listing:"l2",guest:"Sana Qureshi",guests:2,start:at(0,13),hours:3,status:"checked_in",addons:[],total:1728},
+  {id:"b3",listing:"l1",guest:"Rohan & Isha",guests:2,start:at(0,17),hours:3,status:"confirmed",addons:["Cake (1 kg)"],total:2844},
+  {id:"b4",listing:"l2",guest:"Kabir Sinha",guests:4,start:at(1,11),hours:6,status:"confirmed",addons:[],total:2807},
+  {id:"b5",listing:"l1",guest:"Meera Joshi",guests:8,start:at(3,9),hours:12,status:"confirmed",addons:["Snacks basket"],total:5336},
+  {id:"b6",listing:"l1",guest:"Dev Malhotra",guests:3,start:at(2,14),hours:3,status:"pending",addons:[],total:1944}
+ ],
+ blocks:[{listing:"l1",start:at(4,13),end:at(5,12),reason:"synced",feed:"booking.com"},{listing:"l2",start:at(2,10),end:at(2,13),reason:"host"}],
+ earnings:{month:84250,upcoming:13470,upsell:12600}
+};
+let FAIL=false,EMPTY=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const db={
+ async hostBookings(){await wait(350);if(FAIL)throw new Error("network");return EMPTY?[]:STORE.bookings},
+ async hostListings(){await wait(250);if(FAIL)throw new Error("network");return EMPTY?[]:STORE.listings},
+ async blocks(l){return STORE.blocks.filter(b=>b.listing===l)},
+ async toggleBlock(l,s,e){const i=STORE.blocks.findIndex(b=>b.listing===l&&b.reason==="host"&&b.start===s);if(i>=0)STORE.blocks.splice(i,1);else STORE.blocks.push({listing:l,start:s,end:e,reason:"host"});},
+ async setBookingStatus(id,s){STORE.bookings.find(b=>b.id===id).status=s},
+ async setListingOpen(id,v){STORE.listings.find(l=>l.id===id).open=v},
+ async earnings(){return STORE.earnings}
+};
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const hm=iso=>{const d=new Date(iso);return pad(d.getHours())+":"+pad(d.getMinutes())};
+const endOf=b=>new Date(new Date(b.start).getTime()+b.hours*36e5).toISOString();
+const sameDay=(iso,k)=>new Date(iso).toDateString()===day(k).toDateString();
+const LN=id=>STORE.listings.find(l=>l.id===id);
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2400)};
+const STAT={requested:["Request","p-in"],declined:["Declined","p-off"],held:["Awaiting payment","p-wait"],expired:["Expired","p-off"],confirmed:["Confirmed","p-ok"],checked_in:["Checked in","p-in"],pending:["Needs reply","p-wait"],completed:["Completed","p-off"],cancelled:["Cancelled","p-off"],declined:["Declined","p-off"]};
+const loading=n=>Array.from({length:n},()=>'<div class="sk" aria-hidden="true"></div>').join("")+'<span class="mut" role="status">Loading…</span>';
+const errorBox=retry=>`<div class="err" role="alert"><b>Couldn't load this.</b> Check your connection. <button class="btn sec sm" data-retry="${retry}">Try again</button></div>`;
+const art=l=>`<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="${l.hue[0]}"/><circle cx="320" cy="44" r="22" fill="#f2542d"/><rect x="90" y="60" width="200" height="70" fill="#fbf7f1"/><rect x="80" y="54" width="220" height="10" fill="#141414"/><rect x="110" y="80" width="40" height="50" fill="${l.hue[1]}"/><rect x="0" y="130" width="400" height="20" fill="#e9dccb"/></svg>`;
+
+/* ---------- S20 Today ---------- */
+let tab="today";
+let HOSTNAME="Priyanshu";
+async function today(){
+ const v=$("#view");
+ const e=await db.earnings();
+ const nReq=STORE.bookings.filter(b=>b.status==="requested").length;
+ v.innerHTML=`${nReq?`<a class="sec2" href="#requests" style="display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit;border:2px solid var(--accent);margin-bottom:16px"><b>${nReq} booking request${nReq>1?"s":""} waiting for your reply</b><span class="btn pri sm">Review</span></a>`:""}<div class="top"><div><h1>Good ${D0&&new Date().getHours()<12?"morning":new Date().getHours()<17?"afternoon":"evening"}${HOSTNAME?", "+esc(HOSTNAME):""}</h1><p class="mut">${day(0).toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sec" href="#reservations">All reservations</a><a class="btn sec" href="#calendar">Open calendar</a></div></div>
+ <div class="stats"><div class="stat">Earned this month<b>${inr(e.month)}</b></div><div class="stat">Upcoming payout<b>${inr(e.upcoming)}</b></div><div class="stat">Extras sold this month<b>${inr(e.upsell)}</b></div></div>
+ <div class="tabs" role="tablist" id="tabs"></div><div id="list">${loading(3)}</div>${demoBar()}`;
+ let B;
+ try{B=await db.hostBookings()}catch(x){$("#list").innerHTML=errorBox("today");return}
+ const groups={today:B.filter(b=>sameDay(b.start,0)&&b.status!=="pending"&&b.status!=="declined"),
+  upcoming:B.filter(b=>new Date(b.start)>=day(1)&&b.status==="confirmed"),
+  pending:B.filter(b=>b.status==="pending")};
+ const draw=()=>{
+  $("#tabs").innerHTML=[["today","Today"],["upcoming","Upcoming"],["pending","Needs reply"]].map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}<span class="ct">${groups[k].length}</span></button>`).join("");
+  const L=groups[tab].sort((a,b)=>a.start<b.start?-1:1);
+  const EM={today:["No guests today","Your homes are free. Share a listing or open more hours."],upcoming:["Nothing booked yet","New bookings will show here."],pending:["You're all caught up","Requests that need your reply show here."]};
+  $("#list").innerHTML=L.length?L.map(b=>{const l=LN(b.listing),[sn,sc]=STAT[b.status];
+   return `<article class="res"><time>${hm(b.start)}<small>${tab==="today"?"to "+hm(endOf(b)):new Date(b.start).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</small></time>
+   <div><h3>${esc(b.guest)} · ${b.hours}h</h3><div class="mut">${esc(l.title)} · ${b.guests} guests${b.addons.length?" · "+esc(b.addons.join(", ")):""}</div><span class="pill ${sc}">${sn}</span> <span class="mut">${inr(b.total)}</span></div>
+   <div class="acts">${b.status==="pending"?`<button class="btn pri sm" data-act="accept" data-id="${b.id}">Accept</button><button class="btn sec sm" data-act="decline" data-id="${b.id}">Decline</button>`:b.status==="confirmed"&&tab==="today"?`<button class="btn pri sm" data-act="checkin" data-id="${b.id}">Mark checked in</button>`:""}<a class="btn gho sm" href="#messages">Message</a></div></article>`}).join(""):`<div class="empty"><b>${EM[tab][0]}</b><p class="mut">${EM[tab][1]}</p></div>`;
+ };
+ draw();
+ $("#tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(b){tab=b.dataset.tab;draw();b.focus()}};
+ $("#tabs").onkeydown=e=>{if(!["ArrowRight","ArrowLeft"].includes(e.key))return;const ks=["today","upcoming","pending"];tab=ks[(ks.indexOf(tab)+(e.key==="ArrowRight"?1:2))%3];draw();$(`[data-tab="${tab}"]`).focus()};
+ $("#list").onclick=async e=>{const b=e.target.closest("[data-act]");if(!b)return;const id=b.dataset.id;
+  if(b.dataset.act==="checkin"){await db.setBookingStatus(id,"checked_in");toast("Marked as checked in")}
+  if(b.dataset.act==="accept"){await db.setBookingStatus(id,"confirmed");toast("Booking accepted — guest notified on WhatsApp")}
+  if(b.dataset.act==="decline"){await db.setBookingStatus(id,"declined");toast("Declined — guest refunded in full")}
+  route()};
+}
+
+/* ---------- S22 Calendar ---------- */
+let calL="l1",wk=0;
+const extName=x=>x.reason==="synced"?(x.feed||"another site"):x.reason==="airbnb_night"?"Airbnb":null;
+let calMode="week";
+async function calendar(){if(!STORE.listings.length){$("#view").innerHTML=`<div class="top"><h1>Calendar</h1></div><div class="empty"><b>No homes yet</b><p class="mut">Add a home to see its calendar.</p></div>`;return}if(!LN(calL))calL=STORE.listings[0].id;return calMode==="month"?monthCal():weekCal()}
+const modeBar=()=>`<div class="tlf" role="group" aria-label="Calendar view" style="padding:0 0 12px">${[["week","Week"],["month","Month"]].map(([k,n])=>`<button data-cm="${k}" aria-pressed="${k===calMode}">${n}</button>`).join("")}</div>`;
+async function weekCal(){
+ const v=$("#view");const l=LN(calL);
+ const days=Array.from({length:7},(_,i)=>day(wk*7+i));
+ const hours=Array.from({length:14},(_,i)=>9+i);
+ const blocks=await db.blocks(calL);
+ const bk=STORE.bookings.filter(b=>b.listing===calL&&["confirmed","checked_in","pending","held"].includes(b.status));
+ const state=(d,h)=>{
+  const s=new Date(d);s.setHours(h);const t=s.getTime(),e=t+36e5;
+  for(const b of bk){const bs=new Date(b.start).getTime(),be=bs+b.hours*36e5;
+   if(t>=bs&&t<be)return["c-book",t===bs?`${esc(b.guest.split(" ")[0])} · ${b.hours}h`:"",`Booked by ${b.guest}`];
+   if(t>=be&&t<be+l.buffer*36e5)return["c-buf","Cleaning","Cleaning gap"];}
+  for(const x of blocks){if(t<new Date(x.end).getTime()&&e>new Date(x.start).getTime())return extName(x)?["c-air",extName(x).slice(0,10),`Unavailable per '${extName(x)}' — disconnect that calendar to free it`]:["c-host","Blocked","Blocked by you — tap to open"];}
+  if(h<l.open_from||h>=l.open_to)return["c-closed","","Outside open hours"];
+  return["","","Free — tap to block"];
+ };
+ v.innerHTML=`<div class="top"><div><h1>Calendar</h1><p class="mut">Tap a free hour to block it. Tap a blocked hour to open it again.</p></div><a class="btn sec" href="#home-settings">Pricing &amp; availability</a></div>${modeBar()}
+ <div class="calbar"><label class="mut" for="calSel">Home</label><select id="calSel" class="inp">${STORE.listings.map(x=>`<option value="${x.id}" ${x.id===calL?"selected":""}>${esc(x.title.length>34?x.title.slice(0,32)+"…":x.title)}</option>`).join("")}</select>
+ <button class="btn sec sm" id="prev" ${wk<=0?"disabled":""} aria-label="Previous week">‹ Prev</button><button class="btn sec sm" id="next" aria-label="Next week">Next ›</button>
+ <span class="mut">${days[0].toLocaleDateString("en-IN",{day:"numeric",month:"short"})} – ${days[6].toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</span></div>
+ <div class="cw"><div class="cal" role="grid" aria-label="Week calendar"><div class="h"></div>${days.map((d,i)=>`<div class="h ${wk===0&&i===0?"today":""}" role="columnheader">${d.toLocaleDateString("en-IN",{weekday:"short"})}<br>${d.getDate()}</div>`).join("")}
+ ${hours.map(h=>`<div class="t">${pad(h)}:00</div>`+days.map((d,i)=>{const [c,txt,lab]=state(d,h);const dis=c&&c!=="c-host";return `<button class="cell ${c}" data-lab="${esc(lab)}" data-d="${wk*7+i}" data-h="${h}" ${dis?'aria-disabled="true"':""} aria-label="${esc(d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short"}))} ${pad(h)}:00, ${esc(lab)}">${txt}</button>`}).join("")).join("")}</div></div>
+ <div class="legend"><span><i class="c-book" style="background:var(--support)"></i>Booked</span><span><i style="background:light-dark(#e3f1ef,#1d2c2a)"></i>Cleaning gap</span><span><i class="c-host"></i>Blocked by you</span><span><i style="background:var(--border)"></i>Airbnb night</span><span><i style="background:var(--surface-2)"></i>Closed</span></div>
+ <p class="mut" style="margin-top:12px">Open hours: ${pad(l.open_from)}:00–${pad(l.open_to)}:00 · Slot prices: 3h ${inr(l.prices[3])}, 6h ${inr(l.prices[6])}, 12h ${inr(l.prices[12])}</p>`;
+ $("#calSel").onchange=e=>{calL=e.target.value;calendar()};
+ $(".tlf").onclick=e=>{const b=e.target.closest("[data-cm]");if(b){calMode=b.dataset.cm;calendar()}};
+ $("#prev").onclick=()=>{wk--;calendar()};$("#next").onclick=()=>{wk++;calendar()};
+ $(".cal").onclick=async e=>{const c=e.target.closest(".cell");if(c&&c.classList.contains("c-air")){toast(c.dataset.lab||"Synced from another calendar");return}if(!c||c.getAttribute("aria-disabled"))return;
+  const s=new Date(day(+c.dataset.d));s.setHours(+c.dataset.h);const iso=s.toISOString();
+  await db.toggleBlock(calL,iso,new Date(s.getTime()+36e5).toISOString());
+  const blocked=c.classList.contains("c-host");toast(blocked?"Hour opened":"Hour blocked");
+  const key=`[data-d="${c.dataset.d}"][data-h="${c.dataset.h}"]`;await calendar();$(key)?.focus()};
+}
+
+/* ---------- S23 Listings ---------- */
+let q="";
+async function listings(){
+ const v=$("#view");
+ v.innerHTML=`<div class="top"><div><h1>Your listings</h1><p class="mut">Open or pause each home for hourly bookings.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sec" href="#performance">Performance</a><a class="btn sec" href="#reviews">Reviews</a><a class="btn sec" href="#arrival">Arrival guide</a><button class="btn pri" id="add">Add a home</button></div></div>
+ <div style="margin-bottom:16px"><label class="mut" for="q" style="display:block;margin-bottom:6px">Search your homes</label><input id="q" class="search" type="search" value="${esc(q)}" placeholder="Name or city"></div>
+ <div id="lg">${loading(2)}</div>${demoBar()}`;
+ let L;try{L=await db.hostListings()}catch(x){$("#lg").innerHTML=errorBox("listings");return}
+ const draw=()=>{const F=L.filter(l=>(l.title+" "+l.city).toLowerCase().includes(q.toLowerCase()));
+  const ST={listed:["Listed","p-ok"],in_review:["In review","p-wait"],paused:["Paused","p-off"],draft:["In review","p-wait"],pending:["In review","p-wait"],rejected:["Changes needed","p-in"]};
+  $("#lg").innerHTML=!L.length?`<div class="empty"><b>No homes yet</b><p class="mut">Add your first home and start earning from empty daytime hours.</p><button class="btn pri" data-add>Add a home</button></div>`
+  :!F.length?`<div class="empty"><b>No matches</b><p class="mut">Nothing matches “${esc(q)}”.</p><button class="btn sec" data-clear>Clear search</button></div>`
+  :`<div class="lg">${F.map(l=>{const [sn,sc]=ST[l.status]||ST.draft;const live=l.status==="listed";return `<article class="lc"><div class="ph">${art(l)}</div><div class="bd"><h3>${esc(l.title)}</h3><div class="mut">${esc(l.city)}${l.rating?" · ★ "+l.rating:" · New"}</div>
+  <div><span class="pill ${sc}">${sn}</span></div><div class="mut">6h from ${inr(l.prices[6])}</div>
+  <div class="row"><span class="mut" id="lbl-${l.id}">${!live?"Available after review":l.open?"Open for hours":"Paused"}</span><button class="tg" data-tg="${l.id}" aria-pressed="${live&&l.open}" aria-labelledby="lbl-${l.id}" ${live?"":"disabled"}></button></div>
+  <a class="btn sec sm" href="#edit" data-edit="${l.id}" style="justify-content:center">Edit listing</a></div></article>`}).join("")}</div>`;
+ };
+ draw();
+ $("#q").oninput=e=>{q=e.target.value;draw()};
+ const add=()=>{location.hash="#new"};
+ $("#add").onclick=add;
+ $("#lg").onclick=async e=>{if(e.target.closest("[data-add]"))return add();if(e.target.closest("[data-clear]")){q="";$("#q").value="";return draw()}
+  const t=e.target.closest("[data-tg]");if(!t||t.disabled)return;const on=t.getAttribute("aria-pressed")!=="true";await db.setListingOpen(t.dataset.tg,on);toast(on?"Open for hourly bookings":"Paused — no new bookings");draw();$(`[data-tg="${t.dataset.tg}"]`)?.focus()};
+}
+
+
+/* ---------- S26 Messages (host ↔ guest, no Bella) ---------- */
+const mins=m=>new Date(Date.now()-m*6e4).toISOString();
+STORE.threads=[
+ {id:"t1",guest:"Dev Malhotra",booking:"b6",listing:"l1",msgs:[{from:"guest",body:"Hi! Is the pool heated? We're planning a 3h slot on Friday.",at:mins(95)}]},
+ {id:"t2",guest:"Aarav Mehta",booking:"b1",listing:"l1",msgs:[{from:"guest",body:"Can the birthday decor be blue and silver?",at:mins(600)},{from:"host",body:"Yes, we'll set it up in blue and silver before 10.",at:mins(588)},{from:"guest",body:"Perfect, thank you!",at:mins(580)}]},
+ {id:"t3",guest:"Sana Qureshi",booking:"b2",listing:"l2",msgs:[{from:"guest",body:"Where do we park?",at:mins(1500)},{from:"host",body:"Inside the gate on the left — space for two cars.",at:mins(1470)}]},
+ {id:"t4",guest:"Kabir Sinha",booking:"b4",listing:"l2",msgs:[{from:"guest",body:"Is a projector available for a small presentation?",at:mins(3000)},{from:"host",body:"Yes, there's a projector and HDMI cable in the living room.",at:mins(2700)}]}
+];
+STORE.quick=["Thanks for booking! Check-in details will reach you 3 hours before.","Yes, that's fine.","Parking is inside the gate on the left.","Sorry, that slot is taken — would 2 pm work?"];
+/* response metrics: for each guest message that starts a wait, time until the next host reply */
+function responseStats(threads){
+ const waits=[];let answered=0,asked=0;
+ for(const t of threads){let pending=null;
+  for(const m of t.msgs){if(m.from==="guest"&&!pending)pending=m.at;
+   if(m.from==="host"&&pending){waits.push((new Date(m.at)-new Date(pending))/6e4);pending=null}}
+  const first=t.msgs[0];if(first&&first.from==="guest"){asked++;const r=t.msgs.find(m=>m.from==="host");if(r&&(new Date(r.at)-new Date(first.at))<=864e5)answered++}}
+ const avg=waits.length?waits.reduce((a,b)=>a+b,0)/waits.length:null;
+ return{avg,rate:asked?Math.round(answered/asked*100):null,label:avg==null?"—":avg<60?"within an hour":avg<1440?"within a few hours":"within a day"};
+}
+const fmtMin=m=>m==null?"—":m<60?Math.round(m)+" min":(m/60).toFixed(1)+" h";
+const ago=iso=>{const m=(Date.now()-new Date(iso))/6e4;return m<60?Math.max(1,Math.round(m))+"m":m<1440?Math.round(m/60)+"h":Math.round(m/1440)+"d"};
+const needsReply=t=>t.msgs.length&&t.msgs[t.msgs.length-1].from==="guest";
+let curT=null,tf="all";
+async function messages(){
+ const v=$("#view");
+ v.innerHTML=`<div class="top"><div><h1>Messages</h1><p class="mut">Reply to guests yourself. Fast replies help your ranking.</p></div></div><div class="rt" id="rt"></div><div id="mb">${loading(2)}</div>`;
+ await wait(250);
+ if(FAIL){$("#mb").innerHTML=errorBox("messages");return}
+ const T=EMPTY?[]:STORE.threads;
+ const drawStats=()=>{const r=responseStats(T);const waiting=T.filter(needsReply);const old=waiting.length?Math.max(...waiting.map(t=>(Date.now()-new Date(t.msgs.at(-1).at))/6e4)):null;
+  $("#rt").innerHTML=`<div class="stat">Response rate<b>${r.rate==null?"—":r.rate+"%"}</b><span class="mut">guests answered within 24 h</span></div>
+  <div class="stat">Average reply time<b>${fmtMin(r.avg)}</b><span class="mut">Guests see: replies ${r.label}</span></div>
+  <div class="stat">Waiting for you<b>${waiting.length}</b><span class="mut">${old==null?"All caught up":"Oldest: "+fmtMin(old)}</span></div>`};
+ drawStats();
+ if(!T.length){$("#mb").innerHTML=`<div class="empty"><b>No messages yet</b><p class="mut">When guests write to you about a booking, the chat shows here.</p></div>`;return}
+ if(!curT||!T.find(t=>t.id===curT))curT=null;
+ $("#mb").innerHTML=`<div class="msg" id="msg"><div class="tl"><div class="tlf" role="group" aria-label="Filter">${[["all","All"],["reply","Needs reply"]].map(([k,n])=>`<button data-tf="${k}" aria-pressed="${k===tf}">${n}</button>`).join("")}</div><div id="tlist"></div></div>
+ <section class="cv" id="cv" aria-label="Conversation"></section><aside class="bp" id="bp" aria-label="Booking details"></aside></div>`;
+ const drawList=()=>{const L=T.filter(t=>tf==="all"||needsReply(t)).sort((a,b)=>a.msgs.at(-1).at<b.msgs.at(-1).at?1:-1);
+  $("#tlist").innerHTML=L.length?L.map(t=>{const last=t.msgs.at(-1),l=LN(t.listing);return `<button class="th" data-t="${t.id}" aria-current="${t.id===curT}"><span class="av" aria-hidden="true">${esc(t.guest[0])}</span><span><b>${esc(t.guest)}</b><span class="pv">${last.from==="host"?"You: ":""}${esc(last.body)}</span><span class="pv">${esc(l.title)}</span></span><span class="mut" style="text-align:right">${ago(last.at)}${needsReply(t)?'<br><span class="dot" aria-label="Needs reply"></span>':""}</span></button>`}).join(""):`<p class="mut" style="padding:16px">No chats need a reply.</p>`};
+ const drawConv=()=>{const t=T.find(x=>x.id===curT);
+  if(!t){$("#cv").innerHTML=`<div class="empty" style="margin:16px">Choose a chat to read it.</div>`;$("#bp").innerHTML="";return}
+  const b=STORE.bookings.find(x=>x.id===t.booking),l=LN(t.listing);
+  let pending=null;const lines=t.msgs.map(m=>{let extra="";if(m.from==="guest"&&!pending)pending=m.at;if(m.from==="host"&&pending){extra=` · replied in ${fmtMin((new Date(m.at)-new Date(pending))/6e4)}`;pending=null}
+   return `<div class="bb ${m.from==="host"?"out":"in"}">${esc(m.body)}<small>${new Date(m.at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${extra}</small></div>`}).join("");
+  const waitNow=needsReply(t)?`<div class="sys" role="status">Waiting for your reply · ${fmtMin((Date.now()-new Date(t.msgs.at(-1).at))/6e4)}</div>`:"";
+  $("#cv").innerHTML=`<div class="ch"><div><button class="btn gho sm back" id="back">‹ Chats</button><b>${esc(t.guest)}</b><div class="mut">${esc(l.title)}${b?" · "+new Date(b.start).toLocaleDateString("en-IN",{day:"numeric",month:"short"})+", "+b.hours+"h":""}</div></div></div>
+  <div class="ms" id="ms" aria-live="polite">${lines}${waitNow}</div>
+  <div class="qr" aria-label="Saved replies">${STORE.quick.map((q,i)=>`<button data-q="${i}">${esc(q.length>34?q.slice(0,32)+"…":q)}</button>`).join("")}</div>
+  <form class="cmp" id="cmp"><label for="txt" class="mut" style="position:absolute;left:-9999px">Message</label><textarea id="txt" placeholder="Write a message" maxlength="4000"></textarea><button class="btn pri" id="send" disabled>Send</button></form>`;
+  $("#bp").innerHTML=b?`<b>Booking</b><dl><dt>Status</dt><dd>${STAT[b.status][0]}</dd><dt>Date</dt><dd>${new Date(b.start).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</dd><dt>Time</dt><dd>${hm(b.start)}–${hm(endOf(b))}</dd><dt>Guests</dt><dd>${b.guests}</dd><dt>Extras</dt><dd>${esc(b.addons.join(", ")||"None")}</dd><dt>Total</dt><dd>${inr(b.total)}</dd></dl>${b.status==="pending"?`<button class="btn pri sm" data-acc="${b.id}" style="width:100%;justify-content:center">Accept request</button>`:""}`:"";
+  const ms=$("#ms");ms.scrollTop=ms.scrollHeight;
+  const txt=$("#txt"),send=$("#send");txt.oninput=()=>send.disabled=!txt.value.trim();
+  txt.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(txt.value.trim())$("#cmp").requestSubmit()}};
+  $("#cmp").onsubmit=e=>{e.preventDefault();const body=txt.value.trim();if(!body)return;t.msgs.push({from:"host",body,at:new Date().toISOString()});if(LIVE)sb.from("messages").insert({thread_id:t.id,sender_id:UID,body}).then(({error})=>{if(!error)return;const m=/CONTACT_BLOCKED:(.*)/.exec(error.message);t.msgs.pop();messages();toast(m?`Can't send yet — remove “${m[1].split("|").join("”, “")}”. Contact details can be shared once the booking is confirmed.`:"Message not sent — try again")});drawList();drawConv();drawStats();$("#txt").focus()};
+  $(".qr").onclick=e=>{const q=e.target.closest("[data-q]");if(q){txt.value=STORE.quick[+q.dataset.q];send.disabled=false;txt.focus()}};
+  $("#back")&&($("#back").onclick=()=>{$("#msg").classList.remove("open");curT=null;drawList()});
+  $("#bp").onclick=async e=>{const a=e.target.closest("[data-acc]");if(a){await db.setBookingStatus(a.dataset.acc,"confirmed");toast("Booking accepted");drawConv()}};
+ };
+ drawList();drawConv();
+ $("#tlist").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;curT=b.dataset.t;if(LIVE)sb.rpc("mark_thread_read",{p_thread:curT});$("#msg").classList.add("open");drawList();drawConv();$("#txt").focus()};
+ $(".tlf").onclick=e=>{const b=e.target.closest("[data-tf]");if(!b)return;tf=b.dataset.tf;$(".tlf").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawList()};
+}
+
+/* ---------- S24 Listing editor ---------- */
+let editL="l1";
+const FEE=.08;
+async function edit(){
+ const v=$("#view");const src=LN(editL);
+ if(!src){location.hash="#listings";return}
+ const L=JSON.parse(JSON.stringify(src));
+ L.description=L.description||"A bright villa with a private pool, lawn and a sunlit living room — made for slow afternoons.";
+ L.rules=L.rules||"No smoking indoors. Music low after 9 pm. Shoes off by the pool.";
+ L.max_guests=L.max_guests||10;L.address=L.address||"";L.policy=L.policy||"flexible";L.ical=L.ical||"";
+ L.addons=L.addons||[{name:"Birthday decor",price:1500,notice:24},{name:"Cake (1 kg)",price:900,notice:24}];
+ L.photos=L.photos||[];
+ let dirty=false;
+ const SECS=[["ph","Photos"],["basics","Basics"],["loc","Location"],["price","Slot prices"],["hours","Open hours"],["rules","House rules"],["addons","Add-ons"],["policy","Cancellation"],["sync","Calendar sync"]];
+ v.innerHTML=`<div class="top"><div><a class="mut" href="#listings">‹ Your listings</a><h1 style="margin-top:6px">Edit listing</h1><p class="mut">${esc(src.title)}</p></div></div>
+ <form class="ed" id="ef" novalidate><nav class="en" aria-label="Sections">${SECS.map(([k,n])=>`<a href="#edit" data-jump="${k}">${n}</a>`).join("")}</nav><div>
+ <section class="sec2" id="s-ph"><h2>Photos</h2><p class="mut">Add at least 5 photos. Describe each one for guests using screen readers.</p>
+  <div class="f"><label for="up">Upload photos (JPG or PNG, up to 5 MB each)</label><input id="up" type="file" accept="image/jpeg,image/png" multiple></div><div class="phs" id="phs"></div></section>
+ <section class="sec2" id="s-basics"><h2>Basics</h2>
+  <div class="f"><label for="title">Title</label><input id="title" maxlength="80" value="${esc(L.title)}"><span class="mut" id="tc"></span></div>
+  <div class="f"><label for="desc">Description</label><textarea id="desc" maxlength="2000">${esc(L.description)}</textarea></div>
+  <div class="f"><label for="mg">Maximum guests</label><input id="mg" type="number" min="1" max="50" value="${L.max_guests}"></div></section>
+ <section class="sec2" id="s-loc"><h2>Location</h2><div class="g2"><div class="f"><label for="city">City</label><input id="city" value="${esc(L.city)}"></div><div class="f"><label for="addr">Address (shared after booking)</label><input id="addr" value="${esc(L.address)}" placeholder="House no., street, area"></div></div></section>
+ <section class="sec2" id="s-price"><h2>Slot prices</h2><p class="mut">Guests see one all-in price: your price plus the 8% service fee. No cleaning fee.</p>
+  <div class="g3">${[3,6,12].map(h=>`<div class="f"><label for="p${h}">${h} hours (₹)</label><input id="p${h}" type="number" min="1" step="1" value="${L.prices[h]}"><span class="mut" id="g${h}"></span></div>`).join("")}</div></section>
+ <section class="sec2" id="s-hours"><h2>Open hours</h2><div class="g3">
+  <div class="f"><label for="of">Opens</label><select id="of">${Array.from({length:17},(_,i)=>i+6).map(h=>`<option value="${h}" ${h===L.open_from?"selected":""}>${pad(h)}:00</option>`).join("")}</select></div>
+  <div class="f"><label for="ot">Closes</label><select id="ot">${Array.from({length:17},(_,i)=>i+8).map(h=>`<option value="${h}" ${h===L.open_to?"selected":""}>${pad(h%24)}:00</option>`).join("")}</select></div>
+  <div class="f"><label for="buf">Cleaning gap after each slot</label><select id="buf">${[0,1,2].map(h=>`<option value="${h}" ${h===L.buffer?"selected":""}>${h?h+" hour"+(h>1?"s":""):"None"}</option>`).join("")}</select></div></div><span class="fe" id="he"></span></section>
+ <section class="sec2" id="s-rules"><h2>House rules</h2><div class="f"><label for="rules">Rules guests agree to</label><textarea id="rules">${esc(L.rules)}</textarea></div></section>
+ <section class="sec2" id="s-addons"><h2>Add-ons</h2><p class="mut">Extras guests can buy with their slot. You keep the price minus the 13% service fee.</p><div id="aos"></div><button type="button" class="btn sec sm" id="addAo">Add an extra</button></section>
+ <section class="sec2" id="s-policy"><h2>Cancellation</h2><div class="f"><label for="pol">Policy</label><select id="pol">${[["flexible","Flexible — full refund up to 24 h before"],["moderate","Moderate — full refund up to 3 days before"],["strict","Strict — 50% refund up to 7 days before"]].map(([k,n])=>`<option value="${k}" ${k===L.policy?"selected":""}>${n}</option>`).join("")}</select></div></section>
+ <section class="sec2" id="s-sync"><h2>Calendar sync</h2><p class="mut">Paste your Airbnb calendar link so night stays block your hours automatically.</p><div class="f"><label for="ical">Airbnb calendar link (.ics)</label><input id="ical" type="url" value="${esc(L.ical)}" placeholder="https://www.airbnb.com/calendar/ical/....ics"><span class="fe" id="ie"></span></div></section>
+ <div class="savebar"><span class="mut" id="ds" role="status">All changes saved</span><div style="display:flex;gap:8px"><a class="btn gho" href="#listings">Cancel</a><button class="btn pri" id="save" disabled>Save changes</button></div></div>
+ </div></form>`;
+ const mark=()=>{dirty=true;$("#ds").textContent="Unsaved changes";$("#save").disabled=false};
+ const drawGuest=()=>{[3,6,12].forEach(h=>{const p=+$("#p"+h).value;$("#g"+h).textContent=p>0?"Guests pay "+inr(p*(1+FEE)):"";$("#p"+h).setAttribute("aria-invalid",!(p>0))});$("#tc").textContent=$("#title").value.length+"/80"};
+ const drawAo=()=>{$("#aos").innerHTML=L.addons.length?L.addons.map((a,i)=>`<div class="ao"><div class="nm"><label class="mut" for="an${i}">Name</label><input id="an${i}" data-ai="${i}" data-k="name" value="${esc(a.name)}"></div><div><label class="mut" for="ap${i}">Price ₹</label><input id="ap${i}" type="number" min="0" data-ai="${i}" data-k="price" value="${a.price}"></div><div><label class="mut" for="ak${i}">Notice (h)</label><input id="ak${i}" type="number" min="0" data-ai="${i}" data-k="notice" value="${a.notice}"></div><button type="button" class="btn gho sm" data-rm="${i}" aria-label="Remove ${esc(a.name)}">Remove</button></div>`).join(""):`<p class="mut">No extras yet.</p>`};
+ const drawPh=()=>{$("#phs").innerHTML=(L.photos.length?L.photos:[null]).map((p,i)=>p?`<figure><img src="${p.url}" alt="${esc(p.alt)}"><figcaption><label class="mut" for="alt${i}" style="position:absolute;left:-9999px">Photo ${i+1} description</label><input id="alt${i}" data-alt="${i}" value="${esc(p.alt)}" placeholder="Describe this photo"><button type="button" class="btn gho sm" data-rp="${i}" aria-label="Remove photo ${i+1}">✕</button></figcaption></figure>`:`<figure><div class="ph0" style="padding:16px;color:var(--text-muted);font-size:14px">No photos yet</div></figure>`).join("")};
+ drawGuest();drawAo();drawPh();
+ $("#ef").addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.ai!=null){const a=L.addons[+t.dataset.ai];a[t.dataset.k]=t.dataset.k==="name"?t.value:+t.value}
+  if(t.dataset.alt!=null)L.photos[+t.dataset.alt].alt=t.value;
+  if(t.id!=="up")mark();drawGuest()});
+ $("#ef").addEventListener("change",e=>{if(e.target.id!=="up")mark()});
+ $("#up").onchange=e=>{for(const f of e.target.files){if(f.size>5e6){toast(f.name+" is over 5 MB");continue}L.photos.push({url:URL.createObjectURL(f),file:f,alt:""})}e.target.value="";drawPh();mark()};
+ $("#ef").addEventListener("click",e=>{
+  const j=e.target.closest("[data-jump]");if(j){e.preventDefault();$("#s-"+j.dataset.jump).scrollIntoView({behavior:"smooth"});$("#s-"+j.dataset.jump).querySelector("input,textarea,select")?.focus({preventScroll:true});return}
+  const r=e.target.closest("[data-rm]");if(r){L.addons.splice(+r.dataset.rm,1);drawAo();mark();return}
+  const rp=e.target.closest("[data-rp]");if(rp){L.photos.splice(+rp.dataset.rp,1);drawPh();mark()}});
+ $("#addAo").onclick=()=>{L.addons.push({name:"",price:0,notice:0});drawAo();mark();$("#an"+(L.addons.length-1)).focus()};
+ $("#ef").onsubmit=e=>{e.preventDefault();
+  const of=+$("#of").value,ot=+$("#ot").value,ical=$("#ical").value.trim();let bad=null;
+  $("#he").textContent=ot-of<3?"Open at least 3 hours so a 3-hour slot fits.":"";if(ot-of<3)bad=bad||$("#ot");
+  $("#ie").textContent=ical&&!/^https:\/\/.+\.ics(\?.*)?$/i.test(ical)?"Paste the full https link ending in .ics":"";if($("#ie").textContent)bad=bad||$("#ical");
+  for(const h of [3,6,12])if(!(+$("#p"+h).value>0))bad=bad||$("#p"+h);
+  if(!$("#title").value.trim()){bad=bad||$("#title");$("#title").setAttribute("aria-invalid","true")}
+  if(L.addons.some(a=>!a.name.trim())){bad=bad||$("#aos input");toast("Give every extra a name")}
+  if(bad){bad.focus();toast("Fix the highlighted fields");return}
+  Object.assign(src,{title:$("#title").value.trim(),description:$("#desc").value,max_guests:+$("#mg").value,city:$("#city").value,address:$("#addr").value,open_from:of,open_to:ot,buffer:+$("#buf").value,rules:$("#rules").value,policy:$("#pol").value,ical,addons:L.addons,photos:L.photos,prices:{3:+$("#p3").value,6:+$("#p6").value,12:+$("#p12").value}});
+  dirty=false;$("#ds").textContent="All changes saved";$("#save").disabled=true;if(LIVE)saveListingLive(src).then(ok=>toast(ok?"Listing saved":"Couldn't save — try again"));else toast("Listing saved")};
+ window.onbeforeunload=()=>dirty?true:undefined;
+}
+
+
+/* ---------- money model (matches architecture.md) ---------- */
+const COMM=.13,UPCOMM=.13,GFEE=.08;
+const PRICE_OF=(b)=>({slot:b.slotAmt??LN(b.listing).prices[b.hours],extras:b.addonsAmt||0});
+const money=b=>{const {slot,extras}=PRICE_OF(b);const c1=Math.round(slot*COMM),c2=Math.round(extras*UPCOMM);return{slot,extras,guestFee:Math.round(slot*GFEE),comm:c1,upComm:c2,net:slot+extras-c1-c2}};
+(function seedHistory(){
+ const add=[["b1",1500],["b3",900],["b5",800]];add.forEach(([id,a])=>{const b=STORE.bookings.find(x=>x.id===id);if(b)b.addonsAmt=a});
+ const names=["Neha Kapoor","Arjun Rao","Tanya Bhatia","Vikram Seth","Pooja Nair","Imran Khan","Riya Sen","Kunal Shah","Ananya Iyer","Farhan Ali","Simran Gill","Yash Verma"];
+ let n=0;for(let k=-160;k<=-1;k+=7){for(const l of ["l1","l2"]){if((k+n)%3===0){n++;continue}
+  const hrs=[3,6,12][n%3],ad=n%4===0?1500:n%5===0?900:0;
+  STORE.bookings.push({id:"h"+n,listing:l,guest:names[n%names.length],guests:2+n%5,start:at(k,10+(n%4)*2),hours:hrs,status:n%11===0?"cancelled":"completed",addons:ad?[ad===1500?"Birthday decor":"Cake (1 kg)"]:[],addonsAmt:ad,total:0});n++}}
+ STORE.bookings.push({id:"r1",listing:"l1",guest:"Nikhil Arora",guests:4,start:at(-1,11),hours:6,status:"completed",addons:["Birthday decor"],addonsAmt:1500,total:0},{id:"r2",listing:"l2",guest:"Zoya Hasan",guests:2,start:at(-2,15),hours:3,status:"completed",addons:[],addonsAmt:0,total:0});
+ STORE.bookings.forEach(b=>{const m=money(b);b.total=m.slot+m.extras+m.guestFee});
+ // weekly payouts: Monday after each week's completed stays
+ const mon=d=>{const x=new Date(d);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);x.setHours(0,0,0,0);return x};
+ const weeks={};STORE.bookings.filter(b=>b.status==="completed").forEach(b=>{const w=mon(b.start).toISOString();(weeks[w]=weeks[w]||[]).push(b.id)});
+ const thisMon=mon(new Date());
+ STORE.payouts=Object.entries(weeks).sort().map(([w,ids],i,arr)=>{const ws=new Date(w),pay=new Date(ws);pay.setDate(pay.getDate()+7);
+  const amt=ids.reduce((a,id)=>a+money(STORE.bookings.find(b=>b.id===id)).net,0);
+  const status=pay>new Date()?"scheduled":i===arr.length-3?"on_hold":"paid";
+  return{id:"p"+i,weekStart:ws,payDate:pay,ids,amount:amt,status,note:status==="on_hold"?"Guest reported a broken lamp — held until the claim is settled.":""}}).reverse();
+})();
+db.earnings=async()=>{const now=new Date(),inM=b=>{const d=new Date(b.start);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()};const done=STORE.bookings.filter(b=>b.status==="completed"&&inM(b));return{month:done.reduce((a,b)=>a+money(b).net,0),upcoming:STORE.payouts.filter(p=>p.status==="scheduled").reduce((a,p)=>a+p.amount,0),upsell:done.reduce((a,b)=>a+(b.addonsAmt||0),0)}};
+const PST={paid:["Paid","p-ok"],scheduled:["Scheduled","p-wait"],on_hold:["On hold","p-in"]};
+const dShort=d=>new Date(d).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+const openDrawer=(html,opener)=>{const d=$("#drw");d.innerHTML=html;d.classList.add("on");$("#scrim").classList.add("on");d._op=opener;d.querySelector("button,a")?.focus()};
+const closeDrawer=()=>{const d=$("#drw");if(!d.classList.contains("on"))return;d.classList.remove("on");$("#scrim").classList.remove("on");d._op?.focus()};
+$("#scrim").onclick=closeDrawer;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
+const breakdown=b=>{const m=money(b);return `<dl><dt>${b.hours}-hour slot</dt><dd>${inr(m.slot)}</dd>${m.extras?`<dt>Extras (${esc(b.addons.join(", "))})</dt><dd>${inr(m.extras)}</dd>`:""}<dt>SkipNight fee (13%)</dt><dd>−${inr(m.comm)}</dd>${m.extras?`<dt>Extras fee (13%)</dt><dd>−${inr(m.upComm)}</dd>`:""}<dt class="tot">You earn</dt><dd class="tot">${inr(m.net)}</dd></dl><p class="mut">Guest paid ${inr(b.total)} including their ${inr(m.guestFee)} service fee.</p>`};
+
+/* ---------- S27 Earnings ---------- */
+const subnav=r=>`<nav class="subnav" aria-label="Money"><a href="#earnings" ${r==="earnings"?'aria-current="page"':""}>Earnings</a><a href="#payouts" ${r==="payouts"?'aria-current="page"':""}>Payouts</a></nav>`;
+async function earnings(){
+ const v=$("#view");v.innerHTML=`<div class="top"><div><h1>Earnings</h1><p class="mut">What you earn after SkipNight's 13% fee. Guests pay their own service fee.</p></div></div>${subnav("earnings")}<div id="eb">${loading(2)}</div>${demoBar()}`;
+ await wait(300);if(FAIL){$("#eb").innerHTML=errorBox("earnings");return}
+ const B=EMPTY?[]:STORE.bookings;const P=EMPTY?[]:STORE.payouts;
+ const paid=P.filter(p=>p.status==="paid").reduce((a,p)=>a+p.amount,0);
+ const sched=P.filter(p=>p.status!=="paid").reduce((a,p)=>a+p.amount,0);
+ const upcomingB=B.filter(b=>["confirmed","checked_in","pending"].includes(b.status));
+ const pending=upcomingB.reduce((a,b)=>a+money(b).net,0);
+ const months=Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return d});
+ const byM=months.map(m=>B.filter(b=>b.status==="completed"&&new Date(b.start).getMonth()===m.getMonth()&&new Date(b.start).getFullYear()===m.getFullYear()).reduce((a,b)=>a+money(b).net,0));
+ const mx=Math.max(1,...byM);const rows=B.filter(b=>b.status==="completed").sort((a,b)=>a.start<b.start?1:-1).slice(0,12);
+ $("#eb").innerHTML=!B.length?`<div class="empty"><b>No earnings yet</b><p class="mut">Your first completed stay will show here.</p></div>`:`
+ <div class="stats"><div class="stat">Paid out<b>${inr(paid)}</b><span class="mut">all time</span></div><div class="stat">Scheduled &amp; on hold<b>${inr(sched)}</b><span class="mut">stays done, payout coming</span></div><div class="stat">Pending<b>${inr(pending)}</b><span class="mut">${upcomingB.length} upcoming stays</span></div></div>
+ <section class="panel" aria-labelledby="mh"><h2 id="mh">Last 6 months</h2><div class="bars" role="img" aria-label="Monthly earnings: ${months.map((m,i)=>m.toLocaleDateString("en-IN",{month:"short"})+" "+inr(byM[i])).join(", ")}">${byM.map((v,i)=>`<div class="bar ${i===5?"cur":""}"><b>${v?inr(v):""}</b><i style="height:${Math.round(v/mx*150)}px"></i>${months[i].toLocaleDateString("en-IN",{month:"short"})}</div>`).join("")}</div></section>
+ <section class="panel" aria-labelledby="bh"><h2 id="bh">Recent completed stays</h2><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Guest</th><th>Home</th><th class="n">Slot</th><th class="n">Extras</th><th class="n">Fees</th><th class="n">You earn</th></tr></thead><tbody>
+ ${rows.map(b=>{const m=money(b);return `<tr class="click" tabindex="0" data-b="${b.id}"><td>${dShort(b.start)}</td><td>${esc(b.guest)}</td><td>${esc(LN(b.listing).title)}</td><td class="n">${inr(m.slot)}</td><td class="n">${m.extras?inr(m.extras):"—"}</td><td class="n">−${inr(m.comm+m.upComm)}</td><td class="n"><b>${inr(m.net)}</b></td></tr>`}).join("")}</tbody></table></div></section>`;
+ const op=e=>{const r=e.target.closest("[data-b]");if(!r)return;const b=STORE.bookings.find(x=>x.id===r.dataset.b);openDrawer(`<div class="row"><h2 id="dh">${esc(b.guest)}</h2><button class="btn gho sm" id="dx" aria-label="Close">✕</button></div><p class="mut">${esc(LN(b.listing).title)} · ${dShort(b.start)}, ${hm(b.start)}–${hm(endOf(b))}</p>${breakdown(b)}`,r);$("#dx").onclick=closeDrawer};
+ $("#eb").onclick=op;$("#eb").onkeydown=e=>{if(e.key==="Enter")op(e)};
+}
+
+/* ---------- S28 Payouts ---------- */
+let pf="all";
+async function payouts(){
+ const v=$("#view");v.innerHTML=`<div class="top"><div><h1>Payouts</h1><p class="mut">Paid every Monday for the stays completed the week before, using your regular Red Flag Homes payout method.</p></div></div>${subnav("payouts")}<div id="pb">${loading(2)}</div>${demoBar()}`;
+ await wait(250);if(FAIL){$("#pb").innerHTML=errorBox("payouts");return}
+ const P=EMPTY?[]:STORE.payouts;
+ const draw=()=>{const F=P.filter(p=>pf==="all"||p.status===pf);
+  $("#pb").innerHTML=!P.length?`<div class="empty"><b>No payouts yet</b><p class="mut">Payouts start the Monday after your first completed stay.</p></div>`:`
+  <div class="tlf" role="group" aria-label="Filter payouts" style="padding:0 0 16px">${[["all","All"],["scheduled","Scheduled"],["paid","Paid"],["on_hold","On hold"]].map(([k,n])=>`<button data-pf="${k}" aria-pressed="${k===pf}">${n}</button>`).join("")}</div>
+  ${F.length?`<div class="scroll"><table class="stack"><thead><tr><th>Week of stays</th><th>Pay date</th><th>Stays</th><th>Status</th><th class="n">Amount</th></tr></thead><tbody>${F.map(p=>{const [sn,sc]=PST[p.status];return `<tr class="click" tabindex="0" data-p="${p.id}"><td>${dShort(p.weekStart)} – ${dShort(new Date(p.weekStart.getTime()+6*864e5))}</td><td>${p.payDate.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}</td><td>${p.ids.length}</td><td><span class="pill ${sc}">${sn}</span></td><td class="n"><b>${inr(p.amount)}</b></td></tr>`}).join("")}</tbody></table></div>`:`<div class="empty"><b>Nothing here</b><p class="mut">No payouts with this status.</p></div>`}`};
+ draw();
+ const op=e=>{const f=e.target.closest("[data-pf]");if(f){pf=f.dataset.pf;draw();$(`[data-pf="${pf}"]`).focus();return}
+  const r=e.target.closest("[data-p]");if(!r)return;const p=P.find(x=>x.id===r.dataset.p);const [sn,sc]=PST[p.status];
+  const lines=p.ids.map(id=>{const b=STORE.bookings.find(x=>x.id===id),m=money(b);return `<tr><td>${dShort(b.start)} · ${esc(b.guest)}</td><td class="n">${inr(m.net)}</td></tr>`}).join("");
+  const stmt=`SkipNight payout statement\nWeek ${dShort(p.weekStart)}\nStatus: ${sn}\n`+p.ids.map(id=>{const b=STORE.bookings.find(x=>x.id===id);return `${dShort(b.start)} ${b.guest} ${inr(money(b).net)}`}).join("\n")+`\nTotal: ${inr(p.amount)}`;
+  openDrawer(`<div class="row"><h2 id="dh">${inr(p.amount)}</h2><button class="btn gho sm" id="dx" aria-label="Close">✕</button></div><p><span class="pill ${sc}">${sn}</span> <span class="mut">${p.status==="paid"?"Paid on":"Pay date"} ${p.payDate.toLocaleDateString("en-IN",{day:"numeric",month:"long"})}</span></p>${p.note?`<div class="cf" role="note">${esc(p.note)}</div>`:""}<h3 style="margin:16px 0 4px">Stays in this payout</h3><table>${lines}<tr><td><b>Total</b></td><td class="n"><b>${inr(p.amount)}</b></td></tr></table><p class="mut">Each stay: slot + extras − 13% SkipNight fee.</p><button class="btn sec" id="cp">Copy statement</button>`,r);
+  $("#dx").onclick=closeDrawer;$("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(stmt);toast("Statement copied")}catch(x){toast("Couldn't copy — select the text instead")}}};
+ $("#pb").onclick=op;$("#pb").onkeydown=e=>{if(e.key==="Enter")op(e)};
+}
+
+/* ---------- S21 Reservations ---------- */
+let rf="upcoming",rq="";
+async function reservations(){
+ const v=$("#view");v.innerHTML=`<div class="top"><div><h1>Reservations</h1><p class="mut">Every booking across your homes.</p></div></div>
+ <div class="tabs" role="tablist" id="rt2"></div><div style="margin-bottom:16px"><label for="rq" class="mut" style="display:block;margin-bottom:6px">Search by guest or home</label><input id="rq" class="search" type="search" value="${esc(rq)}"></div><div id="rb">${loading(3)}</div>${demoBar()}`;
+ let B;try{B=await db.hostBookings()}catch(x){$("#rb").innerHTML=errorBox("reservations");return}
+ const G={upcoming:b=>["confirmed","pending","checked_in"].includes(b.status),completed:b=>b.status==="completed",cancelled:b=>["cancelled","declined"].includes(b.status),all:()=>true};
+ const draw=()=>{$("#rt2").innerHTML=[["upcoming","Upcoming"],["completed","Completed"],["cancelled","Cancelled"],["all","All"]].map(([k,n])=>`<button role="tab" aria-selected="${k===rf}" data-rf="${k}">${n}<span class="ct">${B.filter(G[k]).length}</span></button>`).join("");
+  const F=B.filter(G[rf]).filter(b=>(b.guest+" "+LN(b.listing).title).toLowerCase().includes(rq.toLowerCase())).sort((a,b)=>rf==="upcoming"?(a.start<b.start?-1:1):(a.start<b.start?1:-1));
+  $("#rb").innerHTML=F.length?`<div class="scroll"><table class="stack"><thead><tr><th>Guest</th><th>Home</th><th>Date &amp; time</th><th>Slot</th><th>Status</th><th class="n">You earn</th></tr></thead><tbody>${F.map(b=>`<tr class="click" tabindex="0" data-r="${b.id}"><td>${esc(b.guest)}</td><td>${esc(LN(b.listing).title)}</td><td>${dShort(b.start)}, ${hm(b.start)}–${hm(endOf(b))}</td><td>${b.hours}h · ${b.guests} guests</td><td><span class="pill ${STAT[b.status][1]}">${STAT[b.status][0]}</span></td><td class="n">${["cancelled","declined"].includes(b.status)?"—":inr(money(b).net)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty"><b>${rq?"No matches":"Nothing here yet"}</b><p class="mut">${rq?`No reservations match “${esc(rq)}”.`:"Reservations will show here."}</p></div>`};
+ draw();
+ $("#rq").oninput=e=>{rq=e.target.value;draw()};
+ $("#rt2").onclick=e=>{const t=e.target.closest("[data-rf]");if(t){rf=t.dataset.rf;draw();$(`[data-rf="${rf}"]`).focus()}};
+ const op=e=>{const r=e.target.closest("[data-r]");if(!r)return;const b=B.find(x=>x.id===r.dataset.r);const canCancel=["confirmed","pending"].includes(b.status)&&new Date(b.start)>new Date();
+  openDrawer(`<div class="row"><h2 id="dh">${esc(b.guest)}</h2><button class="btn gho sm" id="dx" aria-label="Close">✕</button></div><p><span class="pill ${STAT[b.status][1]}">${STAT[b.status][0]}</span></p><p class="mut">${esc(LN(b.listing).title)}<br>${new Date(b.start).toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}, ${hm(b.start)}–${hm(endOf(b))} · ${b.guests} guests</p>${breakdown(b)}
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sec" href="#messages">Message guest</a>${canCancel?`<button class="btn gho" id="cx">Cancel reservation</button>`:""}</div><div id="cfz"></div>
+  ${["completed","checked_in","confirmed"].includes(b.status)&&new Date(endOf(b))<new Date()&&(new Date()-new Date(endOf(b)))<14*864e5?(b.reviewed?'<p class="mut" style="margin-top:16px">You reviewed this guest. Reviews go public when both are in, or after 14 days.</p>':`<form id="grf" style="margin-top:20px"><h3>Review ${esc(b.guest)}</h3><p class="mut">Only hosts see guest reviews. Hidden until the guest reviews too, or 14 days pass.</p>
+   <div class="f"><label for="gro">Overall</label><select id="gro" class="inp"><option value="">Choose</option>${[5,4,3,2,1].map(v=>`<option value="${v}">${v} star${v>1?"s":""}</option>`).join("")}</select></div>
+   <div class="g2"><div class="f"><label for="grt">Left it tidy</label><select id="grt" class="inp">${[5,4,3,2,1].map(v=>`<option>${v}</option>`).join("")}</select></div><div class="f"><label for="grr">Followed house rules</label><select id="grr" class="inp">${[5,4,3,2,1].map(v=>`<option>${v}</option>`).join("")}</select></div></div>
+   <div class="f"><label for="grb">Your review</label><textarea id="grb" class="inp" maxlength="1000" style="min-height:80px;width:100%;font:inherit"></textarea></div><button class="btn pri">Submit review</button></form>`):""}`,r);
+  $("#grf")&&($("#grf").onsubmit=async e=>{e.preventDefault();const ov=+$("#gro").value,body=$("#grb").value.trim();if(!ov){toast("Pick a rating");$("#gro").focus();return}if(body.length<10){toast("Write a few words (10+ characters)");$("#grb").focus();return}
+   if(LIVE){const {data,error}=await sb.rpc("submit_review",{p_booking:b.id,p_rating:ov,p_body:body,p_categories:{tidiness:+$("#grt").value,rules:+$("#grr").value}});if(error){toast(error.message);return}toast(data==="published"?"Both reviews are now public":"Review saved")}else toast("Review saved");
+   b.reviewed=true;closeDrawer()});
+  $("#dx").onclick=closeDrawer;
+  $("#cx")&&($("#cx").onclick=()=>{$("#cfz").innerHTML=`<div class="cf" role="alertdialog" aria-labelledby="cft"><b id="cft">Cancel this reservation?</b><p class="mut">${esc(b.guest)} gets a full refund. Host cancellations lower your ranking.</p><div style="display:flex;gap:8px"><button class="btn pri" id="cyes" style="background:var(--danger)">Yes, cancel</button><button class="btn sec" id="cno">Keep it</button></div></div>`;$("#cno").focus();
+   $("#cno").onclick=()=>{$("#cfz").innerHTML="";$("#cx").focus()};
+   $("#cyes").onclick=async()=>{await db.setBookingStatus(b.id,"cancelled");closeDrawer();toast("Cancelled — guest refunded in full");draw()}})};
+ $("#rb").onclick=op;$("#rb").onkeydown=e=>{if(e.key==="Enter")op(e)};
+}
+
+
+/* ---------- Day 10: month calendar ---------- */
+let mo=0;
+async function monthCal(){
+ const v=$("#view");const l=LN(calL);const base=new Date();base.setDate(1);base.setHours(0,0,0,0);base.setMonth(base.getMonth()+mo);
+ const first=new Date(base),lead=(first.getDay()+6)%7,dim=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();
+ const blocks=await db.blocks(calL);const bk=STORE.bookings.filter(b=>b.listing===calL&&["confirmed","checked_in","held","completed"].includes(b.status));
+ const info=d=>{const ds=d.toDateString();const B=bk.filter(b=>new Date(b.start).toDateString()===ds);const s=new Date(d);s.setHours(l.open_from);const e=new Date(d);e.setHours(l.open_to);
+  const K=blocks.filter(x=>new Date(x.start)<e&&new Date(x.end)>s);const full=K.some(x=>new Date(x.start)<=s&&new Date(x.end)>=e);return{B,K,full,air:K.some(x=>extName(x))}};
+ const cells=[];for(let i=0;i<lead;i++)cells.push(`<div></div>`);
+ const today=new Date();today.setHours(0,0,0,0);
+ for(let dn=1;dn<=dim;dn++){const d=new Date(base.getFullYear(),base.getMonth(),dn);const f=info(d),past=d<today;
+  cells.push(`<button class="mday ${f.full?"m-full":""} ${past?"m-past":""} ${d.getTime()===today.getTime()?"m-today":""}" data-day="${d.toISOString()}" aria-label="${d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}: ${f.B.length} bookings${f.full?", closed all day":f.K.length?", partly blocked":""}"><b>${dn}</b>${f.B.length?`<span class="mb">${f.B.length} booked</span>`:""}${f.full?`<span class="mk">${f.air?"Airbnb":"Closed"}</span>`:f.K.length?`<span class="mk">Part blocked</span>`:""}${!f.full?`<small>${inr(l.prices[6])}</small>`:""}</button>`)}
+ v.innerHTML=`<div class="top"><div><h1>Calendar</h1><p class="mut">Tap a day to see its bookings or close it.</p></div><a class="btn sec" href="#home-settings">Pricing &amp; availability</a></div>${modeBar()}
+ <div class="calbar"><label class="mut" for="calSel">Home</label><select id="calSel" class="inp">${STORE.listings.map(x=>`<option value="${x.id}" ${x.id===calL?"selected":""}>${esc(x.title.length>34?x.title.slice(0,32)+"…":x.title)}</option>`).join("")}</select>
+ <button class="btn sec sm" id="prev" ${mo<=0?"disabled":""} aria-label="Previous month">‹ Prev</button><button class="btn sec sm" id="next" aria-label="Next month">Next ›</button><b>${base.toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</b></div>
+ <div class="mgrid">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<div class="mh">${x}</div>`).join("")}${cells.join("")}</div>
+ <p class="mut" style="margin-top:12px">Price shown is your 6-hour slot.</p>`;
+ $("#calSel").onchange=e=>{calL=e.target.value;calendar()};
+ $(".tlf").onclick=e=>{const b=e.target.closest("[data-cm]");if(b){calMode=b.dataset.cm;calendar()}};
+ $("#prev").onclick=()=>{mo--;calendar()};$("#next").onclick=()=>{mo++;calendar()};
+ $(".mgrid").onclick=e=>{const c=e.target.closest("[data-day]");if(!c)return;const d=new Date(c.dataset.day),f=info(d);
+  const s=new Date(d);s.setHours(l.open_from);const en=new Date(d);en.setHours(l.open_to);const past=d<today;
+  openDrawer(`<div class="row"><h2 id="dh">${d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}</h2><button class="btn gho sm" id="dx" aria-label="Close">✕</button></div>
+  <p class="mut">${esc(l.title)} · open ${pad(l.open_from)}:00–${pad(l.open_to)}:00</p>
+  <h3 style="margin:16px 0 6px">Bookings</h3>${f.B.length?f.B.map(b=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--border)"><span>${hm(b.start)}–${hm(endOf(b))} · ${esc(b.guest)}</span><span class="pill ${STAT[b.status][1]}">${STAT[b.status][0]}</span></div>`).join(""):'<p class="mut">No bookings.</p>'}
+  <h3 style="margin:16px 0 6px">Blocked</h3>${f.K.length?f.K.map(x=>`<p class="mut">${extName(x)?`Unavailable per '${esc(extName(x))}' (synced)`:"Blocked by you"} · ${hm(x.start)}–${hm(x.end)}</p>`).join(""):'<p class="mut">Nothing blocked.</p>'}
+  ${past?"":f.full&&!f.air?`<button class="btn pri" id="openDay">Open this day</button>`:!f.full&&!f.B.length?`<button class="btn sec" id="closeDay">Close the whole day</button>`:f.B.length?'<p class="mut">Days with bookings cannot be closed. Cancel the booking first from Reservations.</p>':""}`,c);
+  $("#dx").onclick=closeDrawer;
+  $("#closeDay")&&($("#closeDay").onclick=async()=>{await db.addBlock(calL,s.toISOString(),en.toISOString());closeDrawer();toast("Day closed");calendar()});
+  $("#openDay")&&($("#openDay").onclick=async()=>{for(const x of f.K.filter(x=>!extName(x)))await db.removeBlock(calL,x);closeDrawer();toast("Day opened");calendar()});
+ };
+}
+db.addBlock=async(l,s,e)=>{if(LIVE){const {data,error}=await sb.from("blocks").insert({listing_id:l,start_at:s,end_at:e,reason:"host"}).select().single();if(error){toast("Couldn't block — try again");return}STORE.blocks.push({id:data.id,listing:l,start:s,end:e,reason:"host"});return}STORE.blocks.push({listing:l,start:s,end:e,reason:"host"})};
+db.removeBlock=async(l,x)=>{if(LIVE&&x.id){const {error}=await sb.from("blocks").delete().eq("id",x.id);if(error){toast("Couldn't open — try again");return}}const i=STORE.blocks.indexOf(x);if(i>=0)STORE.blocks.splice(i,1)};
+
+/* ---------- Day 10: listing settings tabs ---------- */
+let hsTab="pricing";
+function homeSettings(){
+ if(!STORE.listings.length){location.hash="#listings";return}
+ if(!LN(calL))calL=STORE.listings[0].id;const l=LN(calL);
+ Object.assign(l,{wkDisc:l.wkDisc??0,longDisc:l.longDisc??0,notice:l.notice??2,cutoff:l.cutoff??20,windowDays:l.windowDays??90,policy:l.policy||"flexible",ical:l.ical||"",synced:l.synced||null});
+ const T=[["pricing","Pricing"],["discounts","Discounts"],["availability","Availability"],["cancellation","Cancellation"],["calendars","Calendars"]];
+ const body={
+  pricing:()=>`<p class="mut">Your price for each slot. Guests see one all-in price with an 8% service fee. You keep 87% after SkipNight's 13% fee.</p><div class="g3">${[3,6,12].map(h=>`<div class="f"><label for="sp${h}">${h} hours (₹)</label><input id="sp${h}" type="number" min="1" value="${l.prices[h]}"><span class="mut">Guest pays ${inr(l.prices[h]*1.08)} · you get ${inr(l.prices[h]*.87)}</span></div>`).join("")}</div>`,
+  discounts:()=>`<p class="mut">Fill quiet days and longer slots. Discounts apply automatically at booking.</p><div class="g2"><div class="f"><label for="wd">Weekday discount (Mon–Thu), %</label><input id="wd" type="number" min="0" max="50" value="${l.wkDisc}"><span class="mut">6h on a weekday: ${inr(l.prices[6]*(1-l.wkDisc/100))}</span></div><div class="f"><label for="ld">12-hour slot discount, %</label><input id="ld" type="number" min="0" max="50" value="${l.longDisc}"><span class="mut">12h: ${inr(l.prices[12]*(1-l.longDisc/100))}</span></div></div><div class="f" style="margin-top:12px"><label for="nrd">Non-refundable rate, % off (0 = off)</label><input id="nrd" type="number" min="0" max="30" value="${l.nonref||0}"><span class="mut">Guests can choose a cheaper price with no refund if they cancel.</span></div>`,
+  availability:()=>`<div class="g3"><div class="f"><label for="nt">Minimum notice</label><select id="nt">${[0,1,2,3,6,12,24].map(h=>`<option value="${h}" ${h===l.notice?"selected":""}>${h?h+" hour"+(h>1?"s":""):"No notice"}</option>`).join("")}</select></div><div class="f"><label for="co">Same-day bookings close at</label><select id="co">${[12,14,16,18,20,22].map(h=>`<option value="${h}" ${h===l.cutoff?"selected":""}>${pad(h)}:00</option>`).join("")}</select></div><div class="f"><label for="bw">Guests can book up to</label><select id="bw">${[7,30,60,90,180,365].map(d=>`<option value="${d}" ${d===l.windowDays?"selected":""}>${d} days ahead</option>`).join("")}</select></div></div><p class="mut">Open hours and cleaning gap are in the listing editor. <a href="#edit" data-edit="${l.id}">Edit listing</a></p>`,
+  cancellation:()=>`<fieldset style="border:0;padding:0;margin:0"><legend class="mut" style="margin-bottom:8px">Choose a policy</legend>${[["flexible","Flexible","Full refund up to 24 hours before. 50% within 24 hours."],["moderate","Moderate","Full refund up to 3 days before. 50% after that."],["strict","Strict","50% refund up to 7 days before. No refund after."]].map(([k,n,d])=>`<label class="res" style="grid-template-columns:auto minmax(0,1fr);cursor:pointer"><input type="radio" name="pol" value="${k}" ${k===l.policy?"checked":""} style="width:20px;height:20px;accent-color:var(--accent)"><span><b>${n}</b><br><span class="mut">${d}</span></span></label>`).join("")}</fieldset><p class="mut">Flexible gets the most bookings. Changes apply to new bookings only.</p>`,
+  calendars:()=>`<h3 style="margin:0 0 4px">Connect calendars</h3><p class="mut">Link Airbnb, Booking.com, VRBO, MMT-Goibibo, Agoda or any site that gives a calendar link (.ics). Their bookings block your hours here automatically, and ours block their nights. We check every 30 minutes.</p>
+   <div id="feeds" aria-live="polite"><p class="mut">Loading…</p></div>
+   <button type="button" class="btn sec" id="fadd" style="margin-top:8px">Connect another calendar ›</button>
+   <h3 style="margin:24px 0 4px">Night stays from other sites</h3><p class="mut">We keep your daytime hours open between night stays. Set the check-in and checkout times you use on those sites; your cleaning gap is added on both sides.</p>
+   <div class="g2"><div class="f"><label for="xci">Their check-in time</label><input id="xci" type="time" class="inp" value="${esc(l.extIn||"14:00")}"></div><div class="f"><label for="xco">Their checkout time</label><input id="xco" type="time" class="inp" value="${esc(l.extOut||"11:00")}"></div></div>`
+ };
+ $("#view").innerHTML=`<div class="top"><div><a class="mut" href="#calendar">‹ Calendar</a><h1 style="margin-top:6px">Pricing &amp; availability</h1></div></div>
+ <div class="calbar"><label class="mut" for="hsSel">Home</label><select id="hsSel" class="inp">${STORE.listings.map(x=>`<option value="${x.id}" ${x.id===calL?"selected":""}>${esc(x.title.length>34?x.title.slice(0,32)+"…":x.title)}</option>`).join("")}</select></div>
+ <div class="tabs" role="tablist" id="hsT">${T.map(([k,n])=>`<button role="tab" aria-selected="${k===hsTab}" data-hs="${k}">${n}</button>`).join("")}</div>
+ <form id="hsF" novalidate><section class="sec2" role="tabpanel">${body[hsTab]()}</section><div class="savebar"><span class="mut" role="status" id="hsS"></span><button class="btn pri" id="hsSave">Save</button></div></form>`;
+ $("#hsSel").onchange=e=>{calL=e.target.value;homeSettings()};
+ if(hsTab==="calendars")feedsUI(l);
+ $("#hsT").onclick=e=>{const b=e.target.closest("[data-hs]");if(b){hsTab=b.dataset.hs;homeSettings();$(`[data-hs="${hsTab}"]`).focus()}};
+ $("#hsF").oninput=()=>{$("#hsS").textContent="Unsaved changes"};
+ $("#hsF").onsubmit=async e=>{e.preventDefault();
+  if(hsTab==="pricing"){const p={3:+$("#sp3").value,6:+$("#sp6").value,12:+$("#sp12").value};if(!(p[3]>0&&p[6]>0&&p[12]>0)){toast("Every slot needs a price");return}l.prices=p}
+  if(hsTab==="discounts"){const a=+$("#wd").value,b=+$("#ld").value,c=+$("#nrd").value;if(a<0||a>50||b<0||b>50){toast("Discounts must be 0–50%");return}if(c<0||c>30){toast("Non-refundable discount must be 0–30%");return}l.wkDisc=a;l.longDisc=b;l.nonref=c}
+  if(hsTab==="availability"){l.notice=+$("#nt").value;l.cutoff=+$("#co").value;l.windowDays=+$("#bw").value}
+  if(hsTab==="cancellation"){l.policy=$("#hsF").querySelector("[name=pol]:checked").value}
+  if(hsTab==="calendars"){l.extIn=$("#xci").value||"14:00";l.extOut=$("#xco").value||"11:00";if(LIVE){const {error}=await sb.from("listings").update({ext_checkin:l.extIn,ext_checkout:l.extOut}).eq("id",l.id);if(error){toast(error.message);return}}}
+  const ok=LIVE?await saveListingLive(l):true;$("#hsS").textContent=ok?"Saved":"";toast(ok?"Saved":"Couldn't save — try again");if(ok)homeSettings()};
+}
+
+
+/* ---------- Day 17: List your home — full guided flow ---------- */
+const LCOLS="id,host_id,title,description,city,photos,amenities,tags,house_rules,max_guests,open_from,open_to,cleaning_buffer_min,cancellation_policy,ext_checkin,ext_checkout,status,currency,created_at,is_sample,weekday_discount_pct,long_slot_discount_pct,same_day_cutoff,min_notice_hours,booking_window_days,country,timezone,review_note,rating_avg,review_count,property_type,place_type,bedrooms,beds,bathrooms,highlights,booking_mode,weekend_adjust_pct,new_listing_discount_pct,last_minute_discount_pct,nonref_discount_pct,safety,show_exact_location,area_label";
+let NW=null,nwStep=0;
+const PTYPES=[["villa","Villa","M3 21V10l9-6 9 6v11M9 21v-6h6v6"],["apartment","Apartment","M4 21V3h16v18M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"],["penthouse","Penthouse","M3 21h18M5 21V8h14v13M8 8V4h8v4"],["farmhouse","Farmhouse","M2 21h20M4 21V11l6-5 6 5v10M16 21v-8h4v8"],["studio","Studio","M4 20V6h16v14M4 10h16M9 14h6"],["bungalow","Bungalow","M2 12l10-7 10 7M5 10v10h14V10"],["other","Something else","M12 3v18M3 12h18"]];
+const AMEN=[["ac","Air conditioning"],["wifi","Wi-Fi"],["kitchen","Kitchen"],["parking","Free parking"],["pool","Pool"],["jacuzzi","Hot tub"],["projector","Projector / TV"],["music","Music system"],["terrace","Terrace / balcony"],["garden","Garden / lawn"],["bbq","BBQ grill"],["workspace","Work desk"],["fridge","Fridge"],["geyser","Hot water"],["power","Power backup"],["lift","Lift"],["essentials","Towels & toiletries"],["first_aid","First aid kit"],["fire_ext","Fire extinguisher"],["smoke","Smoke alarm"]];
+const HILITES=[["peaceful","Peaceful"],["unique","Unique"],["family","Family-friendly"],["stylish","Stylish"],["central","Central"],["spacious","Spacious"],["party","Great for celebrations"],["shoot","Shoot-ready"]];
+const STAGES=[["Step 1","Tell us about your place","We'll ask what kind of place you have, where it is and how many guests it fits."],["Step 2","Make it stand out","Add amenities, at least 5 photos, a title and a description."],["Step 3","Finish up and submit","Set hours, booking settings, prices and payouts, then send it for review."]];
+// each step: [stage, key]
+const NWS=[[0,"intro"],[0,"ptype"],[0,"place"],[0,"address"],[0,"pin"],[0,"basics"],[1,"intro"],[1,"amen"],[1,"photos"],[1,"title"],[1,"hl"],[1,"desc"],[2,"intro"],[2,"hours"],[2,"booking"],[2,"price"],[2,"disc"],[2,"safety"],[2,"payout"],[2,"preview"]];
+let leafLoaded=null;
+const loadLeaflet=()=>leafLoaded||(leafLoaded=new Promise(ok=>{if(window.L)return ok(true);const c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.append(c);const s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.onload=()=>ok(true);s.onerror=()=>ok(false);document.head.append(s)}));
+const counter=(id,label,val,min,max)=>`<div class="ctr"><span id="${id}-l">${label}</span><span class="cb"><button type="button" data-ct="${id}" data-d="-1" aria-label="Fewer ${label.toLowerCase()}" ${val<=min?"disabled":""}>−</button><b aria-live="polite" aria-labelledby="${id}-l">${val}</b><button type="button" data-ct="${id}" data-d="1" aria-label="More ${label.toLowerCase()}" ${val>=max?"disabled":""}>+</button></span></div>`;
+function newHome(){
+ if(!NW)NW={id:null,ptype:"",place:"entire",addr:{line1:"",street:"",landmark:"",locality:"",city:"",state:"",pin:"",country:"IN"},q:"",results:[],lat:null,lng:null,exact:false,
+  max_guests:4,bedrooms:1,beds:1,bathrooms:1,amen:[],photos:[],title:"",hl:[],description:"",open_from:10,open_to:22,buffer:1,rules:"Respect the guest limit. Quiet after 10 pm. No smoking indoors.",policy:"flexible",
+  mode:"instant",prices:{3:0,6:0,12:0},wkend:0,newdisc:20,lastmin:0,wkday:0,longdisc:0,safety:{camera:false,noise:false,weapons:false,note:""},pay:{holder:"",acc:"",ifsc:"",upi:"",pan:""}};
+ const L=NW,[stg,key]=NWS[nwStep],hrs=[...Array(24).keys()];
+ const fullAddr=()=>[L.addr.line1,L.addr.street,L.addr.landmark,L.addr.locality,L.addr.city,L.addr.state,L.addr.pin].filter(Boolean).join(", ");
+ const V={
+  intro:()=>`<div class="nwi"><div class="nwart" aria-hidden="true">${art({hue:[["#ffd9b8","#0f5b57"],["#fff1cc","#c73d1c"],["#e3f1ef","#3b4fd8"]][stg]})}</div><div><p class="mut" style="margin:0">${STAGES[stg][0]}</p><h1>${STAGES[stg][1]}</h1><p class="mut">${STAGES[stg][2]}</p></div></div>`,
+  ptype:()=>`<h1>Which of these best describes your place?</h1><div class="opt3">${PTYPES.map(([k,n,d])=>`<button type="button" class="opt" data-pt="${k}" aria-pressed="${L.ptype===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${d}"/></svg>${n}</button>`).join("")}</div>`,
+  place:()=>`<h1>What will guests get?</h1><div class="optl">${[["entire","The whole place","Guests have the home to themselves for their slot."],["room","A private room","Guests get a room plus shared spaces. Best for studios and suites."]].map(([k,n,d])=>`<button type="button" class="opt row2" data-pl="${k}" aria-pressed="${L.place===k}"><span><b>${n}</b><br><span class="mut">${d}</span></span></button>`).join("")}</div>`,
+  address:()=>`<h1>Where's your place?</h1><p class="mut">Guests see only the area until they book. The full address is shared after a confirmed booking.</p>
+   <div class="f"><label for="aq">Search your address</label><div style="display:flex;gap:8px"><input id="aq" class="inp" value="${esc(L.q)}" placeholder="e.g. Gomti Nagar, Lucknow" style="flex:1;min-width:0"><button type="button" class="btn sec" id="ags">Search</button></div></div>
+   <ul class="ares" id="ares">${L.results.map((r,i)=>`<li><button type="button" data-ar="${i}">${esc(r.display_name)}</button></li>`).join("")}</ul>
+   <h3 style="margin-top:16px">Confirm the details</h3>
+   <div class="g2">${[["line1","Flat, house, etc."],["street","Street"],["landmark","Nearby landmark (optional)"],["locality","Area / locality"],["city","City"],["state","State"],["pin","PIN code"]].map(([k,n])=>`<div class="f"><label for="ad-${k}">${n}</label><input id="ad-${k}" data-ad="${k}" class="inp" value="${esc(L.addr[k])}" ${k==="pin"?'inputmode="numeric" maxlength="6"':""}></div>`).join("")}<div class="f"><label for="ad-c">Country</label><select id="ad-c" class="inp"><option value="IN">India</option></select></div></div>`,
+  pin:()=>`<h1>Is the pin in the right spot?</h1><p class="mut">Drag the map so the pin sits on your home. ${L.lat?"":"We'll start at your city."}</p><div id="map" class="map" role="application" aria-label="Map. Drag to move the pin."></div>
+   <p class="mut" id="pinll">${L.lat?`Pin: ${L.lat.toFixed(5)}, ${L.lng.toFixed(5)}`:""}</p>
+   <div class="row" style="padding:12px 0;border-top:1px solid var(--border)"><span><b id="exl">Show your exact location</b><br><span class="mut">Off: guests see a circle around your area until they book (recommended).</span></span><button type="button" class="tg" id="ex" aria-pressed="${L.exact}" aria-labelledby="exl"></button></div>`,
+  basics:()=>`<h1>Share some basics</h1><p class="mut">You can add more details later.</p>${counter("max_guests","Guests",L.max_guests,1,50)}${counter("bedrooms","Bedrooms",L.bedrooms,0,50)}${counter("beds","Beds",L.beds,0,50)}${counter("bathrooms","Bathrooms",L.bathrooms,0,50)}`,
+  amen:()=>`<h1>What does your place offer?</h1><p class="mut">Pick everything guests can use during their slot.</p><div class="opt3">${AMEN.map(([k,n])=>`<button type="button" class="opt" data-am="${k}" aria-pressed="${L.amen.includes(k)}">${n}</button>`).join("")}</div>`,
+  photos:()=>`<h1>Add some photos of your place</h1><p class="mut">You need at least 5. Bright, real photos: main space, bedroom, bathroom, the special feature, outside. No people or watermarks. The first photo is your cover.</p>
+   <div class="f"><label for="nup">Upload photos (JPG or PNG, up to 5 MB each)</label><input id="nup" type="file" accept="image/jpeg,image/png" multiple></div>
+   <div class="phs">${L.photos.map((p,i)=>`<figure><img src="${esc(p.url)}" alt="${esc(p.alt||"Photo "+(i+1))}">${i===0?'<span class="pill p-ok" style="position:absolute;top:8px;left:8px;background:var(--bg)">Cover</span>':""}<figcaption><label class="mut" for="nal${i}" style="position:absolute;left:-9999px">Photo ${i+1} description</label><input id="nal${i}" data-nal="${i}" value="${esc(p.alt||"")}" placeholder="Describe this photo">${i?`<button type="button" class="btn gho sm" data-cov="${i}" aria-label="Make photo ${i+1} the cover">★</button>`:""}<button type="button" class="btn gho sm" data-nrp="${i}" aria-label="Remove photo ${i+1}">✕</button></figcaption></figure>`).join("")}</div>
+   <p class="mut">${L.photos.length} of 5 photos${L.photos.length>=5?" ✓":""}</p>`,
+  title:()=>`<h1>Now, give your ${esc((PTYPES.find(x=>x[0]===L.ptype)||[0,"place"])[1].toLowerCase())} a title</h1><p class="mut">Short titles work best. You can change it later.</p><div class="f"><label for="ntt" style="position:absolute;left:-9999px">Title</label><textarea id="ntt" class="inp" maxlength="50" style="min-height:110px;font-size:20px">${esc(L.title)}</textarea><span class="mut" id="ttc">${L.title.length}/50</span></div>`,
+  hl:()=>`<h1>Describe the vibe</h1><p class="mut">Choose up to 2 highlights. We'll show them on your listing.</p><div class="chips2">${HILITES.map(([k,n])=>`<button type="button" class="chip2" data-hl="${k}" aria-pressed="${L.hl.includes(k)}">${n}</button>`).join("")}</div>`,
+  desc:()=>`<h1>Create your description</h1><p class="mut">What makes a few hours here special? Mention the space, the feature guests will love and what it's perfect for.</p><div class="f"><label for="nds" style="position:absolute;left:-9999px">Description</label><textarea id="nds" class="inp" maxlength="1000" style="min-height:170px">${esc(L.description)}</textarea><span class="mut" id="dsc">${L.description.length}/1000 · at least 50</span></div>`,
+  hours:()=>`<h1>When can guests book?</h1><p class="mut">Slots fit inside these hours. The cleaning gap stays free after every booking.</p>
+   <div class="g3"><div class="f"><label for="nof">Opens</label><select id="nof" class="inp">${hrs.map(h=>`<option value="${h}" ${h===L.open_from?"selected":""}>${pad(h)}:00</option>`).join("")}</select></div>
+   <div class="f"><label for="nct">Closes</label><select id="nct" class="inp">${hrs.slice(1).concat([24]).map(h=>`<option value="${h}" ${h===L.open_to?"selected":""}>${h===24?"Midnight":pad(h)+":00"}</option>`).join("")}</select></div>
+   <div class="f"><label for="nbf">Cleaning gap</label><select id="nbf" class="inp">${[0,1,2,3].map(h=>`<option value="${h}" ${h===L.buffer?"selected":""}>${h?h+" hour"+(h>1?"s":""):"None"}</option>`).join("")}</select></div></div>
+   <div class="f"><label for="nrl">House rules</label><textarea id="nrl" class="inp" style="min-height:90px">${esc(L.rules)}</textarea></div>
+   <fieldset style="border:0;padding:0"><legend class="mut" style="margin-bottom:8px">Cancellation policy</legend>${[["flexible","Flexible — full refund up to 24 h before (recommended)"],["moderate","Moderate — full refund up to 3 days before"],["strict","Strict — 50% refund up to 7 days before"]].map(([k,n])=>`<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="radio" name="npol" value="${k}" ${k===L.policy?"checked":""}> ${n}</label>`).join("")}</fieldset>`,
+  booking:()=>`<h1>Pick your booking settings</h1><p class="mut">You can change this any time.</p><div class="optl">${[["approve_first_5","Approve your first 5 bookings","Recommended for new hosts. Review each request, then switch to Instant Book."],["instant","Use Instant Book","Verified guests book straight away. Most bookings on SkipNight are same-week."]].map(([k,n,d])=>`<button type="button" class="opt row2" data-bm="${k}" aria-pressed="${L.mode===k}"><span><b>${n}</b><br><span class="mut">${d}</span></span></button>`).join("")}</div>`,
+  price:()=>`<h1>Now, set your prices</h1><p class="mut">Guests pay your price plus an 8% service fee. You keep 87%.</p>
+   <div class="g3">${[3,6,12].map(h=>`<div class="f"><label for="np${h}">${h} hours (₹)</label><input id="np${h}" class="inp big2" type="number" min="1" value="${L.prices[h]||""}"><span class="mut" id="ne${h}">${L.prices[h]?`Guest pays ${inr(L.prices[h]*1.08)} · you get ${inr(L.prices[h]*.87)}`:" "}</span></div>`).join("")}</div>
+   <div class="f" style="margin-top:12px"><label for="nwk">Friday & Saturday price change (%)</label><input id="nwk" class="inp" type="number" min="-20" max="50" value="${L.wkend}"><span class="mut">e.g. +15 charges 15% more on weekends.</span></div>`,
+  disc:()=>`<h1>Add discounts</h1><p class="mut">Help your place stand out and get its first reviews. Only the biggest of new-listing or last-minute applies.</p>
+   ${[["newdisc","New listing promotion","20% off your first 3 bookings",[0,20]],["lastmin","Last-minute discount","For slots booked less than 24 hours ahead",[0,5,10,15,20]],["wkday","Weekday discount","Monday to Thursday",[0,5,10,15,20]],["longdisc","12-hour discount","For the longest slot",[0,5,10,15,20]]].map(([k,n,d,opts])=>`<div class="ctr"><span><b id="${k}-l">${n}</b><br><span class="mut">${d}</span></span><select class="inp" data-dc="${k}" aria-labelledby="${k}-l" style="width:auto">${opts.map(v=>`<option value="${v}" ${L[k]===v?"selected":""}>${v?v+"%":"Off"}</option>`).join("")}</select></div>`).join("")}`,
+  safety:()=>`<h1>Share safety details</h1><p class="mut">Does your place have any of these?</p>
+   ${[["camera","Security camera covering an outdoor area"],["noise","Noise level monitor"],["weapons","Weapon(s) on the property"]].map(([k,n])=>`<label class="ctr" style="cursor:pointer"><span>${n}</span><input type="checkbox" data-sf="${k}" ${L.safety[k]?"checked":""} style="width:22px;height:22px;accent-color:var(--accent)"></label>`).join("")}
+   <div class="f" style="margin-top:12px"><label for="sfn">Anything else guests should know? (optional)</label><input id="sfn" class="inp" value="${esc(L.safety.note)}" placeholder="e.g. Pool has no lifeguard; stairs without railing"></div>
+   <p class="mut"><b>Important:</b> cameras inside the home are not allowed. Outdoor cameras must be disclosed. Follow local laws.</p>`,
+  payout:()=>`<h1>Where should we send your earnings?</h1><p class="mut">Paid every week for slots that have ended. Only you and the SkipNight payouts team can see these details.</p>
+   <div class="f"><label for="nah">Account holder name</label><input id="nah" class="inp" value="${esc(L.pay.holder)}" autocomplete="name"></div>
+   <div class="g2"><div class="f"><label for="nac">Bank account number</label><input id="nac" class="inp" inputmode="numeric" value="${esc(L.pay.acc)}" autocomplete="off"></div><div class="f"><label for="nif">IFSC</label><input id="nif" class="inp" value="${esc(L.pay.ifsc)}" style="text-transform:uppercase" placeholder="HDFC0001234"></div></div>
+   <div class="f"><label for="nup2">Or UPI ID</label><input id="nup2" class="inp" value="${esc(L.pay.upi)}" placeholder="name@okhdfc"></div>
+   <div class="f"><label for="npn">PAN (for tax records)</label><input id="npn" class="inp" value="${esc(L.pay.pan)}" style="text-transform:uppercase" maxlength="10" placeholder="ABCDE1234F"></div>`,
+  preview:()=>`<h1>Yay! Time to submit.</h1><p class="mut">Here's what guests will see. Our team reviews every home within 48 hours.</p>
+   <article class="pvcard"><div class="pvph">${L.photos[0]?`<img src="${esc(L.photos[0].url)}" alt="">`:art({hue:["#ffd9b8","#0f5b57"]})}</div><div style="padding:14px"><div class="row"><b>${esc(L.title)}</b><span>New ★</span></div><div class="mut">${esc(L.addr.locality||L.addr.city)} · ${L.max_guests} guests · ${L.bedrooms} bedroom${L.bedrooms!==1?"s":""} · ${L.bathrooms} bath</div>
+   ${L.hl.length?`<div class="mut">${L.hl.map(k=>(HILITES.find(x=>x[0]===k)||[])[1]).join(" · ")}</div>`:""}<div style="margin-top:6px"><b>${inr(L.prices[6]*1.08*(L.newdisc?(1-L.newdisc/100):1))}</b> <span class="mut">all-in for 6 hours${L.newdisc?" (new-listing offer)":""}</span></div></div></article>
+   <h3 style="margin-top:20px">What's next?</h3><ul class="mut" style="line-height:1.9"><li>We check your photos, address and prices.</li><li>You get a WhatsApp and email when it's live.</li><li>Then add your arrival guide (check-in, Wi-Fi, directions) from Listings.</li></ul>
+   <p class="mut">By submitting you confirm you own this home or are allowed to rent it out, and you agree to the <a href="/host-agreement.html" target="_blank" rel="noopener">Host Agreement</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms</a>.</p>`};
+ const total=NWS.length,stCount=[0,1,2].map(s=>NWS.filter(x=>x[0]===s).length),idxIn=NWS.slice(0,nwStep+1).filter(x=>x[0]===stg).length;
+ $("#view").innerHTML=`<div class="nwtop"><a class="btn sec sm" href="#listings" id="nwx">Save &amp; exit</a><span class="mut" role="status" id="nws">${L.id?"Draft saved":""}</span></div>
+ <form id="nwf" novalidate class="nwbody">${V[key]()}</form>
+ <div class="nwfoot"><div class="nwbar" aria-label="Progress: step ${nwStep+1} of ${total}">${[0,1,2].map(s=>`<span><i style="width:${s<stg?100:s>stg?0:Math.round(idxIn/stCount[s]*100)}%"></i></span>`).join("")}</div>
+ <div class="row"><button type="button" class="btn gho" id="nwb" ${nwStep?"":"style=visibility:hidden"}>Back</button><button class="btn pri" form="nwf" id="nwn">${key==="preview"?"Submit for review":nwStep===0?"Get started":"Next"}</button></div></div>`;
+ const f=$("#nwf"),re=()=>{collect(false);newHome()};
+ // interactions
+ f.onclick=async e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.pt){L.ptype=d.pt;re()}if(d.pl){L.place=d.pl;re()}if(d.bm){L.mode=d.bm;re()}
+  if(d.am){L.amen.includes(d.am)?L.amen.splice(L.amen.indexOf(d.am),1):L.amen.push(d.am);t.setAttribute("aria-pressed",L.amen.includes(d.am))}
+  if(d.hl){if(L.hl.includes(d.hl))L.hl.splice(L.hl.indexOf(d.hl),1);else if(L.hl.length<2)L.hl.push(d.hl);else{toast("Pick up to 2");return}re();$(`[data-hl="${d.hl}"]`)?.focus()}
+  if(d.ct){L[d.ct]=Math.max(0,Math.min(50,L[d.ct]+ +d.d));if(d.ct==="max_guests")L.max_guests=Math.max(1,L.max_guests);re();$(`[data-ct="${d.ct}"][data-d="${d.d}"]`)?.focus()}
+  if(d.nrp!=null){L.photos.splice(+d.nrp,1);re()}if(d.cov!=null){L.photos.unshift(L.photos.splice(+d.cov,1)[0]);re()}
+  if(d.ar!=null){const r=L.results[+d.ar],a=r.address||{};Object.assign(L.addr,{street:a.road||L.addr.street,locality:a.suburb||a.neighbourhood||a.city_district||"",city:a.city||a.town||a.village||a.county||"",state:a.state||"",pin:a.postcode||""});L.lat=+r.lat;L.lng=+r.lon;L.results=[];re()}
+  if(t.id==="ags"){L.q=$("#aq").value.trim();if(L.q.length<3){toast("Type at least 3 letters");return}t.disabled=true;
+   try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=in&limit=5&q="+encodeURIComponent(L.q),{headers:{"Accept-Language":"en"}});L.results=await r.json();if(!L.results.length)toast("No matches — fill the fields below")}catch(x){toast("Search unavailable — fill the fields below")}collect(false);newHome()}
+  if(t.id==="ex"){L.exact=!L.exact;t.setAttribute("aria-pressed",L.exact)}};
+ f.oninput=e=>{const t=e.target;if(t.dataset.nal!=null)L.photos[+t.dataset.nal].alt=t.value;if(t.id==="ntt")$("#ttc").textContent=t.value.length+"/50";if(t.id==="nds")$("#dsc").textContent=t.value.length+"/1000 · at least 50";
+  if(/^np\d+$/.test(t.id)){const h=t.id.slice(2),v=+t.value;$("#ne"+h).textContent=v?`Guest pays ${inr(v*1.08)} · you get ${inr(v*.87)}`:" "}};
+ $("#nup")&&($("#nup").onchange=e=>{for(const fl of e.target.files){if(fl.size>5e6){toast(fl.name+" is over 5 MB");continue}L.photos.push({url:URL.createObjectURL(fl),file:fl,alt:""})}re()});
+ if(key==="pin")(async()=>{const ok=await loadLeaflet();if(!ok||!window.L){$("#map").innerHTML='<p class="mut" style="padding:16px">Map couldn\'t load here. It works on your live site — you can continue and set the pin later from the listing editor.</p>';return}
+  let c=[L.lat??26.85,L.lng??80.95];if(L.lat==null){try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q="+encodeURIComponent((L.addr.locality?L.addr.locality+", ":"")+L.addr.city+", India"));const j=await r.json();if(j[0])c=[+j[0].lat,+j[0].lon]}catch(x){}}
+  const m=window.L.map("map",{zoomControl:true}).setView(c,16);window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);
+  const set=()=>{const p=m.getCenter();L.lat=p.lat;L.lng=p.lng;$("#pinll").textContent=`Pin: ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}`};set();m.on("moveend",set)})();
+ $("#nwb").onclick=()=>{collect(false);nwStep--;newHome()};
+ $("#nwx").onclick=async e=>{collect(false);if(LIVE&&L.id){e.preventDefault();await persist().catch(()=>{});location.hash="#listings"}};
+ const collect=check=>{const g=id=>$("#"+id)?.value??"";
+  if(key==="ptype"&&check&&!L.ptype)return"Choose the type of place";
+  if(key==="address"){f.querySelectorAll("[data-ad]").forEach(i=>L.addr[i.dataset.ad]=i.value.trim());if(check){if(!L.addr.line1&&!L.addr.street)return"Add the flat/house or street";if(!L.addr.city)return"Add the city";if(!/^\d{6}$/.test(L.addr.pin))return"Add a 6-digit PIN code"}}
+  if(key==="pin"&&check&&L.lat==null&&window.L)return"Move the map to set your pin";
+  if(key==="photos"&&check&&L.photos.length<5)return"Add at least 5 photos";
+  if(key==="title"){L.title=g("ntt").trim();if(check&&L.title.length<8)return"Use at least 8 characters"}
+  if(key==="desc"){L.description=g("nds").trim();if(check&&L.description.length<50)return"Write at least 50 characters"}
+  if(key==="hours"){Object.assign(L,{open_from:+g("nof"),open_to:+g("nct"),buffer:+g("nbf"),rules:g("nrl").trim(),policy:f.querySelector("[name=npol]:checked")?.value||"flexible"});if(check&&L.open_to-L.open_from<3)return"Keep at least 3 hours open"}
+  if(key==="price"){[3,6,12].forEach(h=>L.prices[h]=+g("np"+h)||0);L.wkend=+g("nwk")||0;if(check){if(![3,6,12].every(h=>L.prices[h]>0))return"Set a price for every slot";if(!(L.prices[3]<=L.prices[6]&&L.prices[6]<=L.prices[12]))return"Longer slots should cost the same or more";if(L.wkend<-20||L.wkend>50)return"Weekend change must be −20% to +50%"}}
+  if(key==="disc")f.querySelectorAll("[data-dc]").forEach(s=>L[s.dataset.dc]=+s.value);
+  if(key==="safety"){f.querySelectorAll("[data-sf]").forEach(c=>L.safety[c.dataset.sf]=c.checked);L.safety.note=g("sfn").trim();L.safety.answered=true}
+  if(key==="payout"){Object.assign(L.pay,{holder:g("nah").trim(),acc:g("nac").replace(/\s/g,""),ifsc:g("nif").trim().toUpperCase(),upi:g("nup2").trim(),pan:g("npn").trim().toUpperCase()});
+   if(check){const P=L.pay;if(!P.holder)return"Add the account holder name";if(!P.acc&&!P.upi)return"Add a bank account or a UPI ID";if(P.acc&&!/^\d{9,18}$/.test(P.acc))return"Account number should be 9–18 digits";if(P.acc&&!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(P.ifsc))return"Check the IFSC (like HDFC0001234)";if(P.upi&&!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(P.upi))return"Check the UPI ID (like name@okhdfc)";if(P.pan&&!/^[A-Z]{5}\d{4}[A-Z]$/.test(P.pan))return"Check the PAN (like ABCDE1234F)"}}
+  return null};
+ const persist=async()=>{
+  if(!L.id){const {data,error}=await sb.from("listings").insert({host_id:UID,title:L.title||"New home",city:L.addr.city||"—",country:"IN",max_guests:L.max_guests,status:"draft"}).select("id").single();if(error)throw error;L.id=data.id}
+  if(L.photos.length&&!(await uploadPhotos(L)))throw new Error("Photo upload failed");
+  const up={title:L.title||"New home",description:L.description,city:L.addr.city||"—",address:fullAddr()||null,area_label:L.addr.locality?L.addr.locality+", "+L.addr.city:L.addr.city||null,lat:L.lat,lng:L.lng,show_exact_location:L.exact,
+   property_type:L.ptype||null,place_type:L.place,max_guests:L.max_guests,bedrooms:L.bedrooms,beds:L.beds,bathrooms:L.bathrooms,amenities:L.amen,highlights:L.hl,photos:L.photos.map(p=>p.url).filter(u=>!u.startsWith("blob:")),
+   open_from:pad(L.open_from)+":00",open_to:pad(L.open_to)+":00",cleaning_buffer_min:L.buffer*60,house_rules:L.rules,cancellation_policy:L.policy,booking_mode:L.mode,
+   weekend_adjust_pct:L.wkend,new_listing_discount_pct:L.newdisc,last_minute_discount_pct:L.lastmin,weekday_discount_pct:L.wkday,long_slot_discount_pct:L.longdisc,safety:L.safety.answered?L.safety:{}};
+  let r=await sb.from("listings").update(up).eq("id",L.id);if(r.error)throw r.error;
+  if([3,6,12].every(h=>L.prices[h]>0)){r=await sb.from("slot_prices").upsert([3,6,12].map(h=>({listing_id:L.id,hours:h,price_paise:Math.round(L.prices[h]*100)})));if(r.error)throw r.error}
+  if(key==="payout"){r=await sb.rpc("save_payout_details",{p_holder:L.pay.holder,p_account:L.pay.acc||null,p_ifsc:L.pay.ifsc||null,p_upi:L.pay.upi||null,p_pan:L.pay.pan||null});if(r.error)throw r.error}};
+ f.onsubmit=async e=>{e.preventDefault();const err=collect(true);if(err){toast(err);return}
+  const btn=$("#nwn");btn.disabled=true;
+  const saveNow=LIVE&&["basics","photos","desc","price","disc","safety","payout","preview"].includes(key);
+  try{if(saveNow){$("#nws").textContent="Saving…";await persist()}
+   if(key==="preview"){if(LIVE){const {error}=await sb.rpc("submit_listing",{p_listing:L.id});if(error)throw error;await loadAll()}else STORE.listings.push({id:"n"+Date.now(),title:L.title,city:L.addr.city,status:"in_review",open:false,hue:["#e6e0ff","#0f5b57"],rating:null,prices:{...L.prices},open_from:L.open_from,open_to:L.open_to,buffer:L.buffer,addons:[],photos:L.photos})}
+  }catch(x){btn.disabled=false;$("#nws").textContent="";toast(x.message||"Couldn't save");return}
+  if(key==="preview"){NW=null;nwStep=0;$("#view").innerHTML=`<div class="nwdone"><h1>Congratulations!</h1><p>Your home is with our team. You'll hear from us within 48 hours.</p><p class="mut">Meanwhile, add your arrival guide so guests know how to get in.</p><a class="btn pri" href="#listings">Done</a></div>`;$("#view").focus();return}
+  nwStep++;newHome();$("#view").focus()};
+}
+
+/* ---------- Day 17: arrival guide (private, shared with booked guests) ---------- */
+async function arrival(){
+ if(!STORE.listings.length){location.hash="#listings";return}if(!LN(calL))calL=STORE.listings[0].id;const l=LN(calL);
+ let A={checkin_from:"10:00",checkout_by:"",checkin_method:"",directions:"",wifi_name:"",wifi_password:"",house_manual:"",parking:""};
+ if(LIVE){const {data}=await sb.from("listing_arrival").select("*").eq("listing_id",l.id).maybeSingle();if(data)A={...A,...data,checkin_from:String(data.checkin_from||"10:00").slice(0,5),checkout_by:data.checkout_by?String(data.checkout_by).slice(0,5):""}}else A={...A,...(l.arrival||{})};
+ const F=[["checkin_method","Check-in method","e.g. Smart lock — code sent 3 hours before. Or: caretaker Ramesh meets you at the gate.",2],["directions","Directions","How to find the entrance, which gate, which floor.",3],["parking","Parking","Where guests can park.",2],["wifi_name","Wi-Fi network name","",0],["wifi_password","Wi-Fi password","",0],["house_manual","House manual","How to use the AC, projector, hot tub, music system…",4]];
+ $("#view").innerHTML=`<div class="top"><div><a class="mut" href="#listings">‹ Listings</a><h1 style="margin-top:6px">Arrival guide</h1><p class="mut">Private. Guests see this only from 24 hours before their confirmed slot until it ends.</p></div></div>
+ <div class="calbar"><label class="mut" for="arSel">Home</label><select id="arSel" class="inp">${STORE.listings.map(x=>`<option value="${x.id}" ${x.id===calL?"selected":""}>${esc(x.title)}</option>`).join("")}</select></div>
+ <form id="arf" class="sec2"><div class="g2"><div class="f"><label for="ar-ci">Guests can arrive from (start of slot)</label><input id="ar-ci" class="inp" type="time" value="${A.checkin_from}" disabled><span class="mut">Set by each booking's start time.</span></div><div class="f"><label for="ar-co">Leave by</label><input id="ar-co" class="inp" value="End of the booked slot" disabled></div></div>
+ ${F.map(([k,n,ph,rows])=>`<div class="f"><label for="ar-${k}">${n}</label>${rows?`<textarea id="ar-${k}" data-k="${k}" class="inp" style="min-height:${rows*28}px;width:100%;font:inherit" placeholder="${esc(ph)}">${esc(A[k]||"")}</textarea>`:`<input id="ar-${k}" data-k="${k}" class="inp" value="${esc(A[k]||"")}" autocomplete="off">`}</div>`).join("")}
+ <div class="savebar"><span class="mut" role="status" id="ars"></span><button class="btn pri">Save</button></div></form>`;
+ $("#arSel").onchange=e=>{calL=e.target.value;arrival()};
+ $("#arf").onsubmit=async e=>{e.preventDefault();const row={listing_id:l.id};$("#arf").querySelectorAll("[data-k]").forEach(i=>row[i.dataset.k]=i.value.trim()||null);
+  if(LIVE){const {error}=await sb.from("listing_arrival").upsert({...row,updated_at:new Date().toISOString()});if(error){toast("Couldn't save — "+error.message);return}}else l.arrival=row;
+  $("#ars").textContent="Saved";toast("Arrival guide saved")};
+}
+
+
+
+/* ---------- Day 21: connected calendars (two-way iCal sync with any site) ---------- */
+const SAMPLE_FEEDS={};
+const CAL_FN="https://nohqxxsqeckqgegdoorb.supabase.co/functions/v1/calendar";
+async function feedsUI(l){
+ const box=$("#feeds");if(!box)return;
+ let F;if(LIVE){const {data}=await sb.from("calendar_feeds").select("*").eq("listing_id",l.id).order("created_at");F=data||[]}else F=SAMPLE_FEEDS[l.id]||(SAMPLE_FEEDS[l.id]=[{id:"f1",name:"Airbnb",url:"https://www.airbnb.co.in/calendar/ical/123.ics?s=abc",last_synced_at:new Date(Date.now()-14*6e4).toISOString(),events:6},{id:"f2",name:"booking.com",url:"https://admin.booking.com/hotel/hoteladmin/ical.html?t=xyz",last_synced_at:new Date(Date.now()-9*6e4).toISOString(),events:2}]);
+ const when=d=>d?new Date(d).toLocaleString("en-IN",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}):"waiting for first sync";
+ box.innerHTML=F.length?F.map(f=>`<div class="fcard"><div class="fhead"><b>${esc(f.name)}</b><span class="mut">Last updated ${when(f.last_synced_at)}${f.last_synced_at&&!f.last_error?` · ${f.events} booking${f.events===1?"":"s"}`:""}</span>${f.last_error?`<span class="fe">Couldn't sync: ${esc(f.last_error)}</span>`:""}</div>
+  <button type="button" class="frow" data-fr="${f.id}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Refresh</button>
+  <button type="button" class="frow" data-fe="${f.id}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</button></div>`).join(""):'<p class="mut">No calendars connected yet.</p>';
+ box.onclick=async e=>{const r=e.target.closest("[data-fr]"),ed=e.target.closest("[data-fe]");
+  if(r){r.disabled=true;r.lastChild.textContent="Refreshing…";
+   if(LIVE){try{const x=await fetch(CAL_FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({feed_id:r.dataset.fr})});const j=await x.json();toast(j.error?"Couldn't sync: "+j.error:j.result==="recently synced"?"Just synced — up to date":"Updated: "+j.events+" bookings")}catch(x){toast("Couldn't reach the sync server")}await loadAll()}
+   else{const f=F.find(x=>x.id===r.dataset.fr);f.last_synced_at=new Date().toISOString();toast("Updated")}feedsUI(l)}
+  if(ed){const f=F.find(x=>x.id===ed.dataset.fe);feedForm(l,f,F)}};
+ $("#fadd").onclick=()=>feedForm(l,null,F);
+}
+async function feedForm(l,f,F){
+ let exp="";if(LIVE){const {data:t}=await sb.rpc("my_ical_token",{p_listing:l.id});exp=t?`${CAL_FN}?l=${l.id}&t=${t}`:""}else exp=`${CAL_FN}?l=${l.id}&t=preview`;
+ openDrawer(`<div class="row"><h2 id="dh">${f?"Edit connected calendar":"Connect to another website"}</h2><button class="btn gho sm" id="dx" aria-label="Close">✕</button></div>
+ ${f?"":`<p class="mut">This two-way connection keeps both calendars in step: their bookings block your hours here, and SkipNight bookings that touch a night block that night there.</p>
+ <h3 style="margin:18px 0 4px">Step 1</h3><p class="mut">Add this link to the other website (look for "Import calendar" or "Sync calendars").</p>
+ <div class="cpy"><div style="min-width:0"><span class="mut" style="font-size:13px">SkipNight calendar link</span><div class="cpyv">${esc(exp)}</div></div><button type="button" class="btn pri sm" id="cpy">Copy</button></div>
+ <h3 style="margin:18px 0 4px">Step 2</h3><p class="mut">Get a link ending in .ics from the other website and add it below.</p>`}
+ <form id="ff" novalidate><div class="fgrp"><label class="vh" for="fu">Other website link</label><input id="fu" class="inp" placeholder="Other website link" value="${esc(f?.url||"")}" autocomplete="off" inputmode="url"><label class="vh" for="fn">Calendar name</label><input id="fn" class="inp" placeholder="Calendar name (e.g. booking.com)" maxlength="40" value="${esc(f?.name||"")}"></div><span class="fe" id="ffe"></span>
+ <button class="btn pri wide" id="fs" disabled style="width:100%;margin-top:14px">${f?"Save changes":"Add calendar"}</button></form>
+ ${f?`<button type="button" class="btn gho" id="fdel" style="width:100%;margin-top:10px">Disconnect calendar</button><p class="mut" style="text-align:center">Disconnecting frees every date this calendar blocked.</p>`:""}`,$("#fadd"));
+ $("#dx").onclick=closeDrawer;
+ $("#cpy")&&($("#cpy").onclick=async()=>{try{await navigator.clipboard.writeText(exp);toast("Link copied")}catch(e){toast("Select the link and copy it")}});
+ const chk=()=>{const u=$("#fu").value.trim(),n=$("#fn").value.trim();$("#fs").disabled=!(u&&n)||(f&&u===f.url&&n===f.name)};$("#ff").oninput=chk;chk();
+ $("#ff").onsubmit=async e=>{e.preventDefault();const u=$("#fu").value.trim(),n=$("#fn").value.trim();
+  if(!/^https:\/\/\S+$/i.test(u)){$("#ffe").textContent="Paste the full link starting with https://";$("#fu").focus();return}
+  if(u.startsWith(CAL_FN)){$("#ffe").textContent="That's your SkipNight link — paste it on the other website instead";return}
+  $("#fs").disabled=true;$("#fs").textContent="Connecting…";
+  if(LIVE){const q=f?sb.from("calendar_feeds").update({url:u,name:n,last_synced_at:null}).eq("id",f.id).select().single():sb.from("calendar_feeds").insert({listing_id:l.id,url:u,name:n}).select().single();
+   const {data,error}=await q;if(error){$("#ffe").textContent=/duplicate|unique/i.test(error.message)?"This calendar is already connected":error.message;$("#fs").disabled=false;$("#fs").textContent=f?"Save changes":"Add calendar";return}
+   try{const x=await fetch(CAL_FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({feed_id:data.id})});const j=await x.json();toast(j.error?"Saved, but couldn't sync yet: "+j.error:`Connected — ${j.events} booking${j.events===1?"":"s"} imported`)}catch(x){toast("Saved. It will sync within 30 minutes.")}
+   await loadAll()}
+  else{if(f)Object.assign(f,{url:u,name:n});else F.push({id:"f"+Date.now(),name:n,url:u,last_synced_at:new Date().toISOString(),events:0});toast(f?"Saved":"Calendar connected")}
+  closeDrawer();feedsUI(l)};
+ $("#fdel")&&($("#fdel").onclick=async()=>{if(!confirmIn($("#fdel"),"Tap again to disconnect"))return;
+  if(LIVE){const {error}=await sb.from("calendar_feeds").delete().eq("id",f.id);if(error){toast(error.message);return}await loadAll()}else F.splice(F.indexOf(f),1);
+  toast("Calendar disconnected — its dates are free again");closeDrawer();feedsUI(l)});
+}
+const confirmIn=(b,msg)=>{if(b.dataset.armed)return true;b.dataset.armed=1;const t=b.textContent;b.textContent=msg;setTimeout(()=>{delete b.dataset.armed;b.textContent=t},4000);return false};
+
+
+/* ---------- Day 25: performance & Top host ---------- */
+async function performance(){
+ let S;if(LIVE){const {data,error}=await sb.rpc("my_host_stats");S=data||{}}else{const m=n=>{const d=new Date();d.setMonth(d.getMonth()-n);return d.toISOString().slice(0,7)};S={stays:4,rating:4.86,reviews:3,cancel_rate:0,response_rate:96,reply_minutes:22,earnings:[{month:m(5),amount:1240000},{month:m(4),amount:1890000},{month:m(3),amount:1610000},{month:m(2),amount:2420000},{month:m(1),amount:2980000},{month:m(0),amount:1730000}]}}
+ const E=S.earnings||[],mx=Math.max(1,...E.map(e=>e.amount)),tot=E.reduce((a,e)=>a+e.amount,0);
+ const goals=[["5 completed stays",S.stays>=5,`${S.stays||0} of 5`],["Rating 4.8 or more",(S.rating||0)>=4.8,S.rating?`★ ${(+S.rating).toFixed(2)} from ${S.reviews}`:"No reviews yet"],["Reply to 90% of new messages within 24 h",(S.response_rate??100)>=90,`${S.response_rate??100}%`],["Cancel less than 1% of bookings",(S.cancel_rate||0)<1,`${S.cancel_rate||0}%`]];
+ const got=goals.every(g=>g[1]);
+ const mn=x=>{const [y,m]=x.split("-");return new Date(+y,+m-1,1).toLocaleDateString("en-IN",{month:"short"})};
+ $("#view").innerHTML=`<div class="top"><div><h1>Performance</h1><p class="mut">How guests experience your homes. Updated daily.</p></div></div>
+ <div class="stats">${[["Response rate",(S.response_rate??100)+"%"],["Usual reply time",S.reply_minutes!=null?(S.reply_minutes<60?S.reply_minutes+" min":Math.round(S.reply_minutes/60)+" h"):"—"],["Rating",S.rating?"★ "+(+S.rating).toFixed(2):"New"],["Completed stays",S.stays||0],["Host cancellations",(S.cancel_rate||0)+"%"]].map(([n,v])=>`<div class="stat"><span class="mut">${n}</span><b style="display:block;font-size:26px;margin-top:4px">${v}</b></div>`).join("")}</div>
+ <section class="sec2"><div class="row"><h2>Earnings, last 12 months</h2><b>${inr(tot/100)}</b></div>
+ ${E.length?`<div class="bars" role="img" aria-label="Monthly earnings chart">${E.map(e=>`<div class="bar"><span class="bv">${inr(e.amount/100).replace("₹","₹")}</span><i style="height:${Math.max(4,Math.round(e.amount/mx*140))}px"></i><span class="mut">${mn(e.month)}</span></div>`).join("")}</div><table class="vh"><caption>Monthly earnings</caption>${E.map(e=>`<tr><th>${e.month}</th><td>${inr(e.amount/100)}</td></tr>`).join("")}</table>`:'<p class="mut">Your earnings appear here after your first stay.</p>'}</section>
+ <section class="sec2"><h2>${got?"You're a Top host ✓":"Become a Top host"}</h2><p class="mut">Top hosts get a badge on every home and show higher in search. Checked every day.</p>
+ ${goals.map(([n,ok,v])=>`<div class="ctr"><span>${ok?"✅":"⬜"} ${n}</span><span class="mut">${v}</span></div>`).join("")}</section>`;
+}
+
+/* ---------- Day 18: booking requests ---------- */
+async function requests(){
+ const B=STORE.bookings.filter(b=>b.status==="requested").sort((a,b)=>a.start<b.start?-1:1);
+ const left=b=>{const ms=new Date(b.hold||0)-new Date();if(!b.hold)return"";const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return ms<=0?"Expired":`${h}h ${m}m left to reply`};
+ $("#view").innerHTML=`<div class="top"><div><h1>Booking requests</h1><p class="mut">Guests aren't charged until you accept. Reply within 24 hours — missed requests hurt your ranking.</p></div></div>
+ ${B.length?B.map(b=>{const l=LN(b.listing)||{title:""};const m=money(b);return `<article class="sec2"><div class="row"><b>${esc(b.guest)}</b><span class="pill p-in">${left(b)}</span></div>
+  <p class="mut">${esc(l.title)}<br>${new Date(b.start).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})} · ${hm(b.start)}–${hm(endOf(b))} · ${b.guests||"?"} guests · you earn ${inr(m.net)}</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-acc="${b.id}">Accept</button><button class="btn sec" data-dec="${b.id}">Decline</button><a class="btn gho" href="#messages">Message</a></div><div data-dz="${b.id}"></div></article>`}).join(""):'<div class="empty"><b>No requests waiting</b><p class="mut">New requests show here and on your phone.</p></div>'}`;
+ $("#view").onclick=async e=>{const a=e.target.closest("[data-acc]"),d=e.target.closest("[data-dec]");
+  if(a){a.disabled=true;if(LIVE){const {error}=await sb.rpc("host_respond",{p_booking:a.dataset.acc,p_accept:true});if(error){toast(error.message);a.disabled=false;return}await loadAll()}else STORE.bookings.find(x=>x.id===a.dataset.acc).status="held";toast("Accepted — guest has 12 hours to pay");requests()}
+  if(d){const z=$(`[data-dz="${d.dataset.dec}"]`);z.innerHTML=`<form class="f" style="margin-top:12px"><label for="dr">Reason (the guest sees this)</label><select id="dr" class="inp"><option value="">Choose</option><option>Those dates are no longer available</option><option>The group is too big for this home</option><option>The occasion isn't a good fit for this home</option><option>Other</option></select><input id="dro" class="inp" placeholder="Add a short note (optional)" style="margin-top:8px"><button class="btn pri" style="margin-top:8px">Decline request</button></form>`;$("#dr").focus();
+   z.querySelector("form").onsubmit=async ev=>{ev.preventDefault();const r=[$("#dr").value,$("#dro").value.trim()].filter(Boolean).join(". ");if(!$("#dr").value){toast("Choose a reason");return}
+    if(LIVE){const {error}=await sb.rpc("host_respond",{p_booking:d.dataset.dec,p_accept:false,p_reason:r});if(error){toast(error.message);return}await loadAll()}else STORE.bookings.find(x=>x.id===d.dataset.dec).status="declined";toast("Request declined");requests()}}}
+}
+
+/* ---------- Day 14: reviews of your homes ---------- */
+const SAMPLE_RV=[{id:"r1",listing_id:null,rating:5,body:"Spotless, the jacuzzi was perfect for our anniversary. Host replied in minutes.",created_at:new Date(Date.now()-3*864e5).toISOString(),categories:{cleanliness:5,communication:5},host_reply:null},
+ {id:"r2",listing_id:null,rating:4,body:"Lovely light and great location. Wi-Fi was a bit slow.",created_at:new Date(Date.now()-11*864e5).toISOString(),categories:{value:4},host_reply:"Thanks! We've upgraded the router."}];
+async function reviews(){
+ let R;if(LIVE){const {data}=await sb.from("reviews").select("*").eq("subject_id",UID).eq("target","listing").not("published_at","is",null).order("created_at",{ascending:false});R=data||[]}else R=SAMPLE_RV.map((r,i)=>({...r,listing_id:STORE.listings[i%STORE.listings.length]?.id}));
+ const avg=R.length?(R.reduce((a,r)=>a+r.rating,0)/R.length).toFixed(2):"–";
+ const CAT={cleanliness:"Cleanliness",accuracy:"Matched photos",checkin:"Check-in",communication:"Communication",value:"Value"};
+ const cats=Object.keys(CAT).map(k=>{const v=R.map(r=>r.categories?.[k]).filter(Boolean);return v.length?`<div class="stat"><span class="mut">${CAT[k]}</span><b style="display:block;font-size:22px">${(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1)}</b></div>`:""}).join("");
+ $("#view").innerHTML=`<div class="top"><div><a class="mut" href="#listings">‹ Listings</a><h1 style="margin-top:6px">Reviews</h1><p class="mut">Reviews appear once you and the guest have both reviewed, or 14 days after the slot.</p></div></div>
+ <div class="stats"><div class="stat"><span class="mut">Overall</span><b style="display:block;font-size:32px">★ ${avg}</b></div><div class="stat"><span class="mut">Reviews</span><b style="display:block;font-size:32px">${R.length}</b></div></div>
+ ${cats?`<div class="stats">${cats}</div>`:""}
+ ${R.length?R.map(r=>`<article class="sec2"><div class="row"><b>${"★".repeat(r.rating)}<span class="mut">${"★".repeat(5-r.rating)}</span></b><span class="mut">${esc(LN(r.listing_id)?.title||"")} · ${new Date(r.created_at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</span></div><p>${esc(r.body)}</p>
+  ${r.host_reply?`<p class="mut"><b>Your reply:</b> ${esc(r.host_reply)}</p>`:`<form data-rp="${r.id}"><label class="mut" for="rp-${r.id}">Reply publicly (once)</label><div style="display:flex;gap:8px;margin-top:6px"><input id="rp-${r.id}" class="inp" maxlength="500" style="flex:1;min-width:0"><button class="btn sec sm">Reply</button></div></form>`}</article>`).join(""):'<div class="empty"><b>No reviews yet</b><p class="mut">After each slot, guests get a reminder to review.</p></div>'}`;
+ $("#view").querySelectorAll("[data-rp]").forEach(f=>f.onsubmit=async e=>{e.preventDefault();const id=f.dataset.rp,v=f.querySelector("input").value.trim();if(v.length<5){toast("Write at least 5 characters");return}
+  if(LIVE){const {error}=await sb.rpc("reply_to_review",{p_review:id,p_reply:v});if(error){toast(error.message);return}}else{const r=SAMPLE_RV.find(x=>x.id===id);if(r)r.host_reply=v}
+  toast("Reply posted");reviews()});
+}
+
+/* ---------- live data: Supabase ---------- */
+const SB_URL="https://nohqxxsqeckqgegdoorb.supabase.co",SB_KEY="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn";
+let sb=null,LIVE=false,UID=null;
+const HUE=[["#ffd9b8","#0f5b57"],["#fff1cc","#c73d1c"],["#e3f1ef","#3b4fd8"],["#e6e0ff","#0f5b57"]];
+const hh=t=>+String(t).slice(0,2);
+async function loadAll(){
+ const {data:L}=await sb.from("listings").select(LCOLS+",slot_prices(hours,price_paise),addon_items(id,name,price_paise,notice_hours,active)").eq("host_id",UID).order("created_at");
+ STORE.listings=(L||[]).map((l,i)=>{const pr={};(l.slot_prices||[]).forEach(p=>pr[p.hours]=p.price_paise/100);
+  return{id:l.id,title:l.title,city:l.city,status:l.status,open:l.status==="listed",open_from:hh(l.open_from),open_to:hh(l.open_to),buffer:Math.round(l.cleaning_buffer_min/60),prices:{3:pr[3]||0,6:pr[6]||0,12:pr[12]||0},hue:HUE[i%HUE.length],rating:l.review_count?(+l.rating_avg).toFixed(2)+" ("+l.review_count+")":null,
+   description:l.description,rules:l.house_rules,max_guests:l.max_guests,address:l.address||"",policy:l.cancellation_policy,ical:l.ical_import_url||"",photos:(l.photos||[]).map(u=>({url:u,alt:""})),
+   addons:(l.addon_items||[]).filter(a=>a.active).map(a=>({id:a.id,name:a.name,price:a.price_paise/100,notice:a.notice_hours})),
+   wkDisc:l.weekday_discount_pct,nonref:l.nonref_discount_pct||0,extIn:String(l.ext_checkin||"14:00").slice(0,5),extOut:String(l.ext_checkout||"11:00").slice(0,5),longDisc:l.long_slot_discount_pct,notice:l.min_notice_hours,cutoff:hh(l.same_day_cutoff),windowDays:l.booking_window_days}});
+ const {data:me}=await sb.from("profiles").select("full_name,preferred_name").eq("id",UID).single();HOSTNAME=me?.preferred_name||(me?.full_name||"").split(" ")[0]||"";
+ try{const q=new URLSearchParams(location.search);if(q.get("ref"))localStorage.setItem("sn_ref",q.get("ref").toUpperCase().slice(0,12));const src=q.get("src")||q.get("utm_source");if(src&&!localStorage.getItem("sn_src"))localStorage.setItem("sn_src",src.slice(0,60));const r=localStorage.getItem("sn_ref")||"",sr=localStorage.getItem("sn_src")||"";if(r||sr){sb.rpc("claim_referral",{p_code:r,p_source:sr});localStorage.removeItem("sn_ref")}}catch(e){}
+ const ids=STORE.listings.map(l=>l.id);
+ if(ids.length){const {data:PV}=await sb.rpc("my_listing_private",{p_ids:ids});(PV||[]).forEach(p=>{const l=LN(p.id);if(l){l.address=p.address||"";l.lat=p.lat;l.lng=p.lng;l.ical=p.ical_import_url||""}})}
+ const {data:MR}=await sb.from("reviews").select("booking_id").eq("author_id",UID);window._myRv=new Set((MR||[]).map(x=>x.booking_id));
+ const {data:B}=await sb.from("bookings").select("*,booking_addons(addon_items(name))").eq("host_id",UID).order("start_at");
+ STORE.bookings=(B||[]).map(b=>({id:b.id,listing:b.listing_id,guest:b.guest_name||"Guest",guests:b.guests,start:b.start_at,hours:b.hours,status:b.status==="pending_payment"?"held":b.status,hold:b.hold_expires_at,
+  addons:(b.booking_addons||[]).map(x=>x.addon_items?.name).filter(Boolean),addonsAmt:b.addons_paise/100,slotAmt:b.slot_price_paise/100,reviewed:window._myRv?.has(b.id),total:b.total_paise/100}));
+ const {data:K}=ids.length?await sb.from("blocks").select("*,calendar_feeds(name)").in("listing_id",ids):{data:[]};
+ STORE.blocks=(K||[]).map(k=>({id:k.id,listing:k.listing_id,start:k.start_at,end:k.end_at,reason:k.reason,feed:k.calendar_feeds?.name}));
+ const {data:P}=await sb.from("payouts").select("*").eq("host_id",UID).order("period_start",{ascending:false});
+ STORE.payouts=(P||[]).map(p=>({id:p.id,weekStart:new Date(p.period_start),payDate:new Date(new Date(p.period_end).getTime()+864e5),ids:[],amount:p.amount_paise/100,status:p.status,note:""}));
+ let {data:T,error:te}=await sb.from("threads").select("id,booking_id,listing_id,guest_name,messages(id,sender_id,body,created_at,read_at)").eq("host_id",UID);
+ if(te)({data:T}=await sb.from("threads").select("id,booking_id,listing_id,messages(id,sender_id,body,created_at,read_at)").eq("host_id",UID));
+ STORE.threads=(T||[]).filter(t=>t.messages?.length).map(t=>({id:t.id,booking:t.booking_id,listing:t.listing_id,guest:t.guest_name||(STORE.bookings.find(b=>b.id===t.booking_id)||{}).guest||"Guest",
+  msgs:t.messages.sort((a,b)=>a.created_at<b.created_at?-1:1).map(m=>({id:m.id,from:m.sender_id===UID?"host":"guest",body:m.body,at:m.created_at,read:!!m.read_at}))}));
+ if(!LN(calL))calL=STORE.listings[0]?.id;
+}
+async function uploadPhotos(l){for(const p of l.photos||[]){if(!p.file)continue;const ext=(p.file.type==="image/png"?"png":"jpg"),path=`${UID}/${l.id}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+  const {error}=await sb.storage.from("listing-photos").upload(path,p.file,{contentType:p.file.type,upsert:false});if(error)return false;p.url=sb.storage.from("listing-photos").getPublicUrl(path).data.publicUrl;delete p.file}return true}
+async function saveListingLive(l){
+ if(l.photos&&!(await uploadPhotos(l)))return false;
+ const up={title:l.title,description:l.description||"",city:l.city,address:l.address||null,max_guests:l.max_guests||2,open_from:pad(l.open_from)+":00",open_to:pad(l.open_to)+":00",cleaning_buffer_min:(l.buffer||0)*60,
+  house_rules:l.rules||"",cancellation_policy:l.policy||"flexible",ical_import_url:l.ical||null,weekday_discount_pct:l.wkDisc||0,long_slot_discount_pct:l.longDisc||0,
+  min_notice_hours:l.notice??2,nonref_discount_pct:l.nonref||0,same_day_cutoff:pad(l.cutoff??20)+":00",booking_window_days:l.windowDays??90};
+ if(l.photos)up.photos=l.photos.map(p=>p.url);if(l.ptype)up.property_type=l.ptype;
+ let r=await sb.from("listings").update(up).eq("id",l.id);if(r.error)return false;
+ r=await sb.from("slot_prices").upsert([3,6,12].map(h=>({listing_id:l.id,hours:h,price_paise:Math.round(l.prices[h]*100)})));if(r.error)return false;
+ if(l.addons){const keep=l.addons.filter(a=>a.id).map(a=>a.id);
+  const del=sb.from("addon_items").update({active:false}).eq("listing_id",l.id);r=keep.length?await del.not("id","in",`(${keep.join(",")})`):await del;if(r.error)return false;
+  for(const a of l.addons){const row={listing_id:l.id,name:a.name,price_paise:Math.round(a.price*100),notice_hours:a.notice||0,active:true};
+   r=a.id?await sb.from("addon_items").update(row).eq("id",a.id):await sb.from("addon_items").insert(row);if(r.error)return false}}
+ return true;
+}
+function hostLogin(){
+ let step="who",email="";
+ const draw=()=>{$("#view").innerHTML=`<div style="max-width:460px"><h1>Log in to hosting</h1><p class="mut">Use the same account you book with.</p><form id="lf" novalidate>${step==="who"?`<div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" value="${esc(email)}"><span class="fe" id="eme"></span></div><button class="btn pri">Send code</button>`:`<p>We sent a 6-digit code to <b>${esc(email)}</b>.</p><div class="f"><label for="cd">Code</label><input id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><span class="fe" id="cde"></span></div><button class="btn pri">Verify</button>`}</form></div>`;
+  ($("#em")||$("#cd")).focus();
+  $("#lf").onsubmit=async e=>{e.preventDefault();
+   if(step==="who"){email=$("#em").value.trim();const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});if(error){$("#eme").textContent=error.message;return}step="code";return draw()}
+   const {data,error}=await sb.auth.verifyOtp({email,token:$("#cd").value.trim(),type:"email"});if(error){$("#cde").textContent="That code doesn't match or has expired.";return}
+   UID=data.user.id;await loadAll();location.hash="#today";route()}};
+ draw();
+}
+async function hostBoot(){
+ try{if(!window.supabase)throw 0;sb=window.supabase.createClient(SB_URL,SB_KEY);const probe=await sb.from("settings").select("key").limit(1);if(probe.error)throw probe.error;const {data:{session}}=await sb.auth.getSession();LIVE=true;
+  if(!session){location.hash="#login";return route()}UID=session.user.id;await loadAll();
+  const live={hostBookings:async()=>STORE.bookings,hostListings:async()=>STORE.listings,
+   toggleBlock:async(l,s,e)=>{const x=STORE.blocks.find(b=>b.listing===l&&b.reason==="host"&&new Date(b.start).getTime()===new Date(s).getTime());x?await db.removeBlock(l,x):await db.addBlock(l,s,e)},
+   setBookingStatus:async(id,st)=>{const {error}=await sb.rpc("host_set_booking_status",{p_booking:id,p_status:st});if(error){toast(error.message);return}await loadAll()},
+   setListingOpen:async(id,v)=>{const {error}=await sb.from("listings").update({status:v?"listed":"paused"}).eq("id",id);if(error){toast("Couldn't change — try again");return}const l=LN(id);l.open=v;l.status=v?"listed":"paused"}};
+  Object.assign(db,live);
+  // live: new messages and alerts arrive without refresh
+  sb.channel("host-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},async pl=>{const m=pl.new;if(m.sender_id===UID)return;
+    let t=STORE.threads.find(x=>x.id===m.thread_id);
+    if(!t){await loadAll();t=STORE.threads.find(x=>x.id===m.thread_id)}else if(!t.msgs.some(x=>x.id===m.id))t.msgs.push({id:m.id,from:"guest",body:m.body,at:m.created_at});
+    if(location.hash.startsWith("#messages")){if(curT===m.thread_id)sb.rpc("mark_thread_read",{p_thread:curT});messages()}else toast("New message from "+(t?.guest||"a guest"))})
+   .on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:"user_id=eq."+UID},async pl=>{toast(pl.new.title);if(/booking|cancelled/i.test(pl.new.title)){await loadAll();if(/#(today|reservations|calendar)/.test(location.hash))route()}}).subscribe();
+ }catch(e){LIVE=false;STORE.bookings.push({id:"rq1",listing:STORE.listings[0]?.id,guest:"Kavya Singh",guests:5,start:(()=>{const d=new Date(Date.now()+3*864e5);d.setHours(14,0,0,0);return d.toISOString()})(),hours:6,status:"requested",hold:new Date(Date.now()+17*36e5).toISOString(),addons:[],addonsAmt:0});const n=document.createElement("p");n.className="mut";n.style.cssText="text-align:center;margin:0;padding:6px;background:var(--surface-2)";n.textContent="Preview mode — sample data. Live data loads when the app runs on its own site.";document.body.prepend(n)}
+ route();
+}
+
+/* ---------- stubs for later days ---------- */
+const stub=(t,d)=>()=>{$("#view").innerHTML=`<div class="top"><div><h1>${t}</h1><p class="mut">${d}</p></div></div><div class="empty"><b>Coming in a later build</b><p class="mut">This screen is planned in the build order.</p><a class="btn sec" href="#today">Back to Today</a></div>`};
+const demoBar=()=>`<div class="demo" aria-label="Preview states">Preview states: <button data-demo="normal">Normal</button><button data-demo="empty">Empty</button><button data-demo="fail">Error</button></div>`;
+
+const ROUTES={today,calendar,listings,messages,earnings,payouts,reservations,edit,reviews,new:newHome,arrival,requests,performance,"home-settings":homeSettings,login:()=>LIVE?hostLogin():today(),switch:stub("Booking mode","Switching to the guest side of your account.")};
+function route(){const r=(location.hash||"#today").slice(1);const fn=ROUTES[r]||today;
+ document.querySelectorAll(".nl").forEach(a=>a.toggleAttribute("aria-current",a.dataset.r===r)||a.removeAttribute("aria-current"));
+ document.querySelectorAll(".nl").forEach(a=>{if(a.dataset.r===r)a.setAttribute("aria-current","page")});
+ fn();}
+document.addEventListener("click",e=>{const ed=e.target.closest("[data-edit]");if(ed)editL=ed.dataset.edit;const d=e.target.closest("[data-demo]");if(d){FAIL=d.dataset.demo==="fail";EMPTY=d.dataset.demo==="empty";route()}
+ const r=e.target.closest("[data-retry]");if(r){FAIL=false;route()}});
+addEventListener("hashchange",()=>{route();$("#view").focus()});
+hostBoot();
+}
+</script></body></html>
