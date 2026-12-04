@@ -668,8 +668,20 @@ async function monthCal(){
   <p class="mut">${esc(l.title)} · open ${pad(l.open_from)}:00–${pad(l.open_to)}:00</p>
   <h3 style="margin:16px 0 6px">Bookings</h3>${f.B.length?f.B.map(b=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--border)"><span>${hm(b.start)}–${hm(endOf(b))} · ${esc(b.guest)}</span><span class="pill ${STAT[b.status][1]}">${STAT[b.status][0]}</span></div>`).join(""):'<p class="mut">No bookings.</p>'}
   <h3 style="margin:16px 0 6px">Blocked</h3>${f.K.length?f.K.map(x=>`<p class="mut">${extName(x)?`Unavailable per '${esc(extName(x))}' (synced)`:"Blocked by you"} · ${hm(x.start)}–${hm(x.end)}</p>`).join(""):'<p class="mut">Nothing blocked.</p>'}
+  ${!past&&f.K.some(x=>extName(x))?(()=>{const O=(STORE.openings||[]).filter(o=>o.listing===calL&&new Date(o.start).toDateString()===d.toDateString());const hrs=Array.from({length:25},(_,i)=>i);
+   return `<div class="sec2" style="margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:14px"><b>Open hours for short stays</b><p class="mut" style="margin:4px 0 10px">The other site blocks this date for a night stay. If the room is actually free for part of the day (for example before an evening check-in or after an early check-out), open those hours so SkipNight guests can book them.</p>
+   ${O.map(o=>`<div class="row" style="padding:6px 0"><span>✅ Open ${hm(o.start)}–${hm(o.end)}</span><button class="btn gho sm" data-delo="${o.id||""}" data-s="${o.start}">Remove</button></div>`).join("")}
+   <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap"><label class="mut">From<br><select id="oFrom" class="inp">${hrs.slice(0,24).map(h=>`<option value="${h}" ${h===10?"selected":""}>${pad(h)}:00</option>`).join("")}</select></label><label class="mut">To<br><select id="oTo" class="inp">${hrs.slice(1).map(h=>`<option value="${h}" ${h===16?"selected":""}>${h===24?"24:00":pad(h)+":00"}</option>`).join("")}</select></label><button class="btn pri sm" id="addOpen">Open these hours</button></div>
+   <p class="mut" style="font-size:13px;margin-top:8px">Only open hours when you're sure the other guest has left or hasn't arrived. Cleaning time is added automatically.</p></div>`})():""}
   ${past?"":f.full&&!f.air?`<button class="btn pri" id="openDay">Open this day</button>`:!f.full&&!f.B.length?`<button class="btn sec" id="closeDay">Close the whole day</button>`:f.B.length?'<p class="mut">Days with bookings cannot be closed. Cancel the booking first from Reservations.</p>':""}`,c);
   $("#dx").onclick=closeDrawer;
+  $("#addOpen")&&($("#addOpen").onclick=async()=>{const a=+$("#oFrom").value,b=+$("#oTo").value;if(b<=a){toast("'To' must be after 'From'");return}
+   const st=new Date(d);st.setHours(a,0,0,0);const en2=new Date(d);en2.setHours(b,0,0,0);const o={listing:calL,start:st.toISOString(),end:en2.toISOString()};
+   if(LIVE){const {data,error}=await sb.from("block_openings").insert({listing_id:calL,start_at:o.start,end_at:o.end}).select().single();if(error){toast("Couldn't open — try again");return}o.id=data.id}
+   (STORE.openings=STORE.openings||[]).push(o);closeDrawer();toast(`Opened ${pad(a)}:00–${b===24?"24":pad(b)}:00 for bookings`);calendar()});
+  document.querySelectorAll("[data-delo]").forEach(bt=>bt.onclick=async()=>{const i=(STORE.openings||[]).findIndex(o=>(o.id||"")===bt.dataset.delo&&o.start===bt.dataset.s);
+   if(LIVE&&bt.dataset.delo){const {error}=await sb.from("block_openings").delete().eq("id",bt.dataset.delo);if(error){toast("Couldn't remove — try again");return}}
+   if(i>=0)STORE.openings.splice(i,1);closeDrawer();toast("Hours closed again");calendar()});
   $("#closeDay")&&($("#closeDay").onclick=async()=>{await db.addBlock(calL,s.toISOString(),en.toISOString());closeDrawer();toast("Day closed");calendar()});
   $("#openDay")&&($("#openDay").onclick=async()=>{for(const x of f.K.filter(x=>!extName(x)))await db.removeBlock(calL,x);closeDrawer();toast("Day opened");calendar()});
  };
@@ -974,6 +986,8 @@ async function loadAll(){
   addons:(b.booking_addons||[]).map(x=>x.addon_items?.name).filter(Boolean),addonsAmt:b.addons_paise/100,slotAmt:b.slot_price_paise/100,reviewed:window._myRv?.has(b.id),total:b.total_paise/100}));
  const {data:K}=ids.length?await sb.from("blocks").select("*,calendar_feeds(name)").in("listing_id",ids):{data:[]};
  STORE.blocks=(K||[]).map(k=>({id:k.id,listing:k.listing_id,start:k.start_at,end:k.end_at,reason:k.reason,feed:k.calendar_feeds?.name}));
+ const {data:O}=ids.length?await sb.from("block_openings").select("*").in("listing_id",ids):{data:[]};
+ STORE.openings=(O||[]).map(o=>({id:o.id,listing:o.listing_id,start:o.start_at,end:o.end_at}));
  const {data:P}=await sb.from("payouts").select("*").eq("host_id",UID).order("period_start",{ascending:false});
  STORE.payouts=(P||[]).map(p=>({id:p.id,weekStart:new Date(p.period_start),payDate:new Date(new Date(p.period_end).getTime()+864e5),ids:[],amount:p.amount_paise/100,status:p.status,note:""}));
  let {data:T,error:te}=await sb.from("threads").select("id,booking_id,listing_id,guest_name,messages(id,sender_id,body,created_at,read_at)").eq("host_id",UID);

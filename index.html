@@ -850,7 +850,7 @@ function verify(){
  <p class="sub">One quick check before your first booking. Hosts only see “ID verified” — never your document.</p>
  ${USER.id==="verified"?`<div class="box"><b>You're verified.</b><p class="sub">You can book any home.</p><a class="btn pri" href="${after||"#explore"}" style="display:inline-flex;align-items:center;text-decoration:none">${after?"Continue booking":"Explore homes"}</a></div>`
  :USER.id==="pending"?`<div class="box"><b>We're checking your document.</b><p class="sub">Usually under 10 minutes. We'll send you a WhatsApp message.</p><button class="btn sec" id="demoOk">Preview: approve now</button></div>`
- :`<div class="steps"><button class="vchoice" id="dl"><span class="big" style="width:44px;height:44px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800">D</span><span><b>Use DigiLocker</b><br><span class="sub">Fastest. Share your Aadhaar or driving licence with consent.</span></span></button>
+ :`<div class="steps">
   <label class="vchoice" for="idf"><span style="width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:800">↑</span><span><b>Upload a photo of your ID</b><br><span class="sub">Aadhaar, passport, driving licence or voter ID. JPG or PNG under 5 MB.</span></span></label><input id="idf" type="file" accept="image/jpeg,image/png" hidden></div>`}</div>`);
  const pend=()=>{USER.id="pending";saveU();toast("Sent for checking");verify()};
  $("#dl")&&($("#dl").onclick=()=>{if(LIVE){toast("DigiLocker is coming soon — please upload a photo of your ID");return}toast("DigiLocker opens here once connected");pend()});
