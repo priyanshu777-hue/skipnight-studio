@@ -1,0 +1,148 @@
+# Builds SkipNight's public marketing pages: owner landing + one SEO page per city + sitemap.
+# Change SITE to your real domain, then run: python3 build.py
+import json, os, html
+SITE = "https://skipnight.pages.dev"   # <-- your domain
+APP = "/"                         # guest app (index.html)
+HOST = "/host/"                   # host app
+OUT = os.path.join(os.path.dirname(__file__), "out")
+SB_URL = "https://nohqxxsqeckqgegdoorb.supabase.co"; SB_KEY = "sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn"
+e = html.escape
+CITIES = [
+ ("lucknow","Lucknow","Gomti Nagar, Hazratganj and Sushant Golf City","birthday dinners, pre-wedding shoots and family get-togethers"),
+ ("delhi","Delhi","South Delhi, Vasant Kunj and Chhatarpur farmhouses","anniversaries, team offsites and content shoots"),
+ ("gurugram","Gurugram","Golf Course Road, DLF phases and Sohna Road","work-from-villa days, client meetings and parties"),
+ ("noida","Noida","Sector 104, 128 and 150","small celebrations and quiet work days"),
+ ("mumbai","Mumbai","Bandra, Juhu, Andheri and Lonavala","shoots, rooftop sundowners and private dinners"),
+ ("bengaluru","Bengaluru","Indiranagar, Whitefield and Sarjapur Road","offsites, brunches and birthday surprises"),
+ ("pune","Pune","Koregaon Park, Baner and Lavasa","team days, shoots and family time"),
+ ("hyderabad","Hyderabad","Jubilee Hills, Gachibowli and Shamshabad","celebrations, shoots and meetings"),
+ ("jaipur","Jaipur","C-Scheme, Vaishali Nagar and Amer","heritage shoots and pre-wedding events"),
+ ("goa","Goa","Assagao, Anjuna and Candolim","pool days, sundowners and shoots"),
+]
+LOGO = '<svg width="26" height="26" viewBox="1 7 28 21" aria-hidden="true"><path d="M3 22a12 12 0 0 1 24 0" fill="none" stroke="#f2542d" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="12" r="4" fill="#f2542d"/><path d="M3 26h24" stroke="#0f5b57" stroke-width="3" stroke-linecap="round"/></svg>'
+CSS = """
+@media(max-width:560px){.nav .nh{display:none}.nav .btn{padding:0 14px}}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1414);--ink:light-dark(#141414,#f1f1ee);--mut:light-dark(#62625f,#a3a8a6);--line:light-dark(#e6e4df,#263130);--soft:light-dark(#f6f5f1,#18211f);--acc:light-dark(#C73D1C,#ff7a59);--on:light-dark(#fff,#141414);--tl:light-dark(#0F5B57,#5fc4bc)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.15;letter-spacing:-.02em;margin:0}h1{font-size:clamp(34px,6vw,60px);font-weight:800}h2{font-size:clamp(26px,4vw,38px);font-weight:800}h3{font-size:20px}
+a{color:inherit}.w{max-width:1120px;margin:0 auto;padding:0 20px}header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}.logo{display:flex;gap:8px;align-items:center;font:800 22px Manrope,sans-serif;color:#C73D1C;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on)}.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.lead{color:var(--mut);font-size:19px;max-width:48ch;margin:16px 0 24px}
+.card{background:var(--soft);border-radius:24px;padding:24px}.mut{color:var(--mut)}section{padding:56px 0;border-top:1px solid var(--line)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.n{font:800 44px Manrope,sans-serif;color:var(--acc)}label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+input,select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:var(--bg);color:var(--ink)}
+.out{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}.big{font:800 40px Manrope,sans-serif}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:600;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;margin-top:24px}.home{text-decoration:none}.home .ph{aspect-ratio:4/3;border-radius:18px;background:var(--soft);overflow:hidden}.home img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px}
+.legal h2{font-size:22px;margin:28px 0 8px}.legal p,.legal li{color:var(--ink);max-width:70ch}.legal table{width:100%;border-collapse:collapse;font-size:15px}.legal th,.legal td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-size:15px}
+.nav .btn{white-space:nowrap}@media(max-width:480px){.nav .btn{min-height:40px;padding:0 10px;font-size:14px}.logo{font-size:18px}.nav nav{gap:4px!important}.w{padding:0 14px}}
+@media(max-width:800px){.hero,.g3,.g2{grid-template-columns:1fr}.hero{padding:36px 0 24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+"""
+def page(path, title, desc, body, jsonld, extra_js=""):
+    url = SITE + path
+    return f"""<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="SkipNight — Pause Anywhere"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>{CSS}</style><script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script></head><body>
+<header><div class="w nav"><a class="logo" href="/">{LOGO}skipnight</a><nav style="display:flex;gap:8px"><a class="btn" href="/blog/">Blog</a><a class="btn nh" href="/host.html">Become a host</a><a class="btn pri" href="{APP}">Find a home</a></nav></div></header>
+<main>{body}</main>
+<footer><div class="w"><p><b>SkipNight — Pause Anywhere.</b></p><p class="chips" style="margin:0 0 12px"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refunds.html">Cancellation &amp; refunds</a><a href="/host-agreement.html">Host agreement</a><a href="/contact.html">Contact</a><a href="/blog/">Blog</a></p><p>© 2026 SkipNight · A brand of Red Flag Homes Network Pvt Ltd · New Delhi</p><div class="chips">{''.join(f'<a href="/hourly-stays/{s}.html">{n}</a>' for s,n,_,_ in CITIES)}</div></div></footer>
+{extra_js}<script>(()=>{{const q=location.search;if(!q)return;try{{const p=new URLSearchParams(q);if(p.get("ref"))localStorage.setItem("sn_ref",p.get("ref").toUpperCase().slice(0,12));const s=p.get("src")||p.get("utm_source");if(s&&!localStorage.getItem("sn_src"))localStorage.setItem("sn_src",s.slice(0,60))}}catch(e){{}}document.querySelectorAll('a[href^="/host/"],a[href="/"]').forEach(a=>{{const u=new URL(a.href,location.href);new URLSearchParams(q).forEach((v,k)=>u.searchParams.set(k,v));a.href=u.pathname+u.search+u.hash}})}})()</script></body></html>"""
+
+FAQ_HOST = [
+ ("Is listing free?", "Yes. Listing is free. SkipNight keeps 13% of each booking you earn (including extras); guests pay a separate 8% service fee."),
+ ("Can I still rent my home on Airbnb at night?", "Yes. Paste your Airbnb calendar link and night stays automatically block your hours, so you only sell the time that would otherwise sit empty."),
+ ("Who are the guests?", "Every guest verifies a government ID before they can book. You see their name and reviews from other hosts, and you can message them before the slot."),
+ ("When do I get paid?", "Guests pay you directly at check-in, by cash or UPI. SkipNight never holds your money."),
+ ("What if a guest cancels?", "Guests can cancel free up to 24 hours before the slot. If they cancel later or don't show up, you receive half of what they paid online."),
+ ("How long does approval take?", "Our team reviews each new home within 48 hours and checks the photos, address and prices before it goes live."),
+]
+def host_page():
+    calc_js = """<script>
+const f=document.getElementById('calc'),o=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function run(){const p=+f.p.value||0,s=+f.s.value||0,d=+f.d.value||0,m=p*s*d*4.33*0.87;document.getElementById('res').textContent=o(m);document.getElementById('yr').textContent=o(m*12)}
+f.addEventListener('input',run);run();
+</script>"""
+    faq = ''.join(f'<details><summary>{e(q)}</summary><p class="mut">{e(a)}</p></details>' for q,a in FAQ_HOST)
+    body = f"""<div class="w hero"><div><h1>Earn from the hours your home sits empty.</h1>
+<p class="lead">Rent your villa, penthouse or farmhouse by the hour — 3, 6 or 12-hour slots for birthdays, shoots and get-togethers. Keep your nights on Airbnb. Fill the days with SkipNight.</p>
+<a class="btn pri" href="{HOST}#new">List your home</a> <a class="btn" href="#how">How it works</a></div>
+<form class="card" id="calc" aria-labelledby="ct" onsubmit="return false"><h2 id="ct" style="font-size:24px">What could you earn?</h2><p class="mut" style="margin:6px 0 16px">A rough estimate after SkipNight's 13% fee.</p>
+<div class="g2"><div><label for="p">6-hour price (₹)</label><input id="p" name="p" type="number" min="0" value="3000"></div><div><label for="s">Slots per day</label><select id="s" name="s"><option>1</option><option selected>2</option></select></div></div>
+<div style="margin-top:14px"><label for="d">Days booked per week</label><input id="d" name="d" type="range" min="1" max="7" value="3" aria-valuetext="days per week" style="min-height:auto;padding:0"></div>
+<div class="out" aria-live="polite"><div class="mut">About per month</div><div class="big" id="res">–</div><div class="mut">About <span id="yr"></span> a year. Real earnings depend on demand, price and how often you open your calendar.</div></div></form></div>
+<section id="how"><div class="w"><h2>How it works</h2><div class="g3">
+<div class="card"><div class="n">1</div><h3>List in 10 minutes</h3><p class="mut">Add photos, your open hours, a cleaning gap and prices for 3, 6 and 12 hours. Our team checks it within 48 hours.</p></div>
+<div class="card"><div class="n">2</div><h3>Verified guests book</h3><p class="mut">Every guest verifies their ID and pays upfront. No deposits to chase. Message them before they arrive.</p></div>
+<div class="card"><div class="n">3</div><h3>Get paid at check-in</h3><p class="mut">Guests pay you directly when they arrive, by cash or UPI. We never hold your money. Add extras like decor or a cake and earn more.</p></div></div></div></section>
+<section><div class="w g2" style="align-items:center"><div><h2>You stay in control.</h2><p class="mut" style="margin-top:12px">Open only the hours you want. Set house rules and a guest limit. Block any day in one tap. Sync your Airbnb calendar so nights stay yours.</p></div>
+<ul class="card" style="list-style:none;margin:0;line-height:2.1"><li>✓ ID-verified guests</li><li>✓ Payment taken before every slot</li><li>✓ Cleaning gap kept free after every booking</li><li>✓ Phone numbers hidden until a guest books</li><li>✓ Reviews both ways</li></ul></div></section>
+<section><div class="w"><h2>Questions owners ask</h2><div style="margin-top:16px">{faq}</div>
+<p style="margin-top:28px"><a class="btn pri" href="{HOST}#new">List your home — it's free</a></p></div></section>"""
+    ld = {"@context":"https://schema.org","@graph":[
+      {"@type":"Organization","name":"SkipNight","slogan":"Pause Anywhere","url":SITE,"parentOrganization":{"@type":"Organization","name":"Red Flag Homes Network Pvt Ltd"}},
+      {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ_HOST]}]}
+    return page("/host.html","List your home by the hour | Earn more with SkipNight",
+      "Rent your villa or apartment by the hour for 3, 6 or 12-hour slots. Verified guests, paid at check-in, free to list. Keep your nights on Airbnb.", body, ld, calc_js)
+
+def city_page(slug, name, areas, uses):
+    faq = [(f"Can I book a private home by the hour in {name}?", f"Yes. SkipNight lists verified private homes in {name} that you can book for 3, 6 or 12 hours — no overnight stay needed."),
+           ("Is it safe?", "Every guest and host is verified. You pay securely on SkipNight, and the address is shared once your booking is confirmed."),
+           ("What does it cost?", "You see one all-in price before you pay, including the 8% service fee. No deposit and no cleaning fee."),
+           ("Can I cancel?", "Each home shows its cancellation policy. Most offer a full refund up to 24 hours before your slot.")]
+    js = f"""<script type="module">
+const g=document.getElementById('homes');
+try{{const r=await fetch('{SB_URL}/rest/v1/listings?select=id,title,city,photos,rating_avg,review_count,slot_prices(hours,price_paise)&status=eq.listed&is_sample=eq.false&city=ilike.{e(name)}&limit=12',{{headers:{{apikey:'{SB_KEY}'}}}});
+ const L=await r.json();if(!Array.isArray(L)||!L.length)throw 0;
+ g.innerHTML=L.map(l=>{{const p=(l.slot_prices||[]).find(x=>x.hours===6);const t=String(l.title).replace(/[<>&"]/g,'');return `<a class="home" href="{APP}?home=${{l.id}}"><div class="ph">${{l.photos&&l.photos[0]?`<img src="${{l.photos[0]}}" alt="${{t}}" loading="lazy">`:''}}</div><h3 style="margin-top:10px">${{t}}</h3><p class="mut" style="margin:4px 0">${{p?'From ₹'+Math.round(p.price_paise/100).toLocaleString('en-IN')+' for 6 hours':''}}${{l.review_count?' · ★ '+(+l.rating_avg).toFixed(1):''}}</p></a>`}}).join('');
+}}catch(x){{g.innerHTML='<p class="mut">New homes in {e(name)} are being added. <a href="{APP}">See all homes</a> or <a href="/host.html">list yours</a>.</p>'}}
+</script>"""
+    body = f"""<div class="w" style="padding:56px 20px 24px"><p class="mut" style="margin:0 0 8px"><a href="/">Home</a> › Hourly stays › {e(name)}</p>
+<h1>Private homes by the hour in {e(name)}</h1>
+<p class="lead">Book a verified villa, penthouse or apartment in {e(name)} for 3, 6 or 12 hours — perfect for {e(uses)}. Popular areas: {e(areas)}.</p>
+<a class="btn pri" href="{APP}">Search homes in {e(name)}</a></div>
+<section style="border:0;padding-top:16px"><div class="w"><h2>Homes in {e(name)}</h2><div class="grid" id="homes" aria-live="polite"><p class="mut">Loading homes…</p></div></div></section>
+<section><div class="w g3" style="margin-top:0"><div class="card"><h3>Only pay for the hours you need</h3><p class="mut">No overnight rate for a 5-hour plan. Pick a slot and a start time.</p></div>
+<div class="card"><h3>Verified, private homes</h3><p class="mut">Every host and guest is verified. The home is yours alone for your slot.</p></div>
+<div class="card"><h3>Make it special</h3><p class="mut">Add decor, a cake or a photographer when you book — set up before you arrive.</p></div></div></section>
+<section><div class="w"><h2>Questions about hourly stays in {e(name)}</h2><div style="margin-top:16px">{''.join(f'<details><summary>{e(q)}</summary><p class="mut">{e(a)}</p></details>' for q,a in faq)}</div>
+<p style="margin-top:24px" class="mut">Own a home in {e(name)}? <a href="/host.html">Earn from its empty daytime hours</a>.</p></div></section>"""
+    ld = {"@context":"https://schema.org","@graph":[
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE+"/"},{"@type":"ListItem","position":2,"name":f"Hourly stays in {name}","item":f"{SITE}/hourly-stays/{slug}.html"}]},
+      {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}]}
+    return page(f"/hourly-stays/{slug}.html", f"Hourly stays in {name} | Book private homes by the hour · SkipNight",
+      f"Book verified private villas and apartments in {name} for 3, 6 or 12 hours. All-in prices, no deposit. Ideal for {uses}.", body, ld, js)
+
+os.makedirs(os.path.join(OUT,"hourly-stays"), exist_ok=True)
+open(os.path.join(OUT,"host.html"),"w").write(host_page())
+for c in CITIES: open(os.path.join(OUT,"hourly-stays",c[0]+".html"),"w").write(city_page(*c))
+import legal
+for slug,(t,d,body) in legal.PAGES.items():
+    html_=f'<div class="w legal" style="padding:48px 20px;max-width:780px"><h1>{e(t)}</h1><p class="lead">{e(d)}</p><p class="mut">Last updated {legal.C["updated"]}</p>{"".join(body)}</div>'
+    open(os.path.join(OUT,slug+".html"),"w").write(page(f"/{slug}.html",f"{t} · SkipNight",d,html_,{"@context":"https://schema.org","@type":"WebPage","name":t}))
+
+import blog, datetime
+posts = blog.load(os.path.join(os.path.dirname(__file__), "posts"))
+os.makedirs(os.path.join(OUT,"blog"), exist_ok=True)
+fd = lambda d: datetime.date.fromisoformat(d).strftime("%-d %b %Y")
+cards = "".join(f'<a class="bcard" href="/blog/{p["slug"]}.html"><span class="bcov">{p["cover"]}</span><span class="mut">{fd(p["date"])} · {p["mins"]} min read</span><h3>{e(p["title"])}</h3><p class="mut">{e(p["desc"])}</p></a>' for p in posts)
+BCSS = "<style>.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:28px}.bcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:22px;transition:transform .15s}.bcard:hover{transform:translateY(-2px)}.bcov{display:grid;place-items:center;height:150px;border-radius:14px;background:var(--soft);font-size:56px}.bcard p{margin:0}.post{max-width:720px;margin:0 auto;padding:48px 20px}.post h2{font-size:26px;margin:30px 0 8px}.post li{margin:6px 0}</style>"
+open(os.path.join(OUT,"blog","index.html"),"w").write(page("/blog/","The SkipNight blog · Ideas for hourly stays","Ideas, guides and stories about booking private homes by the hour, and earning from empty hours as a host.",
+  BCSS+f'<div class="w" style="padding:48px 20px"><h1>The SkipNight blog</h1><p class="lead mut">Ideas for the hours in between, and guides for hosts.</p><div class="bgrid">{cards}</div></div>',
+  {"@context":"https://schema.org","@type":"Blog","name":"The SkipNight blog","url":SITE+"/blog/"}))
+for i,p in enumerate(posts):
+    more = "".join(f'<a class="bcard" href="/blog/{q["slug"]}.html"><span class="mut">{fd(q["date"])}</span><h3>{e(q["title"])}</h3></a>' for q in posts if q is not p)[:4000]
+    body = BCSS+f'<article class="post"><p class="mut"><a href="/blog/">← All posts</a></p><span class="bcov" aria-hidden="true">{p["cover"]}</span><h1 style="font-size:clamp(30px,5vw,46px);margin-top:20px">{e(p["title"])}</h1><p class="mut">{fd(p["date"])} · {p["mins"]} min read</p>{p["html"]}</article><div class="w" style="padding:0 20px 48px"><h2>More from the blog</h2><div class="bgrid">{more}</div></div>'
+    open(os.path.join(OUT,"blog",p["slug"]+".html"),"w").write(page(f"/blog/{p['slug']}.html",f"{p['title']} · SkipNight",p["desc"],body,
+      {"@context":"https://schema.org","@type":"BlogPosting","headline":p["title"],"description":p["desc"],"datePublished":p["date"],"author":{"@type":"Organization","name":"SkipNight"},"publisher":{"@type":"Organization","name":"SkipNight"},"mainEntityOfPage":SITE+f"/blog/{p['slug']}.html"}))
+urls = ["/","/host.html","/blog/"]+[f"/blog/{p['slug']}.html" for p in posts]+[f"/{k}.html" for k in legal.PAGES]+[f"/hourly-stays/{c[0]}.html" for c in CITIES]
+open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls)+"</urlset>\n")
+open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nDisallow: /host/\nDisallow: /admin/\nSitemap: {SITE}/sitemap.xml\n")
+print("built", len(urls), "pages")
