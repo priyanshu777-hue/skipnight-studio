@@ -244,6 +244,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
 
 /* Day 30: clean landing */
 .wf{position:relative}.cpop{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.14);margin-top:6px;max-height:360px;overflow:auto;min-width:280px}.cpop ul{list-style:none;margin:0;padding:6px}.cpop li[data-i]{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;cursor:pointer}.cpop li[data-i]:hover,.cpop li[aria-selected=true]{background:light-dark(#f3f1ec,#1d2323)}.cpop li span{width:36px;height:36px;border-radius:10px;background:light-dark(#f3f1ec,#1d2323);display:grid;place-items:center;flex:none}.cpop small{display:block;color:var(--mut)}.cpop .ch{font-size:13px;color:var(--mut);padding:10px 12px 4px}
+.pfy{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;margin-bottom:28px}.pcard{flex:0 0 220px;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;gap:4px}.pcard .ph{aspect-ratio:4/3;border-radius:14px;overflow:hidden}.pcard .ph svg,.pcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .badges{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:14px 0 0;font-size:14px;color:var(--mut)}
 .ln-h{font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;margin-bottom:18px}.ln-sub{max-width:560px;margin:-8px 0 22px}
 .why4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.why4>div{background:light-dark(#f6f4f0,#1b2020);border-radius:18px;padding:20px}.why4 b{display:block;font-size:17px;margin:10px 0 4px}.why4 p{margin:0;color:var(--mut);font-size:15px}.ic{font-size:24px}
@@ -327,6 +328,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
  </div></section>
 
  <section class="band" style="padding-top:0"><div class="wrap">
+  <div id="pfyW" hidden><h2 class="ln-h" id="pfyH">Picked for you</h2><div class="pfy scroll" id="pfy"></div></div>
   <h2 class="ln-h">Popular right now</h2>
   <div class="chips scroll" id="chips" role="toolbar" aria-label="Filter by occasion"></div>
   <div class="grid" id="grid"></div>
@@ -452,8 +454,22 @@ const CITY_LL={Lucknow:[26.85,80.95],Delhi:[28.61,77.21],"New Delhi":[28.61,77.2
 const kmBetween=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dg=r(b[1]-a[1]);return 2*R*Math.asin(Math.sqrt(Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dg/2)**2))};
 const homeLL=h=>CITY_LL[h.city]||null;
 const inPlace=h=>{if(!st.place)return true;if(h.city.toLowerCase()===st.place.name.toLowerCase())return true;const ll=homeLL(h);return !!(ll&&st.place.ll&&kmBetween(ll,st.place.ll)<=60)};
-function list(){return HOMES.filter(h=>(st.chip==="All"||h.tags.includes(st.chip))&&inPlace(h)&&st.open[h.id]&&h.guests>=+$("#guests").value&&(!st.free||st.free.has(String(h.id))))}
-function renderGrid(){
+// Ranking: nightly static score (max 60) + availability (max 40)
+const staticScore=h=>h.ss!=null?h.ss:(parseFloat(h.rate)||4.5)*10;
+const availShare=h=>{if(st.free)return st.free.has(String(h.id))?1:0;const w=st.week;if(!w)return 0.5;const mx=Math.max(1,...Object.values(w));return (w[String(h.id)]||0)/mx};
+const rankScore=h=>staticScore(h)+40*availShare(h);
+async function loadWeekAvail(){try{const c={};const ds=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d.toLocaleDateString("en-CA")});
+ const rs=await Promise.all(ds.map(d=>sb.rpc("search_available",{p_date:d,p_hours:st.slot,p_time:null})));rs.forEach(r=>(r.data||[]).forEach(x=>c[String(x.listing_id)]=(c[String(x.listing_id)]||0)+x.slots));st.week=c;renderGrid()}catch(e){}}
+function hist(){try{return JSON.parse(localStorage.getItem("sn_hist")||"[]")}catch(e){return[]}}
+function pushHist(){try{const H=hist();H.unshift({city:st.place?.name||"",slot:st.slot,tag:st.chip!=="All"?st.chip:""});localStorage.setItem("sn_hist",JSON.stringify(H.slice(0,10)))}catch(e){}}
+function picked(){const H=hist(),fav=st.fav;const cnt=(k)=>{const c={};H.forEach(x=>{if(x[k])c[x[k]]=(c[x[k]]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]};
+ const city=cnt("city"),tag=cnt("tag");const sc=h=>rankScore(h)+(city&&h.city.toLowerCase()===city.toLowerCase()?50:0)+(tag&&h.tags.includes(tag)?25:0);
+ return {list:HOMES.filter(h=>!fav.has(h.id)&&!fav.has(String(h.id))).sort((a,b)=>sc(b)-sc(a)).slice(0,6),personal:!!(city||tag)}}
+function renderPicked(){const w=$("#pfyW");if(!w)return;const {list:L,personal}=picked();if(L.length<2){w.hidden=true;return}w.hidden=false;$("#pfyH").textContent=personal?"Picked for you":"Guests love these";
+ $("#pfy").innerHTML=L.map(h=>`<button class="pcard" data-id="${h.id}"><div class="ph">${art(h)}</div><b>${esc(h.name)}</b><span class="sub">${esc(h.city)} · ${inr(h.price[st.slot])} / ${st.slot}h</span></button>`).join("");
+ $("#pfy").onclick=e=>{const c=e.target.closest(".pcard");if(c)sheet(HOMES.find(h=>String(h.id)===c.dataset.id))}}
+function list(){return HOMES.filter(h=>(st.chip==="All"||h.tags.includes(st.chip))&&inPlace(h)&&st.open[h.id]&&h.guests>=+$("#guests").value&&(!st.free||st.free.has(String(h.id)))).sort((a,b)=>rankScore(b)-rankScore(a))}
+function renderGrid(){renderPicked();
  const L=list();
  $("#grid").innerHTML=L.length?L.map((h,i)=>`<button class="cardL" data-id="${h.id}" style="animation-delay:${i*60}ms" aria-label="${esc(h.name)}, ${esc(h.city)}">
   <div class="ph">${art(h)}<span class="tag">${esc(h.tags[0])}</span><span class="heart" data-fav="${h.id}" role="button" tabindex="0" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${st.fav.has(h.id)?"#f2542d":"rgba(0,0,0,.35)"}" stroke="#fff" stroke-width="2"/></svg></span></div>
@@ -699,7 +715,7 @@ function setMode(m){host=m;$("#guest").hidden=m;$("#host").hidden=!m;$("#modeBtn
 
 const d=new Date();$("#date").value=d.toISOString().slice(0,10);$("#date").min=$("#date").value;
 $("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.slot=+b.dataset.h;$("#seg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSun();renderGrid()};
-$("#sForm").onsubmit=async e=>{e.preventDefault();if(!$("#city").value.trim())st.place=null;else if(!st.place||st.place.name!==$("#city").value.trim())st.place={name:$("#city").value.trim().split(",")[0],ll:null};st.free=null;
+$("#sForm").onsubmit=async e=>{e.preventDefault();setTimeout(pushHist,0);if(!$("#city").value.trim())st.place=null;else if(!st.place||st.place.name!==$("#city").value.trim())st.place={name:$("#city").value.trim().split(",")[0],ll:null};st.free=null;
  const btn=e.target.querySelector(".go"),d=$("#date").value,t=$("#at").value||null;st.at=t;
  if(LIVE&&d){btn.disabled=true;btn.textContent="Searching…";
   const {data,error}=await sb.rpc("search_available",{p_date:d,p_hours:st.slot,p_time:t});
@@ -1097,8 +1113,9 @@ async function boot(){
    if(!pr[3]||!pr[6]||!pr[12])return;
    HOMES.push({id:l.id,seq:i,name:l.title,city:l.city,tags:l.tags?.length?l.tags:["Home"],rate:l.review_count?(+l.rating_avg).toFixed(2)+` (${l.review_count})`:"New",price:pr,hue:HUES[i%HUES.length],guests:l.max_guests,sample:l.is_sample,tz:l.timezone,cur:l.currency,photo:(l.photos||[])[0]||null,top:l.top_host,pol:l.cancellation_policy,amen:l.amenities||[],hl:l.highlights||[],area:l.area_label||l.city,rooms:l.bedrooms,baths:l.bathrooms,beds:l.beds,photos:l.photos||[],desc:l.description||"",rules:l.house_rules||"",ofrom:l.open_from,oto:l.open_to,ptype:l.place_type,safety:l.safety,rc:l.review_count||0,ravg:l.rating_avg,
     addons:(l.addon_items||[]).filter(a=>a.active).map(a=>[a.name,a.price_paise/100,a.id])});st.open[l.id]=true});
+  const {data:sc}=await sb.from("listing_scores").select("listing_id,static_score");(sc||[]).forEach(r=>{const h=HOMES.find(x=>String(x.id)===String(r.listing_id));if(h)h.ss=+r.static_score});
   const {data:fx}=await sb.from("settings").select("value").eq("key","fx_per_inr").maybeSingle();if(fx?.value)FX=fx.value;
-  LIVE=true;
+  LIVE=true;loadWeekAvail();
   sb.auth.onAuthStateChange(()=>{loadProfile()});
   await loadProfile();
  }catch(e){LIVE=false;const n=document.createElement("p");n.className="sub";n.style.cssText="text-align:center;margin:0;padding:6px;background:var(--soft)";n.textContent="Preview mode — showing sample homes. Live data loads when the app runs on its own site.";document.body.prepend(n)}

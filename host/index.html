@@ -690,6 +690,17 @@ async function monthCal(){
 db.addBlock=async(l,s,e)=>{if(LIVE){const {data,error}=await sb.from("blocks").insert({listing_id:l,start_at:s,end_at:e,reason:"host"}).select().single();if(error){toast("Couldn't block — try again");return}STORE.blocks.push({id:data.id,listing:l,start:s,end:e,reason:"host"});return}STORE.blocks.push({listing:l,start:s,end:e,reason:"host"})};
 db.removeBlock=async(l,x)=>{if(LIVE&&x.id){const {error}=await sb.from("blocks").delete().eq("id",x.id);if(error){toast("Couldn't open — try again");return}}const i=STORE.blocks.indexOf(x);if(i>=0)STORE.blocks.splice(i,1)};
 
+async function priceTips(l){const box=$("#tips");if(!box)return;let T;
+ if(LIVE){const {data,error}=await sb.rpc("price_tips",{p_listing:l.id});if(error){box.innerHTML='<p class="mut">Price tips are not available right now.</p>';return}T=data}
+ else T={enough:true,weekday_discount:l.wkDisc||0,slots:{3:{median:l.prices[3]*110},6:{median:l.prices[6]*95},12:{median:l.prices[12]*100}},quiet:[{dow:2,from:9,to:13},{dow:3,from:9,to:13},{dow:4,from:13,to:17}]};
+ const DOW=["","Mon","Tue","Wed","Thu","Fri"];
+ if(!T.enough){box.innerHTML=`<h3 style="margin:0 0 6px">Price tips</h3><p class="mut">Not enough homes nearby yet to compare prices. Tips appear once ${esc(l.city)} has 3 or more similar homes.</p>`;return}
+ const rows=[3,6,12].map(h=>{const m=T.slots[h]?.median;if(!m)return "";const med=m/100,yours=+($("#sp"+h)?.value||l.prices[h]),d=Math.round((yours-med)/med*100);
+  const msg=Math.abs(d)<=5?"about the same as":d>0?`${d}% above`:`${-d}% below`;return `<div class="ctr"><span><b>${h} hours</b> · similar homes charge about ${inr(med)}</span><span class="mut">You're ${msg}</span></div>`}).join("");
+ const q=(T.quiet||[]).slice(0,4);
+ box.innerHTML=`<h3 style="margin:0 0 6px">Price tips</h3><p class="mut">Compared with listed homes in ${esc(l.city)} for a similar number of guests. Only averages are shown.</p>${rows}
+  ${q.length?`<p style="margin:14px 0 4px"><b>Quiet weekday hours</b></p><p class="mut">No bookings in the last 4 weeks: ${q.map(x=>`${DOW[x.dow]} ${x.from}:00–${x.to}:00`).join(", ")}${T.quiet.length>4?" and more":""}. ${(T.weekday_discount||0)<10?'Try a 10–15% weekday discount in the <b>Discounts</b> tab to fill them.':`Your ${T.weekday_discount}% weekday discount is on.`}</p>`:""}`;
+}
 /* ---------- Day 10: listing settings tabs ---------- */
 let hsTab="pricing";
 function homeSettings(){
@@ -698,10 +709,10 @@ function homeSettings(){
  Object.assign(l,{wkDisc:l.wkDisc??0,longDisc:l.longDisc??0,notice:l.notice??2,cutoff:l.cutoff??20,windowDays:l.windowDays??90,policy:l.policy||"flexible",ical:l.ical||"",synced:l.synced||null});
  const T=[["pricing","Pricing"],["discounts","Discounts"],["availability","Availability"],["cancellation","Cancellation"],["calendars","Calendars"]];
  const body={
-  pricing:()=>`<p class="mut">Your price for each slot. Guests see one all-in price with an 8% service fee. You keep 87% after SkipNight's 13% fee.</p><div class="g3">${[3,6,12].map(h=>`<div class="f"><label for="sp${h}">${h} hours (₹)</label><input id="sp${h}" type="number" min="1" value="${l.prices[h]}"><span class="mut">Guest pays ${inr(l.prices[h]*1.08)} · you get ${inr(l.prices[h]*.87)}</span></div>`).join("")}</div>`,
+  pricing:()=>`<p class="mut">Your price for each slot. Guests see one all-in price with an 8% service fee. You keep 87% after SkipNight's 13% fee.</p><div class="g3">${[3,6,12].map(h=>`<div class="f"><label for="sp${h}">${h} hours (₹)</label><input id="sp${h}" type="number" min="1" value="${l.prices[h]}"><span class="mut">Guest pays ${inr(l.prices[h]*1.08)} · you get ${inr(l.prices[h]*.87)}</span></div>`).join("")}</div><div id="tips" class="sec2" style="margin-top:16px" aria-live="polite"><p class="mut">Checking prices of similar homes…</p></div>`,
   discounts:()=>`<p class="mut">Fill quiet days and longer slots. Discounts apply automatically at booking.</p><div class="g2"><div class="f"><label for="wd">Weekday discount (Mon–Thu), %</label><input id="wd" type="number" min="0" max="50" value="${l.wkDisc}"><span class="mut">6h on a weekday: ${inr(l.prices[6]*(1-l.wkDisc/100))}</span></div><div class="f"><label for="ld">12-hour slot discount, %</label><input id="ld" type="number" min="0" max="50" value="${l.longDisc}"><span class="mut">12h: ${inr(l.prices[12]*(1-l.longDisc/100))}</span></div></div><div class="f" style="margin-top:12px"><label for="nrd">Non-refundable rate, % off (0 = off)</label><input id="nrd" type="number" min="0" max="30" value="${l.nonref||0}"><span class="mut">Guests can choose a cheaper price with no refund if they cancel.</span></div>`,
   availability:()=>`<div class="g3"><div class="f"><label for="nt">Minimum notice</label><select id="nt">${[0,1,2,3,6,12,24].map(h=>`<option value="${h}" ${h===l.notice?"selected":""}>${h?h+" hour"+(h>1?"s":""):"No notice"}</option>`).join("")}</select></div><div class="f"><label for="co">Same-day bookings close at</label><select id="co">${[12,14,16,18,20,22].map(h=>`<option value="${h}" ${h===l.cutoff?"selected":""}>${pad(h)}:00</option>`).join("")}</select></div><div class="f"><label for="bw">Guests can book up to</label><select id="bw">${[7,30,60,90,180,365].map(d=>`<option value="${d}" ${d===l.windowDays?"selected":""}>${d} days ahead</option>`).join("")}</select></div></div><p class="mut">Open hours and cleaning gap are in the listing editor. <a href="#edit" data-edit="${l.id}">Edit listing</a></p>`,
-  cancellation:()=>`<fieldset style="border:0;padding:0;margin:0"><legend class="mut" style="margin-bottom:8px">Choose a policy</legend>${[["flexible","Flexible","Full refund up to 24 hours before. 50% within 24 hours."],["moderate","Moderate","Full refund up to 3 days before. 50% after that."],["strict","Strict","50% refund up to 7 days before. No refund after."]].map(([k,n,d])=>`<label class="res" style="grid-template-columns:auto minmax(0,1fr);cursor:pointer"><input type="radio" name="pol" value="${k}" ${k===l.policy?"checked":""} style="width:20px;height:20px;accent-color:var(--accent)"><span><b>${n}</b><br><span class="mut">${d}</span></span></label>`).join("")}</fieldset><p class="mut">Flexible gets the most bookings. Changes apply to new bookings only.</p>`,
+  cancellation:()=>`<h3 style="margin:0 0 6px">One simple policy for every home</h3><p class="mut">Guests can cancel free up to 24 hours before their slot and get back what they paid online. If they cancel later or don't show up, there's no refund and you receive half of what they paid online. If you cancel, the guest gets a full refund.</p>`,
   calendars:()=>`<h3 style="margin:0 0 4px">Connect calendars</h3><p class="mut">Link Airbnb, Booking.com, VRBO, MMT-Goibibo, Agoda or any site that gives a calendar link (.ics). Their bookings block your hours here automatically, and ours block their nights. We check every 30 minutes.</p>
    <div id="feeds" aria-live="polite"><p class="mut">Loading…</p></div>
    <button type="button" class="btn sec" id="fadd" style="margin-top:8px">Connect another calendar ›</button>
@@ -714,13 +725,14 @@ function homeSettings(){
  <form id="hsF" novalidate><section class="sec2" role="tabpanel">${body[hsTab]()}</section><div class="savebar"><span class="mut" role="status" id="hsS"></span><button class="btn pri" id="hsSave">Save</button></div></form>`;
  $("#hsSel").onchange=e=>{calL=e.target.value;homeSettings()};
  if(hsTab==="calendars")feedsUI(l);
+ if(hsTab==="pricing")priceTips(l);
  $("#hsT").onclick=e=>{const b=e.target.closest("[data-hs]");if(b){hsTab=b.dataset.hs;homeSettings();$(`[data-hs="${hsTab}"]`).focus()}};
  $("#hsF").oninput=()=>{$("#hsS").textContent="Unsaved changes"};
  $("#hsF").onsubmit=async e=>{e.preventDefault();
   if(hsTab==="pricing"){const p={3:+$("#sp3").value,6:+$("#sp6").value,12:+$("#sp12").value};if(!(p[3]>0&&p[6]>0&&p[12]>0)){toast("Every slot needs a price");return}l.prices=p}
   if(hsTab==="discounts"){const a=+$("#wd").value,b=+$("#ld").value,c=+$("#nrd").value;if(a<0||a>50||b<0||b>50){toast("Discounts must be 0–50%");return}if(c<0||c>30){toast("Non-refundable discount must be 0–30%");return}l.wkDisc=a;l.longDisc=b;l.nonref=c}
   if(hsTab==="availability"){l.notice=+$("#nt").value;l.cutoff=+$("#co").value;l.windowDays=+$("#bw").value}
-  if(hsTab==="cancellation"){l.policy=$("#hsF").querySelector("[name=pol]:checked").value}
+  if(hsTab==="cancellation"){}
   if(hsTab==="calendars"){l.extIn=$("#xci").value||"14:00";l.extOut=$("#xco").value||"11:00";if(LIVE){const {error}=await sb.from("listings").update({ext_checkin:l.extIn,ext_checkout:l.extOut}).eq("id",l.id);if(error){toast(error.message);return}}}
   const ok=LIVE?await saveListingLive(l):true;$("#hsS").textContent=ok?"Saved":"";toast(ok?"Saved":"Couldn't save — try again");if(ok)homeSettings()};
 }
