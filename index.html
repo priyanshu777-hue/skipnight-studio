@@ -43,7 +43,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
 .hero p{color:var(--mut);font-size:17px;max-width:46ch;margin:14px 0 0}
 .scene{aspect-ratio:16/10;border-radius:28px;overflow:hidden;background:var(--soft)}
-.scene svg{width:100%;height:100%;display:block}
+.scene{position:relative;background:#111}.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scene svg{position:relative;width:100%;height:100%;display:block}
 #sunDot{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 
 /* search */
@@ -246,6 +246,8 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
 .wf{position:relative}.cpop{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.14);margin-top:6px;max-height:360px;overflow:auto;min-width:280px}.cpop ul{list-style:none;margin:0;padding:6px}.cpop li[data-i]{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;cursor:pointer}.cpop li[data-i]:hover,.cpop li[aria-selected=true]{background:light-dark(#f3f1ec,#1d2323)}.cpop li span{width:36px;height:36px;border-radius:10px;background:light-dark(#f3f1ec,#1d2323);display:grid;place-items:center;flex:none}.cpop small{display:block;color:var(--mut)}.cpop .ch{font-size:13px;color:var(--mut);padding:10px 12px 4px}
 .pfy{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}.pcard{flex:0 0 min(260px,72vw);scroll-snap-align:start;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;gap:4px}.pcard .ph{aspect-ratio:4/3;border-radius:14px;overflow:hidden}.pcard .ph svg,.pcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .rowh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.rowh .btn{min-height:40px}.slots{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.slots span{flex:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600}.how3{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}.how3 li{counter-increment:s;background:light-dark(#f6f4f0,#1b2020);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:4px}.how3 li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:6px}.how3 span{color:var(--mut)}.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none}.faq summary::after{content:"+";float:right;font-size:22px;line-height:1}.faq details[open] summary::after{content:"–"}.faq p{margin:8px 0 0;color:var(--mut)}
+.colls{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.colls button{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 18px;font:600 15px Inter,sans-serif;cursor:pointer}.colls span{font-size:18px}.save{color:#1a7f4b;font-weight:700;font-size:13px}
+.newb{position:absolute;left:10px;top:10px;background:#fff;color:#141414;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .badges{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:14px 0 0;font-size:14px;color:var(--mut)}
 .ln-h{font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;margin-bottom:18px}.ln-sub{max-width:560px;margin:-8px 0 22px}
 .why4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.why4>div{background:light-dark(#f6f4f0,#1b2020);border-radius:18px;padding:20px}.why4 b{display:block;font-size:17px;margin:10px 0 4px}.why4 p{margin:0;color:var(--mut);font-size:15px}.ic{font-size:24px}
@@ -287,20 +289,11 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
    </form>
    <ul class="badges"><li><b style="color:var(--acc)">🎁 First hour free on your first booking</b></li><li>✓ Pay most of it at the home</li><li>✓ Free cancellation 24h before</li><li>✓ ID-verified hosts &amp; guests</li></ul>
   </div>
-  <div class="scene" aria-hidden="true"><svg viewBox="0 0 640 400" id="heroSvg">
-   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9b8"/><stop offset="1" stop-color="#fff4e6"/></linearGradient>
-   <linearGradient id="pool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc1c6"/><stop offset="1" stop-color="#0f5b57"/></linearGradient></defs>
-   <rect width="640" height="400" fill="url(#sky)"/>
-   <path d="M60 300 A260 240 0 0 1 580 300" fill="none" stroke="#f2542d" stroke-opacity=".25" stroke-width="3" stroke-dasharray="4 8"/>
+  <div class="scene" aria-hidden="true"><img src="img/hero-sun.webp" alt="" width="1400" height="788" fetchpriority="high"><svg viewBox="0 0 640 400" id="heroSvg" preserveAspectRatio="xMidYMid slice">
+   <path d="M60 300 A260 240 0 0 1 580 300" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="4 8"/>
    <path id="arcOn" d="" fill="none" stroke="#f2542d" stroke-width="6" stroke-linecap="round"/>
-   <g id="sunDot"><circle r="26" fill="#f2542d"/><circle r="40" fill="#f2542d" opacity=".15"/></g>
-   <text id="arcLbl" x="28" y="44" text-anchor="start" font-family="Manrope, Inter, sans-serif" font-weight="800" font-size="22" fill="#141414"></text>
-   <rect x="0" y="300" width="640" height="100" fill="#e9dccb"/>
-   <g transform="translate(150 170)"><rect width="300" height="130" fill="#fbf7f1"/><rect y="-10" width="320" height="16" x="-10" fill="#141414"/>
-    <rect x="24" y="34" width="70" height="96" fill="#0f5b57"/><rect x="118" y="34" width="150" height="60" fill="#bfe3df"/><rect x="118" y="34" width="150" height="60" fill="none" stroke="#141414" stroke-width="4"/><line x1="193" y1="34" x2="193" y2="94" stroke="#141414" stroke-width="4"/></g>
-   <rect x="100" y="320" width="440" height="56" rx="10" fill="url(#pool)"/>
-   <path d="M130 340q20-8 40 0t40 0 40 0 40 0" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none"/>
-   <g transform="translate(520 300)"><rect x="-3" y="-90" width="6" height="90" fill="#6b4f3a"/><path d="M0-90q-40-10-60 14M0-90q40-10 60 14M0-90q-10-36-40-44M0-90q14-36 44-40" stroke="#2f7a4f" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+   <g id="sunDot"><circle r="18" fill="#fff"/><circle r="34" fill="#fff" opacity=".25"/></g>
+   <text id="arcLbl" x="28" y="44" text-anchor="start" font-family="Manrope, Inter, sans-serif" font-weight="800" font-size="24" fill="#fff"></text>
   </svg></div>
  </div></section>
 
@@ -330,6 +323,9 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
 
  <section class="band" style="padding-top:0"><div class="wrap">
   <div id="pfyW" hidden><div class="rowh"><h2 class="ln-h" id="pfyH">Popular right now</h2><button class="btn ghost" id="seeAll" type="button">See all homes</button></div><div class="pfy scroll" id="pfy"></div></div>
+  <h2 class="ln-h" style="margin-top:36px">Find your kind of place</h2>
+  <div class="colls scroll" id="colls"><button data-coll="pools"><span>🏊</span>Best pools</button><button data-coll="shoots"><span>📸</span>For shoots</button><button data-coll="celebrate"><span>🎉</span>Celebrations</button><button data-coll="top"><span>⭐</span>Top rated</button><button data-coll="value"><span>💸</span>Best value</button></div>
+  <div id="newW" hidden><h2 class="ln-h" style="margin-top:36px">New on SkipNight</h2><div class="pfy scroll" id="newR"></div></div>
   <div id="resW" hidden><div class="rowh"><h2 class="ln-h" id="resH">Homes</h2><button class="btn ghost" id="resX" type="button">Clear search</button></div>
   <div class="chips scroll" id="chips" role="toolbar" aria-label="Filter by occasion" hidden></div>
   <div class="grid" id="grid"></div>
@@ -443,8 +439,8 @@ function art(h,big){if(h&&h.photo)return `<img src="${esc(h.photo)}" alt="" load
 function renderChips(){
  $("#chips").innerHTML=CHIPS.map(c=>`<button class="chip" aria-pressed="${c===st.chip}" data-c="${c}">${c}</button>`).join("");
 }
-$("#seeAll")&&($("#seeAll").onclick=()=>{st.results=true;st.place=null;$("#city").value="";renderGrid();$("#resW").scrollIntoView({behavior:"smooth"})});
-$("#resX")&&($("#resX").onclick=()=>{st.results=false;st.place=null;st.free=null;$("#city").value="";renderGrid()});
+$("#seeAll")&&($("#seeAll").onclick=()=>{st.results=true;st.coll=null;st.place=null;$("#city").value="";renderGrid();$("#resW").scrollIntoView({behavior:"smooth"})});
+$("#resX")&&($("#resX").onclick=()=>{st.results=false;st.coll=null;st.place=null;st.free=null;$("#city").value="";renderGrid()});
 document.querySelectorAll(".for4 [data-chip]").forEach(a=>a.onclick=e=>{e.preventDefault();st.chip=a.dataset.chip;renderChips();renderGrid();$("#grid").scrollIntoView({behavior:"smooth",block:"start"})});
 $("#nlForm")&&($("#nlForm").onsubmit=async e=>{e.preventDefault();const v=$("#nlE").value.trim().toLowerCase();if(LIVE){const {error}=await sb.from("newsletter").insert({email:v,source:"home"});if(error&&!String(error.code).startsWith("23")){toast("Couldn't sign you up — try again");return}}$("#nlForm").innerHTML='<p><b>You\'re in.</b> We\'ll only write when there\'s something worth it.</p>'});
 function placePicker(){const inp=$("#city"),pop=$("#cityPop"),ul=$("#cityList");if(!inp||inp.dataset.ok)return;inp.dataset.ok=1;let T=null,items=[];
@@ -469,6 +465,9 @@ const CITY_LL={Lucknow:[26.85,80.95],Delhi:[28.61,77.21],"New Delhi":[28.61,77.2
 const kmBetween=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dg=r(b[1]-a[1]);return 2*R*Math.asin(Math.sqrt(Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dg/2)**2))};
 const homeLL=h=>CITY_LL[h.city]||null;
 const inPlace=h=>{if(!st.place)return true;if(h.city.toLowerCase()===st.place.name.toLowerCase())return true;const ll=homeLL(h);return !!(ll&&st.place.ll&&kmBetween(ll,st.place.ll)<=60)};
+const saving=h=>h.night&&h.night>h.price[st.slot]?Math.round((1-h.price[st.slot]/h.night)*100):0;
+const isNew=h=>h.born?(Date.now()-new Date(h.born))<30*864e5:!!h.sample;
+const COLL={pools:["Best pools",h=>h.tags.includes("Pool")||(h.amen||[]).includes("pool")],shoots:["For shoots",h=>h.tags.includes("Shoots")],celebrate:["Celebrations",h=>h.tags.some(t=>["Birthday","Couples","Party"].includes(t))],top:["Top rated",h=>parseFloat(h.rate)>=4.8||h.top],value:["Best value",h=>{const per=x=>x.price[6]/6,ps=HOMES.map(per).sort((a,b)=>a-b),med=ps[Math.floor(ps.length/2)];return per(h)<=med}],fresh:["New on SkipNight",isNew]};
 // Ranking: nightly static score (max 60) + availability (max 40)
 const staticScore=h=>h.ss!=null?h.ss:(LIVE?30:(parseFloat(h.rate)||4.5)*10);
 const availShare=h=>{if(st.free)return st.free.has(String(h.id))?1:0;const w=st.week;if(!w)return 0.5;const mx=Math.max(1,...Object.values(w));return (w[String(h.id)]||0)/mx};
@@ -481,16 +480,20 @@ function picked(){const H=hist(),fav=st.fav;const S=HOMES.filter(h=>fav.has(h.id
  const city=cnt("city"),tag=cnt("tag");const sc=h=>rankScore(h)+(city&&h.city.toLowerCase()===city.toLowerCase()?50:0)+(tag&&h.tags.includes(tag)?25:0);
  return {list:HOMES.filter(h=>!fav.has(h.id)&&!fav.has(String(h.id))).sort((a,b)=>sc(b)-sc(a)).slice(0,6),personal:!!(city||tag)}}
 function renderPicked(){const w=$("#pfyW");if(!w)return;const {list:L,personal}=picked();if(L.length<2){w.hidden=true;return}w.hidden=!!st.results;
- $("#pfy").innerHTML=L.map(h=>`<button class="pcard" data-id="${h.id}"><div class="ph">${art(h)}</div><b>${esc(h.name)}</b><span class="sub">${esc(h.city)} · ${inr(h.price[st.slot])} / ${st.slot}h</span></button>`).join("");
+ $("#pfy").innerHTML=L.map(h=>`<button class="pcard" data-id="${h.id}"><div class="ph" style="position:relative">${art(h)}${isNew(h)?'<span class="newb">✨ New here</span>':""}</div><b>${esc(h.name)}</b><span class="sub">${esc(h.city)} · ${inr(h.price[st.slot])} / ${st.slot}h${saving(h)>=20?` · <span class="save">−${saving(h)}%</span>`:""}</span></button>`).join("");
  $("#pfy").onclick=e=>{const c=e.target.closest(".pcard");if(c)sheet(HOMES.find(h=>String(h.id)===c.dataset.id))}}
-function list(){return HOMES.filter(h=>(st.chip==="All"||h.tags.includes(st.chip))&&inPlace(h)&&st.open[h.id]&&h.guests>=+$("#guests").value&&(!st.free||st.free.has(String(h.id)))).sort((a,b)=>rankScore(b)-rankScore(a))}
-function renderGrid(){renderPicked();const R=!!st.results;$("#resW").hidden=!R;$("#pfyW").hidden=R||$("#pfyW").hidden;if(R){const n=list().length;$("#resH").textContent=st.place?`${n} home${n===1?"":"s"} in ${st.place.name}`:`${n} home${n===1?"":"s"} available`}
+function list(){return HOMES.filter(h=>!st.coll||COLL[st.coll][1](h)).filter(h=>(st.chip==="All"||h.tags.includes(st.chip))&&inPlace(h)&&st.open[h.id]&&h.guests>=+$("#guests").value&&(!st.free||st.free.has(String(h.id)))).sort((a,b)=>rankScore(b)-rankScore(a))}
+function renderNew(){const w=$("#newW");if(!w)return;const L=HOMES.filter(isNew).sort((a,b)=>new Date(b.born||0)-new Date(a.born||0)).slice(0,6);w.hidden=!!st.results||L.length<2||L.length===HOMES.length&&!LIVE;
+ $("#newR").innerHTML=L.map(h=>`<button class="pcard" data-id="${h.id}"><div class="ph" style="position:relative">${art(h)}${isNew(h)?'<span class="newb">✨ New here</span>':""}</div><b>${esc(h.name)}</b><span class="sub">${esc(h.city)} · ${inr(h.price[st.slot])} / ${st.slot}h</span></button>`).join("");
+ $("#newR").onclick=e=>{const c=e.target.closest(".pcard");if(c)sheet(HOMES.find(h=>String(h.id)===c.dataset.id))};$("#colls")&&($("#colls").hidden=!!st.results);
+ document.querySelectorAll("[data-coll]").forEach(b=>b.onclick=()=>{st.coll=b.dataset.coll;st.results=true;st.place=null;st.free=null;$("#city").value="";renderGrid();$("#resW").scrollIntoView({behavior:"smooth"})})}
+function renderGrid(){renderPicked();renderNew();const R=!!st.results;$("#resW").hidden=!R;$("#pfyW").hidden=R||$("#pfyW").hidden;if(R){const n=list().length;$("#resH").textContent=st.coll?`${COLL[st.coll][0]} · ${n} home${n===1?"":"s"}`:st.place?`${n} home${n===1?"":"s"} in ${st.place.name}`:`${n} home${n===1?"":"s"} available`}
  const L=list();
  $("#grid").innerHTML=L.length?L.map((h,i)=>`<button class="cardL" data-id="${h.id}" style="animation-delay:${i*60}ms" aria-label="${esc(h.name)}, ${esc(h.city)}">
-  <div class="ph">${art(h)}<span class="tag">${esc(h.tags[0])}</span><span class="heart" data-fav="${h.id}" role="button" tabindex="0" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${st.fav.has(h.id)?"#f2542d":"rgba(0,0,0,.35)"}" stroke="#fff" stroke-width="2"/></svg></span></div>
+  <div class="ph">${art(h)}<span class="tag">${isNew(h)?"✨ New here":esc(h.tags[0])}</span><span class="heart" data-fav="${h.id}" role="button" tabindex="0" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${st.fav.has(h.id)?"#f2542d":"rgba(0,0,0,.35)"}" stroke="#fff" stroke-width="2"/></svg></span></div>
   <div class="meta"><span>${esc(h.name)}</span><span>★ ${h.rate}</span></div>
   <div class="sub">${h.top?`<b style="color:var(--ink)">Top host</b> · `:""}${esc(h.city)} · up to ${h.guests} guests</div>
-  <div class="price"><b>${inr(h.price[st.slot])}</b> <span class="sub">for ${st.slot} hours</span></div></button>`).join(""):(st.place?`<div class="empty" style="grid-column:1/-1"><b>No homes in ${esc(st.place.name)} yet.</b><p class="sub">We're adding homes city by city. Know a great place here? <a href="/host.html">List it on SkipNight</a>.</p>${st.place.ll?(()=>{const n=HOMES.filter(h=>homeLL(h)).map(h=>[h,kmBetween(homeLL(h),st.place.ll)]).sort((a,b)=>a[1]-b[1])[0];return n?`<p class="sub">Nearest home: <a href="#" onclick="st.place=null;$('#city').value='';renderGrid();return false">${esc(n[0].name)}, ${esc(n[0].city)} (${Math.round(n[1])} km away)</a></p>`:""})():""}</div>`:`<div class="empty">No homes match yet. Try another occasion.</div>`);
+  <div class="price"><b>${inr(h.price[st.slot])}</b> <span class="sub">for ${st.slot} hours</span>${saving(h)>=20?` <span class="save">${saving(h)}% less than a night</span>`:""}</div></button>`).join(""):(st.place?`<div class="empty" style="grid-column:1/-1"><b>No homes in ${esc(st.place.name)} yet.</b><p class="sub">We're adding homes city by city. Know a great place here? <a href="/host.html">List it on SkipNight</a>.</p>${st.place.ll?(()=>{const n=HOMES.filter(h=>homeLL(h)).map(h=>[h,kmBetween(homeLL(h),st.place.ll)]).sort((a,b)=>a[1]-b[1])[0];return n?`<p class="sub">Nearest home: <a href="#" onclick="st.place=null;$('#city').value='';renderGrid();return false">${esc(n[0].name)}, ${esc(n[0].city)} (${Math.round(n[1])} km away)</a></p>`:""})():""}</div>`:`<div class="empty">No homes match yet. Try another occasion.</div>`);
 }
 const arcPt=t=>{const a=Math.PI*(1-t);return[320+260*Math.cos(a),300-240*Math.sin(a)]};
 function renderSun(){
@@ -543,7 +546,7 @@ ${NRP?`<fieldset class="box" style="margin:12px 0"><legend class="lbl" style="pa
   <div class="row"><span>Service fee</span><span>${inr(fee)}</span></div>
   ${CPD?`<div class="row"><span>Code ${esc(CPN)}</span><span>−${inr(CPD)}</span></div>`:""}${fh?`<div class="row" style="color:#1a7f4b"><span>🎁 First hour free (first booking)</span><span>−${inr(fh)}</span></div>`:""}${USER.firstBooking!==false&&slot<6?`<p class="sub" style="font-size:13px">Book 6 or 12 hours and your first hour is free.</p>`:""}${crUse?`<div class="row"><span>SkipNight credit</span><span>−${inr(crUse)}</span></div>`:""}
   <div class="row tot"><span>Total</span><span>${inr(tot)}</span></div>
-  <div class="paysplit"><div><b>${inr(payNow)}</b><span>Pay now to confirm</span></div><div><b>${inr(atProp)}</b><span>Pay the host at check-in<br><small>Cash or UPI</small></span></div></div>
+  ${h.night&&h.night>base?`<p class="save" style="margin:6px 0 0">${inr(h.night-base)} less than one night here (${inr(h.night)})</p>`:""}<div class="paysplit"><div><b>${inr(payNow)}</b><span>Pay now to confirm</span></div><div><b>${inr(atProp)}</b><span>Pay the host at check-in<br><small>Cash or UPI</small></span></div></div>
   ${USER.signedIn?`<details style="margin-top:6px" ${CPN?"open":""}><summary class="sub" style="cursor:pointer">Have a code?</summary><div style="display:flex;gap:8px;margin-top:6px"><label class="vh" for="cpi">Coupon code</label><input id="cpi" value="${esc(CPN||"")}" placeholder="e.g. LAUNCH20" style="flex:1;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;text-transform:uppercase"><button type="button" class="btn sec" id="cpa">${CPN?"Remove":"Apply"}</button></div></details>
   ${CREDIT>0?`<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="ucr" ${USECR?"checked":""} style="accent-color:#C73D1C"> Use my ${inr(CREDIT)} credit</label>`:""}`:""}${PREF.cur!=="INR"?`<p class="sub">You'll be charged ${charged(tot)} (INR). Your bank sets the final exchange rate.</p>`:""}<p class="sub">Times are local to the home (${tzOf(h).split("/")[1].replace("_"," ")}).</p></div>
   <button class="btn pri wide" id="book" ${time?"":"disabled"} style="${time?"":"opacity:.5"}">${time?(REQ?`Request to book ${time}`:`Verify ID &amp; reserve ${time}`):"Pick a start time"}</button>${REQ?`<p class="sub" style="font-size:13px;margin-top:6px">This host approves new bookings. You won't be charged unless they accept (usually within 24 hours).</p>`:""}<button hidden></button>
@@ -730,7 +733,7 @@ function setMode(m){host=m;$("#guest").hidden=m;$("#host").hidden=!m;$("#modeBtn
 
 const d=new Date();$("#date").value=d.toISOString().slice(0,10);$("#date").min=$("#date").value;
 $("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.slot=+b.dataset.h;if(LIVE)setTimeout(loadWeekAvail,0);$("#seg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSun();renderGrid()};
-$("#sForm").onsubmit=async e=>{e.preventDefault();st.results=true;setTimeout(pushHist,0);if(!$("#city").value.trim())st.place=null;else if(!st.place||st.place.name!==$("#city").value.trim())st.place={name:$("#city").value.trim().split(",")[0],ll:null};st.free=null;
+$("#sForm").onsubmit=async e=>{e.preventDefault();st.results=true;st.coll=null;setTimeout(pushHist,0);if(!$("#city").value.trim())st.place=null;else if(!st.place||st.place.name!==$("#city").value.trim())st.place={name:$("#city").value.trim().split(",")[0],ll:null};st.free=null;
  const btn=e.target.querySelector(".go"),d=$("#date").value,t=$("#at").value||null;st.at=t;
  if(LIVE&&d){btn.disabled=true;btn.textContent="Searching…";
   const {data,error}=await sb.rpc("search_available",{p_date:d,p_hours:st.slot,p_time:t});
@@ -1122,12 +1125,12 @@ async function boot(){
  try{
   if(!window.supabase)throw new Error("offline");
   sb=window.supabase.createClient(SB_URL,SB_KEY);LIVE_AUTH_HOOK();
-  const {data,error}=await sb.from("listings").select("id,title,city,tags,max_guests,is_sample,timezone,currency,country,rating_avg,review_count,photos,cancellation_policy,top_host,amenities,highlights,place_type,bedrooms,bathrooms,beds,description,house_rules,open_from,open_to,safety,area_label,slot_prices(hours,price_paise),addon_items(id,name,price_paise,active)").eq("status","listed").order("created_at");
+  const {data,error}=await sb.from("listings").select("id,title,city,tags,max_guests,is_sample,timezone,currency,country,rating_avg,review_count,photos,cancellation_policy,top_host,nightly_price_paise,created_at,submitted_at,amenities,highlights,place_type,bedrooms,bathrooms,beds,description,house_rules,open_from,open_to,safety,area_label,slot_prices(hours,price_paise),addon_items(id,name,price_paise,active)").eq("status","listed").order("created_at");
   if(error)throw error;
   HOMES.length=0;
   data.forEach((l,i)=>{const pr={};(l.slot_prices||[]).forEach(p=>pr[p.hours]=p.price_paise/100);
    if(!pr[3]||!pr[6]||!pr[12])return;
-   HOMES.push({id:l.id,seq:i,name:l.title,city:l.city,tags:l.tags?.length?l.tags:["Home"],rate:l.review_count?(+l.rating_avg).toFixed(2)+` (${l.review_count})`:"New",price:pr,hue:HUES[i%HUES.length],guests:l.max_guests,sample:l.is_sample,tz:l.timezone,cur:l.currency,photo:(l.photos||[])[0]||null,top:l.top_host,pol:l.cancellation_policy,amen:l.amenities||[],hl:l.highlights||[],area:l.area_label||l.city,rooms:l.bedrooms,baths:l.bathrooms,beds:l.beds,photos:l.photos||[],desc:l.description||"",rules:l.house_rules||"",ofrom:l.open_from,oto:l.open_to,ptype:l.place_type,safety:l.safety,rc:l.review_count||0,ravg:l.rating_avg,
+   HOMES.push({night:l.nightly_price_paise?l.nightly_price_paise/100:null,born:l.submitted_at||l.created_at,id:l.id,seq:i,name:l.title,city:l.city,tags:l.tags?.length?l.tags:["Home"],rate:l.review_count?(+l.rating_avg).toFixed(2)+` (${l.review_count})`:"New",price:pr,hue:HUES[i%HUES.length],guests:l.max_guests,sample:l.is_sample,tz:l.timezone,cur:l.currency,photo:(l.photos||[])[0]||null,top:l.top_host,pol:l.cancellation_policy,amen:l.amenities||[],hl:l.highlights||[],area:l.area_label||l.city,rooms:l.bedrooms,baths:l.bathrooms,beds:l.beds,photos:l.photos||[],desc:l.description||"",rules:l.house_rules||"",ofrom:l.open_from,oto:l.open_to,ptype:l.place_type,safety:l.safety,rc:l.review_count||0,ravg:l.rating_avg,
     addons:(l.addon_items||[]).filter(a=>a.active).map(a=>[a.name,a.price_paise/100,a.id])});st.open[l.id]=true});
   const {data:sc}=await sb.from("listing_scores").select("listing_id,static_score");(sc||[]).forEach(r=>{const h=HOMES.find(x=>String(x.id)===String(r.listing_id));if(h)h.ss=+r.static_score});
   const {data:fx}=await sb.from("settings").select("value").eq("key","fx_per_inr").maybeSingle();if(fx?.value)FX=fx.value;
