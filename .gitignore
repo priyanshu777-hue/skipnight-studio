@@ -1,2 +1,5 @@
 tools/site/out/
 tools/site/__pycache__/
+.env
+.env.*
+*.pem
