@@ -18,6 +18,8 @@ CITIES = [
  ("hyderabad","Hyderabad","Jubilee Hills, Gachibowli and Shamshabad","celebrations, shoots and meetings"),
  ("jaipur","Jaipur","C-Scheme, Vaishali Nagar and Amer","heritage shoots and pre-wedding events"),
  ("goa","Goa","Assagao, Anjuna and Candolim","pool days, sundowners and shoots"),
+ ("delhi-airport","Delhi Airport (IGI)","Aerocity, Mahipalpur and Dwarka, close to Terminal 3","long layovers, delayed flights and a shower and nap between flights"),
+ ("mumbai-airport","Mumbai Airport (BOM)","Andheri, Vile Parle and Santacruz near both terminals","long layovers, early arrivals and a quiet rest before an evening flight"),
 ]
 LOGO = '<svg width="26" height="26" viewBox="1 7 28 21" aria-hidden="true"><path d="M3 22a12 12 0 0 1 24 0" fill="none" stroke="#f2542d" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="12" r="4" fill="#f2542d"/><path d="M3 26h24" stroke="#0f5b57" stroke-width="3" stroke-linecap="round"/></svg>'
 CSS = """
@@ -59,7 +61,9 @@ def page(path, title, desc, body, jsonld, extra_js=""):
 FAQ_HOST = [
  ("Is listing free?", "Yes. Listing is free. SkipNight keeps 13% of each booking you earn (including extras); guests pay a separate 8% service fee."),
  ("Can I still rent my home on Airbnb at night?", "Yes. Paste your Airbnb calendar link and night stays automatically block your hours, so you only sell the time that would otherwise sit empty."),
- ("Who are the guests?", "Every guest verifies a government ID before they can book. You see their name and reviews from other hosts, and you can message them before the slot."),
+ ("Who are the guests?", "Every guest verifies a government ID and their email before they can book. You see their name and reviews from other hosts, and you can message them before the slot."),
+ ("Do I need to be on Airbnb?", "No. Any private home works. If you are on Airbnb or other sites, connect their calendars so night stays block your hours automatically."),
+ ("What does SkipNight cost?", "Nothing to list. SkipNight keeps 13% of each booking, which the guest pays online when they book. You collect the rest at the door."),
  ("When do I get paid?", "Guests pay you directly at check-in, by cash or UPI. SkipNight never holds your money."),
  ("What if a guest cancels?", "Guests can cancel free up to 24 hours before the slot. If they cancel later or don't show up, you receive half of what they paid online."),
  ("How long does approval take?", "Our team reviews each new home within 48 hours and checks the photos, address and prices before it goes live."),
@@ -71,21 +75,47 @@ function run(){const p=+f.p.value||0,s=+f.s.value||0,d=+f.d.value||0,m=p*s*d*4.3
 f.addEventListener('input',run);run();
 </script>"""
     faq = ''.join(f'<details><summary>{e(q)}</summary><p class="mut">{e(a)}</p></details>' for q,a in FAQ_HOST)
-    body = f"""<div class="w hero"><div><h1>Earn from the hours your home sits empty.</h1>
-<p class="lead">Rent your villa, penthouse or farmhouse by the hour — 3, 6 or 12-hour slots for birthdays, shoots and get-togethers. Keep your nights on Airbnb. Fill the days with SkipNight.</p>
-<a class="btn pri" href="{HOST}#new">List your home</a> <a class="btn" href="#how">How it works</a></div>
-<form class="card" id="calc" aria-labelledby="ct" onsubmit="return false"><h2 id="ct" style="font-size:24px">What could you earn?</h2><p class="mut" style="margin:6px 0 16px">A rough estimate after SkipNight's 13% fee.</p>
+    body = f"""<style>.why6{{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:20px}}.why6 .card h3{{font-size:19px;margin:8px 0 4px}}.ico{{font-size:26px}}.cmpT{{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}}.cmpT th,.cmpT td{{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}}.cmpT td:last-child,.cmpT th:last-child{{font-weight:700}}.steps4{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}}.dark{{background:#0d1114;color:#f4f2ee;padding:56px 0}}.dark h2{{color:#fff}}.dark .mut{{color:#b9bcbf}}.req li{{margin:8px 0}}</style>
+<div class="w hero"><div><p class="mut" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px">For owners and Airbnb hosts</p><h1>Earn from the hours your home sits empty.</h1>
+<p class="lead">List your villa, apartment or farmhouse for 3, 6 or 12-hour slots. Keep your nights on Airbnb. Guests pay you at the door.</p>
+<a class="btn pri" href="{HOST}#new">List your home, it's free</a> <a class="btn" href="#how">How it works</a>
+<p class="mut" style="margin-top:14px;font-size:15px">No setup fee · No monthly fee · 13% only when you get a booking</p></div>
+<form class="card" id="calc" aria-labelledby="ct" onsubmit="return false"><h2 id="ct" style="font-size:24px">What could you earn?</h2><p class="mut" style="margin:6px 0 16px">What you collect at the door, after SkipNight's 13%.</p>
 <div class="g2"><div><label for="p">6-hour price (₹)</label><input id="p" name="p" type="number" min="0" value="3000"></div><div><label for="s">Slots per day</label><select id="s" name="s"><option>1</option><option selected>2</option></select></div></div>
 <div style="margin-top:14px"><label for="d">Days booked per week</label><input id="d" name="d" type="range" min="1" max="7" value="3" aria-valuetext="days per week" style="min-height:auto;padding:0"></div>
 <div class="out" aria-live="polite"><div class="mut">About per month</div><div class="big" id="res">–</div><div class="mut">About <span id="yr"></span> a year. Real earnings depend on demand, price and how often you open your calendar.</div></div></form></div>
-<section id="how"><div class="w"><h2>How it works</h2><div class="g3">
-<div class="card"><div class="n">1</div><h3>List in 10 minutes</h3><p class="mut">Add photos, your open hours, a cleaning gap and prices for 3, 6 and 12 hours. Our team checks it within 48 hours.</p></div>
-<div class="card"><div class="n">2</div><h3>Verified guests book</h3><p class="mut">Every guest verifies their ID and pays upfront. No deposits to chase. Message them before they arrive.</p></div>
-<div class="card"><div class="n">3</div><h3>Get paid at check-in</h3><p class="mut">Guests pay you directly when they arrive, by cash or UPI. We never hold your money. Add extras like decor or a cake and earn more.</p></div></div></div></section>
-<section><div class="w g2" style="align-items:center"><div><h2>You stay in control.</h2><p class="mut" style="margin-top:12px">Open only the hours you want. Set house rules and a guest limit. Block any day in one tap. Sync your Airbnb calendar so nights stay yours.</p></div>
-<ul class="card" style="list-style:none;margin:0;line-height:2.1"><li>✓ ID-verified guests</li><li>✓ Payment taken before every slot</li><li>✓ Cleaning gap kept free after every booking</li><li>✓ Phone numbers hidden until a guest books</li><li>✓ Reviews both ways</li></ul></div></section>
-<section><div class="w"><h2>Questions owners ask</h2><div style="margin-top:16px">{faq}</div>
-<p style="margin-top:28px"><a class="btn pri" href="{HOST}#new">List your home — it's free</a></p></div></section>"""
+
+<section><div class="w"><h2>Why hosts choose SkipNight</h2><div class="why6">
+<div class="card"><span class="ico">💵</span><h3>Paid at the door</h3><p class="mut">Guests pay you directly at check-in, by cash or UPI. We never hold your money and there's no payout to wait for.</p></div>
+<div class="card"><span class="ico">🌙</span><h3>Keep your night bookings</h3><p class="mut">Connect Airbnb, Booking.com, MMT or any calendar. Night stays block your hours automatically, so you never double-book.</p></div>
+<div class="card"><span class="ico">🕑</span><h3>Sell the gaps</h3><p class="mut">Guest leaving early or arriving late? Open those hours for short stays in one tap, even on a synced night.</p></div>
+<div class="card"><span class="ico">🪪</span><h3>Only verified guests</h3><p class="mut">Every guest shows a government ID and pays a confirmation online before they can book your home.</p></div>
+<div class="card"><span class="ico">🎛</span><h3>Your hours, your prices</h3><p class="mut">Choose your open hours, slot prices, cleaning gap and guest limit. Get price tips based on similar homes nearby.</p></div>
+<div class="card"><span class="ico">🛡</span><h3>Protected if guests cancel late</h3><p class="mut">If a guest cancels within 24 hours or doesn't show up, you still receive half of what they paid online.</p></div>
+</div></div></section>
+
+<section id="how"><div class="w"><h2>Start in four steps</h2><div class="steps4">
+<div class="card"><div class="n">1</div><h3>Create your account</h3><p class="mut">Sign up with your email and verify your ID.</p></div>
+<div class="card"><div class="n">2</div><h3>Add your home</h3><p class="mut">Photos, open hours, prices for 3, 6 and 12 hours, and your house rules. About 10 minutes.</p></div>
+<div class="card"><div class="n">3</div><h3>We review it</h3><p class="mut">Our team checks the photos, address and prices within 48 hours, then your home goes live.</p></div>
+<div class="card"><div class="n">4</div><h3>Welcome guests</h3><p class="mut">Accept bookings instantly or approve your first guests yourself. Collect the payment when they arrive.</p></div>
+</div></div></section>
+
+<section><div class="w"><h2>Simple, fair pricing</h2><p class="mut">You only pay when SkipNight brings you a booking.</p>
+<table class="cmpT"><thead><tr><th></th><th>Many day-use platforms</th><th>SkipNight</th></tr></thead><tbody>
+<tr><td>Commission</td><td>Often 25–30%</td><td>13%</td></tr>
+<tr><td>When you get paid</td><td>After the stay, on a payout cycle</td><td>At check-in, directly from the guest</td></tr>
+<tr><td>Setup or monthly fees</td><td>Varies</td><td>None</td></tr>
+<tr><td>Who can list</td><td>Hotels only</td><td>Private homes, villas and apartments</td></tr>
+</tbody></table></div></section>
+
+<section><div class="w g2" style="align-items:start"><div><h2>Earn more per booking</h2><p class="mut" style="margin-top:12px">Add extras guests can buy with their slot: decorations, a cake, a projector, late check-out, a photographer. You keep 87% of every extra too. Homes with a pool, a terrace or great light for shoots get booked most.</p></div>
+<div class="card"><h3 style="margin:0 0 8px">What your home needs</h3><ul class="req" style="padding-left:20px;margin:0"><li>A clean, private space with its own entry</li><li>At least 5 good photos</li><li>Your exact address and a map pin (only shown to booked guests)</li><li>Your ID and a UPI ID or bank account</li><li>Permission to rent it out, if you're not the owner</li></ul></div></div></section>
+
+<section class="dark"><div class="w"><h2>You stay in control.</h2><p class="mut" style="margin-top:12px;max-width:640px">Open only the hours you want, block any day in one tap, and message guests before they arrive. Phone numbers stay hidden until a guest books, and a cleaning gap is kept free after every booking.</p>
+<p style="margin-top:22px"><a class="btn pri" href="{HOST}#new">List your home, it's free</a></p></div></section>
+
+<section><div class="w"><h2>Questions owners ask</h2><div style="margin-top:16px">{faq}</div></div></section>"""
     ld = {"@context":"https://schema.org","@graph":[
       {"@type":"Organization","name":"SkipNight","slogan":"Pause Anywhere","url":SITE,"parentOrganization":{"@type":"Organization","name":"Red Flag Homes Network Pvt Ltd"}},
       {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ_HOST]}]}
