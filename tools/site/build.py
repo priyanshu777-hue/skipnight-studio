@@ -53,9 +53,9 @@ def page(path, title, desc, body, jsonld, extra_js=""):
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="SkipNight — Pause Anywhere"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style><script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script></head><body>
-<header><div class="w nav"><a class="logo" href="/">{LOGO}skipnight</a><nav style="display:flex;gap:8px"><a class="btn" href="/blog/">Blog</a><a class="btn nh" href="/host.html">Become a host</a><a class="btn pri" href="{APP}">Find a home</a></nav></div></header>
+<header><div class="w nav"><a class="logo" href="/">{LOGO}skipnight</a><nav style="display:flex;gap:8px"><a class="btn nh" href="/how-it-works.html">How it works</a><a class="btn" href="/blog/">Blog</a><a class="btn nh" href="/host.html">Become a host</a><a class="btn pri" href="{APP}">Find a home</a></nav></div></header>
 <main>{body}</main>
-<footer><div class="w"><p><b>SkipNight — Pause Anywhere.</b></p><p class="chips" style="margin:0 0 12px"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refunds.html">Cancellation &amp; refunds</a><a href="/host-agreement.html">Host agreement</a><a href="/contact.html">Contact</a><a href="/blog/">Blog</a></p><p>© 2026 SkipNight</p><div class="chips">{''.join(f'<a href="/hourly-stays/{s}.html">{n}</a>' for s,n,_,_ in CITIES)}</div></div></footer>
+<footer><div class="w"><p><b>SkipNight — Pause Anywhere.</b></p><p class="chips" style="margin:0 0 12px"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refunds.html">Cancellation &amp; refunds</a><a href="/host-agreement.html">Host agreement</a><a href="/contact.html">Contact</a><a href="/how-it-works.html">How it works</a><a href="/blog/">Blog</a></p><p>© 2026 SkipNight</p><div class="chips">{''.join(f'<a href="/hourly-stays/{s}.html">{n}</a>' for s,n,_,_ in CITIES)}</div></div></footer>
 {extra_js}<script>(()=>{{const q=location.search;if(!q)return;try{{const p=new URLSearchParams(q);if(p.get("ref"))localStorage.setItem("sn_ref",p.get("ref").toUpperCase().slice(0,12));const s=p.get("src")||p.get("utm_source");if(s&&!localStorage.getItem("sn_src"))localStorage.setItem("sn_src",s.slice(0,60))}}catch(e){{}}document.querySelectorAll('a[href^="/host/"],a[href="/"]').forEach(a=>{{const u=new URL(a.href,location.href);new URLSearchParams(q).forEach((v,k)=>u.searchParams.set(k,v));a.href=u.pathname+u.search+u.hash}})}})()</script></body></html>"""
 
 FAQ_HOST = [
@@ -152,6 +152,8 @@ try{{const r=await fetch('{SB_URL}/rest/v1/listings?select=id,title,city,photos,
 
 os.makedirs(os.path.join(OUT,"hourly-stays"), exist_ok=True)
 open(os.path.join(OUT,"host.html"),"w").write(host_page())
+import howpage
+open(os.path.join(OUT,"how-it-works.html"),"w").write(howpage.how_page(page,e,SITE,APP))
 for c in CITIES: open(os.path.join(OUT,"hourly-stays",c[0]+".html"),"w").write(city_page(*c))
 import legal
 for slug,(t,d,body) in legal.PAGES.items():
@@ -172,7 +174,7 @@ for i,p in enumerate(posts):
     body = BCSS+f'<article class="post"><p class="mut"><a href="/blog/">← All posts</a></p><span class="bcov" aria-hidden="true">{p["cover"]}</span><h1 style="font-size:clamp(30px,5vw,46px);margin-top:20px">{e(p["title"])}</h1><p class="mut">{fd(p["date"])} · {p["mins"]} min read</p>{p["html"]}</article><div class="w" style="padding:0 20px 48px"><h2>More from the blog</h2><div class="bgrid">{more}</div></div>'
     open(os.path.join(OUT,"blog",p["slug"]+".html"),"w").write(page(f"/blog/{p['slug']}.html",f"{p['title']} · SkipNight",p["desc"],body,
       {"@context":"https://schema.org","@type":"BlogPosting","headline":p["title"],"description":p["desc"],"datePublished":p["date"],"author":{"@type":"Organization","name":"SkipNight"},"publisher":{"@type":"Organization","name":"SkipNight"},"mainEntityOfPage":SITE+f"/blog/{p['slug']}.html"}))
-urls = ["/","/host.html","/blog/"]+[f"/blog/{p['slug']}.html" for p in posts]+[f"/{k}.html" for k in legal.PAGES]+[f"/hourly-stays/{c[0]}.html" for c in CITIES]
+urls = ["/","/how-it-works.html","/host.html","/blog/"]+[f"/blog/{p['slug']}.html" for p in posts]+[f"/{k}.html" for k in legal.PAGES]+[f"/hourly-stays/{c[0]}.html" for c in CITIES]
 open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls)+"</urlset>\n")
 open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nDisallow: /host/\nDisallow: /admin/\nSitemap: {SITE}/sitemap.xml\n")
 print("built", len(urls), "pages")
