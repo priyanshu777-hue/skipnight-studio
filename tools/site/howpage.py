@@ -16,7 +16,7 @@ def how_page(page, e, SITE, APP):
     def strip(a,b):
         s=int(a[:2]);t=int(b[:2]);L=(s-7)/16*100;W=(t-s)/16*100
         return f'<div class="tl" aria-label="{a} to {b}"><span style="left:{L:.1f}%;width:{W:.1f}%"></span></div><div class="tlx mut"><span>{a}</span><span>{b}</span></div>'
-    IMG={"Travellers":"img/who-travel.webp","Day trips":"img/who-day.webp","Celebrations and shoots":"img/who-party.webp"}
+    IMG={"Travellers":"img/who-travel.webp","Workdays":"img/who-work.webp","Day trips":"img/who-day.webp","Celebrations and shoots":"img/who-party.webp"}
     whoh = ''.join(f'<div class="card who">{(f"<img class=whoI src=/{IMG[t]} alt=\"\" loading=lazy width=400 height=440>" if t in IMG else f"<span class=ico>{i}</span>")}<h3>{e(t)}</h3><p class="mut">{e(d)}</p>{strip(a,b)}</div>' for i,t,d,a,b in who)
     body = f"""<style>
 .hw-hero{{position:relative;isolation:isolate;color:#fff;padding:72px 0 64px;overflow:hidden}}
