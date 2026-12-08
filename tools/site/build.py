@@ -1,7 +1,7 @@
 # Builds SkipNight's public marketing pages: owner landing + one SEO page per city + sitemap.
 # Change SITE to your real domain, then run: python3 build.py
 import json, os, html
-SITE = "https://skipnight.pages.dev"   # <-- your domain
+SITE = "https://skipnight.com"   # <-- your domain
 APP = "/"                         # guest app (index.html)
 HOST = "/host/"                   # host app
 OUT = os.path.join(os.path.dirname(__file__), "out")
