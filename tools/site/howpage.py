@@ -16,7 +16,8 @@ def how_page(page, e, SITE, APP):
     def strip(a,b):
         s=int(a[:2]);t=int(b[:2]);L=(s-7)/16*100;W=(t-s)/16*100
         return f'<div class="tl" aria-label="{a} to {b}"><span style="left:{L:.1f}%;width:{W:.1f}%"></span></div><div class="tlx mut"><span>{a}</span><span>{b}</span></div>'
-    whoh = ''.join(f'<div class="card who"><span class="ico">{i}</span><h3>{e(t)}</h3><p class="mut">{e(d)}</p>{strip(a,b)}</div>' for i,t,d,a,b in who)
+    IMG={"Travellers":"img/who-travel.webp"}
+    whoh = ''.join(f'<div class="card who">{(f"<img class=whoI src=/{IMG[t]} alt=\"\" loading=lazy width=400 height=440>" if t in IMG else f"<span class=ico>{i}</span>")}<h3>{e(t)}</h3><p class="mut">{e(d)}</p>{strip(a,b)}</div>' for i,t,d,a,b in who)
     body = f"""<style>
 .hw-hero{{position:relative;isolation:isolate;color:#fff;padding:72px 0 64px;overflow:hidden}}
 .hw-hero img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}}
@@ -33,7 +34,7 @@ def how_page(page, e, SITE, APP):
 .vis{{background:var(--soft);border-radius:22px;padding:22px;min-height:200px}}
 .pins{{position:relative;height:200px}}.pins span{{position:absolute;background:#141414;color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.2)}}.pins span.on{{background:var(--acc,#f2542d)}}
 .packs{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}}.packs div{{background:#fff;border-radius:16px;padding:14px;text-align:center;border:1px solid var(--line)}}.packs div.on{{border:2px solid var(--acc,#f2542d)}}.packs b{{display:block;font-size:20px}}
-.whoG{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}}.who .ico{{font-size:28px}}.who h3{{margin:8px 0 4px}}
+.whoG{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}}.who .ico{{font-size:28px}}.whoI{{width:calc(100% + 40px);margin:-20px -20px 4px;height:200px;object-fit:cover;border-radius:18px 18px 0 0;display:block}}.who{{overflow:hidden}}.who h3{{margin:8px 0 4px}}
 .whyL{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}}.whyL b{{display:block;font-size:18px;margin-bottom:4px}}
 @media(max-width:720px){{.step{{grid-template-columns:1fr}}.step .num{{font-size:64px}}}}
 </style>
