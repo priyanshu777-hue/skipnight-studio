@@ -245,7 +245,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
 /* Day 30: clean landing */
 .wf{position:relative}.cpop{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.14);margin-top:6px;max-height:360px;overflow:auto;min-width:280px}.cpop ul{list-style:none;margin:0;padding:6px}.cpop li[data-i]{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;cursor:pointer}.cpop li[data-i]:hover,.cpop li[aria-selected=true]{background:light-dark(#f3f1ec,#1d2323)}.cpop li span{width:36px;height:36px;border-radius:10px;background:light-dark(#f3f1ec,#1d2323);display:grid;place-items:center;flex:none}.cpop small{display:block;color:var(--mut)}.cpop .ch{font-size:13px;color:var(--mut);padding:10px 12px 4px}
 .pfy{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}.pcard{flex:0 0 min(260px,72vw);scroll-snap-align:start;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;gap:4px}.pcard .ph{aspect-ratio:4/3;border-radius:14px;overflow:hidden}.pcard .ph svg,.pcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.rowh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.rowh .btn{min-height:40px}.slots{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.slots span{flex:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600}.how3{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}.how3 li{counter-increment:s;background:light-dark(#f6f4f0,#1b2020);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:4px}.how3 li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:6px}.how3 span{color:var(--mut)}.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none}.faq summary::after{content:"+";float:right;font-size:22px;line-height:1}.faq details[open] summary::after{content:"–"}.faq p{margin:8px 0 0;color:var(--mut)}
+.rowh{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}.rowh .ln-h{margin-bottom:12px}.rowh .btn{min-height:40px}.slots{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.slots span{flex:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600}.how3{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}.how3 li{counter-increment:s;background:light-dark(#f6f4f0,#1b2020);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:4px}.how3 li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:6px}.how3 span{color:var(--mut)}.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none}.faq summary::after{content:"+";float:right;font-size:22px;line-height:1}.faq details[open] summary::after{content:"–"}.faq p{margin:8px 0 0;color:var(--mut)}
 .colls{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.colls button{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 18px;font:600 15px Inter,sans-serif;cursor:pointer}.colls span{font-size:18px}.save{color:#1a7f4b;font-weight:700;font-size:13px}
 .newb{position:absolute;left:10px;top:10px;background:#fff;color:#141414;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .badges{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:14px 0 0;font-size:14px;color:var(--mut)}
@@ -269,7 +269,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 22a12 12 0 0 1 24 0" fill="none" stroke="#f2542d" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="12" r="4" fill="#f2542d"/><path d="M3 26h24" stroke="#0f5b57" stroke-width="3" stroke-linecap="round"/></svg>skipnight</a>
   <span class="sp"></span>
   <nav class="gnav" aria-label="Your account"><a href="#explore" data-g="explore">Explore</a><a href="#trips" data-g="trips">Trips</a><a href="#wishlists" data-g="wishlists">Wishlists</a><a href="#inbox" data-g="inbox">Messages</a><a href="#menu" data-g="menu">Profile</a></nav><span class="sub hdS" id="modeHint" hidden>Pause Anywhere</span>
-  <button class="btn ghost" id="modeBtn">Switch to hosting</button>
+  <a class="btn ghost" id="modeBtn" href="/host.html" style="text-decoration:none">Become a host</a>
   <a class="ava" href="#menu" id="ava" aria-label="Account menu" style="text-decoration:none">?</a>
  </div>
 </header>
@@ -490,7 +490,7 @@ function renderNew(){const w=$("#newW");if(!w)return;const L=HOMES.filter(isNew)
 function renderGrid(){renderPicked();renderNew();const R=!!st.results;$("#resW").hidden=!R;$("#pfyW").hidden=R||$("#pfyW").hidden;if(R){const n=list().length;$("#resH").textContent=st.coll?`${COLL[st.coll][0]} · ${n} home${n===1?"":"s"}`:st.place?`${n} home${n===1?"":"s"} in ${st.place.name}`:`${n} home${n===1?"":"s"} available`}
  const L=list();
  $("#grid").innerHTML=L.length?L.map((h,i)=>`<button class="cardL" data-id="${h.id}" style="animation-delay:${i*60}ms" aria-label="${esc(h.name)}, ${esc(h.city)}">
-  <div class="ph">${art(h)}<span class="tag">${isNew(h)?"✨ New here":esc(h.tags[0])}</span><span class="heart" data-fav="${h.id}" role="button" tabindex="0" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${st.fav.has(h.id)?"#f2542d":"rgba(0,0,0,.35)"}" stroke="#fff" stroke-width="2"/></svg></span></div>
+  <div class="ph">${art(h)}${isNew(h)?'<span class="tag">✨ New here</span>':""}<span class="heart" data-fav="${h.id}" role="button" tabindex="0" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${st.fav.has(h.id)?"#f2542d":"rgba(0,0,0,.35)"}" stroke="#fff" stroke-width="2"/></svg></span></div>
   <div class="meta"><span>${esc(h.name)}</span><span>★ ${h.rate}</span></div>
   <div class="sub">${h.top?`<b style="color:var(--ink)">Top host</b> · `:""}${esc(h.city)} · up to ${h.guests} guests</div>
   <div class="price"><b>${inr(h.price[st.slot])}</b> <span class="sub">for ${st.slot} hours</span>${saving(h)>=20?` <span class="save">${saving(h)}% less than a night</span>`:""}</div></button>`).join(""):(st.place?`<div class="empty" style="grid-column:1/-1"><b>No homes in ${esc(st.place.name)} yet.</b><p class="sub">We're adding homes city by city. Know a great place here? <a href="/host.html">List it on SkipNight</a>.</p>${st.place.ll?(()=>{const n=HOMES.filter(h=>homeLL(h)).map(h=>[h,kmBetween(homeLL(h),st.place.ll)]).sort((a,b)=>a[1]-b[1])[0];return n?`<p class="sub">Nearest home: <a href="#" onclick="st.place=null;$('#city').value='';renderGrid();return false">${esc(n[0].name)}, ${esc(n[0].city)} (${Math.round(n[1])} km away)</a></p>`:""})():""}</div>`:`<div class="empty">No homes match yet. Try another occasion.</div>`);
@@ -727,7 +727,7 @@ function renderHost(){
  $("#hList").innerHTML=HOMES.filter(h=>h.city==="Lucknow").map(h=>`<tr><td>${esc(h.name)}</td><td>${esc(h.city)}</td><td class="n">${inr(h.price[6])}</td><td><button class="sw" data-sw="${h.id}" aria-pressed="${st.open[h.id]}" aria-label="Open ${esc(h.name)} for hourly bookings"></button></td></tr>`).join("");
 }
 let host=false;
-function setMode(m){host=m;$("#guest").hidden=m;$("#host").hidden=!m;$("#modeBtn").textContent=m?"Switch to booking":"Switch to hosting";$("#modeHint").textContent=m?"Host mode":"Pause Anywhere";if(m)renderHost();else renderGrid();window.scrollTo(0,0)}
+function setMode(m){host=m;$("#guest").hidden=m;$("#host").hidden=!m;hostBtn();$("#modeHint").textContent=m?"Host mode":"Pause Anywhere";if(m)renderHost();else renderGrid();window.scrollTo(0,0)}
 
 // events
 
@@ -753,7 +753,8 @@ function toggleFav(id){if(LIVE&&!USER.signedIn){close();after="#explore";locatio
 };
 $("#ov").onclick=e=>{if(e.target.id==="ov")close()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-$("#modeBtn").onclick=()=>setMode(!host);
+function hostBtn(){const b=$("#modeBtn");if(!b)return;let h=false;try{h=!!USER.isHost}catch(e){}b.textContent=h?"Switch to hosting":"Become a host";b.href=h?"/host/":"/host.html"}
+hostBtn();
 $("#home").onclick=e=>{e.preventDefault();location.hash="#explore";setMode(false)};
 $("#hList").onclick=e=>{const b=e.target.closest("[data-sw]");if(!b)return;const id=+b.dataset.sw;st.open[id]=!st.open[id];b.setAttribute("aria-pressed",st.open[id]);toast(st.open[id]?"Open for hourly bookings":"Paused for hourly bookings")};
 $("#addHome").onclick=()=>toast("Home setup opens here: photos, slot prices, open hours");
@@ -1037,9 +1038,9 @@ function menu(){
   <a class="li" href="#payments"><span>Payments &amp; payouts</span><span class="chev">›</span></a>
   <a class="li" href="#verify"><span>Verify your ID</span><span class="chev">›</span></a>
   <a class="li" href="https://wa.me/${SUPPORT.wa}"><span>Get help<small>WhatsApp or call ${esc(SUPPORT.tel)}</small></span><span class="chev">›</span></a>
-  <button class="li" id="host2"><span>Switch to hosting</span><span class="chev">›</span></button>
+  <a class="li" id="host2" href="${USER.isHost?"/host/":"/host.html"}" style="text-decoration:none;color:inherit"><span>${USER.isHost?"Switch to hosting":"Become a host"}</span><span class="chev">›</span></a>
   <button class="li" id="out"><span>Log out</span><span></span></button></div></div>`);
- $("#host2").onclick=()=>toast("Opens the SkipNight Hosting app");
+
  $("#out").onclick=()=>{if(LIVE)sb.auth.signOut();Object.assign(USER,{signedIn:false,id:"none",legal:"",pref:"",phone:"",email:""});saveU();toast("Logged out");location.hash="#explore"};
 }
 function account(){
@@ -1110,6 +1111,7 @@ async function loadProfile(){
  if(p?.currency_pref&&!localStorage.getItem("sn_pref")){PREF.cur=p.currency_pref;PREF.locale=p.locale||PREF.locale;rgLabel()}
  Object.assign(USER,{signedIn:true,legal:p?.full_name||"",pref:p?.preferred_name||"",phone:p?.phone||"",email:p?.email||user.email||"",address:p?.address||"",emergency:p?.emergency_contact||"",id:p?.id_status||"none",emailOk:p?p.email_verified!==false:true});
  const {count:bc}=await sb.from("bookings").select("id",{count:"exact",head:true}).eq("guest_id",UID).in("status",["confirmed","checked_in","completed","no_show"]);USER.firstBooking=!bc;
+ const {count:lc}=await sb.from("listings").select("id",{count:"exact",head:true}).eq("host_id",UID);USER.isHost=!!lc;hostBtn();
  const {data:w}=await sb.from("wishlists").select("listing_id");st.fav=new Set((w||[]).map(x=>x.listing_id));
  if(p){USER.notif.email=p.notify_email!==false;USER.notif.whatsapp=p.notify_whatsapp!==false}saveU();
  loadNotes();syncReferral();if(!window._ln){window._ln=1;listenNotes()}
