@@ -1014,12 +1014,17 @@ async function saveListingLive(l){
  return true;
 }
 function hostLogin(){
- let step="who",email="";
- const draw=()=>{$("#view").innerHTML=`<div style="max-width:460px"><h1>Log in to hosting</h1><p class="mut">Use the same account you book with.</p><form id="lf" novalidate>${step==="who"?`<div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" value="${esc(email)}"><span class="fe" id="eme"></span></div><button class="btn pri">Send code</button>`:`<p>We sent a 6-digit code to <b>${esc(email)}</b>.</p><div class="f"><label for="cd">Code</label><input id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><span class="fe" id="cde"></span></div><button class="btn pri">Verify</button>`}</form></div>`;
+ let step="pw",email="";
+ const draw=()=>{$("#view").innerHTML=`<div style="max-width:460px"><h1>Log in to hosting</h1><p class="mut">Use the same account you book with. New here? <a href="/#signup">Create an account</a>.</p><form id="lf" novalidate>
+  ${step!=="code"?`<div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" value="${esc(email)}"><span class="fe" id="eme"></span></div>`:""}
+  ${step==="pw"?`<div class="f"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><span class="fe" id="pwe"></span></div><button class="btn pri">Log in</button><p class="mut"><a href="/#login">Forgot password?</a> · <a href="#" id="useCode">Email me a code instead</a></p>`
+   :step==="who"?`<button class="btn pri">Send code</button>`:`<p>We sent a 6-digit code to <b>${esc(email)}</b>.</p><div class="f"><label for="cd">Code</label><input id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><span class="fe" id="cde"></span></div><button class="btn pri">Verify</button>`}</form></div>`;
   ($("#em")||$("#cd")).focus();
-  $("#lf").onsubmit=async e=>{e.preventDefault();
-   if(step==="who"){email=$("#em").value.trim();const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});if(error){$("#eme").textContent=error.message;return}step="code";return draw()}
-   const {data,error}=await sb.auth.verifyOtp({email,token:$("#cd").value.trim(),type:"email"});if(error){$("#cde").textContent="That code doesn't match or has expired.";return}
+  $("#useCode")&&($("#useCode").onclick=e=>{e.preventDefault();email=$("#em").value.trim();step="who";draw()});
+  $("#lf").onsubmit=async e=>{e.preventDefault();let data,error;
+   if(step==="pw"){email=$("#em").value.trim();({data,error}=await sb.auth.signInWithPassword({email,password:$("#pw").value}));if(error){$("#pwe").textContent="Wrong email or password.";return}}
+   else if(step==="who"){email=$("#em").value.trim();({error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false}}));if(error){$("#eme").textContent="No account with this email. Create one first.";return}step="code";return draw()}
+   else{({data,error}=await sb.auth.verifyOtp({email,token:$("#cd").value.trim(),type:"email"}));if(error){$("#cde").textContent="That code doesn't match or has expired.";return}await sb.rpc("mark_email_verified")}
    UID=data.user.id;await loadAll();location.hash="#today";route()}};
  draw();
 }

@@ -530,6 +530,7 @@ ${NRP?`<fieldset class="box" style="margin:12px 0"><legend class="lbl" style="pa
   $("#sheet").querySelectorAll("[name=rate]").forEach(r=>r.onchange=()=>{NR=r.value==="1";draw()});
   $("#sheet").querySelectorAll("[data-a]").forEach(c=>c.onchange=()=>{c.checked?adds.add(+c.dataset.a):adds.delete(+c.dataset.a);draw()});
   $("#book").onclick=()=>{if(!time)return;
+   if(LIVE&&USER.signedIn&&USER.emailOk===false){close();after="#explore";location.hash="#verify-email";toast("Verify your email to book");return}
    if(!USER.signedIn||USER.id!=="verified"){close();after="#explore";location.hash=USER.signedIn?"#verify":"#login";toast(USER.signedIn?"Verify your ID to book":"Log in to book");return}
    if(LIVE){const bt=$("#book");bt.disabled=true;bt.textContent="Holding your slot…";
     sb.rpc("create_booking_v3",{p_listing:h.id,p_start:h._iso,p_hours:slot,p_guests:+$("#guests").value,p_addons:[...adds].map(i=>AD[i][2]),p_nonref:NR,p_coupon:CPN,p_use_credit:USECR}).then(async({data:bid,error})=>{
@@ -895,20 +896,61 @@ function login(){
  draw();
 }
 async function loginLive(){
- let step="who",email="";
- const draw=()=>{page(`<div class="narrow">${back("#explore","Back")}<h1 style="margin-top:8px">Log in or sign up</h1><p class="sub">One account for booking and hosting.</p>
-  <form id="lf" novalidate>${step==="who"?`<div class="fld"><label for="who">Email</label><input id="who" type="email" autocomplete="email" value="${esc(email)}" placeholder="you@mail.com" aria-describedby="whoE"><span class="fe" id="whoE"></span></div><p class="sub">Phone login is coming soon.</p><button class="btn pri wide">Send code</button>`
-  :`<p>We sent a 6-digit code to <b>${esc(email)}</b>. <button type="button" class="btn ghost" id="chg" style="min-height:36px">Change</button></p><div class="fld"><label for="code">Code</label><input id="code" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="codeE"><span class="fe" id="codeE"></span></div><button class="btn pri wide">Verify</button>`}</form></div>`);
-  ($("#who")||$("#code")).focus();$("#chg")&&($("#chg").onclick=()=>{step="who";draw()});
-  $("#lf").onsubmit=async e=>{e.preventDefault();const bt=$("#lf .btn.pri");
-   if(step==="who"){email=$("#who").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("#who").setAttribute("aria-invalid","true");$("#whoE").textContent="Enter a valid email";return}
-    bt.disabled=true;bt.textContent="Sending…";const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
-    if(error){bt.disabled=false;bt.textContent="Send code";$("#whoE").textContent=error.message;return}step="code";draw();return}
-   bt.disabled=true;const {error}=await sb.auth.verifyOtp({email,token:$("#code").value.trim(),type:"email"});
-   if(error){bt.disabled=false;$("#code").setAttribute("aria-invalid","true");$("#codeE").textContent="That code doesn't match or has expired.";return}
-   await loadProfile();toast("You're logged in");location.hash=USER.legal?(after||"#menu"):"#personal"}};
+ let mode=location.hash==="#signup"?"signup":"login",email="",name="",codeStep=false;
+ const pwEye='<button type="button" class="btn ghost" id="eye" style="min-height:36px;margin-top:6px">Show password</button>';
+ const draw=()=>{page(`<div class="narrow">${back("#explore","Back")}<h1 style="margin-top:8px">${mode==="signup"?"Create your account":mode==="code"?"Log in with a code":mode==="forgot"?"Reset your password":"Welcome back"}</h1>
+  <p class="sub">One account for booking and hosting.</p>
+  ${mode==="login"||mode==="signup"?`<div class="seg" role="tablist" style="margin:12px 0"><button type="button" data-m="login" aria-pressed="${mode==="login"}">Log in</button><button type="button" data-m="signup" aria-pressed="${mode==="signup"}">Sign up</button></div>`:""}
+  <form id="lf" novalidate>
+  ${mode==="signup"?`<div class="fld"><label for="nm">Full name</label><input id="nm" autocomplete="name" value="${esc(name)}"><span class="fe" id="nmE"></span></div>`:""}
+  ${!codeStep?`<div class="fld"><label for="who">Email</label><input id="who" type="email" autocomplete="email" value="${esc(email)}" placeholder="you@mail.com"><span class="fe" id="whoE"></span></div>`:""}
+  ${mode==="login"||mode==="signup"?`<div class="fld"><label for="pw">Password</label><input id="pw" type="password" autocomplete="${mode==="signup"?"new-password":"current-password"}" ${mode==="signup"?'aria-describedby="pwH"':""}><span class="sub" id="pwH" style="font-size:13px">${mode==="signup"?"At least 8 characters.":""}</span><span class="fe" id="pwE"></span>${pwEye}</div>`:""}
+  ${codeStep?`<p>We sent a 6-digit code to <b>${esc(email)}</b>.</p><div class="fld"><label for="code">Code</label><input id="code" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><span class="fe" id="codeE"></span></div>`:""}
+  <button class="btn pri wide">${mode==="signup"?"Create account":mode==="login"?"Log in":mode==="forgot"?"Email me a reset link":codeStep?"Verify":"Send code"}</button>
+  ${mode==="signup"?'<p class="sub" style="font-size:13px">By signing up you agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>':""}
+  </form>
+  <p class="sub" style="margin-top:14px">${mode==="login"?'<a href="#" id="fg">Forgot password?</a> · <a href="#" id="toCode">Email me a code instead</a>':'<a href="#" id="toLogin">Back to log in</a>'}</p></div>`);
+  ($("#nm")||$("#who")||$("#code")).focus();
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{email=$("#who")?.value.trim()||email;mode=b.dataset.m;draw()});
+  $("#eye")&&($("#eye").onclick=()=>{const p=$("#pw");p.type=p.type==="password"?"text":"password";$("#eye").textContent=p.type==="password"?"Show password":"Hide password"});
+  $("#fg")&&($("#fg").onclick=e=>{e.preventDefault();email=$("#who").value.trim();mode="forgot";draw()});
+  $("#toCode")&&($("#toCode").onclick=e=>{e.preventDefault();email=$("#who").value.trim();mode="code";codeStep=false;draw()});
+  $("#toLogin")&&($("#toLogin").onclick=e=>{e.preventDefault();mode="login";codeStep=false;draw()});
+  $("#lf").onsubmit=async e=>{e.preventDefault();const bt=$("#lf .btn.pri");const err=(id,m)=>{const el=$("#"+id);el&&el.setAttribute("aria-invalid","true");$("#"+id+"E").textContent=m;el&&el.focus()};
+   if(!codeStep){email=$("#who").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return err("who","Enter a valid email")}
+   const done=async()=>{await loadProfile();toast("You're logged in");location.hash=USER.legal?(after||"#menu"):"#personal"};
+   bt.disabled=true;
+   try{
+   if(mode==="signup"){name=$("#nm").value.trim();const pw=$("#pw").value;if(name.length<2){bt.disabled=false;return err("nm","Enter your name")}if(pw.length<8){bt.disabled=false;return err("pw","Use at least 8 characters")}
+    const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{full_name:name},emailRedirectTo:location.origin+"/"}});
+    if(error){bt.disabled=false;return err("who",/registered|exists/i.test(error.message)?"This email already has an account. Log in instead.":error.message)}
+    if(!data.session){page(`<div class="narrow"><h1>Check your email</h1><p>We sent a confirmation link to <b>${esc(email)}</b>. Open it to finish signing up.</p></div>`);return}
+    await sb.from("profiles").update({full_name:name}).eq("id",data.user.id);return done()}
+   if(mode==="login"){const {error}=await sb.auth.signInWithPassword({email,password:$("#pw").value});
+    if(error){bt.disabled=false;return err("pw",/confirm/i.test(error.message)?"Confirm your email first (check your inbox).":"Wrong email or password.")}return done()}
+   if(mode==="forgot"){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/#reset"});bt.disabled=false;
+    if(error)return err("who",error.message);page(`<div class="narrow"><h1>Check your email</h1><p>If <b>${esc(email)}</b> has an account, a link to set a new password is on its way.</p><a class="btn sec" href="#login">Back to log in</a></div>`);return}
+   if(mode==="code"&&!codeStep){const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});bt.disabled=false;if(error)return err("who","No account with this email. Sign up instead.");codeStep=true;draw();return}
+   const {error}=await sb.auth.verifyOtp({email,token:$("#code").value.trim(),type:"email"});
+   if(error){bt.disabled=false;return err("code","That code doesn't match or has expired.")}
+   await sb.rpc("mark_email_verified");return done();
+   }catch(x){bt.disabled=false;toast("Couldn't connect — check your internet")}
+  }};
  draw();
 }
+function LIVE_AUTH_HOOK(){try{if(typeof sb!=="undefined"&&sb)sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")location.hash="#reset"})}catch(e){}}
+function resetPw(){page(`<div class="narrow"><h1>Set a new password</h1><form id="rf" novalidate><div class="fld"><label for="np">New password</label><input id="np" type="password" autocomplete="new-password"><span class="fe" id="npE"></span></div><button class="btn pri wide">Save password</button></form></div>`);
+ $("#np").focus();$("#rf").onsubmit=async e=>{e.preventDefault();const v=$("#np").value;if(v.length<8){$("#npE").textContent="Use at least 8 characters";return}
+  const {error}=await sb.auth.updateUser({password:v});if(error){$("#npE").textContent=error.message.includes("session")?"This link has expired. Ask for a new one.":error.message;return}toast("Password saved");location.hash="#menu"}}
+function verifyEmail(){let sent=false;
+ const draw=()=>{page(`<div class="narrow">${back("#menu","Profile")}<h1 style="margin-top:8px">Verify your email</h1><p class="sub">We'll send a 6-digit code to <b>${esc(USER.email||"")}</b>. You need this before your first booking.</p>
+  <form id="vf" novalidate>${sent?`<div class="fld"><label for="vc">Code</label><input id="vc" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><span class="fe" id="vcE"></span></div><button class="btn pri wide">Verify</button>`:'<button class="btn pri wide">Send code</button>'}</form></div>`);
+  ($("#vc")||$("#vf .btn")).focus();
+  $("#vf").onsubmit=async e=>{e.preventDefault();
+   if(!sent){const {error}=await sb.auth.signInWithOtp({email:USER.email,options:{shouldCreateUser:false}});if(error){toast("Couldn't send the code — try again in a minute");return}sent=true;draw();return}
+   const {error}=await sb.auth.verifyOtp({email:USER.email,token:$("#vc").value.trim(),type:"email"});if(error){$("#vcE").textContent="That code doesn't match or has expired.";return}
+   const r=await sb.rpc("mark_email_verified");if(r.error){$("#vcE").textContent=r.error.message;return}USER.emailOk=true;toast("Email verified ✓");location.hash=after||"#menu"}};
+ draw()}
 function verify(){
  if(!USER.signedIn){after="#verify";location.hash="#login";return}
  const S={none:["Not verified","p-off"],pending:["Checking","p-in"],verified:["Verified","p-ok"],rejected:["Try again","p-in"]}[USER.id];
@@ -931,6 +973,7 @@ function menu(){
  if(!USER.signedIn){page(`<div class="narrow"><h1>Your account</h1><p class="sub">Log in to see trips, messages and settings.</p><a class="btn pri wide" href="#login" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Log in or sign up</a></div>`);return}
  const nm=USER.pref||USER.legal||"Guest";const unread=NOTES.filter(n=>!n.read).length;
  page(`<div class="narrow"><h1>Profile</h1><div class="pc"><span class="big">${esc(nm[0].toUpperCase())}</span><div><b style="font-size:20px">${esc(nm)}</b><div class="sub">${USER.id==="verified"?"ID verified":"ID not verified yet"}</div></div></div>
+ ${USER.emailOk===false?`<a class="box" href="#verify-email" style="display:block;text-decoration:none;color:inherit;border-color:var(--acc)"><b>Verify your email</b><br><span class="sub">Takes 30 seconds. Needed before your first booking.</span></a>`:""}
  <div class="list">
   <a class="li" href="#account"><span>Account settings</span><span class="chev">›</span></a>
   <a class="li" href="#notifications"><span>Notifications${unread?` <span class="pill p-in">${unread} new</span>`:""}</span><span class="chev">›</span></a>
@@ -992,7 +1035,7 @@ function payments(){
  $("#hp").onclick=()=>toast("Opens Payouts in the SkipNight Hosting app");
 }
 
-const GROUTES={trips,trip,wishlists,inbox,login,verify,menu,account,personal,notifications,payments,help,invite};
+const GROUTES={trips,trip,wishlists,inbox,login,signup:login,reset:resetPw,"verify-email":verifyEmail,verify,menu,account,personal,notifications,payments,help,invite};
 function groute(){const r=(location.hash||"").slice(1).split("?")[0];document.querySelectorAll("[data-g]").forEach(a=>a.toggleAttribute("aria-current",false));
  const a=document.querySelector(`[data-g="${r==="trip"?"trips":r}"]`);a&&a.setAttribute("aria-current","page");
  if(GROUTES[r]){GROUTES[r]();$("#page").focus()}else{$("#page").hidden=true;$("#host").hidden=true;$("#guest").hidden=false;renderGrid()}}
@@ -1008,7 +1051,7 @@ async function loadProfile(){
  const {data:{user}}=await sb.auth.getUser();if(!user){UID=null;USER.signedIn=false;saveU();return}
  UID=user.id;const {data:p}=await sb.from("profiles").select("*").eq("id",UID).single();
  if(p?.currency_pref&&!localStorage.getItem("sn_pref")){PREF.cur=p.currency_pref;PREF.locale=p.locale||PREF.locale;rgLabel()}
- Object.assign(USER,{signedIn:true,legal:p?.full_name||"",pref:p?.preferred_name||"",phone:p?.phone||"",email:p?.email||user.email||"",address:p?.address||"",emergency:p?.emergency_contact||"",id:p?.id_status||"none"});
+ Object.assign(USER,{signedIn:true,legal:p?.full_name||"",pref:p?.preferred_name||"",phone:p?.phone||"",email:p?.email||user.email||"",address:p?.address||"",emergency:p?.emergency_contact||"",id:p?.id_status||"none",emailOk:p?p.email_verified!==false:true});
  const {data:w}=await sb.from("wishlists").select("listing_id");st.fav=new Set((w||[]).map(x=>x.listing_id));
  if(p){USER.notif.email=p.notify_email!==false;USER.notif.whatsapp=p.notify_whatsapp!==false}saveU();
  loadNotes();syncReferral();if(!window._ln){window._ln=1;listenNotes()}
@@ -1023,7 +1066,7 @@ async function loadTrips(){
 async function boot(){
  try{
   if(!window.supabase)throw new Error("offline");
-  sb=window.supabase.createClient(SB_URL,SB_KEY);
+  sb=window.supabase.createClient(SB_URL,SB_KEY);LIVE_AUTH_HOOK();
   const {data,error}=await sb.from("listings").select("id,title,city,tags,max_guests,is_sample,timezone,currency,country,rating_avg,review_count,photos,cancellation_policy,top_host,amenities,highlights,place_type,bedrooms,bathrooms,beds,description,house_rules,open_from,open_to,safety,area_label,slot_prices(hours,price_paise),addon_items(id,name,price_paise,active)").eq("status","listed").order("created_at");
   if(error)throw error;
   HOMES.length=0;
