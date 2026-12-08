@@ -1,12 +1,12 @@
 title: How hosts earn from the hours their home sits empty
 date: 2026-12-08
-desc: Your Airbnb or apartment is empty most afternoons. Here's how SkipNight hosts earn from those daytime hours without giving up night bookings.
+desc: Your BnB or apartment is empty most afternoons. Here's how SkipNight hosts earn from those daytime hours without giving up night bookings.
 cover: 🏡
 ---
 If you rent your home for nights, it usually sits empty from check-out at 11 am to check-in at 2 pm, and on every night it isn't booked. SkipNight lets you sell those hours.
 
 ## Keep your night bookings
-Connect your Airbnb, Booking.com or other calendars. Night stays block your SkipNight calendar automatically, so you never get a double booking. If a night guest checks in late or leaves early, you can open those hours for short stays.
+Connect your BnB, Booking.com or other calendars. Night stays block your SkipNight calendar automatically, so you never get a double booking. If a night guest checks in late or leaves early, you can open those hours for short stays.
 
 ## Get paid at the door
 Guests confirm online by paying SkipNight's fee. They pay you the rest directly when they arrive, by cash or UPI. We never hold your money.

@@ -136,7 +136,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;margin-t
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em}}
 
 .gnav{display:flex;gap:4px}
-.gnav a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.gnav a[hidden]{display:none!important}.gnav a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .gnav a:hover{background:var(--soft)}.gnav a[aria-current=page]{background:var(--soft);color:#c73d1c}
 .pg h1{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:800;margin-bottom:6px}
 .tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);margin:18px 0}
@@ -331,7 +331,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
   <a class="logo" href="#" id="home" aria-label="SkipNight home">
    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 22a12 12 0 0 1 24 0" fill="none" stroke="#f2542d" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="12" r="4" fill="#f2542d"/><path d="M3 26h24" stroke="#0f5b57" stroke-width="3" stroke-linecap="round"/></svg>skipnight</a>
   <span class="sp"></span>
-  <nav class="gnav" aria-label="Your account"><a href="#explore" data-g="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Explore</a><a href="#trips" data-g="trips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg>Trips</a><a href="#wishlists" data-g="wishlists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Wishlists</a><a href="#inbox" data-g="inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Messages</a><a href="#menu" data-g="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</a></nav><span class="sub hdS" id="modeHint" hidden>Pause Anywhere</span>
+  <nav class="gnav" aria-label="Your account"><a href="#explore" data-g="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Discover</a><a href="#trips" data-g="trips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Bookings</a><a href="#wishlists" data-g="wishlists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>Saved</a><a href="#inbox" data-g="inbox" id="navInbox" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Messages</a><a href="#menu" data-g="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a></nav><span class="sub hdS" id="modeHint" hidden>Pause Anywhere</span>
   <a class="btn ghost" id="modeBtn" href="/host.html" style="text-decoration:none">Become a host</a>
   <a class="ava" href="#menu" id="ava" aria-label="Account menu" style="text-decoration:none">?</a>
  </div>
@@ -341,7 +341,6 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
  <section class="band heroP"><div class="wrap hero">
   <div>
    <ul class="trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Pay host at the door</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Free cancellation 24h before</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>ID-verified hosts</li></ul>
-   <a class="offer" href="#" id="offerPill"><span class="ob">Offer</span>Your first hour is free on 6 and 12-hour bookings</a>
    <h1>Pause anywhere.</h1>
    <p>Book private homes for 3, 6, or 12 hours at up to 80% off nightly rates. Pool days, shoots, celebrations, or quiet workdays, all on your clock.</p>
    <form class="search" id="sForm">
@@ -420,7 +419,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
  </div></section>
 
  <section class="ln-dark"><div class="wrap ln-host">
-  <div><h2>Your home sits empty most of the day.</h2><p>List it on SkipNight and earn from those hours. Keep your night bookings on Airbnb. Guests pay you at the door.</p></div>
+  <div><h2>Your home sits empty most of the day.</h2><p>List it on SkipNight and earn from those hours. Keep your night bookings on BnB sites. Guests pay you at the door.</p></div>
   <a class="btn ln-w" href="/host.html">Become a host</a>
  </div></section>
 
@@ -745,7 +744,7 @@ const FAQS=[["Booking","How do hourly slots work?","Pick 3, 6 or 12 hours and a 
  ["Payments","How do refunds work?","Cancel 24 hours or more before your slot for a full refund of what you paid online. Later than that, or if you don't show up, there's no refund. Refunds reach your original payment method in 5–7 working days."],
  ["Your stay","I can't get in / the home isn't as shown","Message the host, then open an urgent request below with photos. We respond within 15 minutes for safety issues."],
  ["Hosting","How do I get paid?","Guests pay you directly at check-in. The app shows how much to collect for each booking. For late cancellations and no-shows we pay you half of what the guest paid online, every week."],
- ["Hosting","Can I keep my home on Airbnb or Booking.com?","Yes. Connect their calendars in Pricing & availability → Calendars and your hours stay in sync."]];
+ ["Hosting","Can I keep my home on other BnB sites?","Yes. Connect their calendars in Pricing & availability → Calendars and your hours stay in sync."]];
 const TCAT=[["safety","Safety or urgent problem during a stay"],["refund","Refund or cancellation"],["payment","Payment problem"],["listing_issue","Home not as described"],["account","Account or ID verification"],["other","Something else"]];
 const TST={open:["Waiting for us","p-in"],pending:["We replied","p-ok"],solved:["Solved","p-off"]};
 let TK=[{id:"tk1",subject:"Refund for cancelled slot",category:"refund",status:"pending",created_at:new Date(Date.now()-2*864e5).toISOString(),notes:[{mine:true,body:"I cancelled 3 days before, when will I get my refund?",at:new Date(Date.now()-2*864e5).toISOString()},{mine:false,body:"Hi! Your refund of ₹4,739 was sent today. Banks take 5–7 working days.",at:new Date(Date.now()-864e5).toISOString()}]}],curTk=null;
@@ -819,7 +818,7 @@ function toggleFav(id){if(LIVE&&!USER.signedIn){close();after="#explore";locatio
 };
 $("#ov").onclick=e=>{if(e.target.id==="ov")close()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-function hostBtn(){const b=$("#modeBtn");if(!b)return;let h=false;try{h=!!USER.isHost}catch(e){}b.textContent=h?"Switch to hosting":"Become a host";b.href=h?"/host/":"/host.html"}
+function hostBtn(){const n=$("#navInbox");if(n){let si=false;try{si=!!USER.signedIn}catch(e){}n.hidden=!si}const b=$("#modeBtn");if(!b)return;let h=false;try{h=!!USER.isHost}catch(e){}b.textContent=h?"Switch to hosting":"Become a host";b.href=h?"/host/":"/host.html"}
 hostBtn();
 $("#home").onclick=e=>{e.preventDefault();location.hash="#explore";setMode(false)};
 $("#hList").onclick=e=>{const b=e.target.closest("[data-sw]");if(!b)return;const id=+b.dataset.sw;st.open[id]=!st.open[id];b.setAttribute("aria-pressed",st.open[id]);toast(st.open[id]?"Open for hourly bookings":"Paused for hourly bookings")};
@@ -848,13 +847,13 @@ let tTab="upcoming",curTrip=null,curChat=null;
 function refundFor(t){const hrs=(t.start-new Date())/36e5,tot=tripMoney(t).tot,p=(H(t.home)||{}).pol||"flexible";if(t.status!=="confirmed"||hrs<=0)return 0;return Math.round(tot*(p==="strict"?(hrs>=168?.5:0):p==="moderate"?(hrs>=72?1:.5):(hrs>=24?1:.5)))}
 function page(html){$("#guest").hidden=true;$("#host").hidden=true;$("#page").hidden=false;$("#pageIn").innerHTML=html;window.scrollTo(0,0)}
 async function trips(){
- if(LIVE){if(!USER.signedIn){after="#trips";location.hash="#login";return}page('<h1>Trips</h1><p class="sub" role="status">Loading your trips…</p>');await loadTrips()}
+ if(LIVE){if(!USER.signedIn){after="#trips";location.hash="#login";return}page('<h1>Bookings</h1><p class="sub" role="status">Loading your trips…</p>');await loadTrips()}
  const groups={upcoming:TRIPS.filter(t=>["confirmed","held","requested"].includes(t.status)),past:TRIPS.filter(t=>t.status==="completed"),cancelled:TRIPS.filter(t=>t.status==="cancelled"||t.status==="declined")};
  const draw=()=>{const L=groups[tTab];
   $("#tl").innerHTML=L.length?L.map(t=>{const h=H(t.home),[sn,sc]=ST2[t.status];return `<button class="trip" data-trip="${t.id}"><div class="ph">${art(h)}</div><div><h3>${esc(h.name)}</h3><div class="sub">${esc(h.city)} · ${dLong(t.start)}, ${hhmm(t.start)}–${hhmm(endT(t))} · ${t.hours+(t.extraHrs||0)}h</div></div><span class="pill ${sc}">${sn}</span></button>`}).join("")
   :`<div class="emp"><b>${tTab==="upcoming"?"No trips booked yet":"Nothing here"}</b><p class="sub">${tTab==="upcoming"?"Find a beautiful home for a few hours this weekend.":"Your "+tTab+" trips will show here."}</p>${tTab==="upcoming"?'<a class="btn pri" href="#explore" style="display:inline-flex;align-items:center;text-decoration:none">Explore homes</a>':""}</div>`;
   $("#tt").innerHTML=[["upcoming","Upcoming"],["past","Past"],["cancelled","Cancelled"]].map(([k,n])=>`<button role="tab" aria-selected="${k===tTab}" data-tt="${k}">${n} (${groups[k].length})</button>`).join("")};
- page(`<h1>Trips</h1><p class="sub">Your bookings, check-in details and extras.</p><div class="tabs" role="tablist" id="tt"></div><div id="tl"></div>`);draw();
+ page(`<h1>Bookings</h1><p class="sub">Your bookings, check-in details and extras.</p><div class="tabs" role="tablist" id="tt"></div><div id="tl"></div>`);draw();
  $("#tt").onclick=e=>{const b=e.target.closest("[data-tt]");if(b){tTab=b.dataset.tt;draw();$(`[data-tt="${tTab}"]`).focus()}};
  $("#tl").onclick=e=>{const b=e.target.closest("[data-trip]");if(b){curTrip=b.dataset.trip;location.hash="#trip"}};
 }
@@ -934,7 +933,7 @@ async function sharedWishlist(code){let ids=[],who="A friend";
  $("#wg").onclick=e=>{const c=e.target.closest(".cardL");if(c)sheet(H(c.dataset.id))}}
 function wishlists(){
  const L=HOMES.filter(h=>st.fav.has(h.id));
- page(`<h1>Wishlists</h1><p class="sub">Homes you saved with the heart.</p>${USER.signedIn&&L.length?`<div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>Share this list</b><br><span class="sub">Friends can see it — great for planning a group booking.</span></span><button class="btn sec" id="wsh">Share</button></div>`:""}<div class="grid" id="wg">${L.length?L.map(h=>`<button class="cardL" data-id="${h.id}" style="opacity:1;transform:none;animation:none"><div class="ph">${art(h)}<span class="tag">${esc(h.tags[0])}</span></div><div class="meta"><span>${esc(h.name)}</span><span>★ ${h.rate}</span></div><div class="sub">${esc(h.city)}</div><div class="price"><b>${inr(h.price[6])}</b> <span class="sub">all-in for 6 hours</span></div></button>`).join(""):`<div class="emp" style="grid-column:1/-1"><b>No saved homes yet</b><p class="sub">Tap the heart on any home to save it here.</p><a class="btn pri" href="#explore" style="display:inline-flex;align-items:center;text-decoration:none">Explore homes</a></div>`}</div>`);
+ page(`<h1>Saved</h1><p class="sub">Homes you saved with the heart.</p>${USER.signedIn&&L.length?`<div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>Share this list</b><br><span class="sub">Friends can see it — great for planning a group booking.</span></span><button class="btn sec" id="wsh">Share</button></div>`:""}<div class="grid" id="wg">${L.length?L.map(h=>`<button class="cardL" data-id="${h.id}" style="opacity:1;transform:none;animation:none"><div class="ph">${art(h)}<span class="tag">${esc(h.tags[0])}</span></div><div class="meta"><span>${esc(h.name)}</span><span>★ ${h.rate}</span></div><div class="sub">${esc(h.city)}</div><div class="price"><b>${inr(h.price[6])}</b> <span class="sub">all-in for 6 hours</span></div></button>`).join(""):`<div class="emp" style="grid-column:1/-1"><b>No saved homes yet</b><p class="sub">Tap the heart on any home to save it here.</p><a class="btn pri" href="#explore" style="display:inline-flex;align-items:center;text-decoration:none">Explore homes</a></div>`}</div>`);
  $("#wg").onclick=e=>{const c=e.target.closest(".cardL");if(c)sheet(H(c.dataset.id))};
  $("#wsh")&&($("#wsh").onclick=async()=>{let code=window._myRef||"PREVIEW";if(LIVE&&UID){const {error}=await sb.from("profiles").update({wishlist_public:true}).eq("id",UID);if(error){toast(error.message);return}}
   const base=location.protocol==="file:"||location.origin==="null"?"https://skipnightapp.pages.dev":location.origin,url=`${base}/?wl=${code}&ref=${code}`;

@@ -60,9 +60,9 @@ def page(path, title, desc, body, jsonld, extra_js=""):
 
 FAQ_HOST = [
  ("Is listing free?", "Yes. Listing is free. SkipNight keeps 13% of each booking you earn (including extras); guests pay a separate 8% service fee."),
- ("Can I still rent my home on Airbnb at night?", "Yes. Paste your Airbnb calendar link and night stays automatically block your hours, so you only sell the time that would otherwise sit empty."),
+ ("Can I still rent my home on BnB at night?", "Yes. Paste your BnB calendar link and night stays automatically block your hours, so you only sell the time that would otherwise sit empty."),
  ("Who are the guests?", "Every guest verifies a government ID and their email before they can book. You see their name and reviews from other hosts, and you can message them before the slot."),
- ("Do I need to be on Airbnb?", "No. Any private home works. If you are on Airbnb or other sites, connect their calendars so night stays block your hours automatically."),
+ ("Do I need to be on BnB?", "No. Any private home works. If you are on BnB or other sites, connect their calendars so night stays block your hours automatically."),
  ("What does SkipNight cost?", "Nothing to list. SkipNight keeps 13% of each booking, which the guest pays online when they book. You collect the rest at the door."),
  ("When do I get paid?", "Guests pay you directly at check-in, by cash or UPI. SkipNight never holds your money."),
  ("What if a guest cancels?", "Guests can cancel free up to 24 hours before the slot. If they cancel later or don't show up, you receive half of what they paid online."),
@@ -76,8 +76,8 @@ f.addEventListener('input',run);run();
 </script>"""
     faq = ''.join(f'<details><summary>{e(q)}</summary><p class="mut">{e(a)}</p></details>' for q,a in FAQ_HOST)
     body = f"""<style>.why6{{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:20px}}.why6 .card h3{{font-size:19px;margin:8px 0 4px}}.ico{{font-size:26px}}.cmpT{{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}}.cmpT th,.cmpT td{{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}}.cmpT td:last-child,.cmpT th:last-child{{font-weight:700}}.steps4{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}}.dark{{background:#0d1114;color:#f4f2ee;padding:56px 0}}.dark h2{{color:#fff}}.dark .mut{{color:#b9bcbf}}.req li{{margin:8px 0}}</style>
-<div class="w hero"><div><p class="mut" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px">For owners and Airbnb hosts</p><h1>Earn from the hours your home sits empty.</h1>
-<p class="lead">List your villa, apartment or farmhouse for 3, 6 or 12-hour slots. Keep your nights on Airbnb. Guests pay you at the door.</p>
+<div class="w hero"><div><p class="mut" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px">For owners and BnB hosts</p><h1>Earn from the hours your home sits empty.</h1>
+<p class="lead">List your villa, apartment or farmhouse for 3, 6 or 12-hour slots. Keep your nights on BnB. Guests pay you at the door.</p>
 <a class="btn pri" href="{HOST}#new">List your home, it's free</a> <a class="btn" href="#how">How it works</a>
 <p class="mut" style="margin-top:14px;font-size:15px">No setup fee · No monthly fee · 13% only when you get a booking</p></div>
 <form class="card" id="calc" aria-labelledby="ct" onsubmit="return false"><h2 id="ct" style="font-size:24px">What could you earn?</h2><p class="mut" style="margin:6px 0 16px">What you collect at the door, after SkipNight's 13%.</p>
@@ -87,7 +87,7 @@ f.addEventListener('input',run);run();
 
 <section><div class="w"><h2>Why hosts choose SkipNight</h2><div class="why6">
 <div class="card"><span class="ico">💵</span><h3>Paid at the door</h3><p class="mut">Guests pay you directly at check-in, by cash or UPI. We never hold your money and there's no payout to wait for.</p></div>
-<div class="card"><span class="ico">🌙</span><h3>Keep your night bookings</h3><p class="mut">Connect Airbnb, Booking.com, MMT or any calendar. Night stays block your hours automatically, so you never double-book.</p></div>
+<div class="card"><span class="ico">🌙</span><h3>Keep your night bookings</h3><p class="mut">Connect BnB, Booking.com, MMT or any calendar. Night stays block your hours automatically, so you never double-book.</p></div>
 <div class="card"><span class="ico">🕑</span><h3>Sell the gaps</h3><p class="mut">Guest leaving early or arriving late? Open those hours for short stays in one tap, even on a synced night.</p></div>
 <div class="card"><span class="ico">🪪</span><h3>Only verified guests</h3><p class="mut">Every guest shows a government ID and pays a confirmation online before they can book your home.</p></div>
 <div class="card"><span class="ico">🎛</span><h3>Your hours, your prices</h3><p class="mut">Choose your open hours, slot prices, cleaning gap and guest limit. Get price tips based on similar homes nearby.</p></div>
@@ -120,7 +120,7 @@ f.addEventListener('input',run);run();
       {"@type":"Organization","name":"SkipNight","slogan":"Pause Anywhere","url":SITE,"parentOrganization":{"@type":"Organization","name":"Red Flag Homes Network Pvt Ltd"}},
       {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ_HOST]}]}
     return page("/host.html","List your home by the hour | Earn more with SkipNight",
-      "Rent your villa or apartment by the hour for 3, 6 or 12-hour slots. Verified guests, paid at check-in, free to list. Keep your nights on Airbnb.", body, ld, calc_js)
+      "Rent your villa or apartment by the hour for 3, 6 or 12-hour slots. Verified guests, paid at check-in, free to list. Keep your nights on BnB.", body, ld, calc_js)
 
 def city_page(slug, name, areas, uses):
     faq = [(f"Can I book a private home by the hour in {name}?", f"Yes. SkipNight lists verified private homes in {name} that you can book for 3, 6 or 12 hours — no overnight stay needed."),
