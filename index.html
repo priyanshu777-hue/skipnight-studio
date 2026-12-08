@@ -285,7 +285,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
     <div class="f"><label for="guests">Guests</label><select id="guests"><option>2</option><option>4</option><option>6</option><option>10</option></select></div>
     <button class="go" type="submit">Search</button>
    </form>
-   <ul class="badges"><li>✓ Pay most of it at the home</li><li>✓ Free cancellation 24h before</li><li>✓ ID-verified hosts &amp; guests</li></ul>
+   <ul class="badges"><li><b style="color:var(--acc)">🎁 First hour free on your first booking</b></li><li>✓ Pay most of it at the home</li><li>✓ Free cancellation 24h before</li><li>✓ ID-verified hosts &amp; guests</li></ul>
   </div>
   <div class="scene" aria-hidden="true"><svg viewBox="0 0 640 400" id="heroSvg">
    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9b8"/><stop offset="1" stop-color="#fff4e6"/></linearGradient>
@@ -364,7 +364,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
  </div></section>
 
  <section class="band" aria-labelledby="nlH"><div class="wrap ln-nl">
-  <div><h2 id="nlH" class="ln-h">Stay in the loop.</h2><p class="sub">New homes and offers in your city, about twice a month.</p></div>
+  <div><h2 id="nlH" class="ln-h">Stay in the loop.</h2><p class="sub">New homes and offers in your city, about twice a month. Your first hour is on us when you book 6 hours or more.</p></div>
   <form id="nlForm"><label class="vh" for="nlE">Email</label><input id="nlE" type="email" required placeholder="you@email.com" autocomplete="email"><button class="btn pri">Sign me up</button></form>
  </div></section>
 </main>
@@ -514,7 +514,7 @@ function sheet(h){
   let HC=null;if(LIVE)sb.rpc("host_card",{p_listing:h.id}).then(({data})=>{if(data){HC=data;draw()}});let RV=null;const loadRv=async()=>{if(!LIVE){RV=[];return}const {data}=await sb.from("reviews").select("rating,body,created_at,host_reply,categories").eq("listing_id",h.id).eq("target","listing").not("published_at","is",null).order("created_at",{ascending:false}).limit(6);RV=data||[];draw()};loadRv();
  const rvHTML=()=>!RV||!RV.length?"":`<details class="box" style="margin:12px 0"><summary><b>★ ${esc(h.rate)} · guest reviews</b></summary>${RV.map(r=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div>${"★".repeat(r.rating)}<span class="sub">${"★".repeat(5-r.rating)} · ${new Date(r.created_at).toLocaleDateString(PREF.locale,{month:"short",year:"numeric"})}</span></div><p style="margin:4px 0">${esc(r.body)}</p>${r.host_reply?`<p class="sub" style="margin:0"><b>Host:</b> ${esc(r.host_reply)}</p>`:""}</div>`).join("")}</details>`;
  const draw=()=>{
-  const base=h.price[slot]*(NR&&NRP?(1-NRP/100):1),add=[...adds].reduce((a,i)=>a+AD[i][1],0),fee=base*FEE,gross=base+add+fee,crUse=USECR?Math.min(CREDIT,Math.max(gross-CPD-1,0)):0,tot=gross-CPD-crUse,comm=Math.round((base+add)*COMM),atProp=base+add-comm,payNow=tot-atProp;
+  const base=h.price[slot]*(NR&&NRP?(1-NRP/100):1),add=[...adds].reduce((a,i)=>a+AD[i][1],0),fee=base*FEE,gross=base+add+fee,crUse=USECR?Math.min(CREDIT,Math.max(gross-CPD-1,0)):0,comm=Math.round((base+add)*COMM),atProp=base+add-comm,fhRaw=(USER.firstBooking!==false&&slot>=6)?Math.min(Math.round(base/slot),500,comm+fee-1):0,fh=Math.max(0,fhRaw-CPD),tot=gross-CPD-fh-crUse,payNow=tot-atProp;
   const endOk=t=>{const hh=+t.split(":")[0]+slot;return hh<=22};
   const PH=(h.photos&&h.photos.length?h.photos:[null]),HL={peaceful:["🌿","Peaceful","A calm, quiet space to switch off."],unique:["✨","One of a kind","A home with real character you won't find elsewhere."],family:["👨‍👩‍👧","Family-friendly","Space and comfort for all ages."],stylish:["🛋️","Stylish design","Thoughtfully designed rooms that look great."],central:["📍","Central location","Easy to reach, close to the action."],spacious:["🏡","Spacious","Plenty of room to spread out."],party:["🎉","Great for celebrations","Set up for birthdays and get-togethers."],shoot:["📸","Shoot-ready","Great light and backdrops for photo and video shoots."]};
   const AM={ac:["❄️","Air conditioning"],wifi:["📶","Wi-Fi"],kitchen:["🍳","Kitchen"],parking:["🚗","Free parking"],pool:["🏊","Pool"],jacuzzi:["♨️","Hot tub"],projector:["📽️","Projector"],music:["🔊","Music system"],terrace:["🌇","Terrace"],garden:["🌳","Garden"],bbq:["🍖","BBQ grill"],workspace:["💻","Work desk"],tv:["📺","TV"],washer:["🧺","Washer"],gym:["🏋️","Gym"]};
@@ -541,7 +541,7 @@ ${NRP?`<fieldset class="box" style="margin:12px 0"><legend class="lbl" style="pa
   <div style="margin-top:14px"><div class="row"><span>${slot}-hour escape</span><span>${inr(base)}</span></div>
   ${add?`<div class="row"><span>Extras</span><span>${inr(add)}</span></div>`:""}
   <div class="row"><span>Service fee</span><span>${inr(fee)}</span></div>
-  ${CPD?`<div class="row"><span>Code ${esc(CPN)}</span><span>−${inr(CPD)}</span></div>`:""}${crUse?`<div class="row"><span>SkipNight credit</span><span>−${inr(crUse)}</span></div>`:""}
+  ${CPD?`<div class="row"><span>Code ${esc(CPN)}</span><span>−${inr(CPD)}</span></div>`:""}${fh?`<div class="row" style="color:#1a7f4b"><span>🎁 First hour free (first booking)</span><span>−${inr(fh)}</span></div>`:""}${USER.firstBooking!==false&&slot<6?`<p class="sub" style="font-size:13px">Book 6 or 12 hours and your first hour is free.</p>`:""}${crUse?`<div class="row"><span>SkipNight credit</span><span>−${inr(crUse)}</span></div>`:""}
   <div class="row tot"><span>Total</span><span>${inr(tot)}</span></div>
   <div class="paysplit"><div><b>${inr(payNow)}</b><span>Pay now to confirm</span></div><div><b>${inr(atProp)}</b><span>Pay the host at check-in<br><small>Cash or UPI</small></span></div></div>
   ${USER.signedIn?`<details style="margin-top:6px" ${CPN?"open":""}><summary class="sub" style="cursor:pointer">Have a code?</summary><div style="display:flex;gap:8px;margin-top:6px"><label class="vh" for="cpi">Coupon code</label><input id="cpi" value="${esc(CPN||"")}" placeholder="e.g. LAUNCH20" style="flex:1;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;text-transform:uppercase"><button type="button" class="btn sec" id="cpa">${CPN?"Remove":"Apply"}</button></div></details>
@@ -1106,6 +1106,7 @@ async function loadProfile(){
  UID=user.id;const {data:p}=await sb.from("profiles").select("*").eq("id",UID).single();
  if(p?.currency_pref&&!localStorage.getItem("sn_pref")){PREF.cur=p.currency_pref;PREF.locale=p.locale||PREF.locale;rgLabel()}
  Object.assign(USER,{signedIn:true,legal:p?.full_name||"",pref:p?.preferred_name||"",phone:p?.phone||"",email:p?.email||user.email||"",address:p?.address||"",emergency:p?.emergency_contact||"",id:p?.id_status||"none",emailOk:p?p.email_verified!==false:true});
+ const {count:bc}=await sb.from("bookings").select("id",{count:"exact",head:true}).eq("guest_id",UID).in("status",["confirmed","checked_in","completed","no_show"]);USER.firstBooking=!bc;
  const {data:w}=await sb.from("wishlists").select("listing_id");st.fav=new Set((w||[]).map(x=>x.listing_id));
  if(p){USER.notif.email=p.notify_email!==false;USER.notif.whatsapp=p.notify_whatsapp!==false}saveU();
  loadNotes();syncReferral();if(!window._ln){window._ln=1;listenNotes()}
