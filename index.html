@@ -386,6 +386,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
  </div></section>
 
  <section class="band" style="padding-top:0"><div class="wrap">
+  <div id="soonW" hidden style="border:1px solid var(--line);border-radius:22px;padding:28px;text-align:center;margin-bottom:8px"><h2 class="ln-h" style="margin:0 0 6px">First homes arriving soon</h2><p class="sub" style="margin:0 0 16px">Hosts are adding their homes now. Leave your email below and we'll tell you when your city opens.</p><a class="btn pri" href="/host.html">Own a home? List it free</a></div>
   <div id="pfyW" hidden><div class="rowh"><h2 class="ln-h" id="pfyH">Popular right now</h2><button class="btn ghost" id="seeAll" type="button">See all homes</button></div><div class="pfy scroll" id="pfy"></div></div>
   <h2 class="ln-h" style="margin-top:36px">Find your kind of place</h2>
   <div class="colls scroll" id="colls"><button data-coll="pools"><span>🏊</span>Best pools</button><button data-coll="shoots"><span>📸</span>For shoots</button><button data-coll="celebrate"><span>🎉</span>Celebrations</button><button data-coll="top"><span>⭐</span>Top rated</button><button data-coll="value"><span>💸</span>Best value</button></div>
@@ -1195,6 +1196,7 @@ async function boot(){
   const {data,error}=await sb.from("listings").select("id,title,city,tags,max_guests,is_sample,timezone,currency,country,rating_avg,review_count,photos,cancellation_policy,top_host,nightly_price_paise,created_at,submitted_at,amenities,highlights,place_type,bedrooms,bathrooms,beds,description,house_rules,open_from,open_to,safety,area_label,slot_prices(hours,price_paise),addon_items(id,name,price_paise,active)").eq("status","listed").order("created_at");
   if(error)throw error;
   HOMES.length=0;
+  setTimeout(()=>{const n=!HOMES.length;const w=$("#soonW");if(w)w.hidden=!n;if(n){["#colls","#seeAll"].forEach(q=>{const x=$(q);if(x){x.hidden=true;x.previousElementSibling&&x.previousElementSibling.matches("h2")&&(x.previousElementSibling.hidden=true)}})}},0);
   data.forEach((l,i)=>{const pr={};(l.slot_prices||[]).forEach(p=>pr[p.hours]=p.price_paise/100);
    if(!pr[3]||!pr[6]||!pr[12])return;
    HOMES.push({night:l.nightly_price_paise?l.nightly_price_paise/100:null,born:l.submitted_at||l.created_at,id:l.id,seq:i,name:l.title,city:l.city,tags:l.tags?.length?l.tags:["Home"],rate:l.review_count?(+l.rating_avg).toFixed(2)+` (${l.review_count})`:"New",price:pr,hue:HUES[i%HUES.length],guests:l.max_guests,sample:l.is_sample,tz:l.timezone,cur:l.currency,photo:(l.photos||[])[0]||null,top:l.top_host,pol:l.cancellation_policy,amen:l.amenities||[],hl:l.highlights||[],area:l.area_label||l.city,rooms:l.bedrooms,baths:l.bathrooms,beds:l.beds,photos:l.photos||[],desc:l.description||"",rules:l.house_rules||"",ofrom:l.open_from,oto:l.open_to,ptype:l.place_type,safety:l.safety,rc:l.review_count||0,ravg:l.rating_avg,
