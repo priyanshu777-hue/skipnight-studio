@@ -243,6 +243,7 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--surface-2)}
 .cpy{display:flex;gap:10px;align-items:center;border:1px solid var(--border);border-radius:12px;padding:10px 10px 10px 14px}.cpyv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fgrp{border:1px solid var(--border-input,var(--border));border-radius:12px;overflow:hidden}.fgrp .inp{border:0;border-radius:0;width:100%;min-height:56px}.fgrp .inp+label+.inp,.fgrp .inp+.inp{border-top:1px solid var(--border)}.vh{position:absolute;left:-9999px}
 .bars{display:flex;align-items:flex-end;gap:10px;height:200px;margin-top:12px;overflow-x:auto}.bar{flex:1;min-width:44px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px}.bar i{display:block;width:100%;max-width:48px;background:var(--support);border-radius:6px 6px 2px 2px}.bv{font-size:11px;color:var(--text-muted);white-space:nowrap}.vh{position:absolute;left:-9999px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.loggedout .side .nl,body.loggedout .side .more{display:none!important}body.loggedout .app{grid-template-columns:1fr}body.loggedout .side{flex-direction:row;border:0;padding:16px 24px;height:auto;position:static}
 </style></head><body>
 <div class="app">
 <nav class="side" aria-label="Hosting">
@@ -1060,10 +1061,10 @@ async function hostBoot(){
 
 /* ---------- stubs for later days ---------- */
 const stub=(t,d)=>()=>{$("#view").innerHTML=`<div class="top"><div><h1>${t}</h1><p class="mut">${d}</p></div></div><div class="empty"><b>Coming in a later build</b><p class="mut">This screen is planned in the build order.</p><a class="btn sec" href="#today">Back to Today</a></div>`};
-const demoBar=()=>`<div class="demo" aria-label="Preview states">Preview states: <button data-demo="normal">Normal</button><button data-demo="empty">Empty</button><button data-demo="fail">Error</button></div>`;
+const demoBar=()=>LIVE?"":`<div class="demo" aria-label="Preview states">Preview states: <button data-demo="normal">Normal</button><button data-demo="empty">Empty</button><button data-demo="fail">Error</button></div>`;
 
 const ROUTES={today,calendar,listings,messages,earnings,payouts,reservations,edit,reviews,new:newHome,arrival,requests,performance,"home-settings":homeSettings,login:()=>LIVE?hostLogin():today(),switch:stub("Booking mode","Switching to the guest side of your account.")};
-function route(){const r=(location.hash||"#today").slice(1);const fn=ROUTES[r]||today;
+function route(){let r=(location.hash||"#today").slice(1);const out=LIVE&&!UID;document.body.classList.toggle("loggedout",out);if(out&&r!=="login"){r="login";history.replaceState(null,"","#login")}const fn=ROUTES[r]||today;
  document.querySelectorAll(".nl").forEach(a=>a.toggleAttribute("aria-current",a.dataset.r===r)||a.removeAttribute("aria-current"));
  document.querySelectorAll(".nl").forEach(a=>{if(a.dataset.r===r)a.setAttribute("aria-current","page")});
  fn();}
