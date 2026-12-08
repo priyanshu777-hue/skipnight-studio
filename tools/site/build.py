@@ -61,9 +61,9 @@ def page(path, title, desc, body, jsonld, extra_js=""):
 
 FAQ_HOST = [
  ("Is listing free?", "Yes. Listing is free. SkipNight keeps 13% of each booking you earn (including extras); guests pay a separate 8% service fee."),
- ("Can I still rent my home on BnB at night?", "Yes. Paste your BnB calendar link and night stays automatically block your hours, so you only sell the time that would otherwise sit empty."),
+ ("Can I still rent my home on BnB at night?", "Yes. Block the hours your night guests are in, right from your SkipNight calendar, so you only sell the time that would otherwise sit empty."),
  ("Who are the guests?", "Every guest verifies a government ID and their email before they can book. You see their name and reviews from other hosts, and you can message them before the slot."),
- ("Do I need to be on BnB?", "No. Any private home works. If you are on BnB or other sites, connect their calendars so night stays block your hours automatically."),
+ ("Do I need to be on BnB?", "No. Any private home works. If you also rent on BnB or other sites, block those nights in your SkipNight calendar in a few taps."),
  ("What does SkipNight cost?", "Nothing to list. SkipNight keeps 13% of each booking, which the guest pays online when they book. You collect the rest at the door."),
  ("When do I get paid?", "Guests pay you directly at check-in, by cash or UPI. SkipNight never holds your money."),
  ("What if a guest cancels?", "Guests can cancel free up to 24 hours before the slot. If they cancel later or don't show up, you receive half of what they paid online."),
@@ -88,8 +88,8 @@ f.addEventListener('input',run);run();
 
 <section><div class="w"><h2>Why hosts choose SkipNight</h2><div class="why6">
 <div class="card"><span class="ico">💵</span><h3>Paid at the door</h3><p class="mut">Guests pay you directly at check-in, by cash or UPI. We never hold your money and there's no payout to wait for.</p></div>
-<div class="card"><span class="ico">🌙</span><h3>Keep your night bookings</h3><p class="mut">Connect BnB, Booking.com, MMT or any calendar. Night stays block your hours automatically, so you never double-book.</p></div>
-<div class="card"><span class="ico">🕑</span><h3>Sell the gaps</h3><p class="mut">Guest leaving early or arriving late? Open those hours for short stays in one tap, even on a synced night.</p></div>
+<div class="card"><span class="ico">🌙</span><h3>Keep your night bookings</h3><p class="mut">Already booked for the night elsewhere? Block those hours in your calendar in a few taps, so you never double-book.</p></div>
+<div class="card"><span class="ico">🕑</span><h3>Sell the gaps</h3><p class="mut">Guest leaving early or arriving late? Open just those hours for short stays in a few taps.</p></div>
 <div class="card"><span class="ico">🪪</span><h3>Only verified guests</h3><p class="mut">Every guest shows a government ID and pays a confirmation online before they can book your home.</p></div>
 <div class="card"><span class="ico">🎛</span><h3>Your hours, your prices</h3><p class="mut">Choose your open hours, slot prices, cleaning gap and guest limit. Get price tips based on similar homes nearby.</p></div>
 <div class="card"><span class="ico">🛡</span><h3>Protected if guests cancel late</h3><p class="mut">If a guest cancels within 24 hours or doesn't show up, you still receive half of what they paid online.</p></div>

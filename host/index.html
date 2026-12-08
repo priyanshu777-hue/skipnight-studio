@@ -490,7 +490,7 @@ async function edit(){
  L.addons=L.addons||[{name:"Birthday decor",price:1500,notice:24},{name:"Cake (1 kg)",price:900,notice:24}];
  L.photos=L.photos||[];
  let dirty=false;
- const SECS=[["ph","Photos"],["basics","Basics"],["loc","Location"],["price","Slot prices"],["hours","Open hours"],["rules","House rules"],["addons","Add-ons"],["policy","Cancellation"],["sync","Calendar sync"]];
+ const SECS=[["ph","Photos"],["basics","Basics"],["loc","Location"],["price","Slot prices"],["hours","Open hours"],["rules","House rules"],["addons","Add-ons"],["policy","Cancellation"]];
  v.innerHTML=`<div class="top"><div><a class="mut" href="#listings">‹ Your listings</a><h1 style="margin-top:6px">Edit listing</h1><p class="mut">${esc(src.title)}</p></div></div>
  <form class="ed" id="ef" novalidate><nav class="en" aria-label="Sections">${SECS.map(([k,n])=>`<a href="#edit" data-jump="${k}">${n}</a>`).join("")}</nav><div>
  <section class="sec2" id="s-ph"><h2>Photos</h2><p class="mut">Add at least 5 photos. Describe each one for guests using screen readers.</p>
@@ -509,7 +509,7 @@ async function edit(){
  <section class="sec2" id="s-rules"><h2>House rules</h2><div class="f"><label for="rules">Rules guests agree to</label><textarea id="rules">${esc(L.rules)}</textarea></div></section>
  <section class="sec2" id="s-addons"><h2>Add-ons</h2><p class="mut">Extras guests can buy with their slot. You keep the price minus the 13% service fee.</p><div id="aos"></div><button type="button" class="btn sec sm" id="addAo">Add an extra</button></section>
  <section class="sec2" id="s-policy"><h2>Cancellation</h2><div class="f"><label for="pol">Policy</label><select id="pol">${[["flexible","Flexible — full refund up to 24 h before"],["moderate","Moderate — full refund up to 3 days before"],["strict","Strict — 50% refund up to 7 days before"]].map(([k,n])=>`<option value="${k}" ${k===L.policy?"selected":""}>${n}</option>`).join("")}</select></div></section>
- <section class="sec2" id="s-sync"><h2>Calendar sync</h2><p class="mut">Paste your BnB calendar link so night stays block your hours automatically.</p><div class="f"><label for="ical">BnB calendar link (.ics)</label><input id="ical" type="url" value="${esc(L.ical)}" placeholder="https://…/calendar.ics"><span class="fe" id="ie"></span></div></section>
+
  <div class="savebar"><span class="mut" id="ds" role="status">All changes saved</span><div style="display:flex;gap:8px"><a class="btn gho" href="#listings">Cancel</a><button class="btn pri" id="save" disabled>Save changes</button></div></div>
  </div></form>`;
  const mark=()=>{dirty=true;$("#ds").textContent="Unsaved changes";$("#save").disabled=false};
@@ -529,9 +529,9 @@ async function edit(){
   const rp=e.target.closest("[data-rp]");if(rp){L.photos.splice(+rp.dataset.rp,1);drawPh();mark()}});
  $("#addAo").onclick=()=>{L.addons.push({name:"",price:0,notice:0});drawAo();mark();$("#an"+(L.addons.length-1)).focus()};
  $("#ef").onsubmit=e=>{e.preventDefault();
-  const of=+$("#of").value,ot=+$("#ot").value,ical=$("#ical").value.trim();let bad=null;
+  const of=+$("#of").value,ot=+$("#ot").value,ical=L.ical||"";let bad=null;
   $("#he").textContent=ot-of<3?"Open at least 3 hours so a 3-hour slot fits.":"";if(ot-of<3)bad=bad||$("#ot");
-  $("#ie").textContent=ical&&!/^https:\/\/.+\.ics(\?.*)?$/i.test(ical)?"Paste the full https link ending in .ics":"";if($("#ie").textContent)bad=bad||$("#ical");
+  
   for(const h of [3,6,12])if(!(+$("#p"+h).value>0))bad=bad||$("#p"+h);
   if(!$("#title").value.trim()){bad=bad||$("#title");$("#title").setAttribute("aria-invalid","true")}
   if(L.addons.some(a=>!a.name.trim())){bad=bad||$("#aos input");toast("Give every extra a name")}
@@ -708,7 +708,7 @@ function homeSettings(){
  if(!STORE.listings.length){location.hash="#listings";return}
  if(!LN(calL))calL=STORE.listings[0].id;const l=LN(calL);
  Object.assign(l,{wkDisc:l.wkDisc??0,longDisc:l.longDisc??0,notice:l.notice??2,cutoff:l.cutoff??20,windowDays:l.windowDays??90,policy:l.policy||"flexible",ical:l.ical||"",synced:l.synced||null});
- const T=[["pricing","Pricing"],["discounts","Discounts"],["availability","Availability"],["cancellation","Cancellation"],["calendars","Calendars"]];
+ const T=[["pricing","Pricing"],["discounts","Discounts"],["availability","Availability"],["cancellation","Cancellation"]];
  const body={
   pricing:()=>`<p class="mut">Your price for each slot. Guests see one all-in price with an 8% service fee. You keep 87% after SkipNight's 13% fee.</p><div class="g3">${[3,6,12].map(h=>`<div class="f"><label for="sp${h}">${h} hours (₹)</label><input id="sp${h}" type="number" min="1" value="${l.prices[h]}"><span class="mut">Guest pays ${inr(l.prices[h]*1.08)} · you get ${inr(l.prices[h]*.87)}</span></div>`).join("")}</div><div class="f" style="margin-top:14px;max-width:320px"><label for="spn">Your usual price for one night (₹, optional)</label><input id="spn" type="number" min="100" value="${l.nightly||""}"><span class="mut">Guests see how much they save compared with a night. Use the price you charge on BnB or similar.</span></div><div id="tips" class="sec2" style="margin-top:16px" aria-live="polite"><p class="mut">Checking prices of similar homes…</p></div>`,
   discounts:()=>`<p class="mut">Fill quiet days and longer slots. Discounts apply automatically at booking.</p><div class="g2"><div class="f"><label for="wd">Weekday discount (Mon–Thu), %</label><input id="wd" type="number" min="0" max="50" value="${l.wkDisc}"><span class="mut">6h on a weekday: ${inr(l.prices[6]*(1-l.wkDisc/100))}</span></div><div class="f"><label for="ld">12-hour slot discount, %</label><input id="ld" type="number" min="0" max="50" value="${l.longDisc}"><span class="mut">12h: ${inr(l.prices[12]*(1-l.longDisc/100))}</span></div></div><div class="f" style="margin-top:12px"><label for="nrd">Non-refundable rate, % off (0 = off)</label><input id="nrd" type="number" min="0" max="30" value="${l.nonref||0}"><span class="mut">Guests can choose a cheaper price with no refund if they cancel.</span></div>`,
