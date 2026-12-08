@@ -307,7 +307,7 @@ const endOf=b=>new Date(new Date(b.start).getTime()+b.hours*36e5).toISOString();
 const sameDay=(iso,k)=>new Date(iso).toDateString()===day(k).toDateString();
 const LN=id=>STORE.listings.find(l=>l.id===id);
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2400)};
-const STAT={requested:["Request","p-in"],declined:["Declined","p-off"],held:["Awaiting payment","p-wait"],expired:["Expired","p-off"],confirmed:["Confirmed","p-ok"],checked_in:["Checked in","p-in"],pending:["Needs reply","p-wait"],completed:["Completed","p-off"],cancelled:["Cancelled","p-off"],declined:["Declined","p-off"]};
+const STAT={no_show:["No-show","p-off"],requested:["Request","p-in"],declined:["Declined","p-off"],held:["Awaiting payment","p-wait"],expired:["Expired","p-off"],confirmed:["Confirmed","p-ok"],checked_in:["Checked in","p-in"],pending:["Needs reply","p-wait"],completed:["Completed","p-off"],cancelled:["Cancelled","p-off"],declined:["Declined","p-off"]};
 const loading=n=>Array.from({length:n},()=>'<div class="sk" aria-hidden="true"></div>').join("")+'<span class="mut" role="status">Loading…</span>';
 const errorBox=retry=>`<div class="err" role="alert"><b>Couldn't load this.</b> Check your connection. <button class="btn sec sm" data-retry="${retry}">Try again</button></div>`;
 const art=l=>`<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="${l.hue[0]}"/><circle cx="320" cy="44" r="22" fill="#f2542d"/><rect x="90" y="60" width="200" height="70" fill="#fbf7f1"/><rect x="80" y="54" width="220" height="10" fill="#141414"/><rect x="110" y="80" width="40" height="50" fill="${l.hue[1]}"/><rect x="0" y="130" width="400" height="20" fill="#e9dccb"/></svg>`;
@@ -333,14 +333,15 @@ async function today(){
   const EM={today:["No guests today","Your homes are free. Share a listing or open more hours."],upcoming:["Nothing booked yet","New bookings will show here."],pending:["You're all caught up","Requests that need your reply show here."]};
   $("#list").innerHTML=L.length?L.map(b=>{const l=LN(b.listing),[sn,sc]=STAT[b.status];
    return `<article class="res"><time>${hm(b.start)}<small>${tab==="today"?"to "+hm(endOf(b)):new Date(b.start).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</small></time>
-   <div><h3>${esc(b.guest)} · ${b.hours}h</h3><div class="mut">${esc(l.title)} · ${b.guests} guests${b.addons.length?" · "+esc(b.addons.join(", ")):""}</div><span class="pill ${sc}">${sn}</span> <span class="mut">${inr(b.total)}</span></div>
-   <div class="acts">${b.status==="pending"?`<button class="btn pri sm" data-act="accept" data-id="${b.id}">Accept</button><button class="btn sec sm" data-act="decline" data-id="${b.id}">Decline</button>`:b.status==="confirmed"&&tab==="today"?`<button class="btn pri sm" data-act="checkin" data-id="${b.id}">Mark checked in</button>`:""}<a class="btn gho sm" href="#messages">Message</a></div></article>`}).join(""):`<div class="empty"><b>${EM[tab][0]}</b><p class="mut">${EM[tab][1]}</p></div>`;
+   <div><h3>${esc(b.guest)} · ${b.hours}h</h3><div class="mut">${esc(l.title)} · ${b.guests} guests${b.addons.length?" · "+esc(b.addons.join(", ")):""}</div><span class="pill ${sc}">${sn}</span> <span class="mut">${["confirmed","checked_in","pending"].includes(b.status)?"Collect "+inr(money(b).net)+" at check-in":inr(b.total)}</span></div>
+   <div class="acts">${b.status==="pending"?`<button class="btn pri sm" data-act="accept" data-id="${b.id}">Accept</button><button class="btn sec sm" data-act="decline" data-id="${b.id}">Decline</button>`:b.status==="confirmed"&&tab==="today"?`<button class="btn pri sm" data-act="checkin" data-id="${b.id}">Mark checked in</button>${new Date(b.start)<new Date()?`<button class="btn sec sm" data-act="noshow" data-id="${b.id}">Guest didn't come</button>`:""}`:""}<a class="btn gho sm" href="#messages">Message</a></div></article>`}).join(""):`<div class="empty"><b>${EM[tab][0]}</b><p class="mut">${EM[tab][1]}</p></div>`;
  };
  draw();
  $("#tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(b){tab=b.dataset.tab;draw();b.focus()}};
  $("#tabs").onkeydown=e=>{if(!["ArrowRight","ArrowLeft"].includes(e.key))return;const ks=["today","upcoming","pending"];tab=ks[(ks.indexOf(tab)+(e.key==="ArrowRight"?1:2))%3];draw();$(`[data-tab="${tab}"]`).focus()};
  $("#list").onclick=async e=>{const b=e.target.closest("[data-act]");if(!b)return;const id=b.dataset.id;
-  if(b.dataset.act==="checkin"){await db.setBookingStatus(id,"checked_in");toast("Marked as checked in")}
+  if(b.dataset.act==="checkin"){await db.setBookingStatus(id,"checked_in");toast("Marked as checked in — collect the payment now")}
+  if(b.dataset.act==="noshow"){if(!confirm("Mark this guest as a no-show? You'll receive half of what they paid online, in your next payout."))return;await db.setBookingStatus(id,"no_show");toast("Marked as no-show")}
   if(b.dataset.act==="accept"){await db.setBookingStatus(id,"confirmed");toast("Booking accepted — guest notified on WhatsApp")}
   if(b.dataset.act==="decline"){await db.setBookingStatus(id,"declined");toast("Declined — guest refunded in full")}
   route()};
@@ -780,7 +781,7 @@ function newHome(){
    ${[["camera","Security camera covering an outdoor area"],["noise","Noise level monitor"],["weapons","Weapon(s) on the property"]].map(([k,n])=>`<label class="ctr" style="cursor:pointer"><span>${n}</span><input type="checkbox" data-sf="${k}" ${L.safety[k]?"checked":""} style="width:22px;height:22px;accent-color:var(--accent)"></label>`).join("")}
    <div class="f" style="margin-top:12px"><label for="sfn">Anything else guests should know? (optional)</label><input id="sfn" class="inp" value="${esc(L.safety.note)}" placeholder="e.g. Pool has no lifeguard; stairs without railing"></div>
    <p class="mut"><b>Important:</b> cameras inside the home are not allowed. Outdoor cameras must be disclosed. Follow local laws.</p>`,
-  payout:()=>`<h1>Where should we send your earnings?</h1><p class="mut">Paid every week for slots that have ended. Only you and the SkipNight payouts team can see these details.</p>
+  payout:()=>`<h1>Where should we send your earnings?</h1><p class="mut">Guests pay you directly at check-in. We only send money here for late cancellations and no-shows (half of what the guest paid online). Only you and the SkipNight payouts team can see these details.</p>
    <div class="f"><label for="nah">Account holder name</label><input id="nah" class="inp" value="${esc(L.pay.holder)}" autocomplete="name"></div>
    <div class="g2"><div class="f"><label for="nac">Bank account number</label><input id="nac" class="inp" inputmode="numeric" value="${esc(L.pay.acc)}" autocomplete="off"></div><div class="f"><label for="nif">IFSC</label><input id="nif" class="inp" value="${esc(L.pay.ifsc)}" style="text-transform:uppercase" placeholder="HDFC0001234"></div></div>
    <div class="f"><label for="nup2">Or UPI ID</label><input id="nup2" class="inp" value="${esc(L.pay.upi)}" placeholder="name@okhdfc"></div>

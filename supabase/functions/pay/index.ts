@@ -32,25 +32,25 @@ Deno.serve(async (req) => {
     await admin.from("audit_log").insert({ staff_id: user.id, action: "refund_sent", target_table: "payments", target_id: rf.id, detail: { razorpay_refund: o.id } });
     return json({ result: "refunded", refund_id: o.id });
   }
-  const { data: b } = await admin.from("bookings").select("id,guest_id,status,total_paise,currency,hold_expires_at").eq("id", body.booking_id).single();
+  const { data: b } = await admin.from("bookings").select("id,guest_id,status,total_paise,upfront_paise,currency,hold_expires_at").eq("id", body.booking_id).single();
   if (!b || b.guest_id !== user.id) return json({ error: "Booking not found" }, 404);
 
   if (body.action === "order") {
     if (b.status !== "pending_payment" || new Date(b.hold_expires_at) < new Date()) return json({ error: "This hold has expired. Please pick the time again." }, 409);
     const r = await fetch("https://api.razorpay.com/v1/orders", { method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Basic " + btoa(KEY + ":" + SECRET) },
-      body: JSON.stringify({ amount: b.total_paise, currency: b.currency, receipt: b.id.slice(0, 40), notes: { booking_id: b.id } }) });
+      body: JSON.stringify({ amount: b.upfront_paise, currency: b.currency, receipt: b.id.slice(0, 40), notes: { booking_id: b.id } }) });
     const o = await r.json();
     if (!r.ok) return json({ error: o?.error?.description || "Payment could not start" }, 502);
-    await admin.from("payments").insert({ booking_id: b.id, gateway: "razorpay", gateway_ref: o.id, kind: "charge", amount_paise: b.total_paise, currency: b.currency, status: "created" });
-    return json({ key: KEY, order_id: o.id, amount: b.total_paise, currency: b.currency });
+    await admin.from("payments").insert({ booking_id: b.id, gateway: "razorpay", gateway_ref: o.id, kind: "charge", amount_paise: b.upfront_paise, currency: b.currency, status: "created" });
+    return json({ key: KEY, order_id: o.id, amount: b.upfront_paise, currency: b.currency });
   }
   if (body.action === "verify") {
     const sig = await hmac(SECRET, body.razorpay_order_id + "|" + body.razorpay_payment_id);
     if (sig !== body.razorpay_signature) return json({ error: "Payment could not be verified" }, 400);
     const { data: pay } = await admin.from("payments").select("booking_id").eq("gateway", "razorpay").eq("gateway_ref", body.razorpay_order_id).single();
     if (!pay || pay.booking_id !== b.id) return json({ error: "Payment does not match this booking" }, 400);
-    const { data, error } = await admin.rpc("confirm_payment", { p_gateway: "razorpay", p_order: body.razorpay_order_id, p_payment: body.razorpay_payment_id, p_amount: b.total_paise, p_currency: b.currency });
+    const { data, error } = await admin.rpc("confirm_payment", { p_gateway: "razorpay", p_order: body.razorpay_order_id, p_payment: body.razorpay_payment_id, p_amount: b.upfront_paise, p_currency: b.currency });
     if (error) return json({ error: error.message }, 500);
     return json({ result: data });
   }
