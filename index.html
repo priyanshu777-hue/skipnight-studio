@@ -241,6 +241,18 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
 @keyframes shim{to{background-position:-200% 0}}
 #netb{position:sticky;top:0;z-index:60;background:#141414;color:#fff;text-align:center;padding:10px 14px;font-size:14px}
 .paysplit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.paysplit>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.paysplit b{display:block;font-size:18px}.paysplit span{font-size:13px;color:var(--text-muted,#6b6b6b)}.paysplit>div:first-child{border-color:#C73D1C;background:#fff4ef}
+
+/* Day 30: clean landing */
+.badges{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:14px 0 0;font-size:14px;color:var(--mut)}
+.ln-h{font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;margin-bottom:18px}.ln-sub{max-width:560px;margin:-8px 0 22px}
+.why4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.why4>div{background:light-dark(#f6f4f0,#1b2020);border-radius:18px;padding:20px}.why4 b{display:block;font-size:17px;margin:10px 0 4px}.why4 p{margin:0;color:var(--mut);font-size:15px}.ic{font-size:24px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.cmpC{border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px}.cmpC.on{border:2px solid var(--acc)}
+.cmpC .tag{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.cmpC.on .tag{color:var(--acc)}
+.clock{width:120px;height:120px;align-self:center}.cmpC dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}.cmpC dt{color:var(--mut)}.cmpC dd{margin:0;font-weight:700;text-align:right}
+.for4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.for4 a{color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .15s}.for4 a:hover{transform:translateY(-2px)}.for4 span{font-size:28px}.for4 b{display:block;margin:8px 0 4px;font-size:17px}.for4 p{margin:0;color:var(--mut);font-size:15px}
+.ln-dark{background:#0d1114;color:#f4f2ee;padding:56px max(5vw,16px)}.ln-host{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.ln-host h2{font-size:clamp(26px,4vw,40px);color:#fff;max-width:560px}.ln-host p{color:#b9bcbf;max-width:520px}.ln-w{background:#fff;color:#0d1114;border-color:#fff}.cmpC .btn,.ln-host .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px;padding:0 22px}
+.ln-nl{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.ln-nl form{display:flex;gap:8px;flex:1;min-width:260px;max-width:460px}.ln-nl input{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;background:var(--bg);color:var(--ink)}
+.ln-foot{background:#0d1114;color:#b9bcbf;padding:48px max(5vw,16px) 28px;font-size:15px}.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;padding-bottom:28px;border-bottom:1px dashed #3a4045}.fcols b{display:block;color:#fff;margin-bottom:10px}.fcols a{display:block;color:#b9bcbf;text-decoration:none;padding:4px 0}.fcols a:hover{color:#fff}.fbot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:20px}.ln-foot .btn.ghost{color:#fff;border-color:#3a4045}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cardL{opacity:1;transform:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -270,6 +282,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
     <div class="f"><label for="guests">Guests</label><select id="guests"><option>2</option><option>4</option><option>6</option><option>10</option></select></div>
     <button class="go" type="submit">Search</button>
    </form>
+   <ul class="badges"><li>✓ Pay most of it at the home</li><li>✓ Free cancellation 24h before</li><li>✓ ID-verified hosts &amp; guests</li></ul>
   </div>
   <div class="scene" aria-hidden="true"><svg viewBox="0 0 640 400" id="heroSvg">
    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9b8"/><stop offset="1" stop-color="#fff4e6"/></linearGradient>
@@ -288,10 +301,55 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
   </svg></div>
  </div></section>
 
+ <section class="band ln-why" aria-labelledby="whyH"><div class="wrap">
+  <h2 id="whyH" class="ln-h">Your hours. Your rules.</h2>
+  <div class="why4">
+   <div><span class="ic">⏱</span><b>Choose your hours</b><p>3, 6 or 12 hours, starting when you want. No 2 pm check-in, no 11 am rush out.</p></div>
+   <div><span class="ic">🏠</span><b>Pay the host at the door</b><p>Confirm online with a small part. Pay the rest when you arrive, by cash or UPI.</p></div>
+   <div><span class="ic">🛡</span><b>Everyone is verified</b><p>Every guest and every host shows an ID before a single booking.</p></div>
+   <div><span class="ic">↺</span><b>Change of plans? Fine.</b><p>Cancel up to 24 hours before and get back everything you paid online.</p></div>
+  </div>
+ </div></section>
+
+ <section class="band" aria-labelledby="cmpH"><div class="wrap">
+  <h2 id="cmpH" class="ln-h">Stop paying for a night you don't need.</h2>
+  <p class="sub ln-sub">Most plans don't need a bed till morning. They need a beautiful place for a few hours.</p>
+  <div class="cmp">
+   <div class="cmpC"><span class="tag">A night stay</span>
+    <svg viewBox="0 0 120 120" class="clock" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="#d9d6cf" stroke-width="12"/><circle cx="60" cy="60" r="48" fill="none" stroke="#8f8b84" stroke-width="12" stroke-dasharray="226 302" transform="rotate(150 60 60)"/></svg>
+    <dl><dt>Check-in</dt><dd>2:00 pm</dd><dt>Check-out</dt><dd>11:00 am next day</dd><dt>You pay for</dt><dd>21 hours</dd><dt>You use</dt><dd>maybe 6</dd></dl></div>
+   <div class="cmpC on"><span class="tag">SkipNight</span>
+    <svg viewBox="0 0 120 120" class="clock" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="#f3e2db" stroke-width="12"/><circle cx="60" cy="60" r="48" fill="none" stroke="#f2542d" stroke-width="12" stroke-dasharray="75 302" transform="rotate(-60 60 60)"/></svg>
+    <dl><dt>Arrive</dt><dd>1:00 pm</dd><dt>Leave</dt><dd>7:00 pm</dd><dt>You pay for</dt><dd>6 hours</dd><dt>You use</dt><dd>all of it</dd></dl>
+    <a class="btn pri wide" href="#explore" onclick="document.getElementById('date').focus();return false">Find a home</a></div>
+  </div>
+ </div></section>
+
  <section class="band" style="padding-top:0"><div class="wrap">
+  <h2 class="ln-h">Popular right now</h2>
   <div class="chips scroll" id="chips" role="toolbar" aria-label="Filter by occasion"></div>
   <div class="grid" id="grid"></div>
   <p class="note">Sample homes and prices for preview.</p>
+ </div></section>
+
+ <section class="band" aria-labelledby="forH"><div class="wrap">
+  <h2 id="forH" class="ln-h">More than a place to crash.</h2>
+  <div class="for4">
+   <a href="#" data-chip="Pool"><span>🏊</span><b>Pool days</b><p>A private pool for the afternoon, just your people.</p></a>
+   <a href="#" data-chip="Shoots"><span>📸</span><b>Shoots</b><p>Real homes with great light for photo, reel and film shoots.</p></a>
+   <a href="#" data-chip="Birthday"><span>🎂</span><b>Celebrations</b><p>Birthdays, proposals and surprises, decorated if you like.</p></a>
+   <a href="#" data-chip="Workday"><span>💻</span><b>Workdays</b><p>A quiet home office with Wi-Fi when the café is too loud.</p></a>
+  </div>
+ </div></section>
+
+ <section class="ln-dark"><div class="wrap ln-host">
+  <div><h2>Your home sits empty most of the day.</h2><p>List it on SkipNight and earn from those hours. Keep your night bookings on Airbnb. Guests pay you at the door.</p></div>
+  <a class="btn ln-w" href="/host.html">Become a host</a>
+ </div></section>
+
+ <section class="band" aria-labelledby="nlH"><div class="wrap ln-nl">
+  <div><h2 id="nlH" class="ln-h">Stay in the loop.</h2><p class="sub">New homes and offers in your city, about twice a month.</p></div>
+  <form id="nlForm"><label class="vh" for="nlE">Email</label><input id="nlE" type="email" required placeholder="you@email.com" autocomplete="email"><button class="btn pri">Sign me up</button></form>
  </div></section>
 </main>
 
@@ -312,11 +370,14 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
  </div></section>
 </main>
 
-<footer class="band"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
- <span>© 2026 SkipNight · A brand of Red Flag Homes Network Pvt Ltd</span>
- <span>Verified guests · Verified hosts · Secure payments</span>
- <span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refunds.html">Refunds</a> · <a href="/contact.html">Contact</a></span>
- <button class="btn ghost" id="rgB" style="min-height:40px">🌐 English · INR</button>
+<footer class="ln-foot"><div class="wrap">
+ <div class="fcols">
+  <div><b>SkipNight</b><a href="/blog/">Blog</a><a href="/host.html">Become a host</a><a href="#help" data-g="help">Help</a><a href="/contact.html">Contact</a></div>
+  <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refunds.html">Cancellation &amp; refunds</a><a href="/host-agreement.html">Host agreement</a></div>
+  <div><b>Cities</b><a href="/hourly-stays/delhi.html">Delhi</a><a href="/hourly-stays/mumbai.html">Mumbai</a><a href="/hourly-stays/goa.html">Goa</a><a href="/hourly-stays/bengaluru.html">Bengaluru</a></div>
+  <div><b>Follow</b><a href="https://instagram.com/" rel="noopener">Instagram</a><a href="https://x.com/" rel="noopener">X</a><a href="https://linkedin.com/" rel="noopener">LinkedIn</a></div>
+ </div>
+ <div class="fbot"><span>© 2026 SkipNight · A brand of Red Flag Homes Network Pvt Ltd</span><button class="btn ghost" id="rgB" style="min-height:40px">🌐 English · INR</button></div>
 </div></footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="sheet" id="sheet"></div></div>
@@ -366,6 +427,8 @@ function art(h,big){if(h&&h.photo)return `<img src="${esc(h.photo)}" alt="" load
 function renderChips(){
  $("#chips").innerHTML=CHIPS.map(c=>`<button class="chip" aria-pressed="${c===st.chip}" data-c="${c}">${c}</button>`).join("");
 }
+document.querySelectorAll(".for4 [data-chip]").forEach(a=>a.onclick=e=>{e.preventDefault();st.chip=a.dataset.chip;renderChips();renderGrid();$("#grid").scrollIntoView({behavior:"smooth",block:"start"})});
+$("#nlForm")&&($("#nlForm").onsubmit=async e=>{e.preventDefault();const v=$("#nlE").value.trim().toLowerCase();if(LIVE){const {error}=await sb.from("newsletter").insert({email:v,source:"home"});if(error&&!String(error.code).startsWith("23")){toast("Couldn't sign you up — try again");return}}$("#nlForm").innerHTML='<p><b>You\'re in.</b> We\'ll only write when there\'s something worth it.</p>'});
 function list(){return HOMES.filter(h=>(st.chip==="All"||h.tags.includes(st.chip))&&(!st.city||h.city===st.city)&&st.open[h.id]&&h.guests>=+$("#guests").value&&(!st.free||st.free.has(String(h.id))))}
 function renderGrid(){
  const L=list();
