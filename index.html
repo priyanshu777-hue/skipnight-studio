@@ -127,8 +127,8 @@ td.n{text-align:right;white-space:nowrap}
 .dg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.dbox{border:1px solid var(--line);border-radius:12px;padding:16px}.dbox p{margin:6px 0}@media(max-width:640px){.dg{grid-template-columns:1fr}}
 @media print{body.docopen>*:not(#docv){display:none!important}#docv{position:static;overflow:visible}.dvbar{display:none}.dvdoc{padding:0}body{background:#fff;color:#000}}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;margin-top:40px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:60;transition:transform .35s}
-.toast.on{transform:translateX(-50%)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:60;transition:transform .35s,opacity .35s;opacity:0;pointer-events:none}
+.toast.on{transform:translateX(-50%);opacity:1}
 [hidden]{display:none!important}
 
 @media(max-width:900px){.hero{grid-template-columns:1fr}.sheet{grid-template-columns:1fr}.hdS{display:none}}
@@ -244,7 +244,8 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
 
 /* Day 30: clean landing */
 .wf{position:relative}.cpop{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.14);margin-top:6px;max-height:360px;overflow:auto;min-width:280px}.cpop ul{list-style:none;margin:0;padding:6px}.cpop li[data-i]{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;cursor:pointer}.cpop li[data-i]:hover,.cpop li[aria-selected=true]{background:light-dark(#f3f1ec,#1d2323)}.cpop li span{width:36px;height:36px;border-radius:10px;background:light-dark(#f3f1ec,#1d2323);display:grid;place-items:center;flex:none}.cpop small{display:block;color:var(--mut)}.cpop .ch{font-size:13px;color:var(--mut);padding:10px 12px 4px}
-.pfy{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;margin-bottom:28px}.pcard{flex:0 0 220px;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;gap:4px}.pcard .ph{aspect-ratio:4/3;border-radius:14px;overflow:hidden}.pcard .ph svg,.pcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pfy{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}.pcard{flex:0 0 min(260px,72vw);scroll-snap-align:start;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;gap:4px}.pcard .ph{aspect-ratio:4/3;border-radius:14px;overflow:hidden}.pcard .ph svg,.pcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.rowh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.rowh .btn{min-height:40px}.slots{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.slots span{flex:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600}.how3{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}.how3 li{counter-increment:s;background:light-dark(#f6f4f0,#1b2020);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:4px}.how3 li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:6px}.how3 span{color:var(--mut)}.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none}.faq summary::after{content:"+";float:right;font-size:22px;line-height:1}.faq details[open] summary::after{content:"–"}.faq p{margin:8px 0 0;color:var(--mut)}
 .badges{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:14px 0 0;font-size:14px;color:var(--mut)}
 .ln-h{font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;margin-bottom:18px}.ln-sub{max-width:560px;margin:-8px 0 22px}
 .why4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.why4>div{background:light-dark(#f6f4f0,#1b2020);border-radius:18px;padding:20px}.why4 b{display:block;font-size:17px;margin:10px 0 4px}.why4 p{margin:0;color:var(--mut);font-size:15px}.ic{font-size:24px}
@@ -328,21 +329,33 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
  </div></section>
 
  <section class="band" style="padding-top:0"><div class="wrap">
-  <div id="pfyW" hidden><h2 class="ln-h" id="pfyH">Picked for you</h2><div class="pfy scroll" id="pfy"></div></div>
-  <h2 class="ln-h">Popular right now</h2>
-  <div class="chips scroll" id="chips" role="toolbar" aria-label="Filter by occasion"></div>
+  <div id="pfyW" hidden><div class="rowh"><h2 class="ln-h" id="pfyH">Popular right now</h2><button class="btn ghost" id="seeAll" type="button">See all homes</button></div><div class="pfy scroll" id="pfy"></div></div>
+  <div id="resW" hidden><div class="rowh"><h2 class="ln-h" id="resH">Homes</h2><button class="btn ghost" id="resX" type="button">Clear search</button></div>
+  <div class="chips scroll" id="chips" role="toolbar" aria-label="Filter by occasion" hidden></div>
   <div class="grid" id="grid"></div>
-  <p class="note">Sample homes and prices for preview.</p>
+  <p class="note">Sample homes and prices for preview.</p></div>
  </div></section>
 
- <section class="band" aria-labelledby="forH"><div class="wrap">
-  <h2 id="forH" class="ln-h">More than a place to crash.</h2>
-  <div class="for4">
-   <a href="#" data-chip="Pool"><span>🏊</span><b>Pool days</b><p>A private pool for the afternoon, just your people.</p></a>
-   <a href="#" data-chip="Shoots"><span>📸</span><b>Shoots</b><p>Real homes with great light for photo, reel and film shoots.</p></a>
-   <a href="#" data-chip="Birthday"><span>🎂</span><b>Celebrations</b><p>Birthdays, proposals and surprises, decorated if you like.</p></a>
-   <a href="#" data-chip="Workday"><span>💻</span><b>Workdays</b><p>A quiet home office with Wi-Fi when the café is too loud.</p></a>
-  </div>
+ <section class="band" aria-labelledby="slotH"><div class="wrap">
+  <h2 id="slotH" class="ln-h">Pick the hours that fit your day.</h2>
+  <p class="sub ln-sub">Book any time between 7 am and 11 pm. A few ways guests use it:</p>
+  <div class="slots scroll"><span>10 am – 1 pm</span><span>11 am – 5 pm</span><span>1 pm – 7 pm</span><span>4 pm – 10 pm</span><span>9 am – 9 pm</span></div>
+ </div></section>
+
+ <section class="band" aria-labelledby="howH"><div class="wrap">
+  <h2 id="howH" class="ln-h">How it works</h2>
+  <ol class="how3"><li><b>Search</b><span>Pick a city, a date and how many hours.</span></li><li><b>Confirm</b><span>Pay a small part online. Your slot is locked in.</span></li><li><b>Arrive</b><span>Pay the host the rest at the door and enjoy the home.</span></li></ol>
+ </div></section>
+
+
+ <section class="band" aria-labelledby="faqH"><div class="wrap faq">
+  <h2 id="faqH" class="ln-h">Questions people ask</h2>
+  <details><summary>What is an hourly stay?</summary><p>You book a private home for 3, 6 or 12 hours instead of a whole night, and pay only for those hours.</p></details>
+  <details><summary>How do I pay?</summary><p>You pay a small part online to confirm (about 21% of the stay price). You pay the rest to the host when you arrive, by cash or UPI.</p></details>
+  <details><summary>Can I cancel?</summary><p>Yes. Cancel up to 24 hours before your slot and you get back everything you paid online.</p></details>
+  <details><summary>Is it safe?</summary><p>Every guest and every host verifies a government ID before the first booking, and all messages stay in the app.</p></details>
+  <details><summary>Can I bring friends?</summary><p>Yes, up to the number of guests the home allows. You'll see it on every listing.</p></details>
+  <p class="sub"><a href="/blog/">Read more on our blog</a></p>
  </div></section>
 
  <section class="ln-dark"><div class="wrap ln-host">
@@ -430,6 +443,8 @@ function art(h,big){if(h&&h.photo)return `<img src="${esc(h.photo)}" alt="" load
 function renderChips(){
  $("#chips").innerHTML=CHIPS.map(c=>`<button class="chip" aria-pressed="${c===st.chip}" data-c="${c}">${c}</button>`).join("");
 }
+$("#seeAll")&&($("#seeAll").onclick=()=>{st.results=true;st.place=null;$("#city").value="";renderGrid();$("#resW").scrollIntoView({behavior:"smooth"})});
+$("#resX")&&($("#resX").onclick=()=>{st.results=false;st.place=null;st.free=null;$("#city").value="";renderGrid()});
 document.querySelectorAll(".for4 [data-chip]").forEach(a=>a.onclick=e=>{e.preventDefault();st.chip=a.dataset.chip;renderChips();renderGrid();$("#grid").scrollIntoView({behavior:"smooth",block:"start"})});
 $("#nlForm")&&($("#nlForm").onsubmit=async e=>{e.preventDefault();const v=$("#nlE").value.trim().toLowerCase();if(LIVE){const {error}=await sb.from("newsletter").insert({email:v,source:"home"});if(error&&!String(error.code).startsWith("23")){toast("Couldn't sign you up — try again");return}}$("#nlForm").innerHTML='<p><b>You\'re in.</b> We\'ll only write when there\'s something worth it.</p>'});
 function placePicker(){const inp=$("#city"),pop=$("#cityPop"),ul=$("#cityList");if(!inp||inp.dataset.ok)return;inp.dataset.ok=1;let T=null,items=[];
@@ -455,21 +470,21 @@ const kmBetween=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dg=r(b[1
 const homeLL=h=>CITY_LL[h.city]||null;
 const inPlace=h=>{if(!st.place)return true;if(h.city.toLowerCase()===st.place.name.toLowerCase())return true;const ll=homeLL(h);return !!(ll&&st.place.ll&&kmBetween(ll,st.place.ll)<=60)};
 // Ranking: nightly static score (max 60) + availability (max 40)
-const staticScore=h=>h.ss!=null?h.ss:(parseFloat(h.rate)||4.5)*10;
+const staticScore=h=>h.ss!=null?h.ss:(LIVE?30:(parseFloat(h.rate)||4.5)*10);
 const availShare=h=>{if(st.free)return st.free.has(String(h.id))?1:0;const w=st.week;if(!w)return 0.5;const mx=Math.max(1,...Object.values(w));return (w[String(h.id)]||0)/mx};
 const rankScore=h=>staticScore(h)+40*availShare(h);
 async function loadWeekAvail(){try{const c={};const ds=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d.toLocaleDateString("en-CA")});
- const rs=await Promise.all(ds.map(d=>sb.rpc("search_available",{p_date:d,p_hours:st.slot,p_time:null})));rs.forEach(r=>(r.data||[]).forEach(x=>c[String(x.listing_id)]=(c[String(x.listing_id)]||0)+x.slots));st.week=c;renderGrid()}catch(e){}}
+ const rs=await Promise.all(ds.map(d=>sb.rpc("search_available",{p_date:d,p_hours:st.slot,p_time:null})));rs.forEach(r=>(r.data||[]).forEach(x=>c[String(x.listing_id)]=(c[String(x.listing_id)]||0)+(+x.slots||1)));st.week=c;renderGrid()}catch(e){}}
 function hist(){try{return JSON.parse(localStorage.getItem("sn_hist")||"[]")}catch(e){return[]}}
 function pushHist(){try{const H=hist();H.unshift({city:st.place?.name||"",slot:st.slot,tag:st.chip!=="All"?st.chip:""});localStorage.setItem("sn_hist",JSON.stringify(H.slice(0,10)))}catch(e){}}
-function picked(){const H=hist(),fav=st.fav;const cnt=(k)=>{const c={};H.forEach(x=>{if(x[k])c[x[k]]=(c[x[k]]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]};
+function picked(){const H=hist(),fav=st.fav;const S=HOMES.filter(h=>fav.has(h.id)||fav.has(String(h.id))).map(h=>({city:h.city,tag:h.tags[0]}));const cnt=(k)=>{const c={};[...H,...S].forEach(x=>{if(x[k])c[x[k]]=(c[x[k]]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]};
  const city=cnt("city"),tag=cnt("tag");const sc=h=>rankScore(h)+(city&&h.city.toLowerCase()===city.toLowerCase()?50:0)+(tag&&h.tags.includes(tag)?25:0);
  return {list:HOMES.filter(h=>!fav.has(h.id)&&!fav.has(String(h.id))).sort((a,b)=>sc(b)-sc(a)).slice(0,6),personal:!!(city||tag)}}
-function renderPicked(){const w=$("#pfyW");if(!w)return;const {list:L,personal}=picked();if(L.length<2){w.hidden=true;return}w.hidden=false;$("#pfyH").textContent=personal?"Picked for you":"Guests love these";
+function renderPicked(){const w=$("#pfyW");if(!w)return;const {list:L,personal}=picked();if(L.length<2){w.hidden=true;return}w.hidden=!!st.results;
  $("#pfy").innerHTML=L.map(h=>`<button class="pcard" data-id="${h.id}"><div class="ph">${art(h)}</div><b>${esc(h.name)}</b><span class="sub">${esc(h.city)} · ${inr(h.price[st.slot])} / ${st.slot}h</span></button>`).join("");
  $("#pfy").onclick=e=>{const c=e.target.closest(".pcard");if(c)sheet(HOMES.find(h=>String(h.id)===c.dataset.id))}}
 function list(){return HOMES.filter(h=>(st.chip==="All"||h.tags.includes(st.chip))&&inPlace(h)&&st.open[h.id]&&h.guests>=+$("#guests").value&&(!st.free||st.free.has(String(h.id)))).sort((a,b)=>rankScore(b)-rankScore(a))}
-function renderGrid(){renderPicked();
+function renderGrid(){renderPicked();const R=!!st.results;$("#resW").hidden=!R;$("#pfyW").hidden=R||$("#pfyW").hidden;if(R){const n=list().length;$("#resH").textContent=st.place?`${n} home${n===1?"":"s"} in ${st.place.name}`:`${n} home${n===1?"":"s"} available`}
  const L=list();
  $("#grid").innerHTML=L.length?L.map((h,i)=>`<button class="cardL" data-id="${h.id}" style="animation-delay:${i*60}ms" aria-label="${esc(h.name)}, ${esc(h.city)}">
   <div class="ph">${art(h)}<span class="tag">${esc(h.tags[0])}</span><span class="heart" data-fav="${h.id}" role="button" tabindex="0" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${st.fav.has(h.id)?"#f2542d":"rgba(0,0,0,.35)"}" stroke="#fff" stroke-width="2"/></svg></span></div>
@@ -714,8 +729,8 @@ function setMode(m){host=m;$("#guest").hidden=m;$("#host").hidden=!m;$("#modeBtn
 // events
 
 const d=new Date();$("#date").value=d.toISOString().slice(0,10);$("#date").min=$("#date").value;
-$("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.slot=+b.dataset.h;$("#seg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSun();renderGrid()};
-$("#sForm").onsubmit=async e=>{e.preventDefault();setTimeout(pushHist,0);if(!$("#city").value.trim())st.place=null;else if(!st.place||st.place.name!==$("#city").value.trim())st.place={name:$("#city").value.trim().split(",")[0],ll:null};st.free=null;
+$("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.slot=+b.dataset.h;if(LIVE)setTimeout(loadWeekAvail,0);$("#seg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSun();renderGrid()};
+$("#sForm").onsubmit=async e=>{e.preventDefault();st.results=true;setTimeout(pushHist,0);if(!$("#city").value.trim())st.place=null;else if(!st.place||st.place.name!==$("#city").value.trim())st.place={name:$("#city").value.trim().split(",")[0],ll:null};st.free=null;
  const btn=e.target.querySelector(".go"),d=$("#date").value,t=$("#at").value||null;st.at=t;
  if(LIVE&&d){btn.disabled=true;btn.textContent="Searching…";
   const {data,error}=await sb.rpc("search_available",{p_date:d,p_hours:st.slot,p_time:t});

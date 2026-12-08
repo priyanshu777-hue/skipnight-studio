@@ -693,7 +693,7 @@ db.removeBlock=async(l,x)=>{if(LIVE&&x.id){const {error}=await sb.from("blocks")
 async function priceTips(l){const box=$("#tips");if(!box)return;let T;
  if(LIVE){const {data,error}=await sb.rpc("price_tips",{p_listing:l.id});if(error){box.innerHTML='<p class="mut">Price tips are not available right now.</p>';return}T=data}
  else T={enough:true,weekday_discount:l.wkDisc||0,slots:{3:{median:l.prices[3]*110},6:{median:l.prices[6]*95},12:{median:l.prices[12]*100}},quiet:[{dow:2,from:9,to:13},{dow:3,from:9,to:13},{dow:4,from:13,to:17}]};
- const DOW=["","Mon","Tue","Wed","Thu","Fri"];
+ const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
  if(!T.enough){box.innerHTML=`<h3 style="margin:0 0 6px">Price tips</h3><p class="mut">Not enough homes nearby yet to compare prices. Tips appear once ${esc(l.city)} has 3 or more similar homes.</p>`;return}
  const rows=[3,6,12].map(h=>{const m=T.slots[h]?.median;if(!m)return "";const med=m/100,yours=+($("#sp"+h)?.value||l.prices[h]),d=Math.round((yours-med)/med*100);
   const msg=Math.abs(d)<=5?"about the same as":d>0?`${d}% above`:`${-d}% below`;return `<div class="ctr"><span><b>${h} hours</b> · similar homes charge about ${inr(med)}</span><span class="mut">You're ${msg}</span></div>`}).join("");
@@ -727,7 +727,7 @@ function homeSettings(){
  if(hsTab==="calendars")feedsUI(l);
  if(hsTab==="pricing")priceTips(l);
  $("#hsT").onclick=e=>{const b=e.target.closest("[data-hs]");if(b){hsTab=b.dataset.hs;homeSettings();$(`[data-hs="${hsTab}"]`).focus()}};
- $("#hsF").oninput=()=>{$("#hsS").textContent="Unsaved changes"};
+ $("#hsF").oninput=()=>{$("#hsS").textContent="Unsaved changes";if(hsTab==="pricing"){clearTimeout(window._pt);window._pt=setTimeout(()=>priceTips(l),400)}};
  $("#hsF").onsubmit=async e=>{e.preventDefault();
   if(hsTab==="pricing"){const p={3:+$("#sp3").value,6:+$("#sp6").value,12:+$("#sp12").value};if(!(p[3]>0&&p[6]>0&&p[12]>0)){toast("Every slot needs a price");return}l.prices=p}
   if(hsTab==="discounts"){const a=+$("#wd").value,b=+$("#ld").value,c=+$("#nrd").value;if(a<0||a>50||b<0||b>50){toast("Discounts must be 0–50%");return}if(c<0||c>30){toast("Non-refundable discount must be 0–30%");return}l.wkDisc=a;l.longDisc=b;l.nonref=c}
