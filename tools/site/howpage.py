@@ -58,7 +58,7 @@ def how_page(page, e, SITE, APP):
 <section><div class="w"><h2>Why SkipNight</h2><div class="whyL">
 <div><b>Private homes, not hotel rooms</b><p class="mut">Villas, apartments and farmhouses with pools, terraces and real character.</p></div>
 <div><b>Everyone is verified</b><p class="mut">Every guest and every host shows a government ID before the first booking.</p></div>
-<div><b>Pay most of it at the door</b><p class="mut">Only a small part is paid online. The rest goes straight to the host.</p></div>
+<div><b>Pay host at the door</b><p class="mut">Only a small part is paid online. The rest goes straight to the host.</p></div>
 <div><b>Your first hour is free</b><p class="mut">On your first 6 or 12-hour booking, up to ₹500.</p></div>
 </div></div></section>
 
