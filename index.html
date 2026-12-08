@@ -258,6 +258,26 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
 .ln-dark{background:#0d1114;color:#f4f2ee;padding:56px max(5vw,16px)}.ln-host{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.ln-host h2{font-size:clamp(26px,4vw,40px);color:#fff;max-width:560px}.ln-host p{color:#b9bcbf;max-width:520px}.ln-w{background:#fff;color:#0d1114;border-color:#fff}.cmpC .btn,.ln-host .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px;padding:0 22px}
 .ln-nl{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.ln-nl form{display:flex;gap:8px;flex:1;min-width:260px;max-width:460px}.ln-nl input{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;background:var(--bg);color:var(--ink)}
 .ln-foot{background:#0d1114;color:#b9bcbf;padding:48px max(5vw,16px) 28px;font-size:15px}.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;padding-bottom:28px;border-bottom:1px dashed #3a4045}.fcols b{display:block;color:#fff;margin-bottom:10px}.fcols a{display:block;color:#b9bcbf;text-decoration:none;padding:4px 0}.fcols a:hover{color:#fff}.fbot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:20px}.ln-foot .btn.ghost{color:#fff;border-color:#3a4045}
+
+/* hero v3: full-bleed photo */
+.heroP{position:relative;isolation:isolate;padding-top:clamp(28px,6vw,72px);padding-bottom:clamp(28px,6vw,72px);color:#fff;overflow:hidden}
+.heroP .scene{position:absolute;inset:0;z-index:-1;border-radius:0;aspect-ratio:auto}
+.heroP .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,12,.82) 0%,rgba(8,10,12,.55) 48%,rgba(8,10,12,.15) 100%)}
+.heroP .scene svg{position:absolute;right:0;top:0;width:min(640px,60%);height:auto;opacity:.9;z-index:1}
+.heroP .hero{grid-template-columns:minmax(0,560px)}
+.heroP h1{color:#fff;font-size:clamp(44px,7vw,84px);letter-spacing:-.045em;line-height:.95}
+.heroP p{color:#e7e3dc}
+.heroP .search{color:var(--ink);box-shadow:0 18px 48px rgba(0,0,0,.35);border:0}
+.heroP .badges{color:#e7e3dc}
+.offer{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.offer .ob{background:var(--acc);color:#fff;border-radius:999px;padding:4px 10px;font-weight:800;font-size:12px}
+@media(max-width:700px){.heroP .scene::after{background:linear-gradient(180deg,rgba(8,10,12,.55),rgba(8,10,12,.85))}.heroP .scene svg{display:none}}
+/* header host button */
+#modeBtn{border:1.5px solid var(--ink);border-radius:999px;padding:0 18px;min-height:40px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+#modeBtn::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+#modeBtn:hover{background:var(--ink);color:var(--bg)}
+/* card badge */
+.tag,.newb{background:rgba(255,255,255,.92);backdrop-filter:blur(6px);color:#141414;font-weight:700;font-size:12px;letter-spacing:.01em;padding:5px 11px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cardL{opacity:1;transform:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -275,8 +295,9 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
 </header>
 
 <main id="guest">
- <section class="band"><div class="wrap hero">
+ <section class="band heroP"><div class="wrap hero">
   <div>
+   <a class="offer" href="#" id="offerPill"><span class="ob">Offer</span>Your first hour is free on 6 and 12-hour bookings</a>
    <h1>Pause anywhere.</h1>
    <p>Book private homes for 3, 6, or 12 hours at up to 80% off nightly rates. Pool days, shoots, celebrations, or quiet workdays, all on your clock.</p>
    <form class="search" id="sForm">
@@ -287,7 +308,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
     <div class="f"><label for="guests">Guests</label><select id="guests"><option>2</option><option>4</option><option>6</option><option>10</option></select></div>
     <button class="go" type="submit">Search</button>
    </form>
-   <ul class="badges"><li><b style="color:var(--acc)">🎁 First hour free on your first booking</b></li><li>✓ Pay most of it at the home</li><li>✓ Free cancellation 24h before</li><li>✓ ID-verified hosts &amp; guests</li></ul>
+   <ul class="badges"><li>✓ Pay most of it at the home</li><li>✓ Free cancellation 24h before</li><li>✓ ID-verified hosts &amp; guests</li></ul>
   </div>
   <div class="scene" aria-hidden="true"><img src="img/hero-sun.webp" alt="" width="1400" height="788" fetchpriority="high"><svg viewBox="0 0 640 400" id="heroSvg" preserveAspectRatio="xMidYMid slice">
    <path d="M60 300 A260 240 0 0 1 580 300" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="4 8"/>
@@ -389,7 +410,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
   <div><b>Cities</b><a href="/hourly-stays/delhi.html">Delhi</a><a href="/hourly-stays/mumbai.html">Mumbai</a><a href="/hourly-stays/goa.html">Goa</a><a href="/hourly-stays/bengaluru.html">Bengaluru</a><a href="/hourly-stays/delhi-airport.html">Delhi Airport</a><a href="/hourly-stays/mumbai-airport.html">Mumbai Airport</a></div>
   <div><b>Follow</b><a href="https://instagram.com/" rel="noopener">Instagram</a><a href="https://x.com/" rel="noopener">X</a><a href="https://linkedin.com/" rel="noopener">LinkedIn</a></div>
  </div>
- <div class="fbot"><span>© 2026 SkipNight · A brand of Red Flag Homes Network Pvt Ltd</span><button class="btn ghost" id="rgB" style="min-height:40px">🌐 English · INR</button></div>
+ <div class="fbot"><span>© 2026 SkipNight</span><button class="btn ghost" id="rgB" style="min-height:40px">🌐 English · INR</button></div>
 </div></footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="sheet" id="sheet"></div></div>
@@ -439,6 +460,7 @@ function art(h,big){if(h&&h.photo)return `<img src="${esc(h.photo)}" alt="" load
 function renderChips(){
  $("#chips").innerHTML=CHIPS.map(c=>`<button class="chip" aria-pressed="${c===st.chip}" data-c="${c}">${c}</button>`).join("");
 }
+$("#offerPill")&&($("#offerPill").onclick=e=>{e.preventDefault();$("#city").focus()});
 $("#seeAll")&&($("#seeAll").onclick=()=>{st.results=true;st.coll=null;st.place=null;$("#city").value="";renderGrid();$("#resW").scrollIntoView({behavior:"smooth"})});
 $("#resX")&&($("#resX").onclick=()=>{st.results=false;st.coll=null;st.place=null;st.free=null;$("#city").value="";renderGrid()});
 document.querySelectorAll(".for4 [data-chip]").forEach(a=>a.onclick=e=>{e.preventDefault();st.chip=a.dataset.chip;renderChips();renderGrid();$("#grid").scrollIntoView({behavior:"smooth",block:"start"})});
