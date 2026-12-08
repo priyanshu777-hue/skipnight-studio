@@ -243,6 +243,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
 .paysplit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.paysplit>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.paysplit b{display:block;font-size:18px}.paysplit span{font-size:13px;color:var(--text-muted,#6b6b6b)}.paysplit>div:first-child{border-color:#C73D1C;background:#fff4ef}
 
 /* Day 30: clean landing */
+.wf{position:relative}.cpop{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.14);margin-top:6px;max-height:360px;overflow:auto;min-width:280px}.cpop ul{list-style:none;margin:0;padding:6px}.cpop li[data-i]{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;cursor:pointer}.cpop li[data-i]:hover,.cpop li[aria-selected=true]{background:light-dark(#f3f1ec,#1d2323)}.cpop li span{width:36px;height:36px;border-radius:10px;background:light-dark(#f3f1ec,#1d2323);display:grid;place-items:center;flex:none}.cpop small{display:block;color:var(--mut)}.cpop .ch{font-size:13px;color:var(--mut);padding:10px 12px 4px}
 .badges{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:14px 0 0;font-size:14px;color:var(--mut)}
 .ln-h{font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;margin-bottom:18px}.ln-sub{max-width:560px;margin:-8px 0 22px}
 .why4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.why4>div{background:light-dark(#f6f4f0,#1b2020);border-radius:18px;padding:20px}.why4 b{display:block;font-size:17px;margin:10px 0 4px}.why4 p{margin:0;color:var(--mut);font-size:15px}.ic{font-size:24px}
@@ -275,7 +276,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
    <h1>Pause anywhere.</h1>
    <p>Claim a private home for 3, 6, or 12 hours. Whether it’s a sunlit pool day, a creative shoot, a birthday surprise, or a quiet workday, the space is yours on your clock. Every guest and host, verified.</p>
    <form class="search" id="sForm">
-    <div class="f"><label for="city">Where</label><select id="city"><option value="">Any city</option></select></div>
+    <div class="f wf"><label for="city">Where</label><input id="city" autocomplete="off" placeholder="Any city in the world" role="combobox" aria-expanded="false" aria-controls="cityList" aria-autocomplete="list"><div class="cpop" id="cityPop" hidden><ul id="cityList" role="listbox"></ul></div></div>
     <div class="f"><label for="date">Date</label><input type="date" id="date"></div>
     <div class="f"><label for="at">Start</label><select id="at"><option value="">Any time</option><option value="07:00">7 am</option><option value="08:00">8 am</option><option value="09:00">9 am</option><option value="10:00">10 am</option><option value="11:00">11 am</option><option value="12:00">12 pm</option><option value="13:00">1 pm</option><option value="14:00">2 pm</option><option value="15:00">3 pm</option><option value="16:00">4 pm</option><option value="17:00">5 pm</option><option value="18:00">6 pm</option><option value="19:00">7 pm</option><option value="20:00">8 pm</option><option value="21:00">9 pm</option></select></div>
     <div class="f"><label>Slot</label><div class="seg" id="seg"><button type="button" data-h="3" aria-pressed="false">3h</button><button type="button" data-h="6" aria-pressed="true">6h</button><button type="button" data-h="12" aria-pressed="false">12h</button></div></div>
@@ -429,14 +430,36 @@ function renderChips(){
 }
 document.querySelectorAll(".for4 [data-chip]").forEach(a=>a.onclick=e=>{e.preventDefault();st.chip=a.dataset.chip;renderChips();renderGrid();$("#grid").scrollIntoView({behavior:"smooth",block:"start"})});
 $("#nlForm")&&($("#nlForm").onsubmit=async e=>{e.preventDefault();const v=$("#nlE").value.trim().toLowerCase();if(LIVE){const {error}=await sb.from("newsletter").insert({email:v,source:"home"});if(error&&!String(error.code).startsWith("23")){toast("Couldn't sign you up — try again");return}}$("#nlForm").innerHTML='<p><b>You\'re in.</b> We\'ll only write when there\'s something worth it.</p>'});
-function list(){return HOMES.filter(h=>(st.chip==="All"||h.tags.includes(st.chip))&&(!st.city||h.city===st.city)&&st.open[h.id]&&h.guests>=+$("#guests").value&&(!st.free||st.free.has(String(h.id))))}
+function placePicker(){const inp=$("#city"),pop=$("#cityPop"),ul=$("#cityList");if(!inp||inp.dataset.ok)return;inp.dataset.ok=1;let T=null,items=[];
+ const recent=()=>{try{return JSON.parse(localStorage.getItem("sn_places")||"[]")}catch(e){return[]}};
+ const choose=p=>{st.place=p;inp.value=p.label||p.name;close();try{const r=recent().filter(x=>x.label!==p.label);r.unshift(p);localStorage.setItem("sn_places",JSON.stringify(r.slice(0,5)))}catch(e){}};
+ const close=()=>{pop.hidden=true;inp.setAttribute("aria-expanded","false")};
+ const show=(rows)=>{items=rows;ul.innerHTML=rows.map((r,i)=>r.head?`<li class="ch">${esc(r.head)}</li>`:`<li role="option" id="po${i}" data-i="${i}"><span>${r.icon||"📍"}</span><div><b>${esc(r.name)}</b>${r.sub?`<small>${esc(r.sub)}</small>`:""}</div></li>`).join("");pop.hidden=!rows.length;inp.setAttribute("aria-expanded",String(!!rows.length))};
+ const base=()=>{const r=recent();const cities=[...new Set(HOMES.map(h=>h.city))];show([{name:"Homes near me",icon:"➤",near:true},...(r.length?[{head:"Recent searches"},...r.map(x=>({...x,icon:"🕘"}))]:[]),{head:"Popular now"},...cities.slice(0,6).map(c=>({name:c,label:c,sub:"India",ll:CITY_LL[c]||null}))])};
+ inp.onfocus=()=>{if(!inp.value.trim())base()};
+ inp.oninput=()=>{clearTimeout(T);const q=inp.value.trim();st.place=null;if(q.length<2){base();return}
+  T=setTimeout(async()=>{try{const r=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=7&lang=en&layer=city&layer=locality&layer=district&layer=state&layer=country`);const j=await r.json();
+   const rows=(j.features||[]).map(f=>{const p=f.properties,nm=p.name,sub=[p.state,p.country].filter(x=>x&&x!==nm).join(", ");return{name:nm,sub,label:sub?`${nm}, ${sub.split(", ").pop()}`:nm,ll:[f.geometry.coordinates[1],f.geometry.coordinates[0]]}});
+   const seen=new Set();show(rows.filter(r=>{const k=r.name+r.sub;if(seen.has(k))return false;seen.add(k);return true}))}catch(e){show([{name:q,label:q,sub:"Search this place"}])}},250)};
+ ul.onmousedown=e=>{const li=e.target.closest("[data-i]");if(!li)return;e.preventDefault();const r=items[+li.dataset.i];
+  if(r.near){if(!navigator.geolocation){toast("Location isn't available on this device");return}inp.value="Finding you…";close();navigator.geolocation.getCurrentPosition(p=>{st.place={name:"Near me",label:"Near me",ll:[p.coords.latitude,p.coords.longitude],near:true};inp.value="Near me";$("#sForm").requestSubmit()},()=>{inp.value="";toast("Allow location to see homes near you")});return}
+  choose(r);$("#sForm").requestSubmit()};
+ inp.onkeydown=e=>{const opts=[...ul.querySelectorAll("[data-i]")];let k=opts.findIndex(o=>o.getAttribute("aria-selected")==="true");
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(pop.hidden)return;k=(k+(e.key==="ArrowDown"?1:-1)+opts.length)%opts.length;opts.forEach(o=>o.setAttribute("aria-selected","false"));opts[k].setAttribute("aria-selected","true");inp.setAttribute("aria-activedescendant",opts[k].id)}
+  else if(e.key==="Enter"&&!pop.hidden&&k>=0){e.preventDefault();opts[k].dispatchEvent(new MouseEvent("mousedown",{bubbles:true}))}else if(e.key==="Escape")close()};
+ inp.onblur=()=>setTimeout(close,150)}
+const CITY_LL={Lucknow:[26.85,80.95],Delhi:[28.61,77.21],"New Delhi":[28.61,77.21],Mumbai:[19.08,72.88],Bengaluru:[12.97,77.59],Bangalore:[12.97,77.59],Goa:[15.49,73.83],Jaipur:[26.91,75.79],Pune:[18.52,73.86],Hyderabad:[17.39,78.49],Chennai:[13.08,80.27],Kolkata:[22.57,88.36],Gurugram:[28.46,77.03],Noida:[28.54,77.39],Udaipur:[24.59,73.71],Rishikesh:[30.09,78.27],Manali:[32.24,77.19]};
+const kmBetween=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dg=r(b[1]-a[1]);return 2*R*Math.asin(Math.sqrt(Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dg/2)**2))};
+const homeLL=h=>CITY_LL[h.city]||null;
+const inPlace=h=>{if(!st.place)return true;if(h.city.toLowerCase()===st.place.name.toLowerCase())return true;const ll=homeLL(h);return !!(ll&&st.place.ll&&kmBetween(ll,st.place.ll)<=60)};
+function list(){return HOMES.filter(h=>(st.chip==="All"||h.tags.includes(st.chip))&&inPlace(h)&&st.open[h.id]&&h.guests>=+$("#guests").value&&(!st.free||st.free.has(String(h.id))))}
 function renderGrid(){
  const L=list();
  $("#grid").innerHTML=L.length?L.map((h,i)=>`<button class="cardL" data-id="${h.id}" style="animation-delay:${i*60}ms" aria-label="${esc(h.name)}, ${esc(h.city)}">
   <div class="ph">${art(h)}<span class="tag">${esc(h.tags[0])}</span><span class="heart" data-fav="${h.id}" role="button" tabindex="0" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${st.fav.has(h.id)?"#f2542d":"rgba(0,0,0,.35)"}" stroke="#fff" stroke-width="2"/></svg></span></div>
   <div class="meta"><span>${esc(h.name)}</span><span>★ ${h.rate}</span></div>
   <div class="sub">${h.top?`<b style="color:var(--ink)">Top host</b> · `:""}${esc(h.city)} · up to ${h.guests} guests</div>
-  <div class="price"><b>${inr(h.price[st.slot])}</b> <span class="sub">for ${st.slot} hours</span></div></button>`).join(""):`<div class="empty">No homes match yet. Try another city or occasion.</div>`;
+  <div class="price"><b>${inr(h.price[st.slot])}</b> <span class="sub">for ${st.slot} hours</span></div></button>`).join(""):(st.place?`<div class="empty" style="grid-column:1/-1"><b>No homes in ${esc(st.place.name)} yet.</b><p class="sub">We're adding homes city by city. Know a great place here? <a href="/host.html">List it on SkipNight</a>.</p>${st.place.ll?(()=>{const n=HOMES.filter(h=>homeLL(h)).map(h=>[h,kmBetween(homeLL(h),st.place.ll)]).sort((a,b)=>a[1]-b[1])[0];return n?`<p class="sub">Nearest home: <a href="#" onclick="st.place=null;$('#city').value='';renderGrid();return false">${esc(n[0].name)}, ${esc(n[0].city)} (${Math.round(n[1])} km away)</a></p>`:""})():""}</div>`:`<div class="empty">No homes match yet. Try another occasion.</div>`);
 }
 const arcPt=t=>{const a=Math.PI*(1-t);return[320+260*Math.cos(a),300-240*Math.sin(a)]};
 function renderSun(){
@@ -676,7 +699,7 @@ function setMode(m){host=m;$("#guest").hidden=m;$("#host").hidden=!m;$("#modeBtn
 
 const d=new Date();$("#date").value=d.toISOString().slice(0,10);$("#date").min=$("#date").value;
 $("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.slot=+b.dataset.h;$("#seg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSun();renderGrid()};
-$("#sForm").onsubmit=async e=>{e.preventDefault();st.city=$("#city").value;st.free=null;
+$("#sForm").onsubmit=async e=>{e.preventDefault();if(!$("#city").value.trim())st.place=null;else if(!st.place||st.place.name!==$("#city").value.trim())st.place={name:$("#city").value.trim().split(",")[0],ll:null};st.free=null;
  const btn=e.target.querySelector(".go"),d=$("#date").value,t=$("#at").value||null;st.at=t;
  if(LIVE&&d){btn.disabled=true;btn.textContent="Searching…";
   const {data,error}=await sb.rpc("search_available",{p_date:d,p_hours:st.slot,p_time:t});
@@ -1079,7 +1102,7 @@ async function boot(){
   sb.auth.onAuthStateChange(()=>{loadProfile()});
   await loadProfile();
  }catch(e){LIVE=false;const n=document.createElement("p");n.className="sub";n.style.cssText="text-align:center;margin:0;padding:6px;background:var(--soft)";n.textContent="Preview mode — showing sample homes. Live data loads when the app runs on its own site.";document.body.prepend(n)}
- $("#city").innerHTML='<option value="">Any city</option>'+[...new Set(HOMES.map(h=>h.city))].sort().map(c=>`<option>${esc(c)}</option>`).join("");
+ placePicker();
  renderChips();$("#grid").removeAttribute("aria-busy");renderGrid();groute();
  const qs=new URLSearchParams(location.search),hid=qs.get("home");if(hid&&H(hid))sheet(H(hid));if(qs.get("wl"))sharedWishlist(qs.get("wl"));
 }
