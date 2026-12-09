@@ -541,6 +541,11 @@ s.was{color:#9aa1ad;font-weight:500;margin-right:4px}.dtag{display:inline-block;
 #modeBtn{padding:8px 12px!important;font-size:13px!important;white-space:nowrap}
 }
 @media(max-width:700px){:has(>#modeBtn){flex-wrap:nowrap!important;gap:8px!important;align-items:center!important}#ava{flex:none;width:40px!important;height:40px!important}.logo{flex-shrink:1;min-width:0}}
+@media(max-width:700px){
+.gnav{position:fixed!important;left:50%!important;right:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;transform:translateX(-50%);width:auto!important;max-width:calc(100% - 24px);border:0!important;border-radius:999px!important;padding:6px!important;background:rgba(255,255,255,.88)!important;box-shadow:0 10px 30px rgba(0,0,0,.16);transition:transform .3s ease,opacity .3s;z-index:60}
+.gnav.hid{transform:translate(-50%,140%);opacity:0}
+.gnav a{width:48px!important;min-width:48px!important;height:44px!important;min-height:44px!important}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"><script>(function(){var n=0;function rep(src,m){try{if(n++>5||location.protocol==="file:")return;var K="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn",u="https://nohqxxsqeckqgegdoorb.supabase.co/rest/v1/rpc/log_error";fetch(u,{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({p_source:src,p_message:String(m).slice(0,500),p_url:location.href.slice(0,300)})}).catch(function(){})}catch(e){}}
@@ -1585,5 +1590,6 @@ function upd(){var st=+S.dataset.start,hr=+S.dataset.hours;if(st+hr>23){st=23-hr
 var rg=document.getElementById("dsR");rg.oninput=function(){S.dataset.start=rg.value;upd()};
 document.querySelectorAll("[data-dh]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-dh]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});S.dataset.hours=b.dataset.dh;upd()}});
 upd()})()</script>
+<script>(()=>{let y=scrollY;addEventListener("scroll",()=>{const n=document.querySelector(".gnav");if(!n)return;const d=scrollY-y;if(Math.abs(d)>6){n.classList.toggle("hid",d>0&&scrollY>80);y=scrollY}},{passive:true})})()</script>
 </body>
 </html>
