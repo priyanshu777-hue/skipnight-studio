@@ -90,7 +90,7 @@ FAQ_HOST = [
  ("Do I need to be on BnB?", "No. Any private home works. If you also rent on BnB or other sites, block those nights in your SkipNight calendar in a few taps."),
  ("What does SkipNight cost?", "Nothing to list. SkipNight keeps 12% of each booking, which the guest pays online when they book. You collect the rest at the door."),
  ("When do I get paid?", "Guests pay you directly at check-in, by cash or UPI. SkipNight never holds your money."),
- ("What if a guest cancels?", "Guests can cancel free up to 24 hours before the slot. If they cancel later or don't show up, you receive half of what they paid online."),
+ ("What if a guest cancels?", "Guests can cancel free up to 24 hours before the slot. If they cancel later or don't show up, they get no refund."),
  ("How fast does my home go live?", "Right away. Once your ID is verified, your home goes live the moment you publish it. Our team still looks over new homes and may ask you to fix photos or prices."),
 ]
 def host_page():
@@ -116,7 +116,7 @@ f.addEventListener('input',run);run();
 <div class="card"><span class="ico">🕑</span><h3>Sell the gaps</h3><p class="mut">Guest leaving early or arriving late? Open just those hours for short stays in a few taps.</p></div>
 <div class="card"><span class="ico">🪪</span><h3>Only verified guests</h3><p class="mut">Every guest shows a government ID and pays a confirmation online before they can book your home.</p></div>
 <div class="card"><span class="ico">🎛</span><h3>Your hours, your prices</h3><p class="mut">Choose your open hours, slot prices, cleaning gap and guest limit. Get price tips based on similar homes nearby.</p></div>
-<div class="card"><span class="ico">🛡</span><h3>Protected if guests cancel late</h3><p class="mut">If a guest cancels within 24 hours or doesn't show up, you still receive half of what they paid online.</p></div>
+<div class="card"><span class="ico">🛡</span><h3>Verified guests only</h3><p class="mut">Every guest verifies their ID before they can book, and pays part of the price online to confirm.</p></div>
 </div></div></section>
 
 <section style="padding-top:0"><div class="w"><figure class="hostPic"><img src="/img/host-room.webp" alt="A bright, made-up bedroom with a balcony door open" loading="lazy" width="1600" height="1067"><figcaption><b>Ready by noon, empty till check-in?</b><span>Those hours can earn. Open 3, 6 or 12-hour slots around your night bookings.</span></figcaption></figure></div></section>
