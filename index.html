@@ -391,6 +391,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink)!important;outlin
 
 .dchips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin-bottom:4px}.dchips button{flex:none;display:flex;flex-direction:column;align-items:center;min-width:58px;padding:8px 6px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font:inherit;cursor:pointer;color:inherit}
 .dchips b{font:800 18px Inter Tight,sans-serif}.dchips small{font-size:11.5px;color:#6b7385}.dchips button[aria-pressed=true]{border-color:#e8432f;background:#fff7f3}.dchips button[aria-pressed=true] small{color:#e8432f}
+
+.lp .hlr{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;background:#fff}
+.lp .hli{width:38px;height:38px;flex:none;border-radius:11px;background:#fff1ec;display:grid;place-items:center;font-size:18px;filter:saturate(.9)}
+.lp .hlr b{font-size:15px}.lp .hlr p{margin:2px 0 0;font-size:13.5px;line-height:1.45;color:#5a6375}
+.lp .kd{border:0;padding:0}.lp .kd summary{list-style:none;cursor:pointer}.lp .kd summary::-webkit-details-marker{display:none}
+.lp .gtk h3{margin-bottom:4px}
+@media(min-width:640px){.lp .gtk{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.lp .gtk h3,.lp .gtk .rep,.lp .gtk #repF{grid-column:1/-1}}
+.lp .rep{display:inline-block;margin-top:10px;font-size:13.5px!important;color:#6b7385}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"><script>(function(){var n=0;function rep(src,m){try{if(n++>5||location.protocol==="file:")return;var K="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn",u="https://nohqxxsqeckqgegdoorb.supabase.co/rest/v1/rpc/log_error";fetch(u,{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({p_source:src,p_message:String(m).slice(0,500),p_url:location.href.slice(0,300)})}).catch(function(){})}catch(e){}}
@@ -712,7 +720,7 @@ ${NRP?`<fieldset class="box" style="margin:12px 0"><legend class="lbl" style="pa
    <div class="mapbox ac-map" id="lmap" role="img" aria-label="Approximate area of ${esc(h.area||h.city)}"></div><p class="ac-note">🔒 Exact address unlocks after you book.</p></div>
   <div class="hostrow"><div class="hr-av">${HC&&HC.photo?`<img src="${esc(HC.photo)}" alt="">`:esc((HC?HC.name:"H")[0])}</div><div class="hr-m"><small>Your host</small><b>${HC?esc(HC.name):"A verified host"}</b><div class="hr-tags"><span>✔ ID verified</span><span>${HC&&HC.rating?"⭐ "+(+HC.rating).toFixed(1):"✨ New host"}</span><span>🏠 ${HC?HC.homes:1} home${HC&&HC.homes!=1?"s":""}</span>${HC&&HC.top?"<span>🏅 Top host</span>":""}</div></div></div>
   <p class="sub" style="font-size:13px">Pay and chat only through SkipNight to stay protected.</p></div>
-  <div class="sec"><h3>Good to know</h3>
+  <div class="sec gtk"><h3>Good to know</h3>
    <div class="hlr"><span class="hli">🚪</span><div><b>${h.ofrom&&h.oto?`Open ${hrs(h.ofrom)} – ${hrs(h.oto)}`:"Flexible hours"}</b><p>Your slot starts at the time you pick. Check-out is at the end of your slot.</p></div></div>
    <details class="kd"><summary class="hlr"><span class="hli">📋</span><div><b>House rules</b><p>${h.rules?"Tap to read before you book.":"No smoking indoors. Respect the neighbours. Leave it as you found it."}</p></div></summary>${h.rules?`<p class="rules">${esc(h.rules)}</p>`:""}</details>
    <div class="hlr"><span class="hli">🛡️</span><div><b>Safety &amp; property</b><p>${esc((()=>{const S=h.safety||{};if(Array.isArray(S))return S.join(" · ")||"Every guest and host is ID-verified.";const out=[];if(S.camera)out.push("Security camera outside the home");if(S.noise)out.push("Noise monitor (no recording)");if(S.weapons)out.push("Weapons on the property");if(S.note)out.push(S.note);return out.length?out.join(" · "):"No cameras or noise monitors. Every guest and host is ID-verified."})())}</p></div></div>
