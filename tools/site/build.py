@@ -91,7 +91,8 @@ FAQ_HOST = [
  ("What does SkipNight cost?", "Nothing to list. SkipNight keeps 12% of each booking, which the guest pays online when they book. You collect the rest at the door."),
  ("When do I get paid?", "Guests pay you directly at check-in, by cash or UPI. SkipNight never holds your money."),
  ("What if a guest cancels?", "Guests can cancel free up to 24 hours before the slot. If they cancel later or don't show up, you receive half of what they paid online."),
- ("How fast does my home go live?", "Right away. Once your ID is verified, your home goes live the moment you publish it. Our team still looks over new homes and may ask you to fix photos or prices."),
+ ("Do I have to accept unmarried couples?", "Yes. SkipNight is couple friendly: hosts agree not to turn guests away for being an unmarried couple. Every guest is ID-verified, and you can check their ID at the door."),
+  ("How fast does my home go live?", "Right away. Once your ID is verified, your home goes live the moment you publish it. Our team still looks over new homes and may ask you to fix photos or prices."),
 ]
 def host_page():
     calc_js = """<script>

@@ -1,6 +1,7 @@
 # /how-it-works.html — written fresh for SkipNight
 FAQ_HOW = [
  ("How long can I book a home for?", "3, 6 or 12 hours. You choose the start time, any time the home is open between 7 am and 11 pm."),
+ ("Can unmarried couples book?", "Yes. Couples are welcome, married or not. Everyone is ID-verified, hosts agree not to turn guests away for their relationship status, and no one asks for a marriage certificate."),
  ("How do I pay?", "You pay a small part online to confirm. You pay the rest to the host when you arrive, by cash or UPI."),
  ("Can I cancel?", "Yes. Cancel up to 24 hours before your slot and you get back everything you paid online."),
  ("Can friends come with me?", "Yes, up to the number of guests the home allows. It's shown on every listing."),
