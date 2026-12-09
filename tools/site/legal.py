@@ -14,7 +14,7 @@ def ul(*items): return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>
 TERMS = ("Terms of Service", "The rules for using SkipNight to book or host homes by the hour.", [
  sec("1. Who we are", f"SkipNight is run by {C['company']} (\"SkipNight\", \"we\"), {C['address']}. SkipNight is launching first in India and will open in more countries; where we operate through a local company, that company is named in your booking confirmation and invoice. SkipNight is an online marketplace. Homes are listed and provided by independent hosts, not by SkipNight. We connect guests and hosts, verify identities, collect payments on the host's behalf and pass them on."),
  sec("2. Who can use SkipNight", "You must be at least 18 and able to enter a binding contract. You must give true information and keep your account secure. One person, one account."),
- sec("3. Identity checks", "Guests must verify a government ID before booking. Hosts are checked before their home goes live. Verification lowers risk but is not a guarantee about anyone's behaviour."),
+ sec("3. Identity checks", "Guests must verify a government ID before check-in. Hosts are checked before their home goes live. Verification lowers risk but is not a guarantee about anyone's behaviour."),
  sec("4. Booking a slot", ul(
    "Homes are booked in 3, 6 or 12-hour slots, inside the hours each host sets. A cleaning gap is kept after every booking.",
    "The price you see before booking is the full price: the host's slot price, any extras you add, and SkipNight's 8% guest service fee on the slot. Taxes are included where they apply.",
