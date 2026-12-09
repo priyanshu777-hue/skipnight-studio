@@ -2,9 +2,9 @@
 # Fill the CONFIG values; anything in [BRACKETS] is still missing.
 CONFIG = dict(
   company="Red Flag Homes Network Private Limited",
-  address="Flat No. 985, GH 14, Paschim Vihar, Sunder Vihar, New Delhi 110087, India",
-  email="support@[yourdomain]", whatsapp="[+91 WhatsApp number]",
-  grievance_name="[Grievance Officer name]", grievance_email="grievance@[yourdomain]",
+  address="GH 14, Paschim Vihar, New Delhi, India",
+  email="support@skipnight.com", whatsapp="",
+  grievance_name="[Grievance Officer name]", grievance_email="support@skipnight.com",
   updated="3 December 2026",
 )
 C = CONFIG
@@ -88,7 +88,7 @@ REFUNDS = ("Cancellation & Refund Policy", "What happens to your money if a book
  sec("5. No-shows and late arrival", "If you don't arrive, the online payment is not refunded and half of it goes to the host. If you arrive late, the slot still ends at the booked time and you still pay the host the full amount due."),
  sec("6. How and when refunds arrive", "Refunds go back to the original payment method through our payment provider (Cashfree in India; local providers in other countries), in the currency you paid. After we send a refund, banks usually take 5–7 working days to show it. You can see refund status in Trips."),
  sec("6A. Your legal rights", "This policy does not remove any rights you have under the consumer law of your country, such as statutory refund rights where a service is not provided as described."),
- sec("7. Contact", f"{C['email']} · WhatsApp {C['whatsapp']}"),
+ sec("7. Contact", f"{C['email']}"),
 ])
 
 HOST = ("Host Agreement", "The terms for listing a home on SkipNight. These apply in addition to the Terms of Service.", [
@@ -107,7 +107,7 @@ HOST = ("Host Agreement", "The terms for listing a home on SkipNight. These appl
 ])
 
 CONTACT = ("Contact us", "Help with a booking, hosting, or your account.", [
- sec("Support", ul(f"Email: {C['email']}", f"WhatsApp: {C['whatsapp']}", "In the app: Messages → Contact support"), "We reply within 24 hours, faster for bookings happening today."),
+ sec("Support", ul(f"Email: {C['email']}", "In the app: Messages → Contact support"), "We reply within 24 hours, faster for bookings happening today."),
  sec("Company", f"{C['company']}<br>{C['address']}<br>Company and tax registration numbers are printed on every invoice."),
  sec("Grievance Officer", f"{C['grievance_name']} · {C['grievance_email']}. We acknowledge complaints within 24 hours and resolve them within 30 days."),
 ])

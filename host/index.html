@@ -245,6 +245,12 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--surface-2)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 body.loggedout .side .nl,body.loggedout .side .more{display:none!important}body.loggedout .app{grid-template-columns:1fr}body.loggedout .side{flex-direction:row;border:0;padding:16px 24px;height:auto;position:static}
 [hidden]{display:none!important}
+/* host top bar */.nwtop{padding-top:env(safe-area-inset-top)}@media(max-width:900px){.nwtop{position:sticky;top:61px;z-index:20;background:var(--bg)}}.mtop{display:none}
+@media(max-width:900px){.mtop{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:25;background:var(--bg);border-bottom:1px solid var(--border);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.mtop .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:19px}
+.mtop .trav{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--ink,inherit);font-weight:600;font-size:14px}
+.side .logo,.side .trav2{display:none!important}}
+body.loggedout .mtop .trav{display:inline-flex}
 /* ===== SkipNight design v2: one system for every page ===== */
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}a.btn:not(.pri):not(.sec):not(.dark){color:var(--ink)}
 :root{--ink:light-dark(#1b2232,#eef1f6);--mut:light-dark(#5a6375,#a3acbb);--line:light-dark(#e4e8ef,#283041);
@@ -269,6 +275,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink)!important;outlin
 :focus-visible{outline:2px solid var(--ink)!important;outline-offset:2px}
 .dark{background:var(--navy)!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"></head><body>
+<header class="mtop"><a class="logo" href="/" aria-label="SkipNight home"><svg width="24" height="24" viewBox="1 7 28 21" aria-hidden="true"><path d="M3 22a12 12 0 0 1 24 0" fill="none" stroke="#e8432f" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="12" r="4" fill="#e8432f"/><path d="M3 26h24" stroke="#1b2232" stroke-width="3" stroke-linecap="round"/></svg>skipnight</a><a class="trav" href="/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>Switch to travelling</a></header>
 <div class="app">
 <nav class="side" aria-label="Hosting">
  <a class="logo" href="#today"><svg width="26" height="26" viewBox="1 7 28 21" aria-hidden="true"><path d="M3 22a12 12 0 0 1 24 0" fill="none" stroke="#f2542d" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="12" r="4" fill="#f2542d"/><path d="M3 26h24" stroke="var(--support)" stroke-width="3" stroke-linecap="round"/></svg>skipnight</a>
@@ -282,6 +289,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink)!important;outlin
  <a class="nl" href="#earnings" data-r="earnings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12M6 8h12M6 3c6 0 6 10 0 10l9 8"/></svg>Earnings</a>
  <span class="more" style="flex:1"></span>
  <a class="nl more" href="#switch" data-r="switch">Switch to booking</a>
+ <a class="nl trav2" href="/" style="margin-top:auto"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>Switch to travelling</a>
 </nav>
 <main class="main" id="view" tabindex="-1"></main>
 </div>
@@ -420,7 +428,7 @@ async function listings(){
  <div id="lg">${loading(2)}</div>${demoBar()}`;
  let L;try{L=await db.hostListings()}catch(x){$("#lg").innerHTML=errorBox("listings");return}
  const draw=()=>{const F=L.filter(l=>(l.title+" "+l.city).toLowerCase().includes(q.toLowerCase()));
-  const ST={listed:["Listed","p-ok"],in_review:["In review","p-wait"],paused:["Paused","p-off"],draft:["In review","p-wait"],pending:["In review","p-wait"],rejected:["Changes needed","p-in"]};
+  const ST={listed:["Listed","p-ok"],in_review:["Waiting for ID check","p-wait"],paused:["Paused","p-off"],draft:["Draft","p-off"],pending:["In review","p-wait"],rejected:["Changes needed","p-in"]};
   $("#lg").innerHTML=!L.length?`<div class="empty"><b>No homes yet</b><p class="mut">Add your first home and start earning from empty daytime hours.</p><button class="btn pri" data-add>Add a home</button></div>`
   :!F.length?`<div class="empty"><b>No matches</b><p class="mut">Nothing matches “${esc(q)}”.</p><button class="btn sec" data-clear>Clear search</button></div>`
   :`<div class="lg">${F.map(l=>{const [sn,sc]=ST[l.status]||ST.draft;const live=l.status==="listed";return `<article class="lc"><div class="ph">${art(l)}</div><div class="bd"><h3>${esc(l.title)}</h3><div class="mut">${esc(l.city)}${l.rating?" · ★ "+l.rating:" · New"}</div>
@@ -771,7 +779,7 @@ const AMEN=[["ac","Air conditioning"],["wifi","Wi-Fi"],["kitchen","Kitchen"],["p
 const HILITES=[["peaceful","Peaceful"],["unique","Unique"],["family","Family-friendly"],["stylish","Stylish"],["central","Central"],["spacious","Spacious"],["party","Great for celebrations"],["shoot","Shoot-ready"]];
 const STAGES=[["Step 1","The basics","Home type, address and how many people it suits."],["Step 2","Show it off","Facilities, 5 or more photos, a name and a short write-up."],["Step 3","Go live","Hours, slot prices and payout details, then we review it."]];
 // each step: [stage, key]
-const NWS=[[0,"intro"],[0,"ptype"],[0,"place"],[0,"address"],[0,"pin"],[0,"basics"],[1,"intro"],[1,"amen"],[1,"photos"],[1,"title"],[1,"hl"],[1,"desc"],[2,"intro"],[2,"hours"],[2,"booking"],[2,"price"],[2,"disc"],[2,"safety"],[2,"payout"],[2,"preview"]];
+const NWS=[[0,"intro"],[0,"ptype"],[0,"place"],[0,"address"],[0,"pin"],[0,"basics"],[1,"intro"],[1,"amen"],[1,"photos"],[1,"title"],[1,"hl"],[1,"desc"],[2,"intro"],[2,"hours"],[2,"booking"],[2,"price"],[2,"disc"],[2,"safety"],[2,"preview"]];
 let leafLoaded=null;
 const loadLeaflet=()=>leafLoaded||(leafLoaded=new Promise(ok=>{if(window.L)return ok(true);const c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.append(c);const s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.onload=()=>ok(true);s.onerror=()=>ok(false);document.head.append(s)}));
 const counter=(id,label,val,min,max)=>`<div class="ctr"><span id="${id}-l">${label}</span><span class="cb"><button type="button" data-ct="${id}" data-d="-1" aria-label="Fewer ${label.toLowerCase()}" ${val<=min?"disabled":""}>−</button><b aria-live="polite" aria-labelledby="${id}-l">${val}</b><button type="button" data-ct="${id}" data-d="1" aria-label="More ${label.toLowerCase()}" ${val>=max?"disabled":""}>+</button></span></div>`;
@@ -823,7 +831,7 @@ function newHome(){
    <div class="g2"><div class="f"><label for="nac">Bank account number</label><input id="nac" class="inp" inputmode="numeric" value="${esc(L.pay.acc)}" autocomplete="off"></div><div class="f"><label for="nif">IFSC</label><input id="nif" class="inp" value="${esc(L.pay.ifsc)}" style="text-transform:uppercase" placeholder="HDFC0001234"></div></div>
    <div class="f"><label for="nup2">Or UPI ID</label><input id="nup2" class="inp" value="${esc(L.pay.upi)}" placeholder="name@okhdfc"></div>
    <div class="f"><label for="npn">PAN (for tax records)</label><input id="npn" class="inp" value="${esc(L.pay.pan)}" style="text-transform:uppercase" maxlength="10" placeholder="ABCDE1234F"></div>`,
-  preview:()=>`<h1>Yay! Time to submit.</h1><p class="mut">Here's what guests will see. Our team reviews every home within 48 hours.</p>
+  preview:()=>`<h1>Ready to go live.</h1><p class="mut">Here's what guests will see. Publish and your home is bookable straight away once your ID is verified.</p>
    <article class="pvcard"><div class="pvph">${L.photos[0]?`<img src="${esc(L.photos[0].url)}" alt="">`:art({hue:["#ffd9b8","#0f5b57"]})}</div><div style="padding:14px"><div class="row"><b>${esc(L.title)}</b><span>New ★</span></div><div class="mut">${esc(L.addr.locality||L.addr.city)} · ${L.max_guests} guests · ${L.bedrooms} bedroom${L.bedrooms!==1?"s":""} · ${L.bathrooms} bath</div>
    ${L.hl.length?`<div class="mut">${L.hl.map(k=>(HILITES.find(x=>x[0]===k)||[])[1]).join(" · ")}</div>`:""}<div style="margin-top:6px"><b>${inr(L.prices[6]*1.08*(L.newdisc?(1-L.newdisc/100):1))}</b> <span class="mut">all-in for 6 hours${L.newdisc?" (new-listing offer)":""}</span></div></div></article>
    <h3 style="margin-top:20px">What's next?</h3><ul class="mut" style="line-height:1.9"><li>We check your photos, address and prices.</li><li>You get a WhatsApp and email when it's live.</li><li>Then add your arrival guide (check-in, Wi-Fi, directions) from Listings.</li></ul>
@@ -884,7 +892,7 @@ function newHome(){
   try{if(saveNow){$("#nws").textContent="Saving…";await persist()}
    if(key==="preview"){if(LIVE){const {error}=await sb.rpc("submit_listing",{p_listing:L.id});if(error)throw error;await loadAll()}else STORE.listings.push({id:"n"+Date.now(),title:L.title,city:L.addr.city,status:"in_review",open:false,hue:["#e6e0ff","#0f5b57"],rating:null,prices:{...L.prices},open_from:L.open_from,open_to:L.open_to,buffer:L.buffer,addons:[],photos:L.photos})}
   }catch(x){btn.disabled=false;$("#nws").textContent="";toast(x.message||"Couldn't save");return}
-  if(key==="preview"){NW=null;nwStep=0;$("#view").innerHTML=`<div class="nwdone"><h1>Congratulations!</h1><p>Your home is with our team. You'll hear from us within 48 hours.</p><p class="mut">Meanwhile, add your arrival guide so guests know how to get in.</p><a class="btn pri" href="#listings">Done</a></div>`;$("#view").focus();return}
+  if(key==="preview"){NW=null;nwStep=0;$("#view").innerHTML=`<div class="nwdone"><h1>Congratulations!</h1><p>Your home is live. If your ID is still being checked, it goes live the moment that's done.</p><p class="mut">Meanwhile, add your arrival guide so guests know how to get in.</p><a class="btn pri" href="#listings">Done</a></div>`;$("#view").focus();return}
   nwStep++;newHome();$("#view").focus()};
 }
 

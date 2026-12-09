@@ -91,7 +91,7 @@ FAQ_HOST = [
  ("What does SkipNight cost?", "Nothing to list. SkipNight keeps 13% of each booking, which the guest pays online when they book. You collect the rest at the door."),
  ("When do I get paid?", "Guests pay you directly at check-in, by cash or UPI. SkipNight never holds your money."),
  ("What if a guest cancels?", "Guests can cancel free up to 24 hours before the slot. If they cancel later or don't show up, you receive half of what they paid online."),
- ("How long does approval take?", "Our team reviews each new home within 48 hours and checks the photos, address and prices before it goes live."),
+ ("How fast does my home go live?", "Right away. Once your ID is verified, your home goes live the moment you publish it. Our team still looks over new homes and may ask you to fix photos or prices."),
 ]
 def host_page():
     calc_js = """<script>
@@ -123,7 +123,7 @@ f.addEventListener('input',run);run();
 <section id="how"><div class="w"><h2>Start in four steps</h2><div class="steps4">
 <div class="card"><div class="n">1</div><h3>Create your account</h3><p class="mut">Sign up with your email and verify your ID.</p></div>
 <div class="card"><div class="n">2</div><h3>Add your home</h3><p class="mut">Photos, open hours, prices for 3, 6 and 12 hours, and your house rules. About 10 minutes.</p></div>
-<div class="card"><div class="n">3</div><h3>We review it</h3><p class="mut">Our team checks the photos, address and prices, then your home goes live.</p></div>
+<div class="card"><div class="n">3</div><h3>Go live instantly</h3><p class="mut">Verify your ID with a photo of your Aadhaar or passport, then publish. Your home is bookable straight away.</p></div>
 <div class="card"><div class="n">4</div><h3>Welcome guests</h3><p class="mut">Accept bookings instantly or approve your first guests yourself. Collect the payment when they arrive.</p></div>
 </div></div></section>
 
