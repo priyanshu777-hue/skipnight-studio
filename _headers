@@ -1,0 +1,8 @@
+/*.html
+  Cache-Control: no-cache, must-revalidate
+/
+  Cache-Control: no-cache, must-revalidate
+/host/*
+  Cache-Control: no-cache, must-revalidate
+/admin/*
+  Cache-Control: no-cache, must-revalidate
