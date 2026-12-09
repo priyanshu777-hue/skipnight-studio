@@ -463,6 +463,32 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink)!important;outlin
 .bdg-sh{margin-top:14px;width:100%;border:0;border-radius:999px;padding:14px;font:700 16px Inter,sans-serif;color:#fff;background:linear-gradient(90deg,#ff7a3d,#e8432f,#d9336b);cursor:pointer}
 @keyframes bdgIn{from{opacity:0}}@keyframes bdgPop{from{transform:scale(.6) rotate(-12deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.bdg-md svg,.bdg-ov{animation:none}}
+
+.pfp{max-width:560px}.pfh{text-align:center;padding:18px 0 14px;background:radial-gradient(120% 80% at 50% 0,#fff1ea,transparent 70%);border-radius:28px}
+.pfav{position:relative;width:84px;height:84px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font:800 34px Inter Tight,sans-serif;color:#fff;background:linear-gradient(135deg,#ff7a3d,#d9336b);border:4px solid #fff;box-shadow:0 10px 24px rgba(232,67,47,.25)}
+.pfav span{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#1f9d55;color:#fff;font-size:14px;display:grid;place-items:center;border:3px solid #fff}
+.pfh h1{margin:0;font-size:28px}.pfh p{margin:2px 0 8px;color:#8a92a3;font-size:13.5px}.pfid{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:4px 10px;background:#fff3e6;color:#a4580a}.pfid.ok{background:#e8f7ee;color:#1f7a45}
+.pfg{background:#f7f8fa;border-radius:20px;padding:4px 12px;margin:12px 0}
+.pfr{display:flex;align-items:center;gap:14px;width:100%;padding:14px 2px;border:0;background:none;text-decoration:none;color:#1b2232;font:inherit;text-align:left;cursor:pointer}
+.pfg .pfr+.pfr{border-top:1px solid #e9ecf1}.pfi{width:24px;display:grid;place-items:center;color:#1b2232}.pft{flex:1;font-weight:600;font-size:15px}.pft small{display:block;font-weight:400;color:#8a92a3;font-size:12.5px;margin-top:1px}
+.pfa{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.pfwarn{background:#fff6ee;border-radius:16px;padding:12px;margin-top:10px}
+.pfinv{position:relative;display:flex;align-items:center;gap:14px;overflow:hidden;margin:14px 0 0;padding:18px 14px;border-radius:20px;background:linear-gradient(90deg,#f7f8fa 35%,#ffd1e3 70%,#ffb08a);text-decoration:none;color:#1b2232}
+.pfinv .pft{z-index:1}.pfblob{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:110px;height:70px}
+.pfblob i,.ivart i{position:absolute;border-radius:42% 58% 50% 50%/55% 45% 55% 45%}
+.pfblob i:nth-child(1){width:54px;height:50px;right:6px;top:8px;background:radial-gradient(circle at 35% 35%,#ffc59a,#ff8a3d)}.pfblob i:nth-child(2){width:34px;height:30px;right:56px;top:30px;background:radial-gradient(circle at 35% 35%,#e8a6ff,#a855f7)}.pfblob i:nth-child(3){width:26px;height:24px;right:40px;top:0;background:radial-gradient(circle at 35% 35%,#ff9cc8,#ec4899)}
+.pfblob i::after,.ivart i::after{content:"◡ ◡";position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:#3b1a0a;letter-spacing:2px}
+.ivp{text-align:center;max-width:460px}.ivart{position:relative;width:170px;height:110px;margin:24px auto 8px}
+.ivart i:nth-child(1){width:60px;height:56px;left:6px;top:40px;background:radial-gradient(circle at 35% 35%,#ffd2a8,#ff8a3d)}.ivart i:nth-child(2){width:80px;height:74px;left:46px;top:6px;background:radial-gradient(circle at 35% 35%,#ffb3d4,#ec4899)}.ivart i:nth-child(3){width:44px;height:40px;right:4px;top:52px;background:radial-gradient(circle at 35% 35%,#e9b6ff,#a855f7)}
+.ivp h1{font-size:28px;margin:8px 0 6px}.ivsub{color:#6b7385;margin:0 0 22px;line-height:1.5}.ivsub span{color:#e8432f}
+.ivlink{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:#f7f8fa;border:0;border-radius:16px;padding:16px;font:inherit;color:#6b7385;cursor:pointer;text-align:left}.ivlink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ivmsg{background:#f7f8fa;border-radius:16px;padding:16px;margin:10px 0 14px;text-align:left;color:#6b7385;font-size:14px;line-height:1.55}
+.ivbtn{width:100%;border:0;border-radius:999px;padding:16px;margin-top:10px;font:600 16px Inter,sans-serif;color:#fff;background:linear-gradient(180deg,#2a3040,#111522);box-shadow:0 10px 24px rgba(17,21,34,.25);cursor:pointer}
+
+.btn{border-radius:999px!important}
+.btn.sec,.btn.gho{background:#fff!important;color:#1b2232!important;border:1.5px solid #dfe3ea!important;box-shadow:none!important}
+.btn.sec:hover,.btn.gho:hover{border-color:#1b2232!important}
+.btn.dark{background:linear-gradient(180deg,#2a3040,#111522)!important;color:#fff!important;border:0!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"><script>(function(){var n=0;function rep(src,m){try{if(n++>5||location.protocol==="file:")return;var K="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn",u="https://nohqxxsqeckqgegdoorb.supabase.co/rest/v1/rpc/log_error";fetch(u,{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({p_source:src,p_message:String(m).slice(0,500),p_url:location.href.slice(0,300)})}).catch(function(){})}catch(e){}}
@@ -753,8 +779,7 @@ function sheet(h){
   <div class="gwrap"><div class="gal" id="gal" tabindex="0" aria-label="Photos">${PH.map(u=>`<div class="gi">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:art(h,1)}</div>`).join("")}</div>${PH.length>1?`<span class="gcount" id="gc">1 / ${PH.length}</span>`:""}</div>${PH.length>1?`<div class="gthumbs">${PH.map((u,i)=>`<button type="button" data-gt="${i}" aria-label="Photo ${i+1}">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:""}</button>`).join("")}</div>`:""}
   <div class="lpb">
   <div class="lhd"><p class="lkind">${ptype}</p><div class="lttl"><h2 id="dTitle" class="lt2">${esc(h.name)}</h2><a href="#lloc" class="lmap lpill">📍 ${esc(h.area||h.city)}${h.area&&h.area!==h.city?", "+esc(h.city):""}</a></div>
-  ${h.desc?`<p class="lshort">${esc(h.desc.slice(0,140))}${h.desc.length>140?"…":""}</p>`:""}
-  <div class="lstat"><span>👥 ${h.guests} guests</span>${h.rooms!=null?`<span>🛏 ${h.rooms} bed${h.rooms==1?"":"s"}</span>`:""}${h.baths!=null?`<span>🛁 ${h.baths} bath${h.baths==1?"":"s"}</span>`:""}<span>${h.top?"🏅 Top host":"✔ Verified host"}</span></div>
+    <div class="lstat"><span>👥 ${h.guests} guests</span>${h.rooms!=null?`<span>🛏 ${h.rooms} bed${h.rooms==1?"":"s"}</span>`:""}${h.baths!=null?`<span>🛁 ${h.baths} bath${h.baths==1?"":"s"}</span>`:""}<span>${h.top?"🏅 Top host":"✔ Verified host"}</span></div>
   <div class="lrv"><span class="lrg">${rnum?`Rating ${(+rnum).toFixed(2)} ★★★★★`:"✨ New on SkipNight"}</span><span class="lrn">${h.rc?h.rc+" reviews":"No reviews yet"}</span></div>
   <div class="lchips"><span>💵 Pay at the door</span><span>↩ Free cancellation 24h</span></div></div></div>
   <nav class="ltabs" aria-label="Sections"><a href="#bk">Book</a><a href="#ldet">Details</a>${(h.amen||[]).length?'<a href="#lam">Amenities</a>':""}<a href="#lloc">Location</a></nav>
@@ -908,12 +933,14 @@ async function syncReferral(){if(!LIVE||!UID)return;sb.from("profiles").select("
 async function invite(){
  let code="SKIP7A2",hist=[];if(LIVE&&UID){const {data:p}=await sb.from("profiles").select("ref_code").eq("id",UID).single();code=p?.ref_code||code;const {data:h}=await sb.from("credits").select("amount_paise,reason,created_at").eq("user_id",UID).order("created_at",{ascending:false}).limit(20);hist=h||[];await syncReferral()}
  const link=`${location.origin==="null"||location.protocol==="file:"?"https://skipnightapp.pages.dev":location.origin}/?ref=${code}`;
- page(`<h1>Invite friends, earn points</h1><p class="sub">When a friend you invite makes their first booking, you get 100 SkipNight points. 200 points = a free first hour on any home with the 🎁 badge.</p>
- <section class="box"><b>Your credit</b><div style="font:800 34px Manrope,sans-serif;margin:4px 0">${inr(CREDIT)}</div><p class="sub">Use it at checkout on any home.</p></section>
- <section class="box"><b>Your invite link</b><div style="display:flex;gap:8px;align-items:center;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(link)}</span><button class="btn pri" id="ivs">Share</button></div><p class="sub">Code: <b style="letter-spacing:.08em">${esc(code)}</b></p></section>
+ page(`<div class="narrow ivp">${back("#menu","Profile")}<div class="ivart" aria-hidden="true"><i></i><i></i><i></i></div><h1>Pause together!</h1><p class="ivsub">Invite a friend. When they make their first booking, <span>you get 100 points — 200 = a free first hour.</span></p>
+ <button type="button" class="ivlink" id="ivc"><span>${esc(link.replace(/^https?:\/\//,""))}</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+ <div class="ivmsg">I found a way to book beautiful private homes for just a few hours — pool days, shoots, celebrations. Join me on SkipNight!</div>
+ <p class="sub" style="text-align:center">Your code: <b style="letter-spacing:.08em">${esc(code)}</b>${CREDIT?` · Credit ${inr(CREDIT)}`:""}</p>
+ <button class="ivbtn" id="ivs">Send an invite ✨</button>
  ${hist.length?`<section class="box"><b>History</b>${hist.map(x=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><span>${esc(x.reason)}<br><span class="sub">${new Date(x.created_at).toLocaleDateString(PREF.locale,{day:"numeric",month:"short"})}</span></span><span>${x.amount_paise>0?"+":"−"}${inr(Math.abs(x.amount_paise)/100)}</span></div>`).join("")}</section>`:""}
  <p class="sub">Know a home owner? Send them <a href="/host.html?ref=${esc(code)}">the host page</a> — the same link tracks them.</p>`);
- $("#ivs").onclick=async()=>{const text=`Book private homes by the hour on SkipNight — your first hour can be free: ${link}`;
+ $("#ivc")&&($("#ivc").onclick=()=>{navigator.clipboard?.writeText(link);toast("Link copied")});$("#ivs").onclick=async()=>{const text=`Book private homes by the hour on SkipNight — your first hour can be free: ${link}`;
   try{if(navigator.share){await navigator.share({title:"SkipNight",text,url:link});return}await navigator.clipboard.writeText(link);toast("Link copied")}catch(e){toast("Copy the link above")}};
 }
 /* ---- Help centre + support requests ---- */
@@ -1278,19 +1305,17 @@ function verify(){
  LIVE&&$("#demoOk")&&$("#demoOk").remove();
  $("#demoOk")&&($("#demoOk").onclick=()=>{USER.id="verified";saveU();toast("ID verified");verify()});
 }
+const PIC={"user": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6", "gear": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .3-1.5-1.5.3-2-3-1-1 2h-2l-1-2-3 1 .3 2L5.6 7.3 3.6 7l-1 3 2 1v2l-2 1 1 3 2-.3 1.5 1.5-.3 2 3 1 1-2h2l1 2 3-1-.3-2 1.5-1.5 2 .3 1-3-2-1z", "id": "M4 6h16v12H4zM8 10h3M8 14h5M15 10h2v4h-2", "bell": "M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4", "card": "M3 7h18v10H3zM3 11h18", "help": "M12 18h.01M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7", "home": "M4 11l8-7 8 7v9H4zM10 20v-6h4v6", "star": "M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z", "out": "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10", "trash": "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13", "gift": "M4 10h16v10H4zM2 7h20v3H2zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"};const pIco=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${PIC[k]}"/></svg>`;const pRow=(h,ic,t,sub,id)=>`<a class="pfr" href="${h}"${id?` id="${id}"`:""}><span class="pfi">${pIco(ic)}</span><span class="pft">${t}${sub?`<small>${sub}</small>`:""}</span><span class="pfa">→</span></a>`;
 function menu(){
  if(!USER.signedIn){page(`<div class="narrow"><h1>Your account</h1><p class="sub">Log in to see trips, messages and settings.</p><a class="btn pri wide" href="#login" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Log in or sign up</a></div>`);return}
  const nm=USER.pref||USER.legal||"Guest";const unread=NOTES.filter(n=>!n.read).length;
- page(`<div class="narrow"><h1>Profile</h1><div class="pc"><span class="big">${esc(nm[0].toUpperCase())}</span><div><b style="font-size:20px">${esc(nm)}</b><div class="sub">${USER.id==="verified"?"ID verified":"ID not verified yet"}</div></div></div>
- ${USER.emailOk===false?`<a class="box" href="#verify-email" style="display:block;text-decoration:none;color:inherit;border-color:var(--acc)"><b>Verify your email</b><br><span class="sub">Takes 30 seconds. Needed before your first booking.</span></a>`:""}
- <div class="list">
-  <a class="li" href="#account"><span>Account settings</span><span class="chev">›</span></a>
-  <a class="li" href="#notifications"><span>Notifications${unread?` <span class="pill p-in">${unread} new</span>`:""}</span><span class="chev">›</span></a>
-  <a class="li" href="#payments"><span>Payments &amp; payouts</span><span class="chev">›</span></a>
-  <a class="li" href="#verify"><span>Verify your ID</span><span class="chev">›</span></a>
-  <a class="li" href="#help"><span>Get help<small>Email support@skipnight.com · we reply within a few hours</small></span><span class="chev">›</span></a>
-  <a class="li" id="host2" href="${USER.isHost?"/host/":"/host.html"}" style="text-decoration:none;color:inherit"><span>${USER.isHost?"Switch to hosting":"Become a host"}</span><span class="chev">›</span></a>
-  <button class="li" id="out"><span>Log out</span><span></span></button><button class="li" id="delAcc"><span style="color:var(--acc)">Delete my account</span><span></span></button></div></div>`);
+ page(`<div class="narrow pfp"><div class="pfh"><div class="pfav">${esc(nm[0].toUpperCase())}${USER.id==="verified"?'<span>✓</span>':""}</div><h1>${esc(nm)}</h1><p>${esc(USER.email||"")}</p><span class="pfid ${USER.id==="verified"?"ok":""}">${USER.id==="verified"?"ID verified":"ID not verified yet"}</span></div>
+ ${USER.emailOk===false?`<a class="pfr pfwarn" href="#verify-email"><span class="pfi">✉️</span><span class="pft">Verify your email<small>Takes 30 seconds. Needed before your first booking.</small></span><span class="pfa">→</span></a>`:""}
+ <a class="pfinv" href="#invite"><span class="pfi">${pIco("gift")}</span><span class="pft">Invite friends<small>Earn 100 points per friend</small></span><span class="pfblob" aria-hidden="true"><i></i><i></i><i></i></span></a>
+ <div class="pfg">${pRow("#account","gear","Account settings","Personal info, password, privacy")}${pRow("#points","star","SkipNight points & badges")}${pRow("#verify","id","Verify your ID",USER.id==="verified"?"Verified":"Not verified yet")}</div>
+ <div class="pfg">${pRow("#notifications","bell","Notifications"+(unread?` <span class="pill p-in">${unread} new</span>`:""))}${pRow("#payments","card","Payments & receipts")}${pRow("#help","help","Get help","support@skipnight.com")}</div>
+ <div class="pfg">${pRow(USER.isHost?"/host/":"/host.html","home",USER.isHost?"Switch to hosting":"Become a host",null,"host2")}</div>
+ <div class="pfg"><button class="pfr" id="out"><span class="pfi">${pIco("out")}</span><span class="pft">Log out</span><span></span></button><button class="pfr" id="delAcc"><span class="pfi" style="color:#e8432f">${pIco("trash")}</span><span class="pft" style="color:#e8432f">Delete my account</span><span></span></button></div></div>`);
  $("#delAcc")&&($("#delAcc").onclick=async()=>{if(!confirm("Delete your SkipNight account? Upcoming bookings will be cancelled under the normal rules, and your data is erased within 30 days."))return;if(LIVE){const r=await sb.rpc("open_ticket",{p_category:"account",p_subject:"Delete my account",p_body:"Please delete my account and personal data.",p_booking:null});if(r.error){toast("Couldn't send — email support@skipnight.com");return}}toast("Request sent. We'll confirm by email.")});
 
  $("#out").onclick=()=>{if(LIVE)sb.auth.signOut();Object.assign(USER,{signedIn:false,id:"none",legal:"",pref:"",phone:"",email:""});saveU();toast("Logged out");location.hash="#explore"};
