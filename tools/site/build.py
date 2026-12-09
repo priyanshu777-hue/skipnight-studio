@@ -84,11 +84,11 @@ def page(path, title, desc, body, jsonld, extra_js=""):
 {extra_js}<script>(()=>{{const q=location.search;if(!q)return;try{{const p=new URLSearchParams(q);if(p.get("ref"))localStorage.setItem("sn_ref",p.get("ref").toUpperCase().slice(0,12));const s=p.get("src")||p.get("utm_source");if(s&&!localStorage.getItem("sn_src"))localStorage.setItem("sn_src",s.slice(0,60))}}catch(e){{}}document.querySelectorAll('a[href^="/host/"],a[href="/"]').forEach(a=>{{const u=new URL(a.href,location.href);new URLSearchParams(q).forEach((v,k)=>u.searchParams.set(k,v));a.href=u.pathname+u.search+u.hash}})}})()</script></body></html>"""
 
 FAQ_HOST = [
- ("Is listing free?", "Yes. Listing is free. SkipNight keeps 13% of each booking you earn (including extras); guests pay a separate 8% service fee."),
+ ("Is listing free?", "Yes. Listing is free. SkipNight keeps 12% of each booking you earn (including extras); guests pay a separate 8% service fee."),
  ("Can I still rent my home on BnB at night?", "Yes. Block the hours your night guests are in, right from your SkipNight calendar, so you only sell the time that would otherwise sit empty."),
  ("Who are the guests?", "Every guest verifies a government ID and their email before they can book. You see their name and reviews from other hosts, and you can message them before the slot."),
  ("Do I need to be on BnB?", "No. Any private home works. If you also rent on BnB or other sites, block those nights in your SkipNight calendar in a few taps."),
- ("What does SkipNight cost?", "Nothing to list. SkipNight keeps 13% of each booking, which the guest pays online when they book. You collect the rest at the door."),
+ ("What does SkipNight cost?", "Nothing to list. SkipNight keeps 12% of each booking, which the guest pays online when they book. You collect the rest at the door."),
  ("When do I get paid?", "Guests pay you directly at check-in, by cash or UPI. SkipNight never holds your money."),
  ("What if a guest cancels?", "Guests can cancel free up to 24 hours before the slot. If they cancel later or don't show up, you receive half of what they paid online."),
  ("How fast does my home go live?", "Right away. Once your ID is verified, your home goes live the moment you publish it. Our team still looks over new homes and may ask you to fix photos or prices."),
@@ -104,8 +104,8 @@ f.addEventListener('input',run);run();
 <div class="w hero"><div><p class="mut" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px">For owners and BnB hosts</p><h1>Earn from the hours your home sits empty.</h1>
 <p class="lead">List your villa, apartment or farmhouse for 3, 6 or 12-hour slots. Keep your nights on BnB. Guests pay you at the door.</p>
 <a class="btn pri" href="{HOST}#new">List your home, it's free</a> <a class="btn" href="#how">How it works</a>
-<p class="mut" style="margin-top:14px;font-size:15px">No setup fee · No monthly fee · 13% only when you get a booking</p></div>
-<form class="card" id="calc" aria-labelledby="ct" onsubmit="return false"><h2 id="ct" style="font-size:24px">What could you earn?</h2><p class="mut" style="margin:6px 0 16px">What you collect at the door, after SkipNight's 13%.</p>
+<p class="mut" style="margin-top:14px;font-size:15px">No setup fee · No monthly fee · 12% only when you get a booking</p></div>
+<form class="card" id="calc" aria-labelledby="ct" onsubmit="return false"><h2 id="ct" style="font-size:24px">What could you earn?</h2><p class="mut" style="margin:6px 0 16px">What you collect at the door, after SkipNight's 12%.</p>
 <div class="g2"><div><label for="p">6-hour price (₹)</label><input id="p" name="p" type="number" min="0" value="3000"></div><div><label for="s">Slots per day</label><select id="s" name="s"><option>1</option><option selected>2</option></select></div></div>
 <div style="margin-top:14px"><label for="d">Days booked per week</label><input id="d" name="d" type="range" min="1" max="7" value="3" aria-valuetext="days per week" style="min-height:auto;padding:0"></div>
 <div class="out" aria-live="polite"><div class="mut">About per month</div><div class="big" id="res">–</div><div class="mut">About <span id="yr"></span> a year. Real earnings depend on demand, price and how often you open your calendar.</div></div></form></div>
@@ -129,7 +129,7 @@ f.addEventListener('input',run);run();
 
 <section><div class="w"><h2>Simple, fair pricing</h2><p class="mut">You only pay when SkipNight brings you a booking.</p>
 <table class="cmpT"><thead><tr><th></th><th>Many day-use platforms</th><th>SkipNight</th></tr></thead><tbody>
-<tr><td>Commission</td><td>Often 25–30%</td><td>13%</td></tr>
+<tr><td>Commission</td><td>Often 25–30%</td><td>12%</td></tr>
 <tr><td>When you get paid</td><td>After the stay, on a payout cycle</td><td>At check-in, directly from the guest</td></tr>
 <tr><td>Setup or monthly fees</td><td>Varies</td><td>None</td></tr>
 <tr><td>Who can list</td><td>Hotels only</td><td>Private homes, villas and apartments</td></tr>
