@@ -1,7 +1,7 @@
 # /how-it-works.html — written fresh for SkipNight
 FAQ_HOW = [
  ("How long can I book a home for?", "3, 6 or 12 hours. You choose the start time, any time the home is open between 7 am and 11 pm."),
- ("How do I pay?", "You pay a small part online to confirm (about 21% of the stay price). You pay the rest to the host when you arrive, by cash or UPI."),
+ ("How do I pay?", "You pay a small part online to confirm. You pay the rest to the host when you arrive, by cash or UPI."),
  ("Can I cancel?", "Yes. Cancel up to 24 hours before your slot and you get back everything you paid online."),
  ("Can friends come with me?", "Yes, up to the number of guests the home allows. It's shown on every listing."),
  ("What do I need to book?", "An account with a verified email and a government ID. Every guest and every host is ID-checked."),
@@ -50,7 +50,7 @@ def how_page(page, e, SITE, APP):
 <div class="vis pins" aria-hidden="true" style="background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18)),url(/img/step-search.webp) center/cover"><span style="left:8%;top:18%">₹1,800</span><span class="on" style="left:42%;top:40%">₹2,999</span><span style="left:70%;top:12%">₹3,400</span><span style="left:20%;top:68%">₹2,200</span><span style="left:64%;top:70%">₹4,200</span></div></div>
 <div class="step"><div><div class="num">2</div><h2>Pick 3, 6 or 12 hours</h2><p class="mut">Choose a slot length and a start time between 7 am and 11 pm. Only free times are shown, so there's no back-and-forth. Add extras like decorations or a cake if the host offers them.</p></div>
 <div class="vis" aria-hidden="true"><div class="packs"><div><span class="mut">3 hours</span><b>₹1,800</b></div><div class="on"><span class="mut">6 hours</span><b>₹2,999</b></div><div><span class="mut">12 hours</span><b>₹4,800</b></div></div><p class="mut" style="margin:14px 0 0;font-size:14px">Example prices. Each host sets their own.</p></div></div>
-<div class="step" style="border:0"><div><div class="num">3</div><h2>Confirm and arrive</h2><p class="mut">Pay about 21% online to lock your slot. When you arrive, pay the host the rest by cash or UPI. Plans changed? Cancel free up to 24 hours before.</p></div>
+<div class="step" style="border:0"><div><div class="num">3</div><h2>Confirm and arrive</h2><p class="mut">Pay a small part online to lock your slot. When you arrive, pay the host the rest by cash or UPI. Plans changed? Cancel free up to 24 hours before.</p></div>
 <div class="vis" aria-hidden="true" style="overflow:hidden"><img class="stepI" src="/img/step-arrive.webp" alt="" loading="lazy" width="900" height="600"><div class="packs" style="grid-template-columns:1fr 1fr"><div class="on"><span class="mut">Pay now</span><b>₹630</b></div><div><span class="mut">Pay host at the door</span><b>₹2,609</b></div></div><p class="mut" style="margin:14px 0 0;font-size:14px">For a ₹2,999 six-hour slot.</p></div></div>
 </div></section>
 
