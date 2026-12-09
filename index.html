@@ -790,7 +790,7 @@ const CITY_LL={Lucknow:[26.85,80.95],Delhi:[28.61,77.21],"New Delhi":[28.61,77.2
 const kmBetween=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dg=r(b[1]-a[1]);return 2*R*Math.asin(Math.sqrt(Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dg/2)**2))};
 const homeLL=h=>h.ll||CITY_LL[h.city]||null;
 const inPlace=h=>{if(!st.place)return true;if(h.city.toLowerCase()===st.place.name.toLowerCase())return true;const ll=homeLL(h);return !!(ll&&st.place.ll&&kmBetween(ll,st.place.ll)<=(st.place.r||40))};
-const saving=h=>h.night&&h.night>h.price[st.slot]?Math.round((1-h.price[st.slot]/h.night)*100):0;
+const saving=h=>{const p=h.price[st.slot];return Math.round((1-p/strikeOf(h,p))*100)};
 const isNew=h=>h.born?(Date.now()-new Date(h.born))<30*864e5:!!h.sample;
 const COLL={firsthour:["🎁 First hour free",h=>h.fho],pools:["Best pools",h=>h.tags.includes("Pool")||(h.amen||[]).includes("pool")],shoots:["For shoots",h=>h.tags.includes("Shoots")],celebrate:["Celebrations",h=>h.tags.some(t=>["Birthday","Couples","Party"].includes(t))],top:["Top rated",h=>parseFloat(h.rate)>=4.8||h.top],value:["Best value",h=>{const per=x=>x.price[6]/6,ps=HOMES.map(per).sort((a,b)=>a-b),med=ps[Math.floor(ps.length/2)];return per(h)<=med}],fresh:["New on SkipNight",isNew]};
 // Ranking: nightly static score (max 60) + availability (max 40)
@@ -798,7 +798,9 @@ const staticScore=h=>h.ss!=null?h.ss:(LIVE?30:(parseFloat(h.rate)||4.5)*10);
 const availShare=h=>{if(st.free)return st.free.has(String(h.id))?1:0;const w=st.week;if(!w)return 0.5;const mx=Math.max(1,...Object.values(w));return (w[String(h.id)]||0)/mx};
 const FHB=`<svg class="fhb" viewBox="0 0 64 70" aria-hidden="true"><defs><linearGradient id="fhR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9bec8"/><stop offset="1" stop-color="#f4f5f7"/></linearGradient><linearGradient id="fhO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".55" stop-color="#ff6a1a"/><stop offset="1" stop-color="#e8431f"/></linearGradient></defs><path d="M32 2l28 16v34L32 68 4 52V18z" fill="url(#fhR)"/><path d="M32 7l24 13.8v28.4L32 63 8 49.2V20.8z" fill="url(#fhO)"/><path d="M10 30c10-6 18 4 28-2s14-2 16 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/><path d="M10 44c10-6 18 4 28-2s14-2 16 0" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="35" r="12.5" fill="#fff"/><text x="32" y="40" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="13" fill="#e8431f">1h</text><path d="M48 12l1.6 3.4 3.4 1.6-3.4 1.6L48 22l-1.6-3.4L43 17l3.4-1.6z" fill="#fff"/><path d="M14 8 L22 6 L10 18z" fill="#fff" fill-opacity=".35"/></svg>`;
 const rankScore=h=>staticScore(h)+40*availShare(h)+(h.disc?60:0)+(h.fho?40:0);
-const dP=(h,n)=>{const b=h.price[n];return h.disc?`<s class="was">${inr(b)}</s> ${inr(Math.round(b*(100+h.disc)/100))}`:inr(b)};
+const nightOf=h=>h.night||Math.round((h.price[6]||h.price[3]*1.8)/0.4/10)*10;
+const strikeOf=(h,now)=>Math.round(Math.min(Math.max(nightOf(h),now*1.25),now*5)/10)*10;
+const dP=(h,n)=>{const b=h.price[n],now=h.disc?Math.round(b*(100+h.disc)/100):b;return `<s class="was" title="Nightly rate">${inr(strikeOf(h,now))}</s> ${inr(now)}`};
 async function loadWeekAvail(){try{const c={};const ds=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d.toLocaleDateString("en-CA")});
  const rs=await Promise.all(ds.map(d=>sb.rpc("search_available",{p_date:d,p_hours:st.slot,p_time:null})));rs.forEach(r=>(r.data||[]).forEach(x=>c[String(x.listing_id)]=(c[String(x.listing_id)]||0)+(+x.slots||1)));st.week=c;renderGrid()}catch(e){}}
 function hist(){try{return JSON.parse(localStorage.getItem("sn_hist")||"[]")}catch(e){return[]}}
@@ -922,7 +924,7 @@ ${NRP?`<fieldset class="box" style="margin:12px 0"><legend class="lbl" style="pa
    <div class="hlr"><span class="hli">📅</span><div><b>Cancellation</b><p>${esc(polOf(h))}</p></div></div>
    <button type="button" class="rep" id="repL" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;text-decoration:underline">⚑ Report this listing</button><div id="repF"></div></div>
   </div>
-  <div class="sbar"><div class="pxbtn" id="pxd" role="button" tabindex="0" aria-label="See price details">${time?`<span class="sub" style="font-size:13px">Now you only pay</span><br><b>${inr(payNow)}</b> <span class="sub">(total ${inr(tot)})</span>`:`<b>${inr(PX[slot]*(NR&&NRP?(1-NRP/100):1))}</b> <span class="sub">for ${slot} hours</span>`}<div class="chipok">✓ ${h.pol==="strict"?"No deposit":"Free cancellation"}</div></div><div style="text-align:center"><button class="btn pri" id="rsv">${time?"Reserve "+time:"Reserve"}</button><div class="sub" style="font-size:12px;margin-top:4px">No deposit</div></div></div>
+  <div class="sbar"><div class="pxbtn" id="pxd" role="button" tabindex="0" aria-label="See price details">${time?`<span class="sub" style="font-size:13px">Now you only pay</span><br><b>${inr(payNow)}</b> <span class="sub">(total ${inr(tot)})</span>`:`<s class="was">${inr(strikeOf(h,PX[slot]))}</s> <b>${inr(PX[slot]*(NR&&NRP?(1-NRP/100):1))}</b> <span class="sub">for ${slot} hours</span><div class="sub" style="font-size:12px;color:#1a7f4b;font-weight:700">${Math.round((1-PX[slot]/strikeOf(h,PX[slot]))*100)}% less than a night</div>`}<div class="chipok">✓ ${h.pol==="strict"?"No deposit":"Free cancellation"}</div></div><div style="text-align:center"><button class="btn pri" id="rsv">${time?"Reserve "+time:"Reserve"}</button><div class="sub" style="font-size:12px;margin-top:4px">No deposit</div></div></div>
   </div>`;
 
   drawMap();
