@@ -362,6 +362,7 @@ html,body{overflow-x:hidden;max-width:100%}@media(max-width:900px){.mtop .trav{w
 .lc2{display:block!important}.lc2 .ph{height:auto!important;width:100%!important}
 .calbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .wks button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0}.c-cln{background:light-dark(#e3f1ef,#1d2c2a)!important}
+.impb{border-radius:22px;padding:18px;margin:0 0 18px;background:linear-gradient(135deg,#fff1ea,#fbeef6);border:1px solid #f6d9d0}.impb p{margin:4px 0 10px}.impr{display:flex;gap:8px}.impr input{flex:1;min-width:0}
 </style><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"><script>(function(){var n=0;function rep(src,m){try{if(n++>5||location.protocol==="file:")return;var K="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn",u="https://nohqxxsqeckqgegdoorb.supabase.co/rest/v1/rpc/log_error";fetch(u,{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({p_source:src,p_message:String(m).slice(0,500),p_url:location.href.slice(0,300)})}).catch(function(){})}catch(e){}}
 window.addEventListener("error",function(e){if(e.message)rep("js",e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno)});
 window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason&&e.reason.message)||e.reason)});window.sbLog=rep})();</script></head><body>
@@ -926,7 +927,7 @@ function newHome(){
  const L=NW,[stg,key]=NWS[nwStep],hrs=[...Array(24).keys()];
  const fullAddr=()=>[L.addr.line1,L.addr.street,L.addr.landmark,L.addr.locality,L.addr.city,L.addr.state,L.addr.pin].filter(Boolean).join(", ");
  const V={
-  intro:()=>`<div class="nwi"><div class="nwart" aria-hidden="true">${art({hue:[["#ffd9b8","#0f5b57"],["#fff1cc","#c73d1c"],["#e3f1ef","#3b4fd8"]][stg]})}</div><div><p class="mut" style="margin:0">${STAGES[stg][0]}</p><h1>${STAGES[stg][1]}</h1><p class="mut">${STAGES[stg][2]}</p></div></div>`,
+  intro:()=>(stg===0&&!L.imported?`<div class="impb"><b>✨ Already on Airbnb?</b><p class="mut">Paste your Airbnb listing link. We copy the title, photos, description and rooms so you only check and add prices.</p><div class="impr"><input id="impU" class="inp" inputmode="url" placeholder="airbnb.co.in/rooms/12345678"><button type="button" class="btn pri" id="impG">Import</button></div><p class="mut" id="impS" style="font-size:13px;margin:6px 0 0"></p></div>`:"")+`<div class="nwi"><div class="nwart" aria-hidden="true">${art({hue:[["#ffd9b8","#0f5b57"],["#fff1cc","#c73d1c"],["#e3f1ef","#3b4fd8"]][stg]})}</div><div><p class="mut" style="margin:0">${STAGES[stg][0]}</p><h1>${STAGES[stg][1]}</h1><p class="mut">${STAGES[stg][2]}</p></div></div>`,
   ptype:()=>`<h1>What kind of home is it?</h1><div class="opt3">${PTYPES.map(([k,n,d])=>`<button type="button" class="opt" data-pt="${k}" aria-pressed="${L.ptype===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${d}"/></svg>${n}</button>`).join("")}</div>`,
   place:()=>`<h1>How much of the home is theirs?</h1><div class="optl">${[["entire","The whole place","Guests have the home to themselves for their slot."],["room","A private room","Guests get a room plus shared spaces. Best for studios and suites."]].map(([k,n,d])=>`<button type="button" class="opt row2" data-pl="${k}" aria-pressed="${L.place===k}"><span><b>${n}</b><br><span class="mut">${d}</span></span></button>`).join("")}</div>`,
   address:()=>`<h1>Home address</h1><p class="mut">Guests see only the area until they book. The full address is shared after a confirmed booking.</p>
@@ -1032,6 +1033,13 @@ function newHome(){
   }catch(x){btn.disabled=false;$("#nws").textContent="";toast(x.message||"Couldn't save");return}
   if(key==="preview"){NW=null;nwStep=0;$("#view").innerHTML=`<div class="nwdone"><h1>Congratulations!</h1><p>Your home is live. If your ID is still being checked, it goes live the moment that's done.</p><p class="mut">Meanwhile, add your arrival guide so guests know how to get in.</p><a class="btn pri" href="#listings">Done</a></div>`;$("#view").focus();return}
   nwStep++;newHome();$("#view").focus()};
+ $("#impG")&&($("#impG").onclick=async()=>{const u=$("#impU").value.trim();if(!/airbnb\./i.test(u)){toast("Paste your Airbnb listing link");return}
+  const b=$("#impG");b.disabled=true;b.textContent="Importing…";$("#impS").textContent="Reading your listing and copying photos. This takes about 20 seconds.";
+  try{const {data,error}=await sb.functions.invoke("import-airbnb",{body:{url:u}});if(error||data?.error)throw new Error(data?.error||"Couldn't import that link");
+   const d=data;if(d.title)L.title=d.title.slice(0,50);if(d.description)L.description=d.description;if(d.guests)L.max_guests=d.guests;if(d.bedrooms)L.bedrooms=d.bedrooms;if(d.beds)L.beds=d.beds;if(d.baths)L.bathrooms=Math.round(d.baths);
+   if(d.city)L.addr.city=d.city.split(",")[0];if(d.photos?.length)L.photos=d.photos.map(u=>({url:u,alt:""}));L.imported=true;
+   toast(`Imported${d.photos?.length?" "+d.photos.length+" photos":""}. Check each step and add your address.`);nwStep++;newHome()}
+  catch(x){b.disabled=false;b.textContent="Import";$("#impS").textContent=x.message+" You can also fill the steps by hand."}});
 }
 
 /* ---------- Day 17: arrival guide (private, shared with booked guests) ---------- */
