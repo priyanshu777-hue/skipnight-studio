@@ -783,7 +783,7 @@ async function invite(){
  <section class="box"><b>Your invite link</b><div style="display:flex;gap:8px;align-items:center;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(link)}</span><button class="btn pri" id="ivs">Share</button></div><p class="sub">Code: <b style="letter-spacing:.08em">${esc(code)}</b></p></section>
  ${hist.length?`<section class="box"><b>History</b>${hist.map(x=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><span>${esc(x.reason)}<br><span class="sub">${new Date(x.created_at).toLocaleDateString(PREF.locale,{day:"numeric",month:"short"})}</span></span><span>${x.amount_paise>0?"+":"−"}${inr(Math.abs(x.amount_paise)/100)}</span></div>`).join("")}</section>`:""}
  <p class="sub">Know a home owner? Send them <a href="/host.html?ref=${esc(code)}">the host page</a> — the same link tracks them.</p>`);
- $("#ivs").onclick=async()=>{const text=`Book private homes by the hour on SkipNight — ₹200 off your first booking: ${link}`;
+ $("#ivs").onclick=async()=>{const text=`Book private homes by the hour on SkipNight — your first hour can be free: ${link}`;
   try{if(navigator.share){await navigator.share({title:"SkipNight",text,url:link});return}await navigator.clipboard.writeText(link);toast("Link copied")}catch(e){toast("Copy the link above")}};
 }
 /* ---- Help centre + support requests ---- */
