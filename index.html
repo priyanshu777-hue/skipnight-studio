@@ -1495,7 +1495,7 @@ async function points(){if(!USER.signedIn){after="#points";location.hash="#login
  ${L.length?`<div class="box"><h2 style="margin:0 0 8px">History</h2>${L.map(x=>`<div class="row"><span>${esc(x.reason)}<br><small class="sub">${new Date(x.at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</small></span><b>${x.delta>0?"+":""}${x.delta}</b></div>`).join("")}</div>`:""}</div>`);document.querySelectorAll("[data-bdg]").forEach(x=>x.onclick=()=>{const b=BADGES.find(y=>y.k===x.dataset.bdg),got=b.test(L,P),m={first:"Completed stay",three:"Completed stay",critic:"Wrote a review",friend:"Friend's first booking",hour:"Used for a free hour"}[b.k];const ev=L.filter(y=>y.reason===m).reverse();showBadge(b,got,(b.k==="three"?ev[2]:ev[0])?.at)})}
 const GROUTES={points,security,privacy,taxes,trips,trip,wishlists,inbox,login,signup:login,reset:resetPw,"verify-email":verifyEmail,verify,menu,account,personal,notifications,payments,help,invite};
 function groute(){const r=(location.hash||"").slice(1).split("?")[0];document.querySelectorAll("[data-g]").forEach(a=>a.toggleAttribute("aria-current",false));
- const a=document.querySelector(`[data-g="${r==="trip"?"trips":r}"]`);a&&a.setAttribute("aria-current","page");
+ const a=document.querySelector(`[data-g="${r==="trip"?"trips":(r&&GROUTES[r])?r:"explore"}"]`);a&&a.setAttribute("aria-current","page");
  if(GROUTES[r]){GROUTES[r]();$("#page").focus()}else{$("#page").hidden=true;$("#host").hidden=true;$("#guest").hidden=false;renderGrid()}}
 addEventListener("hashchange",groute);
 
