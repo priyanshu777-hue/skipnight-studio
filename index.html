@@ -1538,7 +1538,7 @@ async function boot(){
   const {data:fx}=await sb.from("settings").select("value").eq("key","fx_per_inr").maybeSingle();if(fx?.value)FX=fx.value;
   LIVE=true;loadWeekAvail();try{$("#sampleNote")&&($("#sampleNote").hidden=true);const {data:LL}=await sb.rpc("public_locations");(LL||[]).forEach(r=>{const h=HOMES.find(x=>String(x.id)===String(r.id));if(h)h.ll=[+r.lat,+r.lng]});const {data:DS}=await sb.rpc("public_discounts");(DS||[]).forEach(r=>{const h=HOMES.find(x=>String(x.id)===String(r.listing_id));if(h)h.disc=r.pct});renderGrid()}catch(e){}
   sb.auth.onAuthStateChange(()=>{loadProfile()});
-  await loadProfile();
+  await loadProfile();if(location.hash&&GROUTES[(location.hash.slice(1).split("?")[0])])groute();
  }catch(e){LIVE=false;try{window.sbLog&&window.sbLog("live-load",(e&&(e.message||e.details))||String(e))}catch(_){}const n=document.createElement("p");n.className="sub";n.style.cssText="text-align:center;margin:0;padding:6px;background:var(--soft)";n.textContent="Preview mode — showing sample homes. Live data loads when the app runs on its own site.";document.body.prepend(n)}
  placePicker();
  renderChips();$("#grid").removeAttribute("aria-busy");renderGrid();groute();

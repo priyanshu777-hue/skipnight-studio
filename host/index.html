@@ -1276,11 +1276,24 @@ const demoBar=()=>LIVE?"":`<div class="demo" aria-label="Preview states">Preview
 function hostProfile(){const me=window.HOSTME||{},nm=HOSTNAME||"Host",ok=me.id_status==="verified";
  const row=(h,ic,t,sub,ext)=>`<a class="pfr" href="${h}"${ext?' target="_self"':""}><span class="pfi">${ic}</span><span class="pft">${t}${sub?`<small>${sub}</small>`:""}</span><span class="pfa">→</span></a>`;
  $("#view").innerHTML=`<div class="pfp"><div class="pfh"><div class="pfav">${esc(nm[0].toUpperCase())}${ok?"<span>✓</span>":""}</div><h1>${esc(nm)}</h1><p>${esc(me.email||"")}</p><span class="pfid ${ok?"ok":""}">${ok?"Verified host":"ID not verified yet"}</span></div>
- <div class="pfg">${row("#listings","🏠","Your homes","Edit, pricing, listing status")}${row("#reservations","📅","All reservations")}${row("#earnings","₹","Earnings")}${row("#reviews","⭐","Reviews")}</div>
+ <div class="pfg">${row("#listings","🏠","Your homes","Edit, pricing, listing status")}${row("#reservations","📅","All reservations")}${row("#earnings","₹","Earnings")}${row("#payoutinfo","🏦","Payout details","Bank account or UPI for your money")}${row("#reviews","⭐","Reviews")}</div>
  <div class="pfg">${row("/#account","⚙️","Account settings","Personal info, password, privacy",1)}${row("/#verify","🪪","ID verification",ok?"Verified":"Not verified yet",1)}${row("/#notifications","🔔","Notifications",null,1)}${row("/#help","💬","Help & support","support@skipnight.com",1)}</div>
  <div class="pfg">${row("/","⇄","Switch to travelling",null,1)}<button class="pfr" id="hout"><span class="pfi">↩</span><span class="pft">Log out</span><span></span></button></div></div>`;
  $("#hout").onclick=async()=>{if(LIVE)await sb.auth.signOut();location.href="/"}}
-const ROUTES={profile:hostProfile,today,calendar,listings,messages,earnings,payouts,reservations,edit,reviews,new:newHome,arrival,requests,performance,"home-settings":homeSettings,login:()=>LIVE?hostLogin():today(),switch:stub("Booking mode","Switching to the guest side of your account.")};
+async function payoutInfo(){let P={};if(LIVE){const {data}=await sb.rpc("my_payout");P=(data&&data[0])||{}}
+ $("#view").innerHTML=`<div class="pfp" style="max-width:560px"><a href="#profile" class="mut">‹ Profile</a><h1 style="margin-top:8px">Payout details</h1><p class="mut">Where SkipNight sends any money owed to you. Guests pay you directly at check-in.</p>
+ ${P.ref?`<div class="drb" style="background:#eef8f1;border-color:#cfe9d8"><div><b>Saved: ${esc(P.ref)}</b><p class="mut" style="margin:2px 0 0">${esc(P.holder||"")}${P.pan_last4?" · PAN ••"+esc(P.pan_last4):""} · ${P.status==="verified"?"Verified":"Being checked"}</p></div></div>`:""}
+ <form id="pf" class="box" style="display:grid;gap:12px">
+ <label class="f">Account holder name<input class="inp" id="ph" value="${esc(P.holder||"")}" required></label>
+ <label class="f">Bank account number<input class="inp" id="pa" inputmode="numeric" placeholder="${P.ref&&!P.upi?"Enter again to change":""}"></label>
+ <label class="f">IFSC code<input class="inp" id="pi" value="${esc(P.ifsc||"")}" style="text-transform:uppercase"></label>
+ <label class="f">or UPI ID<input class="inp" id="pu" value="${esc(P.upi||"")}" placeholder="name@bank"></label>
+ <label class="f">PAN<input class="inp" id="pp" style="text-transform:uppercase" placeholder="${P.pan_last4?"••••••"+esc(P.pan_last4):"ABCDE1234F"}"></label>
+ <button class="btn pri">Save payout details</button></form></div>`;
+ $("#pf").onsubmit=async e=>{e.preventDefault();if(!LIVE){toast("Saved (preview)");return}
+  const {error}=await sb.rpc("save_payout_details",{p_holder:$("#ph").value,p_account:$("#pa").value||null,p_ifsc:$("#pi").value||null,p_upi:$("#pu").value||null,p_pan:$("#pp").value||null});
+  if(error){toast(error.message);return}toast("Payout details saved");payoutInfo()}}
+const ROUTES={profile:hostProfile,payoutinfo:payoutInfo,today,calendar,listings,messages,earnings,payouts,reservations,edit,reviews,new:newHome,arrival,requests,performance,"home-settings":homeSettings,login:()=>LIVE?hostLogin():today(),switch:stub("Booking mode","Switching to the guest side of your account.")};
 function route(){let r=(location.hash||"#today").slice(1);const out=LIVE&&!UID;document.body.classList.toggle("loggedout",out);if(out&&r!=="login"){r="login";history.replaceState(null,"","#login")}const fn=ROUTES[r]||today;
  document.querySelectorAll(".nl").forEach(a=>a.toggleAttribute("aria-current",a.dataset.r===r)||a.removeAttribute("aria-current"));
  document.querySelectorAll(".nl").forEach(a=>{if(a.dataset.r===r)a.setAttribute("aria-current","page")});
