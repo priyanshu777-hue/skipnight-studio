@@ -369,6 +369,7 @@ html,body{overflow-x:hidden;max-width:100%}@media(max-width:900px){.mtop .trav{w
 .fhbig .fhb{width:52px;height:57px;filter:drop-shadow(0 6px 10px rgba(232,67,31,.35))}
 .sw{position:relative;flex:none;width:52px;height:30px}.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.sw i{position:absolute;inset:0;border-radius:99px;background:#d9dbe1;transition:.2s}.sw i:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:.2s}.sw input:checked+i{background:linear-gradient(135deg,#ff7a3d,#d9336b)}.sw input:checked+i:after{left:25px}
 .ctr{display:flex;justify-content:space-between;align-items:center;gap:12px}.ctr select{flex:none;min-width:92px}
+.lcdel{display:block;margin:10px auto 0;background:none;border:0;color:#c0392b;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 </style><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"><script>(function(){var n=0;function rep(src,m){try{if(n++>5||location.protocol==="file:")return;var K="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn",u="https://nohqxxsqeckqgegdoorb.supabase.co/rest/v1/rpc/log_error";fetch(u,{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({p_source:src,p_message:String(m).slice(0,500),p_url:location.href.slice(0,300)})}).catch(function(){})}catch(e){}}
 window.addEventListener("error",function(e){if(e.message)rep("js",e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno)});
 window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason&&e.reason.message)||e.reason)});window.sbLog=rep})();</script></head><body>
@@ -547,13 +548,16 @@ async function listings(){
   :!F.length?`<div class="empty"><b>No matches</b><p class="mut">Nothing matches “${esc(q)}”.</p><button class="btn sec" data-clear>Clear search</button></div>`
   :`<div class="lg">${F.map(l=>{const [sn,sc]=ST[l.status]||ST.draft;const live=l.status==="listed"||l.status==="paused";return `<article class="lc lc2"><div class="ph">${l.photos&&l.photos[0]?`<img src="${l.photos[0].url}" alt="" loading="lazy">`:art(l)}<span class="pill ${sc} lcp">${sn}</span><div class="lco"><h3>${esc(l.title)}</h3><span>📍 ${esc(l.city)}${l.rating?" · ★ "+l.rating:" · New"}</span></div><span class="lcpr">${inr(l.prices[6])}<small>/6h</small></span></div><div class="bd">
   ${live?`<button class="lsrow" data-ls="${l.id}"><span><b>Listing status</b><span class="mut"><i class="dot ${l.status==="listed"?"on":""}"></i>${l.status==="listed"?"Listed":"Unlisted"}</span></span><span aria-hidden="true">›</span></button>`:`<p class="mut">Goes live after review.</p>`}
-  ${live?`<a class="btn sec sm" href="/?home=${l.id}&src=preview" target="_blank" rel="noopener" style="justify-content:center">👁 Preview guest page</a>`:""}<div style="display:flex;gap:8px"><a class="btn sec sm" href="#edit" data-edit="${l.id}" style="flex:1;justify-content:center">Edit listing</a><button class="btn sec sm" data-hset="${l.id}" style="flex:1;justify-content:center">Pricing</button></div></div></article>`}).join("")}</div>`;
+  ${live?`<a class="btn sec sm" href="/?home=${l.id}&src=preview" target="_blank" rel="noopener" style="justify-content:center">👁 Preview guest page</a>`:""}<div style="display:flex;gap:8px"><a class="btn sec sm" href="#edit" data-edit="${l.id}" style="flex:1;justify-content:center">Edit listing</a><button class="btn sec sm" data-hset="${l.id}" style="flex:1;justify-content:center">Pricing</button></div><button type="button" class="lcdel" data-del="${l.id}">Delete listing</button></div></article>`}).join("")}</div>`;
  };
  draw();
  $("#q").oninput=e=>{q=e.target.value;draw()};
  const add=()=>{window._freshNew=1;location.hash="#new"};
  $("#add").onclick=add;
  $("#lg").onclick=async e=>{if(e.target.closest("[data-add]"))return add();if(e.target.closest("[data-clear]")){q="";$("#q").value="";return draw()}
+  const dl=e.target.closest("[data-del]");if(dl){const l=L.find(x=>x.id===dl.dataset.del);if(prompt(`This permanently deletes "${l.title}". Type DELETE to confirm.`)!=="DELETE")return;
+   if(LIVE){const {error}=await sb.rpc("delete_listing",{p_listing:l.id});if(error){toast(error.message);return}}
+   L.splice(L.indexOf(l),1);STORE.listings=STORE.listings.filter(x=>x.id!==l.id);toast("Listing deleted");draw();return}
   const hs=e.target.closest("[data-hset]");if(hs){calL=hs.dataset.hset;hsTab="pricing";location.hash="#home-settings";return}
   const t=e.target.closest("[data-ls]");if(!t)return;const x=L.find(z=>z.id===t.dataset.ls);const cur=x.status==="listed";
   openDrawer(`<div class="row"><h2 id="dh">Listing status</h2><button class="btn gho sm" id="dx" aria-label="Close">✕</button></div>
@@ -1182,7 +1186,7 @@ let sb=null,LIVE=false,UID=null;
 const HUE=[["#ffd9b8","#0f5b57"],["#fff1cc","#c73d1c"],["#e3f1ef","#3b4fd8"],["#e6e0ff","#0f5b57"]];
 const hh=t=>+String(t).slice(0,2);
 async function loadAll(){
- const {data:L}=await sb.from("listings").select(LCOLS+",slot_prices(hours,price_paise),addon_items(id,name,price_paise,notice_hours,active)").eq("host_id",UID).order("created_at");
+ const {data:L}=await sb.from("listings").select(LCOLS+",slot_prices(hours,price_paise),addon_items(id,name,price_paise,notice_hours,active)").eq("host_id",UID).neq("status","deleted").order("created_at");
  STORE.listings=(L||[]).map((l,i)=>{const pr={};(l.slot_prices||[]).forEach(p=>pr[p.hours]=p.price_paise/100);
   return{id:l.id,title:l.title,city:l.city,status:l.status,open:l.status==="listed",open_from:hh(l.open_from),open_to:hh(l.open_to),buffer:Math.round(l.cleaning_buffer_min/60),prices:{3:pr[3]||0,6:pr[6]||0,12:pr[12]||0},hue:HUE[i%HUE.length],rating:l.review_count?(+l.rating_avg).toFixed(2)+" ("+l.review_count+")":null,
    description:l.description,rules:l.house_rules,max_guests:l.max_guests,address:l.address||"",policy:l.cancellation_policy,ical:l.ical_import_url||"",photos:(l.photos||[]).map(u=>({url:u,alt:""})),
