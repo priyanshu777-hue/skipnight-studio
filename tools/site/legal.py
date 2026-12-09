@@ -4,7 +4,7 @@ CONFIG = dict(
   company="Red Flag Homes Network Private Limited",
   address="GH 14, Paschim Vihar, New Delhi, India",
   email="support@skipnight.com", whatsapp="",
-  grievance_name="[Grievance Officer name]", grievance_email="support@skipnight.com",
+  grievance_name="The Grievance Officer, SkipNight", grievance_email="support@skipnight.com",
   updated="3 December 2026",
 )
 C = CONFIG
