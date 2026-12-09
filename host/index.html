@@ -348,7 +348,8 @@ window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason
  <a class="nl" href="#earnings" data-r="earnings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12M6 8h12M6 3c6 0 6 10 0 10l9 8"/></svg>Earnings</a>
  <span class="more" style="flex:1"></span>
  <a class="nl more" href="#switch" data-r="switch">Switch to booking</a>
- <a class="nl trav2" href="/" style="margin-top:auto"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>Switch to travelling</a>
+ <a class="nl" href="#profile" style="margin-top:auto">👤 Profile</a>
+ <a class="nl trav2" href="/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>Switch to travelling</a>
 </nav>
 <main class="main" id="view" tabindex="-1"></main>
 </div>
@@ -1187,7 +1188,7 @@ const stub=(t,d)=>()=>{$("#view").innerHTML=`<div class="top"><div><h1>${t}</h1>
 const demoBar=()=>LIVE?"":`<div class="demo" aria-label="Preview states">Preview states: <button data-demo="normal">Normal</button><button data-demo="empty">Empty</button><button data-demo="fail">Error</button></div>`;
 
 function hostProfile(){const me=window.HOSTME||{},nm=HOSTNAME||"Host",ok=me.id_status==="verified";
- const row=(h,ic,t,sub,ext)=>`<a class="trav2" href="#profile" style="margin-bottom:6px">👤 Profile</a><a class="pfr" href="${h}"${ext?' target="_self"':""}><span class="pfi">${ic}</span><span class="pft">${t}${sub?`<small>${sub}</small>`:""}</span><span class="pfa">→</span></a>`;
+ const row=(h,ic,t,sub,ext)=>`<a class="pfr" href="${h}"${ext?' target="_self"':""}><span class="pfi">${ic}</span><span class="pft">${t}${sub?`<small>${sub}</small>`:""}</span><span class="pfa">→</span></a>`;
  $("#view").innerHTML=`<div class="pfp"><div class="pfh"><div class="pfav">${esc(nm[0].toUpperCase())}${ok?"<span>✓</span>":""}</div><h1>${esc(nm)}</h1><p>${esc(me.email||"")}</p><span class="pfid ${ok?"ok":""}">${ok?"Verified host":"ID not verified yet"}</span></div>
  <div class="pfg">${row("#listings","🏠","Your homes","Edit, pricing, listing status")}${row("#reservations","📅","All reservations")}${row("#earnings","₹","Earnings")}${row("#reviews","⭐","Reviews")}</div>
  <div class="pfg">${row("/#account","⚙️","Account settings","Personal info, password, privacy",1)}${row("/#verify","🪪","ID verification",ok?"Verified":"Not verified yet",1)}${row("/#notifications","🔔","Notifications",null,1)}${row("/#help","💬","Help & support","support@skipnight.com",1)}</div>
