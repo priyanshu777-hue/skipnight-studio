@@ -347,6 +347,14 @@ html,body{overflow-x:hidden;max-width:100%}@media(max-width:900px){.mtop .trav{w
 .cal{background:radial-gradient(circle at 20% 30%,#a9d0c2 0,transparent 55%),radial-gradient(circle at 85% 70%,#ecdcb5 0,transparent 50%),#dfe9e2;border-radius:24px;overflow:hidden}
 .cal .h{background:rgba(255,255,255,.6);backdrop-filter:blur(6px);border:0;color:#24574a}.cal .h.today{color:#24574a;background:#f4e6b8}
 .cal .t{border:0;color:#5f7a6c}.cal>*:not(.h):not(.t):not([class*="c-"]){border-color:rgba(255,255,255,.7)!important;background-color:rgba(255,255,255,.35)}
+.lc2{border:0!important;border-radius:26px!important;overflow:hidden;box-shadow:0 10px 30px rgba(36,40,60,.1)}
+.lc2 .ph{position:relative;aspect-ratio:4/3;overflow:hidden}.lc2 .ph img,.lc2 .ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.lc2 .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.6))}
+.lcp{position:absolute;top:12px;left:12px;z-index:1;background:rgba(255,255,255,.9)!important;backdrop-filter:blur(6px)}
+.lco{position:absolute;left:16px;bottom:14px;z-index:1;color:#fff}.lco h3{margin:0;color:#fff;font-size:20px}.lco span{font-size:13px;opacity:.9}
+.lcpr{position:absolute;right:14px;bottom:14px;z-index:1;background:#fff;color:#1b2232;border-radius:99px;padding:6px 12px;font-weight:800}.lcpr small{font-weight:500;color:#6b7280}
+.btn.sec{background:#fff!important;color:#1b2232!important;border:1.5px solid #e4e1ee!important;box-shadow:0 2px 8px rgba(42,31,61,.06)}
+.btn.sec:hover{border-color:#c9c3dd!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"><script>(function(){var n=0;function rep(src,m){try{if(n++>5||location.protocol==="file:")return;var K="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn",u="https://nohqxxsqeckqgegdoorb.supabase.co/rest/v1/rpc/log_error";fetch(u,{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({p_source:src,p_message:String(m).slice(0,500),p_url:location.href.slice(0,300)})}).catch(function(){})}catch(e){}}
 window.addEventListener("error",function(e){if(e.message)rep("js",e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno)});
 window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason&&e.reason.message)||e.reason)});window.sbLog=rep})();</script></head><body>
@@ -508,8 +516,7 @@ async function listings(){
   const ST={listed:["Listed","p-ok"],in_review:["Waiting for ID check","p-wait"],paused:["Paused","p-off"],draft:["Draft","p-off"],pending:["In review","p-wait"],rejected:["Changes needed","p-in"]};
   $("#lg").innerHTML=!L.length?`<div class="empty"><b>No homes yet</b><p class="mut">Add your first home and start earning from empty daytime hours.</p><button class="btn pri" data-add>Add a home</button></div>`
   :!F.length?`<div class="empty"><b>No matches</b><p class="mut">Nothing matches “${esc(q)}”.</p><button class="btn sec" data-clear>Clear search</button></div>`
-  :`<div class="lg">${F.map(l=>{const [sn,sc]=ST[l.status]||ST.draft;const live=l.status==="listed"||l.status==="paused";return `<article class="lc"><div class="ph">${art(l)}</div><div class="bd"><h3>${esc(l.title)}</h3><div class="mut">${esc(l.city)}${l.rating?" · ★ "+l.rating:" · New"}</div>
-  <div><span class="pill ${sc}">${sn}</span></div><div class="mut">6h from ${inr(l.prices[6])}</div>
+  :`<div class="lg">${F.map(l=>{const [sn,sc]=ST[l.status]||ST.draft;const live=l.status==="listed"||l.status==="paused";return `<article class="lc lc2"><div class="ph">${l.photos&&l.photos[0]?`<img src="${l.photos[0].url}" alt="" loading="lazy">`:art(l)}<span class="pill ${sc} lcp">${sn}</span><div class="lco"><h3>${esc(l.title)}</h3><span>📍 ${esc(l.city)}${l.rating?" · ★ "+l.rating:" · New"}</span></div><span class="lcpr">${inr(l.prices[6])}<small>/6h</small></span></div><div class="bd">
   ${live?`<button class="lsrow" data-ls="${l.id}"><span><b>Listing status</b><span class="mut"><i class="dot ${l.status==="listed"?"on":""}"></i>${l.status==="listed"?"Listed":"Unlisted"}</span></span><span aria-hidden="true">›</span></button>`:`<p class="mut">Goes live after review.</p>`}
   <div style="display:flex;gap:8px"><a class="btn sec sm" href="#edit" data-edit="${l.id}" style="flex:1;justify-content:center">Edit listing</a><button class="btn sec sm" data-hset="${l.id}" style="flex:1;justify-content:center">Pricing</button></div></div></article>`}).join("")}</div>`;
  };
