@@ -1300,7 +1300,7 @@ async function boot(){
   LIVE=true;loadWeekAvail();
   sb.auth.onAuthStateChange(()=>{loadProfile()});
   await loadProfile();
- }catch(e){LIVE=false;const n=document.createElement("p");n.className="sub";n.style.cssText="text-align:center;margin:0;padding:6px;background:var(--soft)";n.textContent="Preview mode — showing sample homes. Live data loads when the app runs on its own site.";document.body.prepend(n)}
+ }catch(e){LIVE=false;try{window.sbLog&&window.sbLog("live-load",(e&&(e.message||e.details))||String(e))}catch(_){}const n=document.createElement("p");n.className="sub";n.style.cssText="text-align:center;margin:0;padding:6px;background:var(--soft)";n.textContent="Preview mode — showing sample homes. Live data loads when the app runs on its own site.";document.body.prepend(n)}
  placePicker();
  renderChips();$("#grid").removeAttribute("aria-busy");renderGrid();groute();
  const qs=new URLSearchParams(location.search),hid=qs.get("home");if(hid&&H(hid))sheet(H(hid));if(qs.get("wl"))sharedWishlist(qs.get("wl"));
