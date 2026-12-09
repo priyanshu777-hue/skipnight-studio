@@ -505,6 +505,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink)!important;outlin
 .narrow .list .chev::after{content:"→";font-size:14px;color:#1b2232}
 .narrow h1{letter-spacing:-.02em}
 #ava{display:inline-grid;place-items:center}#ava.in{background:linear-gradient(135deg,#ff7a3d,#d9336b)!important;color:#fff!important;font-weight:800}
+
+#sheet .lstat span{border:0;background:#f6f3ff;color:#3b2f6b;border-radius:99px;padding:7px 12px;font-weight:600}
+.vbadge{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#fff4ec,#fdeef4);border-radius:16px;padding:10px 12px;margin:0 0 10px}.vbadge b{display:block;font-size:14.5px}.vbadge small{color:#7a5a66;font-size:12.5px}
+.vhex{width:34px;height:37px;flex:none;filter:drop-shadow(0 3px 6px rgba(217,51,107,.3))}.vhex.sm{position:absolute;right:-6px;bottom:-6px;width:20px;height:22px}
+#sheet .lrv span{border-radius:99px;padding:9px;font-size:13px}#sheet .lrg{background:linear-gradient(135deg,#d6f5e1,#c2ecd6);color:#145c2e}#sheet .lrn{background:#f3f1fb;color:#3b2f6b;text-decoration:none}
+#sheet .lchips span{border-radius:99px;padding:7px 12px;background:#effaf3;border:1px solid #cfeedd}
+#sheet .hlr{border:0;border-radius:20px;padding:14px;background:linear-gradient(135deg,#fff7f1,#fbf2fb);box-shadow:0 6px 18px rgba(217,51,107,.07)}
+#sheet .hli{width:44px;height:44px;border-radius:14px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.06);font-size:20px}
+#sheet .hostc{display:flex;gap:14px;align-items:center;border-radius:20px;padding:14px;background:linear-gradient(135deg,#2a1f3d,#4a2450);color:#fff;margin:8px 0}#sheet .hostc b{font-size:16px;color:#fff}#sheet .hostc p{margin:2px 0 0;color:#e6d9f0;font-size:13.5px}
+.hav2{position:relative;width:52px;height:52px;flex:none;border-radius:50%;background:linear-gradient(135deg,#ff7a3d,#d9336b);display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff}
+#sheet .btn{border-radius:99px}#sheet .btn.sec{border:1.5px solid #e4def2;background:#fff;color:#2a1f3d;padding:12px 16px;font-size:15px;box-shadow:0 2px 8px rgba(42,31,61,.06)}
+#sheet #ask{min-height:0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"><script>(function(){var n=0;function rep(src,m){try{if(n++>5||location.protocol==="file:")return;var K="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn",u="https://nohqxxsqeckqgegdoorb.supabase.co/rest/v1/rpc/log_error";fetch(u,{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({p_source:src,p_message:String(m).slice(0,500),p_url:location.href.slice(0,300)})}).catch(function(){})}catch(e){}}
@@ -801,12 +813,12 @@ function sheet(h){
   <div class="gwrap"><div class="gal" id="gal" tabindex="0" aria-label="Photos">${PH.map(u=>`<div class="gi">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:art(h,1)}</div>`).join("")}</div>${PH.length>1?`<span class="gcount" id="gc">1 / ${PH.length}</span>`:""}</div>${PH.length>1?`<div class="gthumbs">${PH.map((u,i)=>`<button type="button" data-gt="${i}" aria-label="Photo ${i+1}">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:""}</button>`).join("")}</div>`:""}
   <div class="lpb">
   <div class="lhd"><p class="lkind">${ptype}</p><div class="lttl"><h2 id="dTitle" class="lt2">${esc(h.name)}</h2><a href="#lloc" class="lmap lpill">📍 ${esc(h.area||h.city)}${h.area&&h.area!==h.city?", "+esc(h.city):""}</a></div>
-    <div class="lstat"><span>👥 ${h.guests} guests</span>${h.rooms!=null?`<span>🛏 ${h.rooms} bed${h.rooms==1?"":"s"}</span>`:""}${h.baths!=null?`<span>🛁 ${h.baths} bath${h.baths==1?"":"s"}</span>`:""}<span>${h.top?"🏅 Top host":"✔ Verified host"}</span></div>
+    <div class="lstat"><span>👥 ${h.guests} guests</span>${h.rooms!=null?`<span>🛏 ${h.rooms} bed${h.rooms==1?"":"s"}</span>`:""}${h.baths!=null?`<span>🛁 ${h.baths} bath${h.baths==1?"":"s"}</span>`:""}</div><div class="vbadge"><svg class="vhex" viewBox="0 0 40 44" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#d9336b"/></linearGradient></defs><path d="M20 2l16 9v22l-16 9-16-9V11z" fill="url(#vg)"/><path d="M13 22l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${h.top?"Top host":"Verified host"}</b><small>ID-checked by SkipNight</small></div></div>
   <div class="lrv"><span class="lrg">${rnum?`Rating ${(+rnum).toFixed(2)} ★★★★★`:"✨ New on SkipNight"}</span><span class="lrn">${h.rc?h.rc+" reviews":"No reviews yet"}</span></div>
   <div class="lchips"><span>💵 Pay at the door</span><span>↩ Free cancellation 24h</span></div></div></div>
   <nav class="ltabs" aria-label="Sections"><a href="#bk">Book</a><a href="#ldet">Details</a>${(h.amen||[]).length?'<a href="#lam">Amenities</a>':""}<a href="#lloc">Location</a></nav>
   ${hl.length?`<div class="sec">${hl.map(([i,t,d])=>`<div class="hlr"><span class="hli">${i}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}</div>`:""}
-  <div class="sec hlr"><span class="hli">👤</span><div><b>Hosted by ${HC?esc(HC.name):"a verified host"}</b><p>${HC?`${HC.top?"Top host · ":""}Hosting since ${HC.since}`:"ID-checked by SkipNight"}</p></div></div>
+  <div class="sec hostc"><span class="hav2">${HC?esc(HC.name[0]):"S"}<svg class="vhex sm" viewBox="0 0 40 44" aria-hidden="true"><defs><linearGradient id="vg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#d9336b"/></linearGradient></defs><path d="M20 2l16 9v22l-16 9-16-9V11z" fill="url(#vg2)"/><path d="M13 22l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Hosted by ${HC?esc(HC.name):"a verified host"}</b><p>${HC?`${HC.top?"Top host · ":""}Hosting since ${HC.since}`:"ID-checked by SkipNight"}</p></div></div>
   ${h.desc?`<div class="sec" id="ldet"><p class="desc" id="desc">${esc(h.desc)}</p>${h.desc.length>260?'<button class="btn sec wide" id="more">Show more</button>':""}</div>`:""}
   <section class="sec" id="bk"><h3>Book your slot</h3>
   
