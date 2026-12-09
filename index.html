@@ -868,7 +868,7 @@ ${NRP?`<fieldset class="box" style="margin:12px 0"><legend class="lbl" style="pa
    <div class="hcv-ft"><div class="hcv-st"><div><b>★ ${HC&&HC.rating?(+HC.rating).toFixed(1):"New"}</b><small>rating</small></div><i></i><div><b>${HC?HC.reviews:0}</b><small>reviews</small></div><i></i><div><b>${HC?HC.homes:1}</b><small>home${HC&&HC.homes!=1?"s":""}</small></div></div>
    <button type="button" class="hcv-btn" id="hcvMsg">Message host</button></div></div></div>
   <p class="sub" style="font-size:13px">Pay and chat only through SkipNight to stay protected.</p></div>
-  <div class="sec gtk"><h3>Good to know</h3>
+  <div class="sec gtk"><h3>Things to know</h3>
    <div class="hlr"><span class="hli">🚪</span><div><b>${h.ofrom&&h.oto?`Open ${hrs(h.ofrom)} – ${hrs(h.oto)}`:"Flexible hours"}</b><p>Your slot starts at the time you pick. Check-out is at the end of your slot.</p></div></div>
    <details class="kd"><summary class="hlr"><span class="hli">📋</span><div><b>House rules</b><p>${h.rules?"Tap to read before you book.":"No smoking indoors. Respect the neighbours. Leave it as you found it."}</p></div></summary>${h.rules?`<p class="rules">${esc(h.rules)}</p>`:""}</details>
    <div class="hlr"><span class="hli">🛡️</span><div><b>Safety &amp; property</b><p>${esc((()=>{const S=h.safety||{};if(Array.isArray(S))return S.join(" · ")||"Every guest and host is ID-verified.";const out=[];if(S.camera)out.push("Security camera outside the home");if(S.noise)out.push("Noise monitor (no recording)");if(S.weapons)out.push("Weapons on the property");if(S.note)out.push(S.note);return out.length?out.join(" · "):"No cameras or noise monitors. Every guest and host is ID-verified."})())}</p></div></div>
