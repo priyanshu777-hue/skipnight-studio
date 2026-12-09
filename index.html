@@ -311,17 +311,19 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
  body{padding-bottom:72px}
 }
 .gnav a svg{display:none}@media(max-width:700px){.gnav a svg{display:block}}
-.osheet{position:fixed;inset:0;z-index:90;display:grid;align-items:end;justify-items:center;background:rgba(0,0,0,.45)}
+.osheet{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(15,20,35,.55)}
 .osheet[hidden]{display:none}
-.osheet .card{width:min(520px,100%);background:var(--bg);color:var(--ink);border-radius:28px 28px 0 0;padding:28px 24px calc(24px + env(safe-area-inset-bottom));text-align:center;position:relative}
-@media(min-width:701px){.osheet{align-items:center}.osheet .card{border-radius:28px}}
-@media(prefers-reduced-motion:no-preference){.osheet:not([hidden]) .card{animation:up .45s cubic-bezier(.2,.8,.2,1) both}}
-@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.osheet .art{width:120px;height:120px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd27a,#f2542d 70%);display:grid;place-items:center;color:#fff;font:800 40px Manrope,sans-serif}
-.osheet h2{font-size:28px;letter-spacing:-.03em;margin:0 0 8px}
-.osheet p{color:var(--mut);margin:0 0 20px}
-.osheet .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);font-size:20px;color:var(--ink)}
-.osheet .btn{width:100%;min-height:52px;border:0;border-radius:16px;background:linear-gradient(100deg,#f2542d,#e0306a);color:#fff;font-weight:800;font-size:17px}
+.osheet .card{width:min(760px,100%);display:grid;grid-template-columns:1fr 1fr;background:#fff;color:#1b2232;border-radius:24px!important;overflow:hidden;padding:10px;gap:0}
+.osheet .oimg{border-radius:16px;background:url(/img/hero-pool.webp) center/cover;min-height:340px}
+.osheet .obody{position:relative;padding:44px 28px 22px;display:flex;flex-direction:column;justify-content:center}
+.osheet h2{font-size:36px;margin:0 0 22px;color:#1b2232}
+.osheet input{width:100%;min-height:52px;border:1.5px solid #cfd6e2;border-radius:999px!important;padding:0 20px;font:inherit;margin-bottom:10px}
+.osheet .btn{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;font-size:16px;letter-spacing:.02em}
+.osheet .ofine{font-size:13px;color:#5a6375;margin:14px 0 0}.osheet .ofine a{color:#1b2232;font-weight:600}
+.osheet .ono{margin-top:auto;padding-top:22px;background:none;border:0;color:#1b2232;font-weight:600;text-decoration:underline;align-self:flex-start;cursor:pointer}
+.osheet .x{position:absolute;right:6px;top:6px;width:40px;height:40px;border-radius:50%;border:0;background:#f2f4f8;font-size:20px;color:#1b2232}
+.osheet .oerr{display:block;color:#c0392b;font-size:13px;min-height:0;margin:-4px 0 8px 12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:640px){.osheet{align-items:end;padding:0}.osheet .card{grid-template-columns:1fr;border-radius:24px 24px 0 0!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}.osheet .oimg{min-height:150px}.osheet .obody{padding:24px 18px 10px}.osheet h2{font-size:30px;margin-bottom:16px}.osheet .ono{padding-top:14px;align-self:center}}
 [hidden]{display:none!important}
 /* extra */.dial{width:min(260px,100%);aspect-ratio:1;margin:6px auto 4px}.dial svg{width:100%;height:100%;display:block}
 .dial .arc{transition:stroke-dasharray .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -1267,12 +1269,19 @@ addEventListener("offline",()=>netBar(false));addEventListener("online",()=>netB
 boot();
 }
 </script>
-<div class="osheet" id="oSheet" hidden role="dialog" aria-modal="true" aria-labelledby="oTitle"><div class="card"><button class="x" id="oX" aria-label="Close">×</button><div class="art" aria-hidden="true">1h</div><h2 id="oTitle">Your first hour is on us</h2><p>Book 6 or 12 hours for the first time and we take one hour off, up to ₹500.</p><button class="btn" id="oGo">Find a home</button></div></div>
+<div class="osheet" id="oSheet" hidden role="dialog" aria-modal="true" aria-labelledby="oTitle"><div class="card"><div class="oimg" aria-hidden="true"></div><div class="obody"><button class="x" id="oX" aria-label="Close">×</button>
+<h2 id="oTitle">Your first hour<br>is on us</h2>
+<form id="oF" novalidate><label for="oE" class="sr">Email</label><input id="oE" type="email" autocomplete="email" placeholder="Email address" required><span class="oerr" id="oErr" role="alert"></span><button class="btn" id="oGo" type="submit">Unlock offer</button></form>
+<p class="ofine">By signing up you agree to get offers by email. Unsubscribe any time. <a href="/terms.html" target="_blank" rel="noopener">T&amp;C apply</a>.</p>
+<button class="ono" id="oNo" type="button">No, thanks</button></div></div></div>
 <script>(function(){var k="sn_offer_seen",d=document.getElementById("oSheet");if(!d||navigator.webdriver)return;try{if(localStorage.getItem(k))return}catch(e){}
 function close(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}}
-setTimeout(function(){if(location.hash&&location.hash!="#explore")return;var o=[].some.call(document.querySelectorAll("[role=dialog]:not(#oSheet)"),function(x){return x.offsetParent!==null});if(o)return;d.hidden=false;document.getElementById("oGo").focus()},6000);
+setTimeout(function(){if(location.hash&&location.hash!="#explore")return;var o=[].some.call(document.querySelectorAll("[role=dialog]:not(#oSheet)"),function(x){return x.offsetParent!==null});if(o)return;d.hidden=false;document.getElementById("oE").focus()},6000);
 document.getElementById("oX").onclick=close;addEventListener("hashchange",function(){if(!d.hidden&&location.hash&&location.hash!="#explore")d.hidden=true});d.onclick=function(e){if(e.target===d)close()};document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!d.hidden)close()});
-document.getElementById("oGo").onclick=function(){close();var c=document.getElementById("city");c&&c.focus()}})()</script>
+document.getElementById("oNo").onclick=close;document.getElementById("oF").onsubmit=function(e){e.preventDefault();var v=document.getElementById("oE").value.trim(),er=document.getElementById("oErr");
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){er.textContent="Enter a valid email";return}er.textContent="";
+var done=function(){d.querySelector(".obody").innerHTML='<h2>You\'re in.</h2><p style="color:#5a6375;margin:0 0 20px">Your first hour is on us on your first booking. We\'ll email you the details.</p><button class="btn" id="oOk" type="button">Find a home</button>';document.getElementById("oOk").onclick=function(){close();var c=document.getElementById("city");c&&c.focus()}};
+try{if(typeof LIVE!=="undefined"&&LIVE&&typeof sb!=="undefined"&&sb){sb.from("newsletter").insert({email:v.toLowerCase(),source:"first_hour_popup"}).then(done,done);return}}catch(x){}done()}})()</script>
 <script>/* eye toggle on every password field */(function(){var on='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',off='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.6 17.6 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
 function add(i){if(i.dataset.eye)return;i.dataset.eye=1;var w=document.createElement("span");w.style.cssText="position:relative;display:block";i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingRight="52px";var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Show password");b.innerHTML=on;b.style.cssText="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:inherit;opacity:.7;cursor:pointer;display:grid;place-items:center";
 b.onclick=function(){var s=i.type==="password";i.type=s?"text":"password";b.innerHTML=s?off:on;b.setAttribute("aria-label",s?"Hide password":"Show password")};w.appendChild(b)}
