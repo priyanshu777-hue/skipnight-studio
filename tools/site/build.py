@@ -88,7 +88,7 @@ FAQ_HOST = [
  ("Can I still rent my home on BnB at night?", "Yes. Block the hours your night guests are in, right from your SkipNight calendar, so you only sell the time that would otherwise sit empty."),
  ("Who are the guests?", "Every guest verifies a government ID and their email before they can book. You see their name and reviews from other hosts, and you can message them before the slot."),
  ("Do I need to be on BnB?", "No. Any private home works. If you also rent on BnB or other sites, block those nights in your SkipNight calendar in a few taps."),
- ("What does SkipNight cost?", "Nothing to list. SkipNight keeps 12% of each booking, which the guest pays online when they book. You collect the rest at the door."),
+ ("What does SkipNight cost?", "Nothing to list. Guests pay SkipNight's part online when they book. You collect the rest at the door."),
  ("When do I get paid?", "Guests pay you directly at check-in, by cash or UPI. SkipNight never holds your money."),
  ("What if a guest cancels?", "Guests can cancel free up to 24 hours before the slot. If they cancel later or don't show up, they get no refund."),
  ("How fast does my home go live?", "Right away. Once your ID is verified, your home goes live the moment you publish it. Our team still looks over new homes and may ask you to fix photos or prices."),

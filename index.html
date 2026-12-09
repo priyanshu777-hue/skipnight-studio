@@ -436,8 +436,8 @@ window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason
   <div id="newW" hidden><h2 class="ln-h" style="margin-top:36px">New on SkipNight</h2><div class="pfy scroll" id="newR"></div></div>
   <div id="resW" hidden><div class="rowh"><h2 class="ln-h" id="resH">Homes</h2><button class="btn ghost" id="resX" type="button">Clear search</button></div>
   <div class="chips scroll" id="chips" role="toolbar" aria-label="Filter by occasion" hidden></div>
-  <div class="grid" id="grid"></div>
-  <p class="note">Sample homes and prices for preview.</p></div>
+  <div id="rmap" style="height:260px;border-radius:18px;margin:6px 0 16px;overflow:hidden" hidden></div><div class="grid" id="grid"></div>
+  <p class="note" id="sampleNote">Sample homes and prices for preview.</p></div>
  </div></section>
 
  <section class="band" aria-labelledby="slotH"><div class="wrap">
@@ -561,8 +561,8 @@ function placePicker(){const inp=$("#city"),pop=$("#cityPop"),ul=$("#cityList");
  const base=()=>{const r=recent();const cities=[...new Set(HOMES.map(h=>h.city))];show([{name:"Homes near me",icon:"➤",near:true},...(r.length?[{head:"Recent searches"},...r.map(x=>({...x,icon:"🕘"}))]:[]),{head:"Popular now"},...cities.slice(0,6).map(c=>({name:c,label:c,sub:"India",ll:CITY_LL[c]||null}))])};
  inp.onfocus=()=>{if(!inp.value.trim())base()};
  inp.oninput=()=>{clearTimeout(T);const q=inp.value.trim();st.place=null;if(q.length<2){base();return}
-  T=setTimeout(async()=>{try{const r=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=7&lang=en&layer=city&layer=locality&layer=district&layer=state&layer=country`);const j=await r.json();
-   const rows=(j.features||[]).map(f=>{const p=f.properties,nm=p.name,sub=[p.state,p.country].filter(x=>x&&x!==nm).join(", ");return{name:nm,sub,label:sub?`${nm}, ${sub.split(", ").pop()}`:nm,ll:[f.geometry.coordinates[1],f.geometry.coordinates[0]]}});
+  T=setTimeout(async()=>{try{const r=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=7&lang=en&layer=city&layer=locality&layer=district&layer=county&layer=state&layer=country&lat=22.5&lon=79&location_bias_scale=0.2`);const j=await r.json();
+   const rows=(j.features||[]).map(f=>{const p=f.properties,nm=p.name,small=["district","locality"].includes(p.type),sub=[small?(p.city||p.county):null,p.state,p.country].filter(x=>x&&x!==nm).join(", ");return{name:nm,sub,label:small&&(p.city||p.county)?`${nm}, ${p.city||p.county}`:sub?`${nm}, ${sub.split(", ").pop()}`:nm,ll:[f.geometry.coordinates[1],f.geometry.coordinates[0]],r:small?8:p.type==="city"?35:p.type==="state"?400:p.type==="country"?5000:40}});
    const seen=new Set();show(rows.filter(r=>{const k=r.name+r.sub;if(seen.has(k))return false;seen.add(k);return true}))}catch(e){show([{name:q,label:q,sub:"Search this place"}])}},250)};
  ul.onmousedown=e=>{const li=e.target.closest("[data-i]");if(!li)return;e.preventDefault();const r=items[+li.dataset.i];
   if(r.near){if(!navigator.geolocation){toast("Location isn't available on this device");return}inp.value="Finding you…";close();navigator.geolocation.getCurrentPosition(p=>{st.place={name:"Near me",label:"Near me",ll:[p.coords.latitude,p.coords.longitude],near:true};inp.value="Near me";$("#sForm").requestSubmit()},()=>{inp.value="";toast("Allow location to see homes near you")});return}
@@ -573,8 +573,8 @@ function placePicker(){const inp=$("#city"),pop=$("#cityPop"),ul=$("#cityList");
  inp.onblur=()=>setTimeout(close,150)}
 const CITY_LL={Lucknow:[26.85,80.95],Delhi:[28.61,77.21],"New Delhi":[28.61,77.21],Mumbai:[19.08,72.88],Bengaluru:[12.97,77.59],Bangalore:[12.97,77.59],Goa:[15.49,73.83],Jaipur:[26.91,75.79],Pune:[18.52,73.86],Hyderabad:[17.39,78.49],Chennai:[13.08,80.27],Kolkata:[22.57,88.36],Gurugram:[28.46,77.03],Noida:[28.54,77.39],Udaipur:[24.59,73.71],Rishikesh:[30.09,78.27],Manali:[32.24,77.19]};
 const kmBetween=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dg=r(b[1]-a[1]);return 2*R*Math.asin(Math.sqrt(Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dg/2)**2))};
-const homeLL=h=>CITY_LL[h.city]||null;
-const inPlace=h=>{if(!st.place)return true;if(h.city.toLowerCase()===st.place.name.toLowerCase())return true;const ll=homeLL(h);return !!(ll&&st.place.ll&&kmBetween(ll,st.place.ll)<=60)};
+const homeLL=h=>h.ll||CITY_LL[h.city]||null;
+const inPlace=h=>{if(!st.place)return true;if(h.city.toLowerCase()===st.place.name.toLowerCase())return true;const ll=homeLL(h);return !!(ll&&st.place.ll&&kmBetween(ll,st.place.ll)<=(st.place.r||40))};
 const saving=h=>h.night&&h.night>h.price[st.slot]?Math.round((1-h.price[st.slot]/h.night)*100):0;
 const isNew=h=>h.born?(Date.now()-new Date(h.born))<30*864e5:!!h.sample;
 const COLL={firsthour:["🎁 First hour free",h=>h.fho],pools:["Best pools",h=>h.tags.includes("Pool")||(h.amen||[]).includes("pool")],shoots:["For shoots",h=>h.tags.includes("Shoots")],celebrate:["Celebrations",h=>h.tags.some(t=>["Birthday","Couples","Party"].includes(t))],top:["Top rated",h=>parseFloat(h.rate)>=4.8||h.top],value:["Best value",h=>{const per=x=>x.price[6]/6,ps=HOMES.map(per).sort((a,b)=>a-b),med=ps[Math.floor(ps.length/2)];return per(h)<=med}],fresh:["New on SkipNight",isNew]};
@@ -589,6 +589,12 @@ function pushHist(){try{const H=hist();H.unshift({city:st.place?.name||"",slot:s
 function picked(){const H=hist(),fav=st.fav;const S=HOMES.filter(h=>fav.has(h.id)||fav.has(String(h.id))).map(h=>({city:h.city,tag:h.tags[0]}));const cnt=(k)=>{const c={};[...H,...S].forEach(x=>{if(x[k])c[x[k]]=(c[x[k]]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]};
  const city=cnt("city"),tag=cnt("tag");const sc=h=>rankScore(h)+(city&&h.city.toLowerCase()===city.toLowerCase()?50:0)+(tag&&h.tags.includes(tag)?25:0);
  return {list:HOMES.filter(h=>!fav.has(h.id)&&!fav.has(String(h.id))).sort((a,b)=>sc(b)-sc(a)).slice(0,6),personal:!!(city||tag)}}
+let RMAP=null,RMLAYER=null;function drawResMap(R){const el=$("#rmap");if(!el)return;const L0=R?list().filter(h=>homeLL(h)):[];const c=st.place?.ll||(L0[0]&&homeLL(L0[0]));if(!R||!c){el.hidden=true;return}el.hidden=false;
+ loadLeaflet().then(Lf=>{if(!RMAP){RMAP=Lf.map(el,{zoomControl:true,scrollWheelZoom:false,attributionControl:true});Lf.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenStreetMap"}).addTo(RMAP)}
+  if(RMLAYER)RMLAYER.remove();RMLAYER=Lf.layerGroup().addTo(RMAP);const pts=[];
+  L0.forEach(h=>{const ll=homeLL(h);pts.push(ll);Lf.marker(ll,{icon:Lf.divIcon({className:"",html:`<span style="background:#fff;border:1.5px solid #1b2232;border-radius:99px;padding:4px 9px;font:700 13px Inter,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.15)">${inr(h.price[st.slot])}</span>`,iconSize:null})}).on("click",()=>{const b=document.querySelector(`[data-id="${h.id}"]`);b&&b.click()}).addTo(RMLAYER)});
+  if(st.place?.ll&&!st.place.near)Lf.circle(st.place.ll,{radius:(st.place.r||8)*1000,color:"#e8432f",weight:1,fillOpacity:.05}).addTo(RMLAYER);
+  setTimeout(()=>{RMAP.invalidateSize();if(pts.length>1)RMAP.fitBounds(pts,{padding:[30,30],maxZoom:14});else RMAP.setView(st.place?.ll||pts[0],st.place?.r&&st.place.r<=8?13:11)},0)}).catch(()=>{el.hidden=true})}
 function renderPicked(){const w=$("#pfyW");if(!w)return;const {list:L,personal}=picked();if(L.length<1){w.hidden=true;return}w.hidden=!!st.results;
  $("#pfy").innerHTML=L.map(h=>`<button class="pcard" data-id="${h.id}"><div class="ph" style="position:relative">${art(h)}${h.fho?'<span class="newb" style="left:auto;right:8px">🎁 1st hour free</span>':isNew(h)?'<span class="newb">✨ New here</span>':""}</div><b>${esc(h.name)}</b><span class="sub">${esc(h.city)} · ${inr(h.price[st.slot])} / ${st.slot}h${saving(h)>=20?` · <span class="save">−${saving(h)}%</span>`:""}</span></button>`).join("");
  $("#pfy").onclick=e=>{const c=e.target.closest(".pcard");if(c)sheet(HOMES.find(h=>String(h.id)===c.dataset.id))}}
@@ -597,7 +603,7 @@ function renderNew(){const w=$("#newW");if(!w)return;const L=HOMES.filter(isNew)
  $("#newR").innerHTML=L.map(h=>`<button class="pcard" data-id="${h.id}"><div class="ph" style="position:relative">${art(h)}${h.fho?'<span class="newb" style="left:auto;right:8px">🎁 1st hour free</span>':isNew(h)?'<span class="newb">✨ New here</span>':""}</div><b>${esc(h.name)}</b><span class="sub">${esc(h.city)} · ${inr(h.price[st.slot])} / ${st.slot}h</span></button>`).join("");
  $("#newR").onclick=e=>{const c=e.target.closest(".pcard");if(c)sheet(HOMES.find(h=>String(h.id)===c.dataset.id))};$("#colls")&&($("#colls").hidden=!!st.results);
  document.querySelectorAll("[data-coll]").forEach(b=>b.onclick=()=>{st.coll=b.dataset.coll;st.results=true;st.place=null;st.free=null;$("#city").value="";renderGrid();$("#resW").scrollIntoView({behavior:"smooth"})})}
-function renderGrid(){renderPicked();renderNew();const R=!!st.results;$("#resW").hidden=!R;$("#pfyW").hidden=R||$("#pfyW").hidden;if(R){const n=list().length;$("#resH").textContent=st.coll?`${COLL[st.coll][0]} · ${n} home${n===1?"":"s"}`:st.place?`${n} home${n===1?"":"s"} in ${st.place.name}`:`${n} home${n===1?"":"s"} available`}
+function renderGrid(){renderPicked();renderNew();const R=!!st.results;drawResMap(R);$("#resW").hidden=!R;$("#pfyW").hidden=R||$("#pfyW").hidden;if(R){const n=list().length;$("#resH").textContent=st.coll?`${COLL[st.coll][0]} · ${n} home${n===1?"":"s"}`:st.place?`${n} home${n===1?"":"s"} in ${st.place.name}`:`${n} home${n===1?"":"s"} available`}
  const L=list();
  $("#grid").innerHTML=L.length?L.map((h,i)=>`<button class="cardL" data-id="${h.id}" style="animation-delay:${i*60}ms" aria-label="${esc(h.name)}, ${esc(h.city)}">
   <div class="ph">${art(h)}${h.fho?'<span class="tag">🎁 First hour free</span>':isNew(h)?'<span class="tag">✨ New here</span>':""}<span class="heart" data-fav="${h.id}" role="button" tabindex="0" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${st.fav.has(h.id)?"#f2542d":"rgba(0,0,0,.35)"}" stroke="#fff" stroke-width="2"/></svg></span></div>
@@ -651,7 +657,7 @@ function sheet(h){
 ${NRP?`<fieldset class="box" style="margin:12px 0"><legend class="lbl" style="padding:0 4px">Choose a rate</legend>${[[false,"Refundable",polOf(h)],[true,`Non-refundable · ${NRP}% off the slot`,"No refund if you cancel. The host can still cancel with a full refund to you."]].map(([v,n,d])=>`<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer"><input type="radio" name="rate" value="${v?1:0}" ${NR===v?"checked":""} style="margin-top:4px;accent-color:#C73D1C"><span><b>${n}</b><br><span class="sub">${esc(d)}</span></span></label>`).join("")}</fieldset>`:""}
   <div class="lbl">Choose your slot</div><div class="seg" id="dSeg">${[3,6,12].map(n=>`<button type="button" data-h="${n}" aria-pressed="${n===slot}">${n}h · ${inr(PX[n])}</button>`).join("")}</div>
   <div class="lbl">Start time</div><div class="times">${LIVE?(free==null?'<span class="sub">Checking free times…</span>':free.length?free.map(iso=>{const t=new Date(iso).toLocaleTimeString(PREF.locale,{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:tzOf(h)});return `<button data-t="${t}" data-iso="${iso}" aria-pressed="${t===time}">${t}</button>`}).join(""):'<span class="sub">No free start times on this date. Try another date.</span>'):TIMES.map((t,i)=>`<button data-t="${t}" aria-pressed="${t===time}" ${booked.has(i)||!endOk(t)?"disabled":""}>${t}</button>`).join("")}</div>
-  <div class="lbl">Make it special</div>${AD.map((a,i)=>`<label class="add"><input type="checkbox" data-a="${i}" ${adds.has(i)?"checked":""}><span>${a[0]}</span><span>${inr(a[1])}</span></label>`).join("")}
+  ${AD.length?'<div class="lbl">Make it special</div>':""}${AD.map((a,i)=>`<label class="add"><input type="checkbox" data-a="${i}" ${adds.has(i)?"checked":""}><span>${a[0]}</span><span>${inr(a[1])}</span></label>`).join("")}
   <div style="margin-top:14px"><div class="row"><span>${slot}-hour escape</span><span>${inr(base)}</span></div>
   ${add?`<div class="row"><span>Extras</span><span>${inr(add)}</span></div>`:""}
   <div class="row"><span>Service fee</span><span>${inr(fee)}</span></div>
@@ -849,7 +855,8 @@ function setMode(m){host=m;$("#guest").hidden=m;$("#host").hidden=!m;hostBtn();$
 
 const d=new Date();$("#date").value=d.toISOString().slice(0,10);$("#date").min=$("#date").value;
 $("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.slot=+b.dataset.h;if(LIVE)setTimeout(loadWeekAvail,0);$("#seg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSun();renderGrid()};
-$("#sForm").onsubmit=async e=>{e.preventDefault();st.results=true;st.coll=null;setTimeout(pushHist,0);if(!$("#city").value.trim())st.place=null;else if(!st.place||st.place.name!==$("#city").value.trim())st.place={name:$("#city").value.trim().split(",")[0],ll:null};st.free=null;
+$("#sForm").onsubmit=async e=>{e.preventDefault();st.results=true;st.coll=null;setTimeout(pushHist,0);if(!$("#city").value.trim())st.place=null;else if(!st.place||(st.place.name!==$("#city").value.trim()&&st.place.label!==$("#city").value.trim()))st.place={name:$("#city").value.trim().split(",")[0],ll:null};st.free=null;
+ if(st.place&&!st.place.ll){try{const q=$("#city").value.trim();const j=await (await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=1&lang=en&lat=22.5&lon=79&location_bias_scale=0.2`)).json();const f=j.features?.[0];if(f){const p=f.properties;st.place.ll=[f.geometry.coordinates[1],f.geometry.coordinates[0]];st.place.r=["district","locality","street","house"].includes(p.type)?8:p.type==="city"?35:40}}catch(e){}}
  const btn=e.target.querySelector(".go"),d=$("#date").value,t=$("#at").value||null;st.at=t;
  if(LIVE&&d){btn.disabled=true;btn.textContent="Searching…";
   const {data,error}=await sb.rpc("search_available",{p_date:d,p_hours:st.slot,p_time:t});
@@ -1299,7 +1306,7 @@ async function boot(){
     addons:(l.addon_items||[]).filter(a=>a.active).map(a=>[a.name,a.price_paise/100,a.id])});st.open[l.id]=true});
   const {data:sc}=await sb.from("listing_scores").select("listing_id,static_score");(sc||[]).forEach(r=>{const h=HOMES.find(x=>String(x.id)===String(r.listing_id));if(h)h.ss=+r.static_score});
   const {data:fx}=await sb.from("settings").select("value").eq("key","fx_per_inr").maybeSingle();if(fx?.value)FX=fx.value;
-  LIVE=true;loadWeekAvail();
+  LIVE=true;loadWeekAvail();try{$("#sampleNote")&&($("#sampleNote").hidden=true);const {data:LL}=await sb.rpc("public_locations");(LL||[]).forEach(r=>{const h=HOMES.find(x=>String(x.id)===String(r.id));if(h)h.ll=[+r.lat,+r.lng]});renderGrid()}catch(e){}
   sb.auth.onAuthStateChange(()=>{loadProfile()});
   await loadProfile();
  }catch(e){LIVE=false;try{window.sbLog&&window.sbLog("live-load",(e&&(e.message||e.details))||String(e))}catch(_){}const n=document.createElement("p");n.className="sub";n.style.cssText="text-align:center;margin:0;padding:6px;background:var(--soft)";n.textContent="Preview mode — showing sample homes. Live data loads when the app runs on its own site.";document.body.prepend(n)}
