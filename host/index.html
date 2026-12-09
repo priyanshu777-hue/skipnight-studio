@@ -364,6 +364,7 @@ html,body{overflow-x:hidden;max-width:100%}@media(max-width:900px){.mtop .trav{w
 .wks button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0}.c-cln{background:light-dark(#e3f1ef,#1d2c2a)!important}
 .impb{border-radius:22px;padding:18px;margin:0 0 18px;background:linear-gradient(135deg,#fff1ea,#fbeef6);border:1px solid #f6d9d0}.impb p{margin:4px 0 10px}.impr{display:flex;gap:8px}.impr input{flex:1;min-width:0}
 .addfab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#ff7a3d,#d9336b);color:#fff!important;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 18px;box-shadow:0 10px 24px rgba(217,51,107,.35)}@media(min-width:901px){.addfab{bottom:24px}}
+.drb{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-radius:18px;padding:14px 16px;margin:0 0 16px;background:#fff7ef;border:1px solid #f6dcc8}
 </style><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"><script>(function(){var n=0;function rep(src,m){try{if(n++>5||location.protocol==="file:")return;var K="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn",u="https://nohqxxsqeckqgegdoorb.supabase.co/rest/v1/rpc/log_error";fetch(u,{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({p_source:src,p_message:String(m).slice(0,500),p_url:location.href.slice(0,300)})}).catch(function(){})}catch(e){}}
 window.addEventListener("error",function(e){if(e.message)rep("js",e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno)});
 window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason&&e.reason.message)||e.reason)});window.sbLog=rep})();</script></head><body>
@@ -531,7 +532,10 @@ async function listings(){
  const v=$("#view");
  v.innerHTML=`<div class="top"><div><h1>Your listings</h1><p class="mut">Open or pause each home for hourly bookings.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sec" href="#performance">Performance</a><a class="btn sec" href="#reviews">Reviews</a><a class="btn sec" href="#arrival">Arrival guide</a><button class="btn pri" id="add">Add a home</button></div></div>
  <div style="margin-bottom:16px"><label class="mut" for="q" style="display:block;margin-bottom:6px">Search your homes</label><input id="q" class="search" type="search" value="${esc(q)}" placeholder="Name or city"></div>
- <div id="lg">${loading(2)}</div>${demoBar()}`;
+ <div id="drB"></div><div id="lg">${loading(2)}</div>${demoBar()}`;
+ try{const D=JSON.parse(localStorage.getItem("sn_draft")||"null");if(D&&D.L&&(D.L.title||D.L.addr?.city||(D.L.photos||[]).length)){$("#drB").innerHTML=`<div class="drb"><div><b>📝 Unfinished listing</b><p class="mut" style="margin:2px 0 0">${esc(D.L.title||"Untitled home")} · step ${(D.s||0)+1}</p></div><div style="display:flex;gap:8px"><button class="btn sec sm" id="drD">Discard</button><button class="btn pri sm" id="drC">Continue</button></div></div>`;
+  $("#drC").onclick=()=>{NW=D.L;nwStep=D.s||0;location.hash="#new"};
+  $("#drD").onclick=async()=>{if(!confirm("Discard this draft?"))return;try{if(LIVE&&D.L.id)await sb.from("listings").delete().eq("id",D.L.id).eq("status","draft")}catch(e){}localStorage.removeItem("sn_draft");$("#drB").innerHTML="";toast("Draft discarded")}}}catch(e){}
  let L;try{L=await db.hostListings()}catch(x){$("#lg").innerHTML=errorBox("listings");return}
  const draw=()=>{const F=L.filter(l=>(l.title+" "+l.city).toLowerCase().includes(q.toLowerCase()));
   const ST={listed:["Listed","p-ok"],in_review:["Waiting for ID check","p-wait"],paused:["Paused","p-off"],draft:["Draft","p-off"],pending:["In review","p-wait"],rejected:["Changes needed","p-in"]};
@@ -543,7 +547,7 @@ async function listings(){
  };
  draw();
  $("#q").oninput=e=>{q=e.target.value;draw()};
- const add=()=>{location.hash="#new"};
+ const add=()=>{window._freshNew=1;location.hash="#new"};
  $("#add").onclick=add;
  $("#lg").onclick=async e=>{if(e.target.closest("[data-add]"))return add();if(e.target.closest("[data-clear]")){q="";$("#q").value="";return draw()}
   const hs=e.target.closest("[data-hset]");if(hs){calL=hs.dataset.hset;hsTab="pricing";location.hash="#home-settings";return}
@@ -922,7 +926,7 @@ let leafLoaded=null;
 const loadLeaflet=()=>leafLoaded||(leafLoaded=new Promise(ok=>{if(window.L)return ok(true);const c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.append(c);const s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.onload=()=>ok(true);s.onerror=()=>ok(false);document.head.append(s)}));
 const counter=(id,label,val,min,max)=>`<div class="ctr"><span id="${id}-l">${label}</span><span class="cb"><button type="button" data-ct="${id}" data-d="-1" aria-label="Fewer ${label.toLowerCase()}" ${val<=min?"disabled":""}>−</button><b aria-live="polite" aria-labelledby="${id}-l">${val}</b><button type="button" data-ct="${id}" data-d="1" aria-label="More ${label.toLowerCase()}" ${val>=max?"disabled":""}>+</button></span></div>`;
 function newHome(){
- if(!NW){try{const D=JSON.parse(localStorage.getItem("sn_draft")||"null");if(D&&D.L){NW=D.L;nwStep=D.s||0}}catch(e){}}
+ if(window._freshNew){window._freshNew=0;NW=null;nwStep=0}
  if(!NW)NW={id:null,ptype:"",place:"entire",addr:{line1:"",street:"",landmark:"",locality:"",city:"",state:"",pin:"",country:"IN"},q:"",results:[],lat:null,lng:null,exact:false,
   max_guests:4,bedrooms:1,beds:1,bathrooms:1,amen:[],photos:[],title:"",hl:[],description:"",open_from:10,open_to:22,buffer:1,rules:"Respect the guest limit. Quiet after 10 pm. No smoking indoors.",policy:"flexible",
   mode:"instant",prices:{3:0,6:0,12:0},wkend:0,newdisc:0,fho:0,lastmin:0,wkday:0,longdisc:0,safety:{camera:false,noise:false,weapons:false,note:""},pay:{holder:"",acc:"",ifsc:"",upi:"",pan:""}};
@@ -1274,6 +1278,6 @@ hostBoot();
 function add(i){if(i.dataset.eye)return;i.dataset.eye=1;var w=document.createElement("span");w.style.cssText="position:relative;display:block";i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingRight="52px";var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Show password");b.innerHTML=on;b.style.cssText="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:inherit;opacity:.7;cursor:pointer;display:grid;place-items:center";
 b.onclick=function(){var s=i.type==="password";i.type=s?"text":"password";b.innerHTML=s?off:on;b.setAttribute("aria-label",s?"Hide password":"Show password")};w.appendChild(b)}
 function scan(){document.querySelectorAll('input[type=password]').forEach(add)}new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan()})()</script>
-<a class="addfab" id="addfab" href="#new">＋ List a home</a>
+<a class="addfab" id="addfab" href="#new" onclick="window._freshNew=1">＋ List a home</a>
 <script>addEventListener("hashchange",()=>{const f=document.getElementById("addfab");if(f)f.hidden=/^#(new|edit)/.test(location.hash)});document.getElementById("addfab").hidden=/^#(new|edit)/.test(location.hash);</script>
 </body></html>
