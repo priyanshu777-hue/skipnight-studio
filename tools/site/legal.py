@@ -4,7 +4,7 @@ CONFIG = dict(
   company="Red Flag Homes Network Private Limited",
   address="GH 14, Paschim Vihar, New Delhi, India",
   email="support@skipnight.com", whatsapp="",
-  grievance_name="The Grievance Officer, SkipNight", grievance_email="support@skipnight.com",
+  grievance_name="SkipNight Grievance Officer", grievance_email="support@skipnight.com",
   updated="3 December 2026",
 )
 C = CONFIG
@@ -42,7 +42,7 @@ TERMS = ("Terms of Service", "The rules for using SkipNight to book or host home
 ])
 
 PRIVACY = ("Privacy Policy", "How SkipNight collects, uses and protects your personal data, under India's Digital Personal Data Protection Act, 2023.", [
- sec("1. Who is responsible", f"{C['company']} ({C['address']}) is the Data Fiduciary (data controller) for SkipNight. This policy is written to meet India's Digital Personal Data Protection Act, 2023, and, for users outside India, the EU/UK GDPR and US state privacy laws such as the California Consumer Privacy Act. Questions or complaints: our Grievance Officer, {C['grievance_name']}, {C['grievance_email']}."),
+ sec("1. Who is responsible", f"{C['company']} ({C['address']}) is the Data Fiduciary (data controller) for SkipNight. This policy is written to meet India's Digital Personal Data Protection Act, 2023, and, for users outside India, the EU/UK GDPR and US state privacy laws such as the California Consumer Privacy Act. Questions or complaints: our Grievance Officer at {C['grievance_email']}."),
  sec("2. What we collect", ul(
    "<b>Account:</b> name, email, phone number, profile photo (optional), language and currency choice.",
    "<b>Identity check (guests):</b> a photo of your government ID and its verification result.",
