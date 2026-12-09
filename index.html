@@ -689,16 +689,18 @@ function blockedModal(bits,onEdit){const d=document.createElement("div");d.class
  ${bits.map(b=>`<p style="font-size:18px;color:var(--mut)">“${esc(b.trim())}”</p>`).join("")}<button class="btn pri" id="bmE" style="width:100%;margin-top:12px">Edit message</button></div>`;
  document.body.append(d);const c=()=>{d.remove();onEdit&&onEdit()};$("#bmE").focus();$("#bmE").onclick=c;$("#bmX").onclick=c;d.onkeydown=e=>{if(e.key==="Escape")c()}}
 const dbBlocked=err=>{const m=/CONTACT_BLOCKED:(.*)/.exec(err?.message||"");return m?m[1].split("|"):null};
-/* ---- payments: Razorpay in India (UPI, cards, net banking, international cards) ---- */
-function loadRzp(){return window.Razorpay?Promise.resolve(true):new Promise(ok=>{const sc=document.createElement("script");sc.src="https://checkout.razorpay.com/v1/checkout.js";sc.onload=()=>ok(true);sc.onerror=()=>ok(false);document.head.append(sc)})}
+/* ---- payments: Cashfree in India (UPI, cards, net banking, wallets) ---- */
+function loadCf(){return window.Cashfree?Promise.resolve(true):new Promise(ok=>{const sc=document.createElement("script");sc.src="https://sdk.cashfree.com/js/v3/cashfree.js";sc.onload=()=>ok(true);sc.onerror=()=>ok(false);document.head.append(sc)})}
 async function payBooking(bid,h){
  const o=await sb.functions.invoke("pay",{body:{action:"order",booking_id:bid}});
  if(o.error){let m="Payment could not start. Your slot is held — try again from Trips.";try{const j=await o.error.context.json();if(j.error)m=j.error==="Payments are not set up yet"?"Payments open soon. Unpaid holds expire after 15 minutes.":j.error}catch(e){}return m}
- if(!await loadRzp())return "Couldn't load the payment window. Check your connection and pay from Trips.";
- return new Promise(done=>{const rz=new Razorpay({key:o.data.key,order_id:o.data.order_id,amount:o.data.amount,currency:o.data.currency,name:"SkipNight",description:(h&&h.name)||"Booking",
-  prefill:{email:USER.email||"",contact:USER.phone||""},theme:{color:"#C73D1C"},
-  handler:async r=>{const v=await sb.functions.invoke("pay",{body:{action:"verify",booking_id:bid,...r}});done(!v.error&&["confirmed","already_done"].includes(v.data?.result)?"paid":"We got your payment and are confirming it. Check Trips in a minute.")},
-  modal:{ondismiss:()=>done("closed")}});rz.on("payment.failed",()=>{});rz.open()})
+ if(!await loadCf())return "Couldn't load the payment window. Check your connection and pay from Trips.";
+ const cf=Cashfree({mode:o.data.mode});
+ const r=await cf.checkout({paymentSessionId:o.data.session,redirectTarget:"_modal"}).catch(e=>({error:e}));
+ const v=await sb.functions.invoke("pay",{body:{action:"verify",booking_id:bid,order_id:o.data.order_id}});
+ if(!v.error&&["confirmed","already_done"].includes(v.data?.result))return "paid";
+ if(v.data?.result==="not_paid")return r&&r.paymentDetails?"We got your payment and are confirming it. Check Trips in a minute.":"closed";
+ return "We got your payment and are confirming it. Check Trips in a minute.";
 }
 function regionModal(){
  const d=document.createElement("div");d.className="cfwrap";d.innerHTML=`<div class="cf" role="dialog" aria-modal="true" aria-labelledby="rgT" style="max-width:520px;width:calc(100% - 32px)">
@@ -903,7 +905,7 @@ function trip(){
  $("#rcpt").onclick=()=>{const m2=tripMoney(t),cur=t.cur||"INR";docView(`${docHead("Receipt")}<h2 style="margin:18px 0 4px">Your receipt from SkipNight</h2><p class="sub">Receipt for ${esc(code)} · ${fmtD(new Date(t.booked||Date.now()))}</p>
   <div class="dg"><div class="dbox"><b>${esc(h.city||"")}</b><p>${t.hours}-hour slot · ${esc(h.name)}</p><p class="sub">${fmtD(t.start)} · ${fmtT(t.start)}–${fmtT(endT(t))}<br>${t.guests} guest${t.guests>1?"s":""}<br>Confirmation code: ${esc(code)}${t.names?`<br>Travellers: ${esc(t.names)}`:""}</p><p class="sub"><b>Cancellation policy</b><br>${t.nonref?"This reservation is non-refundable.":esc(polOf(h))}</p></div>
   <div class="dbox"><b>Price breakdown</b>${[[`${t.hours}-hour slot`,m2.slot],...(m2.ex?[["Extras",m2.ex]]:[]),["Service fee",m2.fee]].map(([a,v])=>`<div class="row"><span>${a}</span><span>${charged(v,cur)}</span></div>`).join("")}<div class="row tot"><span>Total (${cur})</span><span>${charged(m2.tot,cur)}</span></div>
-  <b style="display:block;margin-top:14px">Payment</b><div class="row"><span>Razorpay · ${fmtD(new Date(t.booked||Date.now()))}</span><span>${charged(m2.now??m2.tot,cur)}</span></div><div class="row"><span>Due to the host at check-in (paid directly, not through SkipNight)</span><span>${charged(m2.atProp??0,cur)}</span></div>${t.status==="cancelled"?`<div class="row"><span>Refunded</span><span>−${charged(t.refund||0,cur)}</span></div>`:""}</div></div>
+  <b style="display:block;margin-top:14px">Payment</b><div class="row"><span>Paid online · ${fmtD(new Date(t.booked||Date.now()))}</span><span>${charged(m2.now??m2.tot,cur)}</span></div><div class="row"><span>Due to the host at check-in (paid directly, not through SkipNight)</span><span>${charged(m2.atProp??0,cur)}</span></div>${t.status==="cancelled"?`<div class="row"><span>Refunded</span><span>−${charged(t.refund||0,cur)}</span></div>`:""}</div></div>
   <p class="sub" style="margin-top:18px">Payment processed by Red Flag Homes Network Private Limited, Flat No. 985, GH 14, Paschim Vihar, Sunder Vihar, New Delhi 110087, India, on behalf of the host. Refunds follow the home's cancellation policy and our <a href="/refunds.html">Refund Policy</a>. A tax invoice for SkipNight's fees is emailed separately.</p>`,true)};
  const visa=()=>docView(`${docHead("Reservation details")}<h2 style="margin:18px 0">${esc(h.name)}</h2><div class="dg"><div><span class="sub">Check-in</span><br><b>${fmtT(t.start)}</b><br>${fmtD(t.start)}</div><div style="text-align:right"><span class="sub">Checkout</span><br><b>${fmtT(endT(t))}</b><br>${fmtD(endT(t))}</div></div>
   <div class="rd"><span class="sub">Who's coming</span><b>${t.guests} guest${t.guests>1?"s":""}</b><span>${esc(t.names||(USER.legal||USER.pref||""))}</span></div><div class="rd"><span class="sub">Confirmation code</span><b>${esc(code)}</b></div><div class="rd"><span class="sub">Address</span><span>${esc(h.area||h.city||"")}</span></div><div class="rd"><span class="sub">Amount paid</span><b>${charged(tripMoney(t).tot,t.cur||"INR")}</b></div>`,true);

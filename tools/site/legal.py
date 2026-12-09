@@ -24,7 +24,7 @@ TERMS = ("Terms of Service", "The rules for using SkipNight to book or host home
    "Some homes confirm instantly. Others need the host to accept your request first; you are not charged unless they accept, and you then have 12 hours to pay.",
    "A booking is confirmed only when payment succeeds. Unpaid holds are released automatically.",
    "The exact address and arrival details are shared after confirmation.")),
- sec("5. Payments", "Payments are processed by Razorpay. SkipNight does not store your card or UPI details. SkipNight collects the payment as the host's agent and pays the host their share after the slot ends."),
+ sec("5. Payments", "Payments are processed by Cashfree. SkipNight does not store your card or UPI details. SkipNight collects the payment as the host's agent and pays the host their share after the slot ends."),
  sec("6. Cancellations and refunds", "Each home shows its cancellation policy before you book. Refunds follow our <a href=\"/refunds.html\">Cancellation &amp; Refund Policy</a>."),
  sec("7. Your responsibilities as a guest", ul(
    "Stay within the guest limit and the booked time. Leave on time so the next guest can arrive.",
@@ -47,7 +47,7 @@ PRIVACY = ("Privacy Policy", "How SkipNight collects, uses and protects your per
    "<b>Account:</b> name, email, phone number, profile photo (optional), language and currency choice.",
    "<b>Identity check (guests):</b> a photo of your government ID and its verification result.",
    "<b>Hosts:</b> home address and map location, photos, payout details (bank account and IFSC or UPI ID), PAN for tax records, optional GSTIN.",
-   "<b>Bookings and payments:</b> what you booked and paid, refunds, and the payment reference from Razorpay. We never receive your full card or UPI PIN.",
+   "<b>Bookings and payments:</b> what you booked and paid, refunds, and the payment reference from Cashfree. We never receive your full card or UPI PIN.",
    "<b>Messages and reviews</b> you send on SkipNight.",
    "<b>Technical:</b> basic device and log information needed to run and secure the service.")),
  sec("3. Why we use it", ul(
@@ -59,7 +59,7 @@ PRIVACY = ("Privacy Policy", "How SkipNight collects, uses and protects your per
    "We process data on the basis of your consent and for the legitimate uses the DPDP Act allows, such as performing the booking you asked for and complying with law."),
  sec("4. Who we share it with", ul(
    "<b>The other side of your booking:</b> hosts see a guest's first name, group size and messages; guests see the host's first name, the home, and — after confirmation — the exact address and arrival guide.",
-   "<b>Service providers</b> who process data for us under contract: Supabase (database and storage, servers in Mumbai, India), Razorpay (payments), our email provider, Meta (WhatsApp messages, if you opt in), and OpenStreetMap (map display for hosts).",
+   "<b>Service providers</b> who process data for us under contract: Supabase (database and storage, servers in Mumbai, India), Cashfree (payments), our email provider, Meta (WhatsApp messages, if you opt in), and OpenStreetMap (map display for hosts).",
    "<b>Authorities</b> when the law requires it.")),
  sec("4A. International transfers", "Our main database is in India. If you book or host in another country, your data may be processed there and by our service providers abroad. We use contracts with recognised safeguards (such as the EU Standard Contractual Clauses) when the law requires them."),
  sec("5. How long we keep it", "We keep account data while your account is open. Booking, payment and tax records are kept for as long as Indian law requires (usually 8 years). ID images are kept only as long as needed for verification and safety, and deleted when you close your account unless the law requires otherwise. Messages are kept while the account is open."),
@@ -86,7 +86,7 @@ REFUNDS = ("Cancellation & Refund Policy", "What happens to your money if a book
  sec("3. If the host cancels", "You get a full refund of everything you paid online. You owe the host nothing. We will try to help you find another home."),
  sec("4. If something is wrong when you arrive", "Tell the host and us (in the app or on WhatsApp) within the first hour of your slot, with photos. If the home is unsafe, can't be accessed, or is very different from the listing, we may give a full or partial refund. Problems reported after the slot ends can be harder to verify."),
  sec("5. No-shows and late arrival", "If you don't arrive, the online payment is not refunded and half of it goes to the host. If you arrive late, the slot still ends at the booked time and you still pay the host the full amount due."),
- sec("6. How and when refunds arrive", "Refunds go back to the original payment method through our payment provider (Razorpay in India; local providers in other countries), in the currency you paid. After we send a refund, banks usually take 5–7 working days to show it. You can see refund status in Trips."),
+ sec("6. How and when refunds arrive", "Refunds go back to the original payment method through our payment provider (Cashfree in India; local providers in other countries), in the currency you paid. After we send a refund, banks usually take 5–7 working days to show it. You can see refund status in Trips."),
  sec("6A. Your legal rights", "This policy does not remove any rights you have under the consumer law of your country, such as statutory refund rights where a service is not provided as described."),
  sec("7. Contact", f"{C['email']} · WhatsApp {C['whatsapp']}"),
 ])

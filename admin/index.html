@@ -388,7 +388,7 @@ async function refunds(){const L=await db.refunds();const P=L.filter(r=>r.status
  const RS={pending:["To send","p-wait"],refunded:["Sent","p-ok"],failed:["Failed","p-bad"]};
  const rows=a=>a.map(r=>`<tr><td><code>${esc(String(r.booking_id).slice(0,8))}</code></td><td>${esc(r.reason||"Cancellation")}</td><td>${dt(r.created_at)}</td><td>${pill(RS,r.status)}</td><td class="n">${money(r.amount_paise,r.currency)}</td><td>${r.status==="pending"?`<button class="btn pri sm" data-send="${r.id}">Send</button>`:""}</td></tr>`).join("");
  const T=a=>`<div class="scroll"><table class="stack"><thead><tr><th>Booking</th><th>Reason</th><th>Queued</th><th>Status</th><th class="n">Amount</th><th></th></tr></thead><tbody>${rows(a)}</tbody></table></div>`;
- V().innerHTML=`<div class="top"><div><h1>Refunds</h1><p class="mut">Cancellations and refunds you queue land here. "Send" returns the money through Razorpay to the guest's original payment method.</p></div></div>
+ V().innerHTML=`<div class="top"><div><h1>Refunds</h1><p class="mut">Cancellations and refunds you queue land here. "Send" returns the money through Cashfree to the guest's original payment method.</p></div></div>
  <h2>To send</h2>${P.length?T(P):'<p class="mut">Nothing to send.</p>'}<h2 style="margin-top:24px">History</h2>${D.length?T(D):'<p class="mut">No refunds yet.</p>'}`;
  V().onclick=async e=>{const b=e.target.closest("[data-send]");if(!b)return;b.disabled=true;b.textContent="Sending…";if(ok(await db.sendRefund(b.dataset.send),"Refund sent")){refunds();badges()}else{b.disabled=false;b.textContent="Send"}}}
 
