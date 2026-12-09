@@ -26,6 +26,11 @@ TERMS = ("Terms of Service", "The rules for using SkipNight to book or host home
    "The exact address and arrival details are shared after confirmation.")),
  sec("5. Payments", "Payments are processed by an RBI-authorised payment gateway. SkipNight does not store your card or UPI details. SkipNight collects the payment as the host's agent and pays the host their share after the slot ends."),
  sec("6. Cancellations and refunds", "Each home shows its cancellation policy before you book. Refunds follow our <a href=\"/refunds.html\">Cancellation &amp; Refund Policy</a>."),
+ sec("6A. First hour on us", ul(
+   "On homes with the First hour free badge, or with the FIRSTHOUR code or 200 reward points on other homes, the first hour of your slot is free, up to a maximum of ₹500 per booking. If one hour costs more than ₹500, you pay the difference.",
+   "One first-hour offer per booking. If a home already gives the first hour free, the code and points are not added on top and stay unused for another home.",
+   "The FIRSTHOUR code can be used once per account. It has no cash value and cannot be transferred.",
+   "We may change or end this offer at any time; bookings already confirmed keep the offer they were booked with. We may cancel the offer on bookings that misuse it, such as several accounts for one person.")),
  sec("7. Your responsibilities as a guest", ul(
    "Stay within the guest limit and the booked time. Leave on time so the next guest can arrive.",
    "Follow the house rules and the law. No illegal activity, no events larger than the home allows, no smoking where it isn't allowed.",
