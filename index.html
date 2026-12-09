@@ -511,6 +511,7 @@ window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason
   <div><b>SkipNight</b><a href="/how-it-works.html">How it works</a><a href="/blog/">Blog</a><a href="/host.html">Become a host</a><a href="#help" data-g="help">Help</a><a href="/contact.html">Contact</a></div>
   <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refunds.html">Cancellation &amp; refunds</a><a href="/host-agreement.html">Host agreement</a></div>
   <div><b>Cities</b><a href="/hourly-stays/delhi.html">Delhi</a><a href="/hourly-stays/mumbai.html">Mumbai</a><a href="/hourly-stays/goa.html">Goa</a><a href="/hourly-stays/bengaluru.html">Bengaluru</a><a href="/hourly-stays/delhi-airport.html">Delhi Airport</a><a href="/hourly-stays/mumbai-airport.html">Mumbai Airport</a></div>
+  <div><b>Reviews</b><a href="https://www.trustpilot.com/review/skipnight.com" target="_blank" rel="noopener">★ Trustpilot</a><a href="#" id="gRevLink" target="_blank" rel="noopener" hidden>★ Google reviews</a></div>
   <div><b>Follow</b><a href="https://instagram.com/" rel="noopener">Instagram</a><a href="https://x.com/" rel="noopener">X</a><a href="https://linkedin.com/" rel="noopener">LinkedIn</a></div>
  </div>
  <div class="fbot"><span>© 2026 SkipNight</span><button class="btn ghost" id="rgB" style="min-height:40px">🌐 English · INR</button></div>
@@ -1000,7 +1001,7 @@ function trip(){
   if(!ov){toast("Pick a star rating");return}if(body.length<10){toast("Write a few words (10+ characters)");$("#rvt").focus();return}
   const cats={};$("#rvf").querySelectorAll("[data-cat]").forEach(x=>{if(x.value)cats[x.dataset.cat]=+x.value});
   if(LIVE){const {data,error}=await sb.rpc("submit_review",{p_booking:t.id,p_rating:ov,p_body:body,p_categories:cats});if(error){toast(error.message);return}toast(data==="published"?"Review published":"Review saved")}else toast("Review saved");
-  t.reviewed=true;trip()});
+  t.reviewed=true;trip();if(ov>=4)setTimeout(()=>{if(confirm("Thanks! Would you also rate SkipNight on Trustpilot? It takes 30 seconds and helps others find us."))window.open("https://www.trustpilot.com/evaluate/skipnight.com","_blank")},600)});
  $("#pageIn").querySelector("[data-chat]").onclick=()=>{curChat=t.id};
  $("#cx")&&($("#cx").onclick=()=>{const r=refundFor(t);$("#cfz").innerHTML=`<div class="cf" role="alertdialog" aria-labelledby="cft"><b id="cft">Cancel this booking?</b><p class="sub">You'll get ${inr(r)} back${r===m.tot?" — a full refund":""}.</p><div class="sup"><button class="btn pri" id="cy" style="background:#b42318;border-color:#b42318">Yes, cancel</button><button class="btn sec" id="cn">Keep booking</button></div></div>`;$("#cn").focus();
   $("#cn").onclick=()=>{$("#cfz").innerHTML="";$("#cx").focus()};$("#cy").onclick=async()=>{if(LIVE){const {data,error}=await sb.rpc("cancel_booking",{p_booking:t.id});if(error){toast(error.message);return}toast("Cancelled — "+inr((data||0)/100)+" refund");await loadTrips();curTrip=t.id;return trip()}t.status="cancelled";t.refund=r;toast("Cancelled — "+inr(r)+" refund on its way");trip()}});
@@ -1201,6 +1202,7 @@ function account(){
   <a class="li" href="#verify"><span>ID verification<small>${USER.id==="verified"?"Verified":"Not verified"}</small></span><span class="chev">›</span></a>
   <a class="li" href="#notifications"><span>Notifications<small>WhatsApp, email, offers</small></span><span class="chev">›</span></a>
   <a class="li" href="#invite"><span>Invite friends<small>Earn 100 points per friend who books</small></span><span class="chev">›</span></a>
+  <a class="li" href="https://www.trustpilot.com/review/skipnight.com" target="_blank" rel="noopener"><span>Love SkipNight? ⭐<small>Leave us a review on Trustpilot — it helps a lot</small></span><span class="chev">›</span></a>
   <a class="li" href="#points"><span>SkipNight points ⭐<small id="ptsS">Earn on every stay, get free hours</small></span><span class="chev">›</span></a>
   <a class="li" href="#help"><span>Help &amp; support<small>Questions, refunds, urgent problems</small></span><span class="chev">›</span></a>
   <a class="li" href="#payments"><span>Payments &amp; payouts<small>Payment history, refunds, credits</small></span><span class="chev">›</span></a>
