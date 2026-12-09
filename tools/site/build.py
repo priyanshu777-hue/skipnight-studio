@@ -24,7 +24,7 @@ CITIES = [
 LOGO = '<svg width="26" height="26" viewBox="1 7 28 21" aria-hidden="true"><path d="M3 22a12 12 0 0 1 24 0" fill="none" stroke="#f2542d" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="12" r="4" fill="#f2542d"/><path d="M3 26h24" stroke="#0f5b57" stroke-width="3" stroke-linecap="round"/></svg>'
 CSS = """
 @media(max-width:560px){.nav .nh{display:none}.nav .btn{padding:0 14px}}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1414);--ink:light-dark(#141414,#f1f1ee);--mut:light-dark(#62625f,#a3a8a6);--line:light-dark(#e6e4df,#263130);--soft:light-dark(#f6f5f1,#18211f);--acc:light-dark(#C73D1C,#ff7a59);--on:light-dark(#fff,#141414);--tl:light-dark(#0F5B57,#5fc4bc)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1414);--ink:light-dark(#141414,#f1f1ee);--mut:light-dark(#5a6375,#a3a8a6);--line:light-dark(#e4e8ef,#263130);--soft:light-dark(#f2f4f8,#18211f);--acc:light-dark(#C73D1C,#ff7a59);--on:light-dark(#fff,#141414);--tl:light-dark(#0F5B57,#5fc4bc)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
 h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.15;letter-spacing:-.02em;margin:0}h1{font-size:clamp(34px,6vw,60px);font-weight:800}h2{font-size:clamp(26px,4vw,38px);font-weight:800}h3{font-size:20px}
 a{color:inherit}.w{max-width:1120px;margin:0 auto;padding:0 20px}header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
@@ -46,13 +46,37 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-siz
 .nav .btn{white-space:nowrap}@media(max-width:480px){.nav .btn{min-height:40px;padding:0 10px;font-size:14px}.logo{font-size:18px}.nav nav{gap:4px!important}.w{padding:0 14px}}
 @media(max-width:800px){.hero,.g3,.g2{grid-template-columns:1fr}.hero{padding:36px 0 24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ===== SkipNight design v2: one system for every page ===== */
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}a.btn:not(.pri):not(.sec):not(.dark){color:var(--ink)}
+:root{--ink:light-dark(#1b2232,#eef1f6);--mut:light-dark(#5a6375,#a3acbb);--line:light-dark(#e4e8ef,#283041);
+--soft:light-dark(#f2f4f8,#171c27);--card:light-dark(#ffffff,#131824);--bg:light-dark(#ffffff,#0d111a);
+--acc:#e8432f;--acc-ink:#fff;--on:#fff;--grad:linear-gradient(100deg,#ff7a3d 0%,#e8432f 45%,#d9336b 100%);--navy:#141a28;--teal:#1b2232;--tl:light-dark(#1b2232,#eef1f6)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"cv11","ss01"}
+h1,h2,h3,.ln-h{font-family:"Inter Tight",Inter,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.035em!important;color:var(--ink)}
+h1{line-height:1.02!important}h2{line-height:1.08!important}h3{letter-spacing:-.02em!important;line-height:1.2}
+.logo{font-family:"Inter Tight",Inter,sans-serif!important;font-weight:700!important;letter-spacing:-.03em!important;color:var(--ink)!important}
+p,li{color:inherit}.mut,.sub{color:var(--mut)}
+/* buttons: pill, gradient primary, navy secondary */
+.btn{border-radius:999px;font-weight:600;letter-spacing:-.01em;transition:transform .15s ease,filter .15s ease,background .15s ease}
+.btn.pri{background:var(--grad)!important;border:0!important;color:#fff!important;box-shadow:0 8px 20px -8px rgba(232,67,47,.55)}
+.btn.pri:hover{filter:brightness(1.05)}.btn:active{transform:scale(.98)}
+.btn.sec,.btn.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* no shouting labels */
+[style*="text-transform:uppercase"]{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;color:var(--acc)!important}
+/* cards and surfaces */
+.card,.box,.dbox{border-radius:24px!important;border:0;background:var(--soft)}
+input,select,textarea{border-radius:14px!important;border-color:var(--line)!important}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)!important;outline:none;box-shadow:0 0 0 3px rgba(27,34,50,.12)}
+:focus-visible{outline:2px solid var(--ink)!important;outline-offset:2px}
+.dark{background:var(--navy)!important}
+.w.hero{padding-left:20px;padding-right:20px}@media(max-width:480px){.w.hero{padding-left:16px;padding-right:16px}}
 """
 def page(path, title, desc, body, jsonld, extra_js=""):
     url = SITE + path
     return f"""<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="SkipNight — Pause Anywhere"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>{CSS}</style><script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script></head><body>
 <header><div class="w nav"><a class="logo" href="/">{LOGO}skipnight</a><nav style="display:flex;gap:8px"><a class="btn nh" href="/how-it-works.html">How it works</a><a class="btn" href="/blog/">Blog</a><a class="btn nh" href="/host.html">Become a host</a><a class="btn pri" href="{APP}">Find a home</a></nav></div></header>
 <main>{body}</main>
@@ -76,7 +100,7 @@ function run(){const p=+f.p.value||0,s=+f.s.value||0,d=+f.d.value||0,m=p*s*d*4.3
 f.addEventListener('input',run);run();
 </script>"""
     faq = ''.join(f'<details><summary>{e(q)}</summary><p class="mut">{e(a)}</p></details>' for q,a in FAQ_HOST)
-    body = f"""<style>.why6{{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:20px}}.why6 .card h3{{font-size:19px;margin:8px 0 4px}}.ico{{font-size:26px}}.cmpT{{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}}.cmpT th,.cmpT td{{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}}.cmpT td:last-child,.cmpT th:last-child{{font-weight:700}}.steps4{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}}.dark{{background:#0d1114;color:#f4f2ee;padding:56px 0}}.dark h2{{color:#fff}}.dark .mut{{color:#b9bcbf}}.req li{{margin:8px 0}}</style>
+    body = f"""<style>.why6{{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:20px}}.why6 .card h3{{font-size:19px;margin:8px 0 4px}}.ico{{font-size:26px}}.cmpT{{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}}.cmpT th,.cmpT td{{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}}.cmpT td:last-child,.cmpT th:last-child{{font-weight:700}}.steps4{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}}.dark{{background:#141a28;color:#f2f4f8;padding:56px 0}}.dark h2{{color:#fff}}.dark .mut{{color:#b9bcbf}}.req li{{margin:8px 0}}</style>
 <div class="w hero"><div><p class="mut" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px">For owners and BnB hosts</p><h1>Earn from the hours your home sits empty.</h1>
 <p class="lead">List your villa, apartment or farmhouse for 3, 6 or 12-hour slots. Keep your nights on BnB. Guests pay you at the door.</p>
 <a class="btn pri" href="{HOST}#new">List your home, it's free</a> <a class="btn" href="#how">How it works</a>
