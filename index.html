@@ -1170,9 +1170,9 @@ function account(){
   <a class="li" href="#invite"><span>Invite friends<small>Give ₹200, get ₹200 credit</small></span><span class="chev">›</span></a>
   <a class="li" href="#help"><span>Help &amp; support<small>Questions, refunds, urgent problems</small></span><span class="chev">›</span></a>
   <a class="li" href="#payments"><span>Payments &amp; payouts<small>Payment history, refunds, credits</small></span><span class="chev">›</span></a>
-  <button class="li" data-soon="Login & security"><span>Login &amp; security<small>Devices, sessions</small></span><span class="chev">›</span></button>
-  <button class="li" data-soon="Privacy"><span>Privacy<small>Profile visibility, download or delete your data</small></span><span class="chev">›</span></button>
-  <button class="li" data-soon="Taxes"><span>Taxes<small>GST details for invoices</small></span><span class="chev">›</span></button></div></div>`);
+  <a class="li" href="#security"><span>Login &amp; security<small>Password, sign-out on all devices</small></span><span class="chev">›</span></a>
+  <a class="li" href="#privacy"><span>Privacy<small>Download or delete your data</small></span><span class="chev">›</span></a>
+  <a class="li" href="#taxes"><span>Taxes<small>GST details for invoices</small></span><span class="chev">›</span></a></div></div>`);
  $("#pageIn").querySelectorAll("[data-soon]").forEach(b=>b.onclick=()=>toast(b.dataset.soon+" comes in a later build"));
 }
 function personal(){
@@ -1211,7 +1211,38 @@ function payments(){
  $("#hp").onclick=()=>toast("Opens Payouts in the SkipNight Hosting app");
 }
 
-const GROUTES={trips,trip,wishlists,inbox,login,signup:login,reset:resetPw,"verify-email":verifyEmail,verify,menu,account,personal,notifications,payments,help,invite};
+async function security(){if(!USER.signedIn){after="#security";location.hash="#login";return}
+ let last="";if(LIVE){const {data}=await sb.auth.getUser();const t=data?.user?.last_sign_in_at;if(t)last=new Date(t).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}
+ page(`<div class="narrow">${back("#account","Account")}<h1 style="margin-top:8px">Login &amp; security</h1>
+ <div class="list" style="padding:18px"><h3 style="margin:0 0 4px">Change password</h3><p class="mut" style="margin:0 0 12px">Use at least 8 characters.</p>
+ <div class="f"><label for="np1">New password</label><input id="np1" type="password" autocomplete="new-password"></div><div class="f"><label for="np2">Confirm new password</label><input id="np2" type="password" autocomplete="new-password"></div>
+ <button class="btn pri" id="npS" style="margin-top:10px">Update password</button></div>
+ <div class="list" style="padding:18px;margin-top:16px"><h3 style="margin:0 0 4px">Devices</h3><p class="mut" style="margin:0 0 12px">${last?"Last sign-in: "+last+". ":""}Lost a phone or used a shared computer? Sign out everywhere, including this device.</p><button class="btn sec" id="soAll">Sign out of all devices</button></div></div>`);
+ $("#npS").onclick=async()=>{const a=$("#np1").value,b=$("#np2").value;if(a.length<8){toast("Password needs at least 8 characters");return}if(a!==b){toast("Passwords don't match");return}
+  if(LIVE){const {error}=await sb.auth.updateUser({password:a});if(error){toast(error.message);return}}$("#np1").value=$("#np2").value="";toast("Password updated")};
+ $("#soAll").onclick=async()=>{if(!confirm("Sign out of SkipNight on every device?"))return;if(LIVE)await sb.auth.signOut({scope:"global"});toast("Signed out everywhere");setTimeout(()=>{location.hash="#login";location.reload()},600)}}
+function privacy(){if(!USER.signedIn){after="#privacy";location.hash="#login";return}
+ page(`<div class="narrow">${back("#account","Account")}<h1 style="margin-top:8px">Privacy</h1>
+ <div class="list" style="padding:18px"><h3 style="margin:0 0 4px">Who sees what</h3><p class="mut" style="margin:0">Hosts see your first name, profile photo and verified status. Your phone number is shared only with the host of a confirmed booking. Your ID document is never shown to hosts.</p></div>
+ <div class="list" style="padding:18px;margin-top:16px"><h3 style="margin:0 0 4px">Download your data</h3><p class="mut" style="margin:0 0 12px">Get a file with your profile, bookings and saved homes.</p><button class="btn sec" id="dlD">Download my data</button></div>
+ <div class="list" style="padding:18px;margin-top:16px"><h3 style="margin:0 0 4px">Delete your account</h3><p class="mut" style="margin:0 0 12px">Upcoming bookings are cancelled under the normal rules. We erase your data within 30 days, except records the law asks us to keep.</p><button class="btn sec" id="delAcc2" style="color:#c0392b">Delete my account</button></div>
+ <p class="mut" style="margin-top:14px">Read the full <a href="/privacy">privacy policy</a>.</p></div>`);
+ $("#dlD").onclick=async()=>{let out={exported_at:new Date().toISOString()};if(LIVE){const {data:{user}}=await sb.auth.getUser();out.account={email:user.email,created_at:user.created_at};
+  for(const [k,q] of [["profile",sb.from("profiles").select("*").eq("id",user.id)],["bookings",sb.from("bookings").select("*").eq("guest_id",user.id)],["saved",sb.from("wishlists").select("*").eq("user_id",user.id)]]){const {data}=await q;out[k]=data||[]}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));a.download="skipnight-my-data.json";a.click();toast("Download started")};
+ $("#delAcc2").onclick=async()=>{if(!confirm("Delete your SkipNight account? Upcoming bookings will be cancelled under the normal rules, and your data is erased within 30 days."))return;if(LIVE){const r=await sb.rpc("open_ticket",{p_category:"account",p_subject:"Delete my account",p_body:"Please delete my account and personal data.",p_booking:null});if(r.error){toast("Couldn't send — email support@skipnight.com");return}}toast("Request sent. We'll confirm by email.")}}
+async function taxes(){if(!USER.signedIn){after="#taxes";location.hash="#login";return}
+ let m={};if(LIVE){const {data}=await sb.auth.getUser();m=data?.user?.user_metadata||{}}
+ page(`<div class="narrow">${back("#account","Account")}<h1 style="margin-top:8px">Taxes</h1><p class="mut">Booking for a business? Add your GST details and they'll appear on your SkipNight fee invoices.</p>
+ <div class="list" style="padding:18px"><div class="f"><label for="gN">Registered business name</label><input id="gN" value="${esc(m.gst_name||"")}"></div>
+ <div class="f"><label for="gI">GSTIN</label><input id="gI" maxlength="15" placeholder="22AAAAA0000A1Z5" style="text-transform:uppercase" value="${esc(m.gstin||"")}"></div>
+ <div class="f"><label for="gA">Billing address</label><input id="gA" value="${esc(m.gst_addr||"")}"></div>
+ <button class="btn pri" id="gS" style="margin-top:10px">Save</button>${m.gstin?` <button class="btn gho" id="gR">Remove</button>`:""}</div></div>`);
+ const save=async v=>{if(LIVE){const {error}=await sb.auth.updateUser({data:v});if(error){toast(error.message);return false}}return true};
+ $("#gS").onclick=async()=>{const g=$("#gI").value.trim().toUpperCase();if(!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(g)){toast("Enter a valid 15-character GSTIN");return}if(!$("#gN").value.trim()){toast("Add the registered business name");return}
+  if(await save({gstin:g,gst_name:$("#gN").value.trim(),gst_addr:$("#gA").value.trim()}))toast("GST details saved")};
+ $("#gR")&&($("#gR").onclick=async()=>{if(await save({gstin:null,gst_name:null,gst_addr:null})){toast("GST details removed");taxes()}})}
+const GROUTES={security,privacy,taxes,trips,trip,wishlists,inbox,login,signup:login,reset:resetPw,"verify-email":verifyEmail,verify,menu,account,personal,notifications,payments,help,invite};
 function groute(){const r=(location.hash||"").slice(1).split("?")[0];document.querySelectorAll("[data-g]").forEach(a=>a.toggleAttribute("aria-current",false));
  const a=document.querySelector(`[data-g="${r==="trip"?"trips":r}"]`);a&&a.setAttribute("aria-current","page");
  if(GROUTES[r]){GROUTES[r]();$("#page").focus()}else{$("#page").hidden=true;$("#host").hidden=true;$("#guest").hidden=false;renderGrid()}}
