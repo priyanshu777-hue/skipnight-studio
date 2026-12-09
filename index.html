@@ -533,6 +533,14 @@ s.was{color:#9aa1ad;font-weight:500;margin-right:4px}.dtag{display:inline-block;
 #sheet .gtk .hli{background:none!important;box-shadow:none!important;width:46px!important;height:46px!important;font-size:34px!important;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
 #sheet .gtk .kd summary:after{content:"›";position:absolute;right:4px;top:14px;font-size:26px;color:#999}
 #bk{border:1px solid var(--line);border-radius:22px;padding:18px!important;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+@media(max-width:700px){
+.gnav{justify-content:center!important;gap:8px!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;background:rgba(250,250,250,.92)!important;backdrop-filter:blur(12px)}
+.gnav a{flex:0 0 auto!important;flex-direction:row!important;height:46px!important;min-height:46px!important;width:56px!important;min-width:56px!important;padding:0!important;border-radius:999px!important}
+.gnav a[aria-current=page]{width:auto!important;padding:0 18px 0 14px!important;font-size:15px!important;gap:8px!important}
+.gnav a svg{width:21px!important;height:21px!important;margin:0!important}
+#modeBtn{padding:8px 12px!important;font-size:13px!important;white-space:nowrap}
+}
+@media(max-width:700px){:has(>#modeBtn){flex-wrap:nowrap!important;gap:8px!important;align-items:center!important}#ava{flex:none;width:40px!important;height:40px!important}.logo{flex-shrink:1;min-width:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"><script>(function(){var n=0;function rep(src,m){try{if(n++>5||location.protocol==="file:")return;var K="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn",u="https://nohqxxsqeckqgegdoorb.supabase.co/rest/v1/rpc/log_error";fetch(u,{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({p_source:src,p_message:String(m).slice(0,500),p_url:location.href.slice(0,300)})}).catch(function(){})}catch(e){}}
