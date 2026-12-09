@@ -123,6 +123,15 @@ select.inp{min-height:var(--tap);border:1px solid var(--border-input);border-rad
 .lc .bd{padding:var(--space-4);display:grid;gap:var(--space-2)}
 .lc h3{font-size:var(--text-base);overflow-wrap:anywhere}
 .row{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)}
+.lsrow{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--soft,#f2f4f8);border:0;border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;font:inherit}.lsrow>span:first-child{display:flex;flex-direction:column;gap:2px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#9aa3b2;margin-right:6px}.dot.on{background:#1f9d55}
+.lsopt{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:16px;margin-top:12px;cursor:pointer;font:inherit;transition:border-color .2s,background .2s}.lsopt[aria-pressed=true]{border:2px solid var(--ink,#1b2232);background:var(--soft,#f2f4f8)}
+.dayc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.dbox{background:#141a28;color:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}.dbox .mut{color:#c5cbd6}.dbox input{width:100%;padding:8px;border-radius:10px;border:0;font:600 18px Inter Tight,sans-serif;color:#141a28;background:#fff}
+.seg{display:flex;background:#3a4152;border-radius:99px;padding:3px}.seg button{flex:1;border:0;background:none;color:#fff;border-radius:99px;padding:8px;font-size:16px;cursor:pointer;transition:background .2s,color .2s}.seg button[aria-pressed=true]{background:#fff;color:#141a28}.seg button:disabled{opacity:.4;cursor:not-allowed}
+.m-cust{color:var(--accent,#e8432f);font-weight:600}
+#view{animation:vin .22s ease}@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+html{scroll-behavior:smooth}.btn,.lc,.nl,.tg::after{transition:all .18s ease}.btn:active{transform:scale(.97)}.lc:hover{box-shadow:0 8px 24px rgba(20,26,40,.08)}
+@media(prefers-reduced-motion:reduce){#view{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
 .tg{position:relative;width:52px;height:30px;border-radius:99px;border:0;background:var(--border-input);cursor:pointer;flex:none}
 .tg::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform var(--motion-base)}
 .tg[aria-pressed=true]{background:var(--support)}.tg[aria-pressed=true]::after{transform:translateX(22px)}
@@ -328,7 +337,7 @@ const db={
  async blocks(l){return STORE.blocks.filter(b=>b.listing===l)},
  async toggleBlock(l,s,e){const i=STORE.blocks.findIndex(b=>b.listing===l&&b.reason==="host"&&b.start===s);if(i>=0)STORE.blocks.splice(i,1);else STORE.blocks.push({listing:l,start:s,end:e,reason:"host"});},
  async setBookingStatus(id,s){STORE.bookings.find(b=>b.id===id).status=s},
- async setListingOpen(id,v){STORE.listings.find(l=>l.id===id).open=v},
+ async setListingOpen(id,v){const l=STORE.listings.find(l=>l.id===id);l.open=v;l.status=v?"listed":"paused"},
  async earnings(){return STORE.earnings}
 };
 /* ---------- helpers ---------- */
@@ -431,17 +440,22 @@ async function listings(){
   const ST={listed:["Listed","p-ok"],in_review:["Waiting for ID check","p-wait"],paused:["Paused","p-off"],draft:["Draft","p-off"],pending:["In review","p-wait"],rejected:["Changes needed","p-in"]};
   $("#lg").innerHTML=!L.length?`<div class="empty"><b>No homes yet</b><p class="mut">Add your first home and start earning from empty daytime hours.</p><button class="btn pri" data-add>Add a home</button></div>`
   :!F.length?`<div class="empty"><b>No matches</b><p class="mut">Nothing matches “${esc(q)}”.</p><button class="btn sec" data-clear>Clear search</button></div>`
-  :`<div class="lg">${F.map(l=>{const [sn,sc]=ST[l.status]||ST.draft;const live=l.status==="listed";return `<article class="lc"><div class="ph">${art(l)}</div><div class="bd"><h3>${esc(l.title)}</h3><div class="mut">${esc(l.city)}${l.rating?" · ★ "+l.rating:" · New"}</div>
+  :`<div class="lg">${F.map(l=>{const [sn,sc]=ST[l.status]||ST.draft;const live=l.status==="listed"||l.status==="paused";return `<article class="lc"><div class="ph">${art(l)}</div><div class="bd"><h3>${esc(l.title)}</h3><div class="mut">${esc(l.city)}${l.rating?" · ★ "+l.rating:" · New"}</div>
   <div><span class="pill ${sc}">${sn}</span></div><div class="mut">6h from ${inr(l.prices[6])}</div>
-  <div class="row"><span class="mut" id="lbl-${l.id}">${!live?"Available after review":l.open?"Open for hours":"Paused"}</span><button class="tg" data-tg="${l.id}" aria-pressed="${live&&l.open}" aria-labelledby="lbl-${l.id}" ${live?"":"disabled"}></button></div>
-  <a class="btn sec sm" href="#edit" data-edit="${l.id}" style="justify-content:center">Edit listing</a></div></article>`}).join("")}</div>`;
+  ${live?`<button class="lsrow" data-ls="${l.id}"><span><b>Listing status</b><span class="mut"><i class="dot ${l.status==="listed"?"on":""}"></i>${l.status==="listed"?"Listed":"Unlisted"}</span></span><span aria-hidden="true">›</span></button>`:`<p class="mut">Goes live after review.</p>`}
+  <div style="display:flex;gap:8px"><a class="btn sec sm" href="#edit" data-edit="${l.id}" style="flex:1;justify-content:center">Edit listing</a><button class="btn sec sm" data-hset="${l.id}" style="flex:1;justify-content:center">Pricing</button></div></div></article>`}).join("")}</div>`;
  };
  draw();
  $("#q").oninput=e=>{q=e.target.value;draw()};
  const add=()=>{location.hash="#new"};
  $("#add").onclick=add;
  $("#lg").onclick=async e=>{if(e.target.closest("[data-add]"))return add();if(e.target.closest("[data-clear]")){q="";$("#q").value="";return draw()}
-  const t=e.target.closest("[data-tg]");if(!t||t.disabled)return;const on=t.getAttribute("aria-pressed")!=="true";await db.setListingOpen(t.dataset.tg,on);toast(on?"Open for hourly bookings":"Paused — no new bookings");draw();$(`[data-tg="${t.dataset.tg}"]`)?.focus()};
+  const hs=e.target.closest("[data-hset]");if(hs){calL=hs.dataset.hset;hsTab="pricing";location.hash="#home-settings";return}
+  const t=e.target.closest("[data-ls]");if(!t)return;const x=L.find(z=>z.id===t.dataset.ls);const cur=x.status==="listed";
+  openDrawer(`<div class="row"><h2 id="dh">Listing status</h2><button class="btn gho sm" id="dx" aria-label="Close">✕</button></div>
+  <button class="lsopt" data-v="1" aria-pressed="${cur}"><b>Listed</b><span class="mut">Your home appears in search and guests can book it.</span></button>
+  <button class="lsopt" data-v="0" aria-pressed="${!cur}"><b>Unlisted</b><span class="mut">Your home won't appear in search and can't be booked. To close single days, use the calendar.</span></button>`,t);
+  $("#dx").onclick=closeDrawer;document.querySelectorAll(".lsopt").forEach(b=>b.onclick=async()=>{const on=b.dataset.v==="1";if(on!==cur){await db.setListingOpen(x.id,on);x.status=on?"listed":"paused";x.open=on;toast(on?"Listed":"Unlisted")}closeDrawer();draw()})};
 }
 
 
@@ -681,13 +695,14 @@ let mo=0;
 async function monthCal(){
  const v=$("#view");const l=LN(calL);const base=new Date();base.setDate(1);base.setHours(0,0,0,0);base.setMonth(base.getMonth()+mo);
  const first=new Date(base),lead=(first.getDay()+6)%7,dim=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();
- const blocks=await db.blocks(calL);const bk=STORE.bookings.filter(b=>b.listing===calL&&["confirmed","checked_in","held","completed"].includes(b.status));
+ const blocks=await db.blocks(calL);const DP=await db.dayPrices(calL);const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+ const dayPrice=d=>{const o=DP[dkey(d)];const w=d.getDay();const pct=o!=null?o:(w===5||w===6)?(l.wkAdj||0):(w>=1&&w<=4)?-(l.wkDisc||0):0;return Math.round(l.prices[6]*(1+pct/100))};const bk=STORE.bookings.filter(b=>b.listing===calL&&["confirmed","checked_in","held","completed"].includes(b.status));
  const info=d=>{const ds=d.toDateString();const B=bk.filter(b=>new Date(b.start).toDateString()===ds);const s=new Date(d);s.setHours(l.open_from);const e=new Date(d);e.setHours(l.open_to);
   const K=blocks.filter(x=>new Date(x.start)<e&&new Date(x.end)>s);const full=K.some(x=>new Date(x.start)<=s&&new Date(x.end)>=e);return{B,K,full,air:K.some(x=>extName(x))}};
  const cells=[];for(let i=0;i<lead;i++)cells.push(`<div></div>`);
  const today=new Date();today.setHours(0,0,0,0);
  for(let dn=1;dn<=dim;dn++){const d=new Date(base.getFullYear(),base.getMonth(),dn);const f=info(d),past=d<today;
-  cells.push(`<button class="mday ${f.full?"m-full":""} ${past?"m-past":""} ${d.getTime()===today.getTime()?"m-today":""}" data-day="${d.toISOString()}" aria-label="${d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}: ${f.B.length} bookings${f.full?", closed all day":f.K.length?", partly blocked":""}"><b>${dn}</b>${f.B.length?`<span class="mb">${f.B.length} booked</span>`:""}${f.full?`<span class="mk">${f.air?"BnB":"Closed"}</span>`:f.K.length?`<span class="mk">Part blocked</span>`:""}${!f.full?`<small>${inr(l.prices[6])}</small>`:""}</button>`)}
+  cells.push(`<button class="mday ${f.full?"m-full":""} ${past?"m-past":""} ${d.getTime()===today.getTime()?"m-today":""}" data-day="${d.toISOString()}" aria-label="${d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}: ${f.B.length} bookings${f.full?", closed all day":f.K.length?", partly blocked":""}"><b>${dn}</b>${f.B.length?`<span class="mb">${f.B.length} booked</span>`:""}${f.full?`<span class="mk">${f.air?"BnB":"Closed"}</span>`:f.K.length?`<span class="mk">Part blocked</span>`:""}${!f.full?`<small ${DP[dkey(d)]!=null?'class="m-cust"':""}>${inr(dayPrice(d))}</small>`:""}</button>`)}
  v.innerHTML=`<div class="top"><div><h1>Calendar</h1><p class="mut">Tap a day to see its bookings or close it.</p></div><a class="btn sec" href="#home-settings">Pricing &amp; availability</a></div>${modeBar()}
  <div class="calbar"><label class="mut" for="calSel">Home</label><select id="calSel" class="inp">${STORE.listings.map(x=>`<option value="${x.id}" ${x.id===calL?"selected":""}>${esc(x.title.length>34?x.title.slice(0,32)+"…":x.title)}</option>`).join("")}</select>
  <button class="btn sec sm" id="prev" ${mo<=0?"disabled":""} aria-label="Previous month">‹ Prev</button><button class="btn sec sm" id="next" aria-label="Next month">Next ›</button><b>${base.toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</b></div>
@@ -700,6 +715,7 @@ async function monthCal(){
   const s=new Date(d);s.setHours(l.open_from);const en=new Date(d);en.setHours(l.open_to);const past=d<today;
   openDrawer(`<div class="row"><h2 id="dh">${d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}</h2><button class="btn gho sm" id="dx" aria-label="Close">✕</button></div>
   <p class="mut">${esc(l.title)} · open ${pad(l.open_from)}:00–${pad(l.open_to)}:00</p>
+  ${past?"":`<div class="dayc"><div class="dbox"><span class="mut">Available</span><div class="seg" role="group" aria-label="Available"><button id="avN" aria-pressed="${f.full}" ${f.B.length||f.air?"disabled":""}>✕</button><button id="avY" aria-pressed="${!f.full}" ${f.air?"disabled":""}>✓</button></div></div><div class="dbox"><label class="mut" for="dpi">6h price this day (₹)</label><input id="dpi" type="number" min="1" value="${dayPrice(d)}"><div style="display:flex;gap:6px"><button class="btn pri sm" id="dpS">Save</button>${DP[dkey(d)]!=null?`<button class="btn gho sm" id="dpR">Reset</button>`:""}</div></div></div>`}
   <h3 style="margin:16px 0 6px">Bookings</h3>${f.B.length?f.B.map(b=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--border)"><span>${hm(b.start)}–${hm(endOf(b))} · ${esc(b.guest)}</span><span class="pill ${STAT[b.status][1]}">${STAT[b.status][0]}</span></div>`).join(""):'<p class="mut">No bookings.</p>'}
   <h3 style="margin:16px 0 6px">Blocked</h3>${f.K.length?f.K.map(x=>`<p class="mut">${extName(x)?`Unavailable per '${esc(extName(x))}' (synced)`:"Blocked by you"} · ${hm(x.start)}–${hm(x.end)}</p>`).join(""):'<p class="mut">Nothing blocked.</p>'}
   ${!past&&f.K.some(x=>extName(x))?(()=>{const O=(STORE.openings||[]).filter(o=>o.listing===calL&&new Date(o.start).toDateString()===d.toDateString());const hrs=Array.from({length:25},(_,i)=>i);
@@ -707,8 +723,11 @@ async function monthCal(){
    ${O.map(o=>`<div class="row" style="padding:6px 0"><span>✅ Open ${hm(o.start)}–${hm(o.end)}</span><button class="btn gho sm" data-delo="${o.id||""}" data-s="${o.start}">Remove</button></div>`).join("")}
    <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap"><label class="mut">From<br><select id="oFrom" class="inp">${hrs.slice(0,24).map(h=>`<option value="${h}" ${h===10?"selected":""}>${pad(h)}:00</option>`).join("")}</select></label><label class="mut">To<br><select id="oTo" class="inp">${hrs.slice(1).map(h=>`<option value="${h}" ${h===16?"selected":""}>${h===24?"24:00":pad(h)+":00"}</option>`).join("")}</select></label><button class="btn pri sm" id="addOpen">Open these hours</button></div>
    <p class="mut" style="font-size:13px;margin-top:8px">Only open hours when you're sure the other guest has left or hasn't arrived. Cleaning time is added automatically.</p></div>`})():""}
-  ${past?"":f.full&&!f.air?`<button class="btn pri" id="openDay">Open this day</button>`:!f.full&&!f.B.length?`<button class="btn sec" id="closeDay">Close the whole day</button>`:f.B.length?'<p class="mut">Days with bookings cannot be closed. Cancel the booking first from Reservations.</p>':""}`,c);
+  ${past?"":f.full&&!f.air?`<button class="btn pri" id="openDay" hidden>Open this day</button>`:!f.full&&!f.B.length?`<button class="btn sec" id="closeDay" hidden>Close the whole day</button>`:f.B.length?'<p class="mut">Days with bookings cannot be closed. Cancel the booking first from Reservations.</p>':""}`,c);
   $("#dx").onclick=closeDrawer;
+  $("#avN")&&($("#avN").onclick=()=>{if(!f.full)$("#closeDay")?.click()});$("#avY")&&($("#avY").onclick=()=>{if(f.full)$("#openDay")?.click()});
+  $("#dpS")&&($("#dpS").onclick=async()=>{const v=+$("#dpi").value;const pct=Math.round((v/l.prices[6]-1)*100);if(!(v>0)||pct<-60||pct>200){toast("Price must be between "+inr(l.prices[6]*.4)+" and "+inr(l.prices[6]*3));return}await db.setDayPrice(calL,dkey(d),pct);closeDrawer();toast("Price saved for this day");calendar()});
+  $("#dpR")&&($("#dpR").onclick=async()=>{await db.setDayPrice(calL,dkey(d),null);closeDrawer();toast("Back to your usual price");calendar()});
   $("#addOpen")&&($("#addOpen").onclick=async()=>{const a=+$("#oFrom").value,b=+$("#oTo").value;if(b<=a){toast("'To' must be after 'From'");return}
    const st=new Date(d);st.setHours(a,0,0,0);const en2=new Date(d);en2.setHours(b,0,0,0);const o={listing:calL,start:st.toISOString(),end:en2.toISOString()};
    if(LIVE){const {data,error}=await sb.from("block_openings").insert({listing_id:calL,start_at:o.start,end_at:o.end}).select().single();if(error){toast("Couldn't open — try again");return}o.id=data.id}
@@ -720,6 +739,8 @@ async function monthCal(){
   $("#openDay")&&($("#openDay").onclick=async()=>{for(const x of f.K.filter(x=>!extName(x)))await db.removeBlock(calL,x);closeDrawer();toast("Day opened");calendar()});
  };
 }
+db.dayPrices=async l=>{if(!LIVE)return STORE.dp?.[l]||{};const {data}=await sb.from("day_prices").select("day,adjust_pct").eq("listing_id",l);const o={};(data||[]).forEach(r=>o[r.day]=r.adjust_pct);return o};
+db.setDayPrice=async(l,day,pct)=>{if(LIVE){const q=pct==null?sb.from("day_prices").delete().eq("listing_id",l).eq("day",day):sb.from("day_prices").upsert({listing_id:l,day,adjust_pct:pct});const {error}=await q;if(error){toast("Couldn't save — try again");return}}else{STORE.dp=STORE.dp||{};STORE.dp[l]=STORE.dp[l]||{};if(pct==null)delete STORE.dp[l][day];else STORE.dp[l][day]=pct}};
 db.addBlock=async(l,s,e)=>{if(LIVE){const {data,error}=await sb.from("blocks").insert({listing_id:l,start_at:s,end_at:e,reason:"host"}).select().single();if(error){toast("Couldn't block — try again");return}STORE.blocks.push({id:data.id,listing:l,start:s,end:e,reason:"host"});return}STORE.blocks.push({listing:l,start:s,end:e,reason:"host"})};
 db.removeBlock=async(l,x)=>{if(LIVE&&x.id){const {error}=await sb.from("blocks").delete().eq("id",x.id);if(error){toast("Couldn't open — try again");return}}const i=STORE.blocks.indexOf(x);if(i>=0)STORE.blocks.splice(i,1)};
 
@@ -742,7 +763,7 @@ function homeSettings(){
  Object.assign(l,{wkDisc:l.wkDisc??0,longDisc:l.longDisc??0,notice:l.notice??2,cutoff:l.cutoff??20,windowDays:l.windowDays??90,policy:l.policy||"flexible",ical:l.ical||"",synced:l.synced||null});
  const T=[["pricing","Pricing"],["discounts","Discounts"],["availability","Availability"],["cancellation","Cancellation"]];
  const body={
-  pricing:()=>`<p class="mut">Your price for each slot. Guests see one all-in price with an 8% service fee. You keep 87% after SkipNight's 12% fee.</p><div class="g3">${[3,6,12].map(h=>`<div class="f"><label for="sp${h}">${h} hours (₹)</label><input id="sp${h}" type="number" min="1" value="${l.prices[h]}"><span class="mut">Guest pays ${inr(l.prices[h]*1.08)} · you get ${inr(l.prices[h]*.87)}</span></div>`).join("")}</div><div class="f" style="margin-top:14px;max-width:320px"><label for="spn">Your usual price for one night (₹, optional)</label><input id="spn" type="number" min="100" value="${l.nightly||""}"><span class="mut">Guests see how much they save compared with a night. Use the price you charge on BnB or similar.</span></div><div id="tips" class="sec2" style="margin-top:16px" aria-live="polite"><p class="mut">Checking prices of similar homes…</p></div>`,
+  pricing:()=>`<p class="mut">Your price for each slot. Guests see one all-in price with an 8% service fee. You keep 87% after SkipNight's 12% fee.</p><div class="g3">${[3,6,12].map(h=>`<div class="f"><label for="sp${h}">${h} hours (₹)</label><input id="sp${h}" type="number" min="1" value="${l.prices[h]}"><span class="mut">Guest pays ${inr(l.prices[h]*1.08)} · you get ${inr(l.prices[h]*.87)}</span></div>`).join("")}</div><div class="f" style="margin-top:14px;max-width:320px"><label for="spn">Your usual price for one night (₹, optional)</label><input id="spn" type="number" min="100" value="${l.nightly||""}"><span class="mut">Guests see how much they save compared with a night. Use the price you charge on BnB or similar.</span></div><div class="f" style="margin-top:14px;max-width:320px"><label for="swk">Weekend adjustment (Fri & Sat), %</label><input id="swk" type="number" min="-20" max="50" value="${l.wkAdj||0}"><span class="mut">6h on a weekend: ${inr(l.prices[6]*(1+(l.wkAdj||0)/100))}. Set a different price for one day from the calendar.</span></div><div id="tips" class="sec2" style="margin-top:16px" aria-live="polite"><p class="mut">Checking prices of similar homes…</p></div>`,
   discounts:()=>`<p class="mut">Fill quiet days and longer slots. Discounts apply automatically at booking.</p><div class="g2"><div class="f"><label for="wd">Weekday discount (Mon–Thu), %</label><input id="wd" type="number" min="0" max="50" value="${l.wkDisc}"><span class="mut">6h on a weekday: ${inr(l.prices[6]*(1-l.wkDisc/100))}</span></div><div class="f"><label for="ld">12-hour slot discount, %</label><input id="ld" type="number" min="0" max="50" value="${l.longDisc}"><span class="mut">12h: ${inr(l.prices[12]*(1-l.longDisc/100))}</span></div></div><div class="f" style="margin-top:12px"><label for="nrd">Non-refundable rate, % off (0 = off)</label><input id="nrd" type="number" min="0" max="30" value="${l.nonref||0}"><span class="mut">Guests can choose a cheaper price with no refund if they cancel.</span></div>`,
   availability:()=>`<div class="g3"><div class="f"><label for="nt">Minimum notice</label><select id="nt">${[0,1,2,3,6,12,24].map(h=>`<option value="${h}" ${h===l.notice?"selected":""}>${h?h+" hour"+(h>1?"s":""):"No notice"}</option>`).join("")}</select></div><div class="f"><label for="co">Same-day bookings close at</label><select id="co">${[12,14,16,18,20,22].map(h=>`<option value="${h}" ${h===l.cutoff?"selected":""}>${pad(h)}:00</option>`).join("")}</select></div><div class="f"><label for="bw">Guests can book up to</label><select id="bw">${[7,30,60,90,180,365].map(d=>`<option value="${d}" ${d===l.windowDays?"selected":""}>${d} days ahead</option>`).join("")}</select></div></div><p class="mut">Open hours and cleaning gap are in the listing editor. <a href="#edit" data-edit="${l.id}">Edit listing</a></p>`,
   cancellation:()=>`<h3 style="margin:0 0 6px">One simple policy for every home</h3><p class="mut">Guests can cancel free up to 24 hours before their slot and get back what they paid online. If they cancel later or don't show up, there's no refund and you receive half of what they paid online. If you cancel, the guest gets a full refund.</p>`,
@@ -762,7 +783,7 @@ function homeSettings(){
  $("#hsT").onclick=e=>{const b=e.target.closest("[data-hs]");if(b){hsTab=b.dataset.hs;homeSettings();$(`[data-hs="${hsTab}"]`).focus()}};
  $("#hsF").oninput=()=>{$("#hsS").textContent="Unsaved changes";if(hsTab==="pricing"){clearTimeout(window._pt);window._pt=setTimeout(()=>priceTips(l),400)}};
  $("#hsF").onsubmit=async e=>{e.preventDefault();
-  if(hsTab==="pricing"){const p={3:+$("#sp3").value,6:+$("#sp6").value,12:+$("#sp12").value};if(!(p[3]>0&&p[6]>0&&p[12]>0)){toast("Every slot needs a price");return}l.prices=p;const nv=+$("#spn").value;l.nightly=nv>=100?nv:null}
+  if(hsTab==="pricing"){const p={3:+$("#sp3").value,6:+$("#sp6").value,12:+$("#sp12").value};if(!(p[3]>0&&p[6]>0&&p[12]>0)){toast("Every slot needs a price");return}l.prices=p;const nv=+$("#spn").value;l.nightly=nv>=100?nv:null;const w=+$("#swk").value;if(w<-20||w>50){toast("Weekend change must be −20% to +50%");return}l.wkAdj=w}
   if(hsTab==="discounts"){const a=+$("#wd").value,b=+$("#ld").value,c=+$("#nrd").value;if(a<0||a>50||b<0||b>50){toast("Discounts must be 0–50%");return}if(c<0||c>30){toast("Non-refundable discount must be 0–30%");return}l.wkDisc=a;l.longDisc=b;l.nonref=c}
   if(hsTab==="availability"){l.notice=+$("#nt").value;l.cutoff=+$("#co").value;l.windowDays=+$("#bw").value}
   if(hsTab==="cancellation"){}
@@ -1021,7 +1042,7 @@ async function loadAll(){
   return{id:l.id,title:l.title,city:l.city,status:l.status,open:l.status==="listed",open_from:hh(l.open_from),open_to:hh(l.open_to),buffer:Math.round(l.cleaning_buffer_min/60),prices:{3:pr[3]||0,6:pr[6]||0,12:pr[12]||0},hue:HUE[i%HUE.length],rating:l.review_count?(+l.rating_avg).toFixed(2)+" ("+l.review_count+")":null,
    description:l.description,rules:l.house_rules,max_guests:l.max_guests,address:l.address||"",policy:l.cancellation_policy,ical:l.ical_import_url||"",photos:(l.photos||[]).map(u=>({url:u,alt:""})),
    addons:(l.addon_items||[]).filter(a=>a.active).map(a=>({id:a.id,name:a.name,price:a.price_paise/100,notice:a.notice_hours})),
-   nightly:l.nightly_price_paise?l.nightly_price_paise/100:null,wkDisc:l.weekday_discount_pct,nonref:l.nonref_discount_pct||0,extIn:String(l.ext_checkin||"14:00").slice(0,5),extOut:String(l.ext_checkout||"11:00").slice(0,5),longDisc:l.long_slot_discount_pct,notice:l.min_notice_hours,cutoff:hh(l.same_day_cutoff),windowDays:l.booking_window_days}});
+   nightly:l.nightly_price_paise?l.nightly_price_paise/100:null,wkDisc:l.weekday_discount_pct,wkAdj:l.weekend_adjust_pct||0,nonref:l.nonref_discount_pct||0,extIn:String(l.ext_checkin||"14:00").slice(0,5),extOut:String(l.ext_checkout||"11:00").slice(0,5),longDisc:l.long_slot_discount_pct,notice:l.min_notice_hours,cutoff:hh(l.same_day_cutoff),windowDays:l.booking_window_days}});
  const {data:me}=await sb.from("profiles").select("full_name,preferred_name").eq("id",UID).single();HOSTNAME=me?.preferred_name||(me?.full_name||"").split(" ")[0]||"";
  try{const q=new URLSearchParams(location.search);if(q.get("ref"))localStorage.setItem("sn_ref",q.get("ref").toUpperCase().slice(0,12));const src=q.get("src")||q.get("utm_source");if(src&&!localStorage.getItem("sn_src"))localStorage.setItem("sn_src",src.slice(0,60));const r=localStorage.getItem("sn_ref")||"",sr=localStorage.getItem("sn_src")||"";if(r||sr){sb.rpc("claim_referral",{p_code:r,p_source:sr});localStorage.removeItem("sn_ref")}}catch(e){}
  const ids=STORE.listings.map(l=>l.id);
@@ -1048,7 +1069,7 @@ async function saveListingLive(l){
  if(l.photos&&!(await uploadPhotos(l)))return false;
  const up={title:l.title,description:l.description||"",city:l.city,address:l.address||null,max_guests:l.max_guests||2,open_from:pad(l.open_from)+":00",open_to:pad(l.open_to)+":00",cleaning_buffer_min:(l.buffer||0)*60,
   house_rules:l.rules||"",cancellation_policy:"flexible",nightly_price_paise:l.nightly?Math.round(l.nightly*100):null,ical_import_url:l.ical||null,weekday_discount_pct:l.wkDisc||0,long_slot_discount_pct:l.longDisc||0,
-  min_notice_hours:l.notice??2,nonref_discount_pct:l.nonref||0,same_day_cutoff:pad(l.cutoff??20)+":00",booking_window_days:l.windowDays??90};
+  min_notice_hours:l.notice??2,nonref_discount_pct:l.nonref||0,same_day_cutoff:pad(l.cutoff??20)+":00",booking_window_days:l.windowDays??90,weekend_adjust_pct:l.wkAdj||0};
  if(l.photos)up.photos=l.photos.map(p=>p.url);if(l.ptype)up.property_type=l.ptype;
  let r=await sb.from("listings").update(up).eq("id",l.id);if(r.error)return false;
  r=await sb.from("slot_prices").upsert([3,6,12].map(h=>({listing_id:l.id,hours:h,price_paise:Math.round(l.prices[h]*100)})));if(r.error)return false;
@@ -1099,7 +1120,7 @@ const ROUTES={today,calendar,listings,messages,earnings,payouts,reservations,edi
 function route(){let r=(location.hash||"#today").slice(1);const out=LIVE&&!UID;document.body.classList.toggle("loggedout",out);if(out&&r!=="login"){r="login";history.replaceState(null,"","#login")}const fn=ROUTES[r]||today;
  document.querySelectorAll(".nl").forEach(a=>a.toggleAttribute("aria-current",a.dataset.r===r)||a.removeAttribute("aria-current"));
  document.querySelectorAll(".nl").forEach(a=>{if(a.dataset.r===r)a.setAttribute("aria-current","page")});
- fn();}
+ const V=document.getElementById("view");if(V){V.style.animation="none";void V.offsetHeight;V.style.animation=""}window.scrollTo({top:0});fn();}
 document.addEventListener("click",e=>{const ed=e.target.closest("[data-edit]");if(ed)editL=ed.dataset.edit;const d=e.target.closest("[data-demo]");if(d){FAIL=d.dataset.demo==="fail";EMPTY=d.dataset.demo==="empty";route()}
  const r=e.target.closest("[data-retry]");if(r){FAIL=false;route()}});
 addEventListener("hashchange",()=>{route();$("#view").focus()});
