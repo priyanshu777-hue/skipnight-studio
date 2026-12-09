@@ -395,7 +395,7 @@ async function today(){
  <div class="tabs" role="tablist" id="tabs"></div><div id="list">${loading(3)}</div>${demoBar()}`;
  let B;
  try{B=await db.hostBookings()}catch(x){$("#list").innerHTML=errorBox("today");return}
- const groups={today:B.filter(b=>sameDay(b.start,0)&&b.status!=="pending"&&b.status!=="declined"),
+ const groups={today:B.filter(b=>sameDay(b.start,0)&&["confirmed","checked_in","completed","no_show"].includes(b.status)),
   upcoming:B.filter(b=>new Date(b.start)>=day(1)&&b.status==="confirmed"),
   pending:B.filter(b=>b.status==="pending")};
  const draw=()=>{
@@ -403,14 +403,15 @@ async function today(){
   const L=groups[tab].sort((a,b)=>a.start<b.start?-1:1);
   const EM={today:["No guests today","Your homes are free. Share a listing or open more hours."],upcoming:["Nothing booked yet","New bookings will show here."],pending:["You're all caught up","Requests that need your reply show here."]};
   $("#list").innerHTML=L.length?L.map(b=>{const l=LN(b.listing),[sn,sc]=ST2(b);
-   return `<article class="res"><time>${hm(b.start)}<small>${tab==="today"?"to "+hm(endOf(b)):new Date(b.start).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</small></time>
+   return `<article class="res" data-open="${b.id}" style="cursor:pointer"><time>${hm(b.start)}<small>${tab==="today"?"to "+hm(endOf(b)):new Date(b.start).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</small></time>
    <div><h3>${esc(b.guest)} · ${b.hours}h</h3><div class="mut">${esc(l.title)} · ${b.guests} guests${b.addons.length?" · "+esc(b.addons.join(", ")):""}</div><span class="pill ${sc}">${sn}</span> <span class="mut">${["confirmed","checked_in","pending"].includes(b.status)?"Collect "+inr(money(b).net)+" at check-in":inr(b.total)}</span></div>
-   <div class="acts">${b.status==="pending"?`<button class="btn pri sm" data-act="accept" data-id="${b.id}">Accept</button><button class="btn sec sm" data-act="decline" data-id="${b.id}">Decline</button>`:b.status==="confirmed"&&tab==="today"?`<button class="btn pri sm" data-act="checkin" data-id="${b.id}">Mark checked in</button>${new Date(b.start)<new Date()?`<button class="btn sec sm" data-act="noshow" data-id="${b.id}">Guest didn't come</button>`:""}`:""}<a class="btn gho sm" href="#messages">Message</a></div></article>`}).join(""):`<div class="empty"><b>${EM[tab][0]}</b><p class="mut">${EM[tab][1]}</p></div>`;
+   <div class="acts">${b.status==="pending"?`<button class="btn pri sm" data-act="accept" data-id="${b.id}">Accept</button><button class="btn sec sm" data-act="decline" data-id="${b.id}">Decline</button>`:b.status==="confirmed"&&tab==="today"?`<button class="btn pri sm" data-act="checkin" data-id="${b.id}">Mark checked in</button>${new Date(b.start)<new Date()?`<button class="btn sec sm" data-act="noshow" data-id="${b.id}">Guest didn't come</button>`:""}`:""}<button type="button" class="btn gho sm" data-act="msg" data-id="${b.id}">Message</button></div></article>`}).join(""):`<div class="empty"><b>${EM[tab][0]}</b><p class="mut">${EM[tab][1]}</p></div>`;
  };
  draw();
  $("#tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(b){tab=b.dataset.tab;draw();b.focus()}};
  $("#tabs").onkeydown=e=>{if(!["ArrowRight","ArrowLeft"].includes(e.key))return;const ks=["today","upcoming","pending"];tab=ks[(ks.indexOf(tab)+(e.key==="ArrowRight"?1:2))%3];draw();$(`[data-tab="${tab}"]`).focus()};
- $("#list").onclick=async e=>{const b=e.target.closest("[data-act]");if(!b)return;const id=b.dataset.id;
+ $("#list").onclick=async e=>{const b=e.target.closest("[data-act]");if(!b){const c=e.target.closest("[data-open]");if(c){window._openRes=c.dataset.open;location.hash="#reservations"}return}const id=b.dataset.id;
+  if(b.dataset.act==="msg"){location.hash="#messages";return}
   if(b.dataset.act==="checkin"){await db.setBookingStatus(id,"checked_in");toast("Marked as checked in — collect the payment now")}
   if(b.dataset.act==="noshow"){if(!confirm("Mark this guest as a no-show?"))return;await db.setBookingStatus(id,"no_show");toast("Marked as no-show")}
   if(b.dataset.act==="accept"){await db.setBookingStatus(id,"confirmed");toast("Booking accepted — guest notified on WhatsApp")}
@@ -731,6 +732,7 @@ async function reservations(){
    $("#cno").onclick=()=>{$("#cfz").innerHTML="";$("#cx").focus()};
    $("#cyes").onclick=async()=>{await db.setBookingStatus(b.id,"cancelled");closeDrawer();toast("Cancelled — guest refunded in full");draw()}})};
  $("#rb").onclick=op;$("#rb").onkeydown=e=>{if(e.key==="Enter")op(e)};
+ if(window._openRes){const id=window._openRes;window._openRes=null;let r=document.querySelector(`#rb [data-r="${id}"]`);if(!r&&typeof rf!=="undefined"){rf="all";draw();r=document.querySelector(`#rb [data-r="${id}"]`)}r&&op({target:r})}
 }
 
 
