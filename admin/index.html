@@ -263,7 +263,21 @@ textarea.inp{min-height:84px;width:100%;font:inherit;padding:10px;border:1px sol
 </style>
 <style>.nologin .side{display:none}</style><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"><script>(function(){var n=0;function rep(src,m){try{if(n++>5||location.protocol==="file:")return;var K="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn",u="https://nohqxxsqeckqgegdoorb.supabase.co/rest/v1/rpc/log_error";fetch(u,{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({p_source:src,p_message:String(m).slice(0,500),p_url:location.href.slice(0,300)})}).catch(function(){})}catch(e){}}
 window.addEventListener("error",function(e){if(e.message)rep("js",e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno)});
-window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason&&e.reason.message)||e.reason)});window.sbLog=rep})();</script></head><body>
+window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason&&e.reason.message)||e.reason)});window.sbLog=rep})();</script><style id="glass">
+body{background:radial-gradient(1200px 600px at 85% -10%,#ffe6da 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#e6ecff 0,transparent 55%),#f3f4f7}
+@media(min-width:901px){.app{grid-template-columns:260px minmax(0,1fr);gap:18px;padding:18px}
+.side{position:sticky;top:18px;height:calc(100vh - 36px);border:1px solid rgba(255,255,255,.9);border-radius:28px;background:rgba(255,255,255,.62);backdrop-filter:blur(20px);box-shadow:0 20px 60px -30px rgba(27,34,50,.25);padding:22px 14px;overflow-y:auto}
+.main{background:rgba(255,255,255,.78);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.95);border-radius:28px;box-shadow:0 20px 60px -30px rgba(27,34,50,.2);max-width:none}}
+.nl{border-radius:14px;transition:background .15s}
+.nl[aria-current=page]{background:#fff!important;color:#1b2232!important;box-shadow:0 6px 18px -8px rgba(27,34,50,.25)}
+.nl[aria-current=page] svg{color:#f2542d}
+.sec2,.qrow,.stat,.td,.tl{background:#fff;border:1px solid #eceef3!important;border-radius:22px!important}
+.sec2{box-shadow:0 10px 30px -22px rgba(27,34,50,.25)}
+.main h1{letter-spacing:-.02em}
+.btn{border-radius:99px}
+@media(max-width:900px){.side{background:rgba(255,255,255,.85)!important;backdrop-filter:blur(18px);border-top:1px solid #eceef3!important}.main{background:transparent}}
+.nologin .app{grid-template-columns:1fr!important}.lgc .inp{width:100%}.nologin .main{background:transparent!important;border:0!important;box-shadow:none!important}
+</style></head><body>
 <div class="app">
 <nav class="side" aria-label="Admin">
  <a class="logo" href="#overview"><svg width="26" height="26" viewBox="1 7 28 21" aria-hidden="true"><path d="M3 22a12 12 0 0 1 24 0" fill="none" stroke="#f2542d" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="12" r="4" fill="#f2542d"/><path d="M3 26h24" stroke="var(--support)" stroke-width="3" stroke-linecap="round"/></svg>skipnight <small class="mut" style="font-weight:600">admin</small></a>
@@ -476,14 +490,39 @@ async function markets(){const s=await db.settings();const live=s.live_countries
   $("#ms").textContent="Saved";toast("Saved")}}
 
 /* ---------- login (staff only) ---------- */
-function login(msg){let step="who",email="";document.body.classList.add("nologin");
- const draw=()=>{V().innerHTML=`<div style="max-width:440px;margin:8vh auto 0"><h1>SkipNight admin</h1><p class="mut">${msg||"For the Red Flag Homes team only."}</p><form id="lf" novalidate>${step==="who"?`<div class="f"><label for="em">Work email</label><input id="em" class="inp" type="email" autocomplete="email" value="${esc(email)}"><span class="fe" id="eme"></span></div><button class="btn pri">Send code</button>`:`<p>Code sent to <b>${esc(email)}</b>.</p><div class="f"><label for="cd">6-digit code</label><input id="cd" class="inp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><span class="fe" id="cde"></span></div><button class="btn pri">Log in</button>`}</form></div>`;
-  ($("#em")||$("#cd")).focus();
-  $("#lf").onsubmit=async e=>{e.preventDefault();
-   if(step==="who"){email=$("#em").value.trim();const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});if(error){$("#eme").textContent="This email isn't on the team.";return}step="code";return draw()}
-   const {error}=await sb.auth.verifyOtp({email,token:$("#cd").value.trim(),type:"email"});if(error){$("#cde").textContent="That code doesn't match or has expired.";return}start()}};
+function login(msg,startStep){let step=startStep||"pw",email="",fid=null,qr="",secret="";document.body.classList.add("nologin");
+ const card=(inner)=>`<style>.lgw{min-height:88vh;display:grid;place-items:center;padding:20px}.lgc{width:100%;max-width:420px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:30px;box-shadow:0 30px 80px -30px rgba(27,34,50,.35)}.lgc h1{margin:14px 0 4px;font-size:28px}.lgc .btn{width:100%;margin-top:6px}.lgs{display:flex;gap:6px;margin:16px 0 4px}.lgs i{flex:1;height:4px;border-radius:9px;background:#e6e8ee}.lgs i.on{background:#f2542d}.qrb{display:grid;place-items:center;background:#fff;border-radius:18px;padding:12px;margin:12px 0}.qrb img{width:190px;height:190px}.lgk{font:600 13px ui-monospace,monospace;word-break:break-all;background:#f3f4f7;border-radius:10px;padding:8px 10px}</style>
+  <div class="lgw"><div class="lgc"><svg width="34" height="34" viewBox="1 7 28 21" aria-hidden="true"><path d="M3 22a12 12 0 0 1 24 0" fill="none" stroke="#f2542d" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="12" r="4" fill="#f2542d"/></svg>${inner}</div></div>`;
+ const steps=n=>`<div class="lgs">${[1,2].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`;
+ const draw=()=>{
+  if(step==="pw")V().innerHTML=card(`<h1>Admin login</h1><p class="mut">${msg||"For the SkipNight team only."}</p>${steps(1)}<form id="lf" novalidate><div class="f"><label for="em">Work email</label><input id="em" class="inp" type="email" autocomplete="username" value="${esc(email)}"></div><div class="f"><label for="pw">Password</label><input id="pw" class="inp" type="password" autocomplete="current-password"><span class="fe" id="eme"></span></div><button class="btn pri">Continue</button></form><p class="mut" style="font-size:13px;margin-top:16px;text-align:center"><a href="#" id="fst">First time here? Set up your login</a></p>`);
+  else if(step==="code")V().innerHTML=card(`<h1>Enter your code</h1><p class="mut">Open your authenticator app and type the 6-digit code for SkipNight admin.</p>${steps(2)}<form id="lf" novalidate><div class="f"><label for="cd">6-digit code</label><input id="cd" class="inp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="font-size:24px;letter-spacing:8px;text-align:center"><span class="fe" id="cde"></span></div><button class="btn pri">Log in</button></form>`);
+  else if(step==="enroll")V().innerHTML=card(`<h1>Turn on your login code</h1><p class="mut">Scan this with Google Authenticator, Microsoft Authenticator or any authenticator app. You'll need a code from it every time you log in.</p>${steps(2)}<div class="qrb"><img src="${qr}" alt="QR code for your authenticator app"></div><p class="mut" style="font-size:13px">Can't scan? Type this key in the app:</p><p class="lgk">${esc(secret)}</p><form id="lf" novalidate><div class="f"><label for="cd">6-digit code from the app</label><input id="cd" class="inp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="font-size:24px;letter-spacing:8px;text-align:center"><span class="fe" id="cde"></span></div><button class="btn pri">Turn on and log in</button></form>`);
+  else if(step==="setemail")V().innerHTML=card(`<h1>Set up your login</h1><p class="mut">One time only. We'll email you a code to prove it's you, then you'll choose a password and turn on your login code.</p><form id="lf" novalidate><div class="f"><label for="em">Work email</label><input id="em" class="inp" type="email" value="${esc(email)}"><span class="fe" id="eme"></span></div><button class="btn pri">Email me a code</button></form><p class="mut" style="font-size:13px;margin-top:16px;text-align:center"><a href="#" id="bk">Back to login</a></p>`);
+  else if(step==="setcode")V().innerHTML=card(`<h1>Check your email</h1><p class="mut">Code sent to <b>${esc(email)}</b>.</p><form id="lf" novalidate><div class="f"><label for="cd">Code from the email</label><input id="cd" class="inp" inputmode="numeric" maxlength="8" autocomplete="one-time-code"><span class="fe" id="cde"></span></div><button class="btn pri">Continue</button></form>`);
+  else if(step==="setpw")V().innerHTML=card(`<h1>Choose a password</h1><p class="mut">At least 10 characters. There's no "forgot password", so keep it somewhere safe.</p><form id="lf" novalidate><div class="f"><label for="pw">New password</label><input id="pw" class="inp" type="password" autocomplete="new-password"></div><div class="f"><label for="pw2">Type it again</label><input id="pw2" class="inp" type="password" autocomplete="new-password"><span class="fe" id="eme"></span></div><button class="btn pri">Save password</button></form>`);
+  const f=$("#em")||$("#pw")||$("#cd");f&&f.focus();
+  $("#fst")&&($("#fst").onclick=e=>{e.preventDefault();step="setemail";draw()});$("#bk")&&($("#bk").onclick=e=>{e.preventDefault();step="pw";draw()});
+  $("#lf").onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector("button");btn.disabled=true;try{await go()}finally{if(btn.isConnected)btn.disabled=false}}};
+ const toMfa=async()=>{const {data,error}=await sb.auth.mfa.listFactors();if(error)throw error;const f=(data.totp||[]).find(x=>x.status==="verified");
+  if(f){fid=f.id;step="code";return draw()}
+  for(const x of (data.all||[]).filter(x=>x.status!=="verified"))await sb.auth.mfa.unenroll({factorId:x.id});
+  const r=await sb.auth.mfa.enroll({factorType:"totp",friendlyName:"SkipNight admin "+Date.now()});if(r.error)throw r.error;fid=r.data.id;qr=r.data.totp.qr_code;secret=r.data.totp.secret;step="enroll";draw()};
+ const go=async()=>{
+  if(step==="pw"){email=$("#em").value.trim();const {error}=await sb.auth.signInWithPassword({email,password:$("#pw").value});if(error){$("#eme").textContent="Email or password is wrong.";return}
+   const {data:{user}}=await sb.auth.getUser();const {data:p}=await sb.from("profiles").select("role").eq("id",user.id).single();if(!p||!["staff","admin"].includes(p.role)){await sb.auth.signOut();$("#eme").textContent="That account isn't on the SkipNight team.";return}
+   return toMfa()}
+  if(step==="code"||step==="enroll"){const code=$("#cd").value.replace(/\D/g,"");if(code.length!==6){$("#cde").textContent="Enter the 6 digits.";return}
+   const {error}=await sb.auth.mfa.challengeAndVerify({factorId:fid,code});if(error){$("#cde").textContent="That code doesn't match. Codes change every 30 seconds.";return}return start()}
+  if(step==="setemail"){email=$("#em").value.trim();const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});if(error){$("#eme").textContent="This email isn't on the team.";return}step="setcode";return draw()}
+  if(step==="setcode"){const {error}=await sb.auth.verifyOtp({email,token:$("#cd").value.trim(),type:"email"});if(error){$("#cde").textContent="That code doesn't match or has expired.";return}
+   const {data}=await sb.auth.mfa.listFactors();if((data?.totp||[]).some(x=>x.status==="verified")){await sb.auth.signOut();step="pw";msg="Your login is already set up. Use your password and code.";return draw()}
+   step="setpw";return draw()}
+  if(step==="setpw"){const a=$("#pw").value,b=$("#pw2").value;if(a.length<10){$("#eme").textContent="Use at least 10 characters.";return}if(a!==b){$("#eme").textContent="The two passwords don't match.";return}
+   const {error}=await sb.auth.updateUser({password:a});if(error){$("#eme").textContent=error.message;return}toast("Password saved");return toMfa()}};
  draw()}
 async function start(){const {data:{user}}=await sb.auth.getUser();if(!user)return login();
+ const al=await sb.auth.mfa.getAuthenticatorAssuranceLevel();if(al.data?.currentLevel!=="aal2"){await sb.auth.signOut();return login()}
  const {data:p}=await sb.from("profiles").select("id,full_name,role").eq("id",user.id).single();
  if(!p||!["staff","admin"].includes(p.role)){await sb.auth.signOut();return login("That account isn't on the SkipNight team. Ask an admin to add you.")}
  ME=p;document.body.classList.remove("nologin");location.hash=location.hash||"#overview";route()}
