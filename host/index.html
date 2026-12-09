@@ -537,7 +537,7 @@ async function listings(){
   :!F.length?`<div class="empty"><b>No matches</b><p class="mut">Nothing matches “${esc(q)}”.</p><button class="btn sec" data-clear>Clear search</button></div>`
   :`<div class="lg">${F.map(l=>{const [sn,sc]=ST[l.status]||ST.draft;const live=l.status==="listed"||l.status==="paused";return `<article class="lc lc2"><div class="ph">${l.photos&&l.photos[0]?`<img src="${l.photos[0].url}" alt="" loading="lazy">`:art(l)}<span class="pill ${sc} lcp">${sn}</span><div class="lco"><h3>${esc(l.title)}</h3><span>📍 ${esc(l.city)}${l.rating?" · ★ "+l.rating:" · New"}</span></div><span class="lcpr">${inr(l.prices[6])}<small>/6h</small></span></div><div class="bd">
   ${live?`<button class="lsrow" data-ls="${l.id}"><span><b>Listing status</b><span class="mut"><i class="dot ${l.status==="listed"?"on":""}"></i>${l.status==="listed"?"Listed":"Unlisted"}</span></span><span aria-hidden="true">›</span></button>`:`<p class="mut">Goes live after review.</p>`}
-  <div style="display:flex;gap:8px"><a class="btn sec sm" href="#edit" data-edit="${l.id}" style="flex:1;justify-content:center">Edit listing</a><button class="btn sec sm" data-hset="${l.id}" style="flex:1;justify-content:center">Pricing</button></div></div></article>`}).join("")}</div>`;
+  ${live?`<a class="btn sec sm" href="/?home=${l.id}&src=preview" target="_blank" rel="noopener" style="justify-content:center">👁 Preview guest page</a>`:""}<div style="display:flex;gap:8px"><a class="btn sec sm" href="#edit" data-edit="${l.id}" style="flex:1;justify-content:center">Edit listing</a><button class="btn sec sm" data-hset="${l.id}" style="flex:1;justify-content:center">Pricing</button></div></div></article>`}).join("")}</div>`;
  };
  draw();
  $("#q").oninput=e=>{q=e.target.value;draw()};
