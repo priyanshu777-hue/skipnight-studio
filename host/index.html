@@ -361,6 +361,7 @@ html,body{overflow-x:hidden;max-width:100%}@media(max-width:900px){.mtop .trav{w
 .wks small{display:block;font-size:10px;opacity:.75}.wks b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font-weight:500;margin-top:4px}.wks .on b{background:#f4e6b8;font-weight:700}
 .lc2{display:block!important}.lc2 .ph{height:auto!important;width:100%!important}
 .calbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wks button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0}.c-cln{background:light-dark(#e3f1ef,#1d2c2a)!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"><script>(function(){var n=0;function rep(src,m){try{if(n++>5||location.protocol==="file:")return;var K="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn",u="https://nohqxxsqeckqgegdoorb.supabase.co/rest/v1/rpc/log_error";fetch(u,{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({p_source:src,p_message:String(m).slice(0,500),p_url:location.href.slice(0,300)})}).catch(function(){})}catch(e){}}
 window.addEventListener("error",function(e){if(e.message)rep("js",e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno)});
 window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason&&e.reason.message)||e.reason)});window.sbLog=rep})();</script></head><body>
@@ -488,7 +489,7 @@ async function weekCal(){
   for(const b of bk){const bs=new Date(b.start).getTime(),be=bs+b.hours*36e5;
    if(t>=bs&&t<be)return["c-book",t===bs?`${esc(b.guest.split(" ")[0])} · ${b.hours}h`:"",`Booked by ${b.guest}`];
    if(t>=be&&t<be+l.buffer*36e5)return["c-buf","Cleaning","Cleaning gap"];}
-  for(const x of blocks){if(t<new Date(x.end).getTime()&&e>new Date(x.start).getTime())return extName(x)?["c-air",extName(x).slice(0,10),`Unavailable per '${extName(x)}' — disconnect that calendar to free it`]:["c-host","Blocked","Blocked by you — tap to open"];}
+  for(const x of blocks){if(t<new Date(x.end).getTime()&&e>new Date(x.start).getTime())return extName(x)?["c-air",extName(x).slice(0,10),`Unavailable per '${extName(x)}' — disconnect that calendar to free it`]:x.reason==="maintenance"?["c-host c-cln","Cleaning","Cleaning — tap to open"]:["c-host","Blocked","Blocked by you — tap to open"];}
   if(h<l.open_from||h>=l.open_to)return["c-closed","","Outside open hours"];
   return["","","Free — tap to block"];
  };
@@ -496,13 +497,14 @@ async function weekCal(){
  <div class="calbar"><label class="mut" for="calSel">Home</label><select id="calSel" class="inp">${STORE.listings.map(x=>`<option value="${x.id}" ${x.id===calL?"selected":""}>${esc(x.title.length>34?x.title.slice(0,32)+"…":x.title)}</option>`).join("")}</select>
  <button class="btn sec sm" id="prev" ${wk<=0?"disabled":""} aria-label="Previous week">‹ Prev</button><button class="btn sec sm" id="next" aria-label="Next week">Next ›</button>
  <span class="mut">${days[0].toLocaleDateString("en-IN",{day:"numeric",month:"short"})} – ${days[6].toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</span></div>
- <div class="wkhero"><div class="wkt"><span>${days[0].toLocaleDateString("en-IN",{month:"long"})}</span><b>${days[0].getDate()}</b></div><div class="wks">${days.map((d,i)=>`<div class="${wk===0&&i===0?"on":""}"><small>${d.toLocaleDateString("en-IN",{weekday:"short"}).toUpperCase()}</small><b>${d.getDate()}</b></div>`).join("")}</div></div>
+ <div class="wkhero"><div class="wkt"><span>${days[0].toLocaleDateString("en-IN",{month:"long"})}</span><b>${days[0].getDate()}</b></div><div class="wks">${days.map((d,i)=>`<button type="button" data-wd="${i}" class="${wk===0&&i===0?"on":""}"><small>${d.toLocaleDateString("en-IN",{weekday:"short"}).toUpperCase()}</small><b>${d.getDate()}</b></button>`).join("")}</div></div>
  <div class="cw"><div class="cal" role="grid" aria-label="Week calendar"><div class="h"></div>${days.map((d,i)=>`<div class="h ${wk===0&&i===0?"today":""}" role="columnheader">${d.toLocaleDateString("en-IN",{weekday:"short"})}<br>${d.getDate()}</div>`).join("")}
  ${hours.map(h=>`<div class="t">${pad(h)}:00</div>`+days.map((d,i)=>{const [c,txt,lab]=state(d,h);const dis=c&&c!=="c-host";return `<button class="cell ${c}" data-lab="${esc(lab)}" data-d="${wk*7+i}" data-h="${h}" ${dis?'aria-disabled="true"':""} aria-label="${esc(d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short"}))} ${pad(h)}:00, ${esc(lab)}">${txt}</button>`}).join("")).join("")}</div></div>
- <div class="legend"><span><i class="c-book" style="background:var(--support)"></i>Booked</span><span><i style="background:light-dark(#e3f1ef,#1d2c2a)"></i>Cleaning gap</span><span><i class="c-host"></i>Blocked by you</span><span><i style="background:var(--border)"></i>BnB night</span><span><i style="background:var(--surface-2)"></i>Closed</span></div>
+ <div class="legend"><span><i class="c-book" style="background:var(--support)"></i>Booked</span><span><i style="background:light-dark(#e3f1ef,#1d2c2a)"></i>Cleaning</span><span><i class="c-host"></i>Blocked by you</span><span><i style="background:var(--surface-2)"></i>Closed</span></div>
  <p class="mut" style="margin-top:12px">Open hours: ${pad(l.open_from)}:00–${pad(l.open_to)}:00 · Slot prices: 3h ${inr(l.prices[3])}, 6h ${inr(l.prices[6])}, 12h ${inr(l.prices[12])}</p>`;
  $("#calSel").onchange=e=>{calL=e.target.value;calendar()};
  $(".tlf").onclick=e=>{const b=e.target.closest("[data-cm]");if(b){calMode=b.dataset.cm;calendar()}};
+ $(".wks").onclick=e=>{const b=e.target.closest("[data-wd]");if(!b)return;const D=wk*7+ +b.dataset.wd;const c=[...document.querySelectorAll(`.cell[data-d="${D}"]`)].find(x=>!x.getAttribute("aria-disabled"));c?c.click():toast("No free hours this day")};
  $("#prev").onclick=()=>{wk--;calendar()};$("#next").onclick=()=>{wk++;calendar()};
  $(".cal").onclick=async e=>{const c=e.target.closest(".cell");if(c&&c.classList.contains("c-air")){toast(c.dataset.lab||"Synced from another calendar");return}if(!c||c.getAttribute("aria-disabled"))return;
   const s=new Date(day(+c.dataset.d));s.setHours(+c.dataset.h);const iso=s.toISOString();
@@ -513,11 +515,12 @@ async function weekCal(){
   const opt=(a,b,sel)=>Array.from({length:b-a+1},(_,i)=>a+i).map(h=>`<option value="${h}" ${h===sel?"selected":""}>${h===24?"24:00":pad(h)+":00"}</option>`).join("");
   openDrawer(`<div class="row"><h2>${dl}</h2><button class="btn gho sm" id="dx">✕</button></div><p class="mut">Block hours so guests can't book them. The rest of the day stays open.</p>
   <div class="bkf"><div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap"><label class="mut">From<br><select id="wF" class="inp">${opt(l.open_from,l.open_to-1,H)}</select></label><label class="mut">To<br><select id="wT" class="inp">${opt(l.open_from+1,l.open_to,H+1)}</select></label></div>
-  <button class="btn pri" id="wB" style="margin-top:12px">Block these hours</button></div>`,c);
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" id="wB">Block these hours</button><button class="btn sec" id="wC">🧹 Block for cleaning</button></div></div>`,c);
   $("#dx").onclick=closeDrawer;
   $("#wB").onclick=async()=>{const a=+$("#wF").value,b=+$("#wT").value;if(b<=a){toast("'To' must be after 'From'");return}const x=new Date(dd);x.setHours(a,0,0,0);const y=new Date(dd);y.setHours(b,0,0,0);
    if(bk.some(k=>new Date(k.start)<y&&new Date(k.start).getTime()+k.hours*36e5>x)){toast("A booking is in those hours");return}
-   await db.addBlock(calL,x.toISOString(),y.toISOString());closeDrawer();toast("Hours blocked");calendar()}};
+   await db.addBlock(calL,x.toISOString(),y.toISOString(),$("#wB").dataset.r||"host");closeDrawer();toast($("#wB").dataset.r?"Cleaning time blocked":"Hours blocked");calendar()};
+  $("#wC").onclick=()=>{$("#wB").dataset.r="maintenance";$("#wB").click()}};
 }
 
 /* ---------- S23 Listings ---------- */
@@ -853,7 +856,7 @@ async function monthCal(){
 }
 db.dayPrices=async l=>{if(!LIVE)return STORE.dp?.[l]||{};const {data}=await sb.from("day_prices").select("day,adjust_pct").eq("listing_id",l);const o={};(data||[]).forEach(r=>o[r.day]=r.adjust_pct);return o};
 db.setDayPrice=async(l,day,pct)=>{if(LIVE){const q=pct==null?sb.from("day_prices").delete().eq("listing_id",l).eq("day",day):sb.from("day_prices").upsert({listing_id:l,day,adjust_pct:pct});const {error}=await q;if(error){toast("Couldn't save — try again");return}}else{STORE.dp=STORE.dp||{};STORE.dp[l]=STORE.dp[l]||{};if(pct==null)delete STORE.dp[l][day];else STORE.dp[l][day]=pct}};
-db.addBlock=async(l,s,e)=>{if(LIVE){const {data,error}=await sb.from("blocks").insert({listing_id:l,start_at:s,end_at:e,reason:"host"}).select().single();if(error){toast("Couldn't block — try again");return}STORE.blocks.push({id:data.id,listing:l,start:s,end:e,reason:"host"});return}STORE.blocks.push({listing:l,start:s,end:e,reason:"host"})};
+db.addBlock=async(l,s,e,r="host")=>{if(LIVE){const {data,error}=await sb.from("blocks").insert({listing_id:l,start_at:s,end_at:e,reason:r}).select().single();if(error){toast("Couldn't block — try again");return}STORE.blocks.push({id:data.id,listing:l,start:s,end:e,reason:"host"});return}STORE.blocks.push({listing:l,start:s,end:e,reason:"host"})};
 db.removeBlock=async(l,x)=>{if(LIVE&&x.id){const {error}=await sb.from("blocks").delete().eq("id",x.id);if(error){toast("Couldn't open — try again");return}}const i=STORE.blocks.indexOf(x);if(i>=0)STORE.blocks.splice(i,1)};
 
 async function priceTips(l){const box=$("#tips");if(!box)return;let T;
