@@ -520,6 +520,19 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink)!important;outlin
 #sheet .ltabs{margin:0 0 8px;padding:10px 20px}#sheet .sec{padding-left:20px;padding-right:20px}#sheet .hostc{margin:8px 20px}
 #sheet .sc-m em{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;width:max-content;margin-top:6px;font-style:normal;font-size:12px;font-weight:700;color:#1f7a45;background:#e8f7ee;border:1px solid #c9ecd7;border-radius:99px;padding:4px 10px}
 s.was{color:#9aa1ad;font-weight:500;margin-right:4px}.dtag{display:inline-block;background:linear-gradient(135deg,#ff7a3d,#d9336b);color:#fff;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:800;margin-right:6px;vertical-align:middle}
+
+.gnav{gap:8px!important;align-items:center}
+.gnav a{background:#ececec!important;color:#7a7a7a!important;font-size:0!important;gap:0;min-width:56px;height:44px;justify-content:center;padding:0 14px!important;transition:all .25s}
+.gnav a svg{width:22px;height:22px}
+.gnav a[aria-current=page]{background:#141414!important;color:#fff!important;font-size:15px!important;gap:8px;padding:0 18px!important}
+#lam .am{display:flex!important;width:100%;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:16px 2px!important;font-weight:500!important;font-size:16px!important;background:none!important}
+#lam .am span{font-size:22px!important;width:30px!important;text-align:center}
+#lam details summary{background:#f1f1f1;border:0!important;border-radius:14px!important;font-weight:700}
+#sheet .gtk{display:block!important}
+#sheet .gtk .hlr{background:none!important;box-shadow:none!important;border:0!important;padding:12px 0!important;position:relative}
+#sheet .gtk .hli{background:none!important;box-shadow:none!important;width:46px!important;height:46px!important;font-size:34px!important;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+#sheet .gtk .kd summary:after{content:"›";position:absolute;right:4px;top:14px;font-size:26px;color:#999}
+#bk{border:1px solid var(--line);border-radius:22px;padding:18px!important;box-shadow:0 6px 20px rgba(0,0,0,.05)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"><script>(function(){var n=0;function rep(src,m){try{if(n++>5||location.protocol==="file:")return;var K="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn",u="https://nohqxxsqeckqgegdoorb.supabase.co/rest/v1/rpc/log_error";fetch(u,{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({p_source:src,p_message:String(m).slice(0,500),p_url:location.href.slice(0,300)})}).catch(function(){})}catch(e){}}
