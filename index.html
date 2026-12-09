@@ -728,6 +728,9 @@ const dbBlocked=err=>{const m=/CONTACT_BLOCKED:(.*)/.exec(err?.message||"");retu
 /* ---- payments: Cashfree in India (UPI, cards, net banking, wallets) ---- */
 function loadCf(){return window.Cashfree?Promise.resolve(true):new Promise(ok=>{const sc=document.createElement("script");sc.src="https://sdk.cashfree.com/js/v3/cashfree.js";sc.onload=()=>ok(true);sc.onerror=()=>ok(false);document.head.append(sc)})}
 async function payBooking(bid,h){
+ if(LIVE&&!/^\d{10}$/.test(String(USER.phone||"").replace(/\D/g,"").slice(-10))){const ph=(prompt("Your 10-digit mobile number (the payment page needs it):")||"").replace(/\D/g,"").slice(-10);
+  if(ph.length!==10)return "Add your 10-digit mobile number to pay. Your slot is held — pay from Trips.";
+  const u=await sb.from("profiles").update({phone:ph}).eq("id",UID);if(u.error)return /duplicate|unique/i.test(u.error.message)?"That number is already on another account. Use a different one.":"Couldn't save your number — try again.";USER.phone=ph;saveU()}
  const o=await sb.functions.invoke("pay",{body:{action:"order",booking_id:bid}});
  if(o.error){let m="Payment could not start. Your slot is held — try again from Trips.";try{const j=await o.error.context.json();if(j.error)m=j.error==="Payments are not set up yet"?"Payments open soon. Unpaid holds expire after 15 minutes.":j.error}catch(e){}return m}
  if(!await loadCf())return "Couldn't load the payment window. Check your connection and pay from Trips.";
@@ -1149,7 +1152,8 @@ function menu(){
   <a class="li" href="#verify"><span>Verify your ID</span><span class="chev">›</span></a>
   <a class="li" href="https://wa.me/${SUPPORT.wa}"><span>Get help<small>WhatsApp or call ${esc(SUPPORT.tel)}</small></span><span class="chev">›</span></a>
   <a class="li" id="host2" href="${USER.isHost?"/host/":"/host.html"}" style="text-decoration:none;color:inherit"><span>${USER.isHost?"Switch to hosting":"Become a host"}</span><span class="chev">›</span></a>
-  <button class="li" id="out"><span>Log out</span><span></span></button></div></div>`);
+  <button class="li" id="out"><span>Log out</span><span></span></button><button class="li" id="delAcc"><span style="color:var(--acc)">Delete my account</span><span></span></button></div></div>`);
+ $("#delAcc")&&($("#delAcc").onclick=async()=>{if(!confirm("Delete your SkipNight account? Upcoming bookings will be cancelled under the normal rules, and your data is erased within 30 days."))return;if(LIVE){const r=await sb.rpc("open_ticket",{p_category:"account",p_subject:"Delete my account",p_body:"Please delete my account and personal data.",p_booking:null});if(r.error){toast("Couldn't send — email support@skipnight.com");return}}toast("Request sent. We'll confirm by email.")});
 
  $("#out").onclick=()=>{if(LIVE)sb.auth.signOut();Object.assign(USER,{signedIn:false,id:"none",legal:"",pref:"",phone:"",email:""});saveU();toast("Logged out");location.hash="#explore"};
 }
