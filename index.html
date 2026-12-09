@@ -322,6 +322,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
 .osheet p{color:var(--mut);margin:0 0 20px}
 .osheet .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);font-size:20px;color:var(--ink)}
 .osheet .btn{width:100%;min-height:52px;border:0;border-radius:16px;background:linear-gradient(100deg,#f2542d,#e0306a);color:#fff;font-weight:800;font-size:17px}
+[hidden]{display:none!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1225,7 +1226,7 @@ boot();
 <script>(function(){var k="sn_offer_seen",d=document.getElementById("oSheet");if(!d||navigator.webdriver)return;try{if(localStorage.getItem(k))return}catch(e){}
 function close(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}}
 setTimeout(function(){if(location.hash&&location.hash!="#explore")return;var o=[].some.call(document.querySelectorAll("[role=dialog]:not(#oSheet)"),function(x){return x.offsetParent!==null});if(o)return;d.hidden=false;document.getElementById("oGo").focus()},6000);
-document.getElementById("oX").onclick=close;d.onclick=function(e){if(e.target===d)close()};document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!d.hidden)close()});
+document.getElementById("oX").onclick=close;addEventListener("hashchange",function(){if(!d.hidden&&location.hash&&location.hash!="#explore")d.hidden=true});d.onclick=function(e){if(e.target===d)close()};document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!d.hidden)close()});
 document.getElementById("oGo").onclick=function(){close();var c=document.getElementById("city");c&&c.focus()}})()</script>
 </body>
 </html>
