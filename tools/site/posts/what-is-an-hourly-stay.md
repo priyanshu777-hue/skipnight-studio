@@ -16,7 +16,7 @@ You get the whole home for your slot. There's no shared lobby and no front desk.
 A normal booking starts at 2 pm and ends at 11 am the next day. That's 21 hours you pay for, even if you only need the afternoon. With hourly stays you pay for the hours you use.
 
 ## Is it safe?
-Every guest and every host verifies a government ID before the first booking. Messages stay in the app, and you can cancel for free up to 24 hours before your slot.
+Every host shows a government ID before their home goes live, and guests verify theirs before check-in. Messages stay in the app, and you can cancel for free up to 24 hours before your slot.
 
 ## Who uses hourly stays?
 - Friends planning a pool day or a small celebration

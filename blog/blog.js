@@ -22,7 +22,7 @@
   };
   const fd = d => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   const mins = b => Math.max(1, Math.round(String(b || "").split(/\s+/).length / 200));
-  const href = p => p.static ? `/blog/${p.slug}.html` : `/blog/post.html?s=${encodeURIComponent(p.slug)}`;
+  const href = p => p.static ? `/blog/${p.slug}` : `/blog/post?s=${encodeURIComponent(p.slug)}`;
   const cov = c => /^https?:\/\//.test(c || "") ? `<img src="${esc(c)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px">` : esc(c || "📝");
   const card = p => `<a class="bcard" href="${href(p)}"><span class="bcov">${cov(p.cover)}</span><span class="mut">${fd(p.created_at)} · ${mins(p.body)} min read</span><h3>${esc(p.title)}</h3><p class="mut">${esc(p.excerpt)}</p></a>`;
   const mode = document.currentScript.dataset.mode, slug = document.currentScript.dataset.slug;

@@ -5,14 +5,14 @@ CONFIG = dict(
   address="GH 14, Paschim Vihar, New Delhi, India",
   email="support@skipnight.com", whatsapp="",
   grievance_name="SkipNight Grievance Officer", grievance_email="support@skipnight.com",
-  updated="3 December 2026",
+  updated="24 December 2026",
 )
 C = CONFIG
-def sec(h, *ps): return f"<h2>{h}</h2>" + "".join(p if p.startswith("<") else f"<p>{p}</p>" for p in ps)
+def sec(h, *ps): return ("<h2 id=\"first-hour\">" if "First hour on us" in h else "<h2>") + f"{h}</h2>" + "".join(p if p.startswith("<") else f"<p>{p}</p>" for p in ps)
 def ul(*items): return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 
 TERMS = ("Terms of Service", "The rules for using SkipNight to book or host homes by the hour.", [
- sec("1. Who we are", f"SkipNight is run by {C['company']} (\"SkipNight\", \"we\"), {C['address']}. SkipNight is launching first in India and will open in more countries; where we operate through a local company, that company is named in your booking confirmation and invoice. SkipNight is an online marketplace. Homes are listed and provided by independent hosts, not by SkipNight. We connect guests and hosts, verify identities, collect payments on the host's behalf and pass them on."),
+ sec("1. Who we are", f"SkipNight is run by {C['company']} (\"SkipNight\", \"we\"), {C['address']}. SkipNight is launching first in India and will open in more countries; where we operate through a local company, that company is named in your booking confirmation and invoice. SkipNight is an online marketplace. Homes are listed and provided by independent hosts, not by SkipNight. We connect guests and hosts, check identities, and collect SkipNight's own fees online. Guests pay the host's share directly to the host at check-in."),
  sec("2. Who can use SkipNight", "You must be at least 18 and able to enter a binding contract. You must give true information and keep your account secure. One person, one account."),
  sec("3. Identity checks", "Guests must verify a government ID before check-in. Hosts are checked before their home goes live. Verification lowers risk but is not a guarantee about anyone's behaviour."),
  sec("4. Booking a slot", ul(
@@ -24,7 +24,7 @@ TERMS = ("Terms of Service", "The rules for using SkipNight to book or host home
    "Some homes confirm instantly. Others need the host to accept your request first; you are not charged unless they accept, and you then have 12 hours to pay.",
    "A booking is confirmed only when payment succeeds. Unpaid holds are released automatically.",
    "The exact address and arrival details are shared after confirmation.")),
- sec("5. Payments", "Payments are processed by an RBI-authorised payment gateway. SkipNight does not store your card or UPI details. SkipNight collects the payment as the host's agent and pays the host their share after the slot ends."),
+ sec("5. Payments", "Payments are processed by an RBI-authorised payment gateway. SkipNight does not store your card or UPI details. Online, SkipNight collects only its own fees. You pay the host's share straight to the host at check-in."),
  sec("6. Cancellations and refunds", "Each home shows its cancellation policy before you book. Refunds follow our <a href=\"/refunds.html\">Cancellation &amp; Refund Policy</a>."),
  sec("6A. First hour on us", ul(
    "On homes with the First hour free badge, or with the FIRSTHOUR code or 200 reward points on other homes, the first hour of your slot is free, up to a maximum of ₹500 per booking. If one hour costs more than ₹500, you pay the difference.",
@@ -89,7 +89,7 @@ REFUNDS = ("Cancellation & Refund Policy", "What happens to your money if a book
   "<tr><td>Less than 24 hours before, or you don't show up</td><td>No refund. Half goes to the host to cover the blocked hours.</td></tr></tbody></table>"),
  sec("2. Requests and unpaid holds", "If a host hasn't accepted your request yet, or you haven't paid, you can withdraw at no cost. Nothing is charged."),
  sec("3. If the host cancels", "You get a full refund of everything you paid online. You owe the host nothing. We will try to help you find another home."),
- sec("4. If something is wrong when you arrive", "Tell the host and us (in the app or on WhatsApp) within the first hour of your slot, with photos. If the home is unsafe, can't be accessed, or is very different from the listing, we may give a full or partial refund. Problems reported after the slot ends can be harder to verify."),
+ sec("4. If something is wrong when you arrive", "Tell the host and us (in the app or by email) within the first hour of your slot, with photos. If the home is unsafe, can't be accessed, or is very different from the listing, we may give a full or partial refund. Problems reported after the slot ends can be harder to verify."),
  sec("5. No-shows and late arrival", "If you don't arrive, the online payment is not refunded and half of it goes to the host. If you arrive late, the slot still ends at the booked time and you still pay the host the full amount due."),
  sec("6. How and when refunds arrive", "Refunds go back to the original payment method through our payment provider (in India; local providers in other countries), in the currency you paid. After we send a refund, banks usually take 5–7 working days to show it. You can see refund status in Trips."),
  sec("6A. Your legal rights", "This policy does not remove any rights you have under the consumer law of your country, such as statutory refund rights where a service is not provided as described."),
@@ -101,7 +101,7 @@ HOST = ("Host Agreement", "The terms for listing a home on SkipNight. These appl
  sec("2. An accurate listing", "Photos, description, amenities, guest limit, prices and house rules must be true and current. Disclose outdoor security cameras, noise monitors and any safety hazards. Cameras or recording devices inside the home are not allowed."),
  sec("3. Going live", "Once your ID is verified, your home goes live as soon as you publish it. SkipNight may review any listing at any time, ask for changes, or remove it."),
  sec("3a. Welcoming every guest", "SkipNight is couple friendly. You must not refuse, cancel or charge more because guests are an unmarried couple, or because of their religion, caste, gender, sexual orientation, disability or where they are from. You may ask guests to show the ID they verified with at check-in, and you may enforce your published guest limit and house rules."),
- sec("3b. First-hour offer (optional)", "You can join the First-hour offer from Pricing in the host app. If you do, a guest using the code FIRSTHOUR on their first booking gets their first hour free, up to ₹500. The discount comes off the amount the guest pays you at check-in; SkipNight's fees are unchanged. You can leave the offer at any time; bookings already made keep the discount."),
+ sec("3b. First-hour offer (optional)", "You can join the First-hour offer from Pricing in the host app. If you do, your home shows the First hour free badge and every guest gets the first hour of their slot free, up to ₹500. No code is needed. The discount comes off the amount the guest pays you at check-in; SkipNight's fees are unchanged. You can leave the offer at any time; bookings already made keep the discount."),
  sec("4. Fees", "Listing is free. SkipNight keeps a 12% host fee on each booking's slot price and on extras. Guests pay a separate 8% service fee to SkipNight. Guests pay both fees online when they book. Fees may change with 30 days' notice and won't affect bookings already confirmed."),
  sec("5. Getting paid", "Guests pay you directly at check-in: the slot price plus extras, minus the 12% fee (the app shows the exact amount for every booking). SkipNight never holds your money. You must not ask a guest for more than the amount shown. Your UPI ID is shown to confirmed guests so they can pay you. Tax deductions (such as TDS) are made where the law requires."),
  sec("6. Taxes", "You are responsible for declaring your hosting income and paying your own taxes. SkipNight charges GST, VAT or sales tax on its fees where applicable, and may collect or withhold taxes (such as TDS in India, or occupancy and tourist taxes elsewhere) where the law requires it."),

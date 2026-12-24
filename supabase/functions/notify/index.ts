@@ -6,6 +6,8 @@
 //   APP_URL (e.g. https://skipnight.com)
 import { createClient } from "jsr:@supabase/supabase-js@2";
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+// "host#listings" has to open /host/#listings: without the slash it opens the "Become a host" page
+const path = (l: string) => l.replace(/^\//, "").replace(/^(host|admin)#/, "$1/#");
 Deno.serve(async () => {
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
   const RESEND = Deno.env.get("RESEND_API_KEY"), FROM = Deno.env.get("MAIL_FROM") || "SkipNight <onboarding@resend.dev>";
@@ -14,7 +16,7 @@ Deno.serve(async () => {
   const { data: rows } = await db.rpc("claim_notifications", { p_limit: 40 });
   let sent = 0;
   for (const n of rows || []) {
-    const link = n.link ? APP + "/" + n.link.replace(/^\//, "") : APP;
+    const link = n.link ? APP + "/" + path(n.link) : APP;
     let em = "skipped", wa = "skipped";
     if (n.want_email && n.email && RESEND) {
       const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + RESEND, "Content-Type": "application/json" },
@@ -34,3 +36,4 @@ Deno.serve(async () => {
   }
   return new Response(JSON.stringify({ processed: (rows || []).length, sent }), { headers: { "Content-Type": "application/json" } });
 });
+

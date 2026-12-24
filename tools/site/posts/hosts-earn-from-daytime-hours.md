@@ -17,6 +17,6 @@ Guests confirm online by paying SkipNight's fee. They pay you the rest directly 
 - Accept every booking instantly, or approve your first few guests yourself.
 
 ## Who books?
-Every guest verifies a government ID first. Most bookings are small groups: pool days, shoots, birthdays and people who need a quiet place to work.
+Every guest pays part of the price online and verifies a government ID before check-in. Most bookings are small groups: pool days, shoots, birthdays and people who need a quiet place to work.
 
 [List your home for free](/host.html).

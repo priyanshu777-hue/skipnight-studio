@@ -1,7 +1,9 @@
-/docs/*  /404  404
-/supabase/*  /404  404
-/server.js  /404  404
-/package.json  /404  404
-/metadata.json  /404  404
-/README.md  /404  404
-/tools/*  /404  404
+/docs/*         /  302
+/supabase/*     /  302
+/tools/*        /  302
+/functions/*    /  302
+/server.js      /  302
+/package.json   /  302
+/metadata.json  /  302
+/README.md      /  302
+/.gitignore     /  302
