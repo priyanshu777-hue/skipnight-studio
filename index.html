@@ -788,7 +788,7 @@ window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason
   <details><summary>How do I pay?</summary><p>You pay a small part online to confirm. You pay the rest to the host when you arrive, by cash or UPI.</p></details>
   <details><summary>Can I cancel?</summary><p>Yes. Cancel up to 24 hours before your slot and you get back everything you paid online.</p></details>
   <details><summary>Is it safe?</summary><p>Every guest verifies a government ID before check-in, every host before listing, and all messages stay in the app.</p></details>
-  <details><summary>Can unmarried couples book?</summary><p>Yes. Couples are welcome on SkipNight, married or not. Every guest and host is ID-verified, hosts agree not to turn guests away for their relationship status, and nobody asks for a marriage certificate. Private, safe and judgment-free.</p></details>
+  <details><summary>Can unmarried couples book?</summary><p>Yes. Couples are welcome on SkipNight, married or not. Hosts agree not to turn guests away for their relationship status, and nobody asks for a marriage certificate. Private, safe and judgment-free.</p></details>
  <details><summary>Can I bring friends?</summary><p>Yes, up to the number of guests the home allows. You'll see it on every listing.</p></details>
   <p class="sub"><a href="/blog/">Read more on our blog</a></p>
  </div></section>
@@ -1179,7 +1179,7 @@ function sheet(h,pre={}){
   <div class="sec gtk"><h3>Things to know</h3>
    <div class="hlr"><span class="hli">🚪</span><div><b>${h.ofrom&&h.oto?`Open ${hrs(h.ofrom)} – ${hrs(h.oto)}`:"Flexible hours"}</b><p>Your hours start at the time you pick and end when your slot does.</p></div></div>
    <details class="kd"><summary class="hlr"><span class="hli">📋</span><div><b>House rules</b><p>${h.rules?"Tap to read before you book.":"No smoking indoors. Respect the neighbours. Leave it as you found it."}</p></div></summary>${h.rules?`<p class="rules">${esc(h.rules)}</p>`:""}</details>
-   <div class="hlr"><span class="hli">🛡️</span><div><b>Safety &amp; property</b><p>${esc((()=>{const S=h.safety||{};if(Array.isArray(S))return S.join(" · ")||"Every guest and host is ID-verified.";const out=[];if(S.camera)out.push("Security camera outside the home");if(S.noise)out.push("Noise monitor (no recording)");if(S.weapons)out.push("Weapons on the property");if(S.note)out.push(S.note);return out.length?out.join(" · "):"No cameras or noise monitors. Every guest and host is ID-verified."})())}</p></div></div>
+   <div class="hlr"><span class="hli">🛡️</span><div><b>Safety &amp; property</b><p>${esc((()=>{const S=h.safety||{};if(Array.isArray(S))return S.join(" · ")||"Your host has shown a government ID. Guests verify theirs before check-in.";const out=[];if(S.camera)out.push("Security camera outside the home");if(S.noise)out.push("Noise monitor (no recording)");if(S.weapons)out.push("Weapons on the property");if(S.note)out.push(S.note);return out.length?out.join(" · "):"No cameras or noise monitors. Your host has shown a government ID. Guests verify theirs before check-in."})())}</p></div></div>
    <div class="hlr"><span class="hli">📅</span><div><b>Cancellation</b><p>${esc(polOf(h))}</p></div></div>
    <button type="button" class="rep" id="repL" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;text-decoration:underline">⚑ Report this listing</button><div id="repF"></div></div>
   </div>
