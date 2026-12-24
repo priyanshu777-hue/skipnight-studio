@@ -1000,21 +1000,31 @@ async function shrinkImg(file,max=1800,q=.84){try{const b=await createImageBitma
   const c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);
   const o=await new Promise(r=>c.toBlob(r,"image/jpeg",q));return o?new File([o],"photo.jpg",{type:"image/jpeg"}):file}catch(e){return file}}
 async function addPhotos(files,arr){const F=[...files];if(F.length>1)toast(`Preparing ${F.length} photos…`);let bad=0;for(const f of F){if(!/^image\//.test(f.type)){bad++;continue}const s=await shrinkImg(f);if(s.size>5e6||!/jpeg|png/.test(s.type)){bad++;continue}arr.push({url:URL.createObjectURL(s),file:s,alt:""})}if(bad)toast(`${bad} file${bad>1?"s":""} couldn't be used. Please use JPG or PNG photos.`)}
-function verifyId(){const me=window.HOSTME||{},st=idState(),l=PUBL&&LN(PUBL);
+function verifyId(){const me=window.HOSTME||{},st=idState(),l=PUBL&&LN(PUBL),ready=l&&["draft","rejected"].includes(l.status)&&!missOf(l).length;
  const head=`<a class="mut" href="${l?"#listings":"#profile"}">‹ ${l?"Your listings":"Profile"}</a><h1 style="margin:8px 0 6px">${l&&st==="no"?"One step left: your ID":"Your ID"}</h1>`;
  if(st==="ok"){$("#view").innerHTML=`<div class="idb">${head}<div class="dck ok"><h3>You're verified</h3><p>Guests see a “Verified host” badge on your homes.</p>${l&&["draft","rejected"].includes(l.status)?`<button type="button" class="btn pri" data-pub="${l.id}">Publish my home</button>`:""}</div></div>`;return}
- if(st==="wait"){$("#view").innerHTML=`<div class="idb">${head}<div class="dck wait"><h3>We're checking your document</h3><p>Usually done within a few hours. ${STORE.listings.some(x=>x.status==="in_review")?"Your home goes live by itself after that.":""}</p>${l&&["draft","rejected"].includes(l.status)&&!missOf(l).length?`<button type="button" class="btn pri" data-pub="${l.id}">Publish my home</button>`:""}</div></div>`;return}
- $("#view").innerHTML=`<div class="idb">${head}<p class="mut">Every host on SkipNight is ID-checked, so guests feel safe. They only see “Verified host”, never your document.</p>${me.id_note?`<p style="color:#b42318;font-weight:600">${esc(me.id_note)}</p>`:""}
- <div class="f"><label for="idt">Which document?</label><select id="idt" class="inp"><option value="AADHAAR">Aadhaar card (front)</option><option value="PASSPORT">Passport (photo page)</option><option value="DRIVING_LICENCE">Driving licence</option><option value="VOTER_ID">Voter ID</option><option value="PAN">PAN card</option></select></div>
- <label class="idup" for="idf"><span aria-hidden="true">📷</span><span><b>Take or choose a photo</b><span class="mut" style="font-size:14px">The whole card, sharp, no glare</span></span></label><input id="idf" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"><p class="mut" id="ids" role="status" style="margin-top:12px"></p></div>`;
+ $("#view").innerHTML=`<div class="idb">${head}${st==="no"?'<p class="mut">Every host on SkipNight is ID-checked, so guests feel safe. They only see “Verified host”, never your document.</p>':""}<div id="idx"></div>${st==="wait"&&ready?`<p style="margin-top:14px"><button type="button" class="btn sec" data-pub="${l.id}">Publish my home when it's done</button></p>`:""}</div>`;
+ const el=$("#idx");if(!LIVE)return idPhoto(el);
+ idc().then(()=>{if(!el.isConnected)return;if(!window.IDC)return idPhoto(el);
+  IDC.mount(el,{sb,to:"host",keep:{home:l?l.id:null},manual:idPhoto,waitText:STORE.listings.some(x=>x.status==="in_review")?"Your home goes live by itself after that.":"",
+   changed:s=>{const v=s.result==="review"?"pending":s.result==="rejected"?"rejected":"none";if(me.id_status!==v&&!(me.id_status==="rejected"&&v==="none"))window.HOSTME={...me,id_status:v,id_note:s.reason||null}},
+   done:s=>idDone(s.fresh&&s.name?`Verified as ${s.name}`:"ID verified",(l&&l.id)||(s.keep&&s.keep.home))})})}
+const idc=()=>window.IDC?Promise.resolve():new Promise(k=>{const s=document.createElement("script");s.src="/idcheck.js";s.onload=s.onerror=()=>k();document.head.append(s)});
+/* verified: the home that was waiting goes live, or the host gets one button to publish it */
+async function idDone(msg,home){await loadAll();const l=home&&LN(home);if(l){if(l.status==="listed"||l.status==="in_review")return liveScreen(l.status,l.id);PUBL=l.id;if(l.status==="draft"&&!missOf(l).length)return publish(l.id)}toast(msg);if(location.hash==="#verify-id")verifyId()}
+/* the other way: send a photo, and a person on our team checks it */
+function idPhoto(el,note){const me=window.HOSTME||{},l=PUBL&&LN(PUBL);
+ if(idState()==="wait"&&!note){el.innerHTML=`<div class="dck wait"><h3>We're checking your document</h3><p>Usually done within a few hours. We'll email you. ${STORE.listings.some(x=>x.status==="in_review")?"Your home goes live by itself after that.":""}</p></div>`;return}
+ el.innerHTML=`${note||me.id_note?`<p style="color:#b42318;font-weight:600">${esc(note||me.id_note)}</p>`:""}
+ <div class="f"><label for="idt">Which document?</label><select id="idt" class="inp"><option value="DRIVING_LICENCE">Driving licence</option><option value="PASSPORT">Passport (photo page)</option><option value="VOTER_ID">Voter ID</option><option value="PAN">PAN card</option><option value="AADHAAR">Aadhaar card (front)</option></select></div>
+ <label class="idup" for="idf"><span aria-hidden="true">📷</span><span><b>Take or choose a photo</b><span class="mut" style="font-size:14px">The whole card, sharp, no glare</span></span></label><input id="idf" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"><p class="mut" id="ids" role="status" style="margin-top:12px"></p>`;
  $("#idf").onchange=async e=>{const f=e.target.files[0];if(!f)return;const S=t=>{const x=$("#ids");if(x)x.textContent=t};if(!LIVE){window.HOSTME={...me,id_status:"pending"};if(l)return publish(l.id);return verifyId()}
   S("Uploading…");const p=await shrinkImg(f,2200,.9);if(!/jpeg|png/.test(p.type)){S("Please use a JPG or PNG photo.");return}
   const path=`${UID}/${Date.now()}.${p.type==="image/png"?"png":"jpg"}`,up=await sb.storage.from("id-docs").upload(path,p,{contentType:p.type});if(up.error){S("Upload failed. Check your internet and try again.");return}
   const {error}=await sb.from("profiles").update({id_status:"pending",id_doc_path:path}).eq("id",UID);if(error){S("Couldn't save. Try again.");return}
-  S("Checking your ID. This takes a few seconds…");const v=await sb.functions.invoke("id-verify",{body:{doc_type:$("#idt")?.value||"AADHAAR"}}),d=v.data||{};
-  await loadAll();if(d.retry){toast(d.reason||"That photo wasn't clear. Please try again.");verifyId();return}
+  await sb.functions.invoke("id-verify",{body:{doc_type:$("#idt")?.value}}).catch(()=>{});await loadAll();
   if(l&&["draft","rejected","in_review","listed"].includes(LN(l.id)?.status)){const s=LN(l.id).status;if(s==="listed"||s==="in_review")return liveScreen(s,l.id);if(!missOf(LN(l.id)).length)return publish(l.id)}
-  toast(d.result==="verified"?"ID verified":"Sent. We'll check it soon.");if(l)location.hash="#listings";else verifyId()}}
+  toast("Sent. We'll check it soon.");if(l)location.hash="#listings";else verifyId()}}
 /* open a saved draft exactly where something is missing */
 function resumeDraft(id,step){const l=LN(id);if(!l)return;const r=l.raw||{},A=String(l.address||"").split(",").map(x=>x.trim()).filter(Boolean),pinX=A.findIndex(x=>/^\d{6}$/.test(x)),pin=pinX>=0?A.splice(pinX,1)[0]:"",city=l.city&&l.city!=="—"?l.city:"",loc=String(r.area_label||"").split(",")[0].trim(),same=(a,b)=>a&&b&&a.toLowerCase()===b.toLowerCase();
  let state="";if(A.length>1&&!same(A[A.length-1],city)&&!same(A[A.length-1],loc))state=A.pop();const drop=v=>{const i=A.findIndex(x=>same(x,v));if(i>=0)A.splice(i,1)};if(city)drop(city);if(loc&&!same(loc,city))drop(loc);

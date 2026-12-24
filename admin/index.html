@@ -412,7 +412,7 @@ async function overview(){const [o,dm]=await Promise.all([db.overview(),db.deman
  @media(max-width:900px){.todo,.tools{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}}@media(max-width:380px){.tools{grid-template-columns:1fr}}</style>
  <div class="ovh"><h1>${hi}${ME&&ME.full_name?", "+esc(ME.full_name.split(" ")[0]):""} 👋</h1><p>Here's SkipNight today.</p><span class="big">${open?`🔔 ${open} thing${open===1?"":"s"} need${open===1?"s":""} you`:"✅ All caught up"}</span></div>
  <h2 class="ovs">Needs you</h2><div class="todo">${todo.map(([n,v,h,ic,late])=>`<a class="td${+v&&h!=="#demand"?" hot":""}" href="${h}"><i>${ic}</i><b>${v||0}</b><span class="mut">${n}</span>${late?`<em>${late}</em>`:""}</a>`).join("")}</div>
- <h2 class="ovs">Is everything switched on?</h2><section class="sec2"><div class="sts" id="hl"><p class="ld">Asking Cashfree…</p></div></section>
+ <h2 class="ovs">Is everything switched on?</h2><section class="sec2"><div class="sts" id="hl"><p class="ld">Checking…</p></div></section>
  <h2 class="ovs">Business</h2><div class="kpis">${kpi.map(([n,v,sub,bg,fg])=>`<div class="kp" style="background:${bg}"><span style="color:${fg};font-weight:600;font-size:13px">${n}</span><b>${v}</b><small>${sub}</small></div>`).join("")}</div>
  <p class="mut" style="font-size:13px;margin-top:8px">Revenue = 8% guest service fee + 12% host fee. Shown in INR.</p>
  <h2 class="ovs">Manage</h2><div class="tools">${tools.map(([h,ic,n,d])=>`<a class="tl" href="${h}"><span>${ic}</span><span><b>${n}</b><small>${d}</small></span></a>`).join("")}</div>`;drawHealth()}
@@ -422,6 +422,7 @@ async function ids(){const L=await db.pendingIds(),K=L.map(p=>p.id);let H=[],A=[
  else if(!LIVE)H=S.listings.map(l=>({...l,host_id:"u1",status:"in_review"})).slice(0,1);
  const hm=p=>H.filter(h=>h.host_id===p.id),itself=h=>h.status==="in_review"||(d.stuck||[]).some(x=>x.id===h.id&&x.wants);
  const auto=p=>{const a=A.find(x=>x.target_id===p.id);if(!a)return"";const v=a.detail||{};
+  if(v.by==="didit"){const r=(v.risks||[]).map(x=>x.replace(/_/g," ").toLowerCase()).join(", ");return v.status==="Declined"?`The automatic check said no${r?`: ${r}`:""}. Look closely.`:`Didit wasn't sure${r?`: ${r}`:""}. Look at the photos in your Didit account, then decide here.`}
   return (v.fraud||[]).length?"The automatic check thinks this may be edited, or a photo of a screen. Look closely.":v.back?"This looks like the back of the card. Ask for the front.":(v.quality||[]).length?"The automatic check found the photo blurry or cut off.":v.http&&v.http!==200?"The automatic check couldn't run for this one"+(v.message?`: Cashfree said "${v.message}"`:"")+".":!v.name_found?"The automatic check couldn't read a name.":""};
  V().innerHTML=`<div class="top"><div><h1>ID checks</h1><p class="mut">Hosts can't go live until you approve their ID. Oldest first.</p></div></div>
  ${L.length?L.map(p=>`<div class="qrow"><div><b>${esc(p.full_name||"No name yet")}</b><div class="mut">${esc(p.email||"")} ${p.phone?"· "+esc(p.phone):""} · sent ${ago(p.updated_at||p.created_at)}</div>${hm(p).map(h=>`<div class="msk"><span>Home waiting: ${esc(h.title||"New home")}</span></div>`).join("")}</div><div class="acts"><button class="btn pri sm" data-open="${p.id}">Review</button></div></div>`).join(""):'<div class="empty"><b>All caught up</b><p class="mut">No IDs waiting.</p></div>'}
@@ -430,8 +431,8 @@ async function ids(){const L=await db.pendingIds(),K=L.map(p=>p.id);let H=[],A=[
  V().onclick=async e=>{const b=e.target.closest("[data-open]");if(!b)return;const p=L.find(x=>x.id===b.dataset.open);const url=p.id_doc_path?await db.idUrl(p.id_doc_path):null,W=hm(p),why=auto(p);
   openDrawer(`<div class="row"><h2 id="dh">Check ID</h2><button class="btn gho sm" id="dx" aria-label="Close">✕</button></div>
   <dl><dt>Legal name</dt><dd>${esc(p.full_name||"—")}</dd><dt>Email</dt><dd>${esc(p.email||"—")}</dd><dt>Phone</dt><dd>${esc(p.phone||"—")}</dd>${p.id_doc_type?`<dt>Document</dt><dd>${esc(p.id_doc_type.replace(/_/g," ").toLowerCase().replace(/^./,c=>c.toUpperCase()))}</dd>`:""}</dl>
-  ${url?`<img class="idimg" src="${esc(url)}" alt="ID document uploaded by ${esc(p.full_name||"guest")}"><p class="mut">Link expires in 5 minutes. Never download or share IDs.</p>`:`<div class="idimg" style="display:grid;place-items:center;height:180px" role="img" aria-label="ID image">${LIVE?"No file found":"ID image shows here when live"}</div>`}
-  ${why?`<p style="background:#fff7e6;border-radius:12px;padding:10px 12px;font-size:14px;color:#5b4204">${esc(why)}</p>`:""}
+  ${url?`<img class="idimg" src="${esc(url)}" alt="ID document uploaded by ${esc(p.full_name||"guest")}"><p class="mut">Link expires in 5 minutes. Never download or share IDs.</p>`:`<div class="idimg" style="display:grid;place-items:center;height:180px" role="img" aria-label="ID image">${LIVE?(why?"The photos are in your Didit account":"No file found"):"ID image shows here when live"}</div>`}
+  ${why?`<p style="background:#fff7e6;border-radius:12px;padding:10px 12px;font-size:14px;color:#5b4204">${esc(why)}</p>${url?"":DIDIT}`:""}
   <p class="mut">Check: the photo is clear, the document isn't expired, and it shows a person's name. A company name on the account is fine if the person runs it.</p>
   ${W.length?`<p class="mut">${W.map(h=>`<b>${esc(h.title||"New home")}</b> ${itself(h)?"goes live by itself when you approve.":"still needs the host to press Publish. We'll tell them."}`).join("<br>")}</p>`:""}
   <div class="f"><label for="nt">Reason (needed to reject, and they see it)</label><textarea id="nt" class="inp" placeholder="e.g. The photo is blurry, please send it again"></textarea></div>
@@ -448,21 +449,18 @@ const PAYT={ok:["ok","Payments work","Cashfree accepts your keys. Guests can pay
  bad_keys:["bad","Cashfree refuses the payment keys","Copy the App ID and Secret Key again. Live keys need CASHFREE_ENV set to production, test keys need sandbox."],
  not_allowed:["bad","Cashfree is blocking payments","Your account may not be active yet. Ask Cashfree support."],
  down:["warn","Couldn't reach Cashfree","Try again in a few minutes."],unknown:["warn","Couldn't confirm that payments work","Make one real booking yourself to be sure, then refund it."]};
-const IDT={ok:["ok","Automatic ID check works","Clear IDs are approved in seconds. Only unclear ones come to you."],
- no_keys:["bad","Automatic ID check is off","You check every ID by hand. To switch it on, add CASHFREE_VRS_ID and CASHFREE_VRS_SECRET in "+WHERE+"."],
- wrong_mode:["bad","The ID check keys don't match the mode","These look like test keys on the live service, or the other way round. Use live Secure ID keys, or set CASHFREE_ENV to sandbox while you test."],
- bad_keys:["bad","Cashfree refuses the ID check keys","ID checks need the Secure ID keys, which are different from the payment keys. Add them as CASHFREE_VRS_ID and CASHFREE_VRS_SECRET in "+WHERE+"."],
- ip:["bad","Cashfree only accepts approved servers","Ask Cashfree support how to allow requests from Supabase, which has no fixed address. Until then, check IDs by hand."],
- not_allowed:["bad","Cashfree is blocking the ID check","Secure ID may not be switched on for your account yet. Ask Cashfree support."],
- balance:["bad","Your Secure ID balance is empty","Add balance in the Cashfree dashboard."],
- down:["warn","Couldn't reach the ID check","Try again in a few minutes."],unknown:["warn","The automatic ID check may not be working","Check IDs by hand until this is sorted."]};
+const IDT={ok:["ok","Automatic ID check is on","Didit checks the ID photo and a live selfie. Only unclear ones come to you."],
+ no_keys:["warn","Automatic ID check is off","You check every ID yourself until you switch it on. Make a free account at Didit, copy the API key there, and add it as DIDIT_API_KEY in "+WHERE+"."],
+ bad_keys:["bad","Didit refuses the key","Copy the API key again at Didit and replace DIDIT_API_KEY in "+WHERE+"."],
+ down:["warn","Couldn't reach Didit","Try again in a few minutes."],unknown:["warn","The automatic ID check may not be working","People can still send a photo. Check those here."]};
 let HL=null;
 const ask=async fn=>{try{const r=await Promise.race([sb.functions.invoke(fn,{body:{check:true}}),new Promise(k=>setTimeout(()=>k({}),30000))]);return r.data&&r.data.state?r.data:{state:"down"}}catch(e){return{state:"down"}}};
 const health=()=>HL||(HL=LIVE?Promise.all([ask("pay-status"),ask("id-verify")]).then(([p,i])=>({p,i})):Promise.resolve({p:{state:"test"},i:{state:"no_keys"}}));
 const MARK={ok:"✓",warn:"!",bad:"✕",wait:"…"};
 const stRow=(t,says,btn)=>`<div class="st ${t[0]}"><i aria-hidden="true">${MARK[t[0]]||"…"}</i><div><b>${t[1]}</b><p>${t[2]}</p>${says?`<small>Cashfree says: ${esc(says)}</small>`:""}</div>${btn||""}</div>`;
 const payRow=p=>stRow(PAYT[p.state]||PAYT.unknown,["bad_keys","not_allowed","unknown"].includes(p.state)?p.message:"");
-const idRow=i=>stRow(IDT[i.state]||IDT.unknown,!["ok","no_keys","down"].includes(i.state)?i.message:"");
+const DIDIT='<a class="btn sec sm" href="https://business.didit.me" target="_blank" rel="noopener">Open Didit</a>';
+const idRow=i=>stRow(IDT[i.state]||IDT.unknown,"",["no_keys","bad_keys"].includes(i.state)?DIDIT:"");
 async function drawHealth(){const box=$("#hl");if(!box)return;
  const [h,s,paid]=await Promise.all([health(),db.settings(),LIVE?sb.from("payments").select("id",{count:"exact",head:true}).eq("kind","charge").in("status",["captured","succeeded"]).then(r=>r.count||0):0]);
  if(!$("#hl"))return;const own=!!(s.email_alerts||{}).owner;
