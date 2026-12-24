@@ -325,7 +325,7 @@ body{background:radial-gradient(1200px 600px at 85% -10%,#ffe6da 0,transparent 6
 </div>
 <div class="toast" id="toast" role="status"></div><div class="scrim" id="scrim"></div><aside class="drw" id="drw" role="dialog" aria-modal="true" aria-labelledby="dh"></aside>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
-<script src="/vendor/supabase-2.45.4.js"></script>
+<script src="/vendor/supabase-2.45.4.js"></script><script>window.supabase||document.write('<script src="/vendor/supabase-2.45.4.js?again"><\/script>')</script>
 <script>
 {
 const $=s=>document.querySelector(s);

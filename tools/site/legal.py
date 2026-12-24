@@ -5,7 +5,7 @@ CONFIG = dict(
   address="GH 14, Paschim Vihar, New Delhi, India",
   email="support@skipnight.com", whatsapp="",
   grievance_name="SkipNight Grievance Officer", grievance_email="support@skipnight.com",
-  updated="24 December 2026",
+  updated="25 December 2026",
 )
 C = CONFIG
 def sec(h, *ps): return ("<h2 id=\"first-hour\">" if "First hour on us" in h else "<h2>") + f"{h}</h2>" + "".join(p if p.startswith("<") else f"<p>{p}</p>" for p in ps)
@@ -27,7 +27,7 @@ TERMS = ("Terms of Service", "The rules for using SkipNight to book or host home
  sec("5. Payments", "Payments are processed by an RBI-authorised payment gateway. SkipNight does not store your card or UPI details. Online, SkipNight collects only its own fees. You pay the host's share straight to the host at check-in."),
  sec("6. Cancellations and refunds", "Each home shows its cancellation policy before you book. Refunds follow our <a href=\"/refunds.html\">Cancellation &amp; Refund Policy</a>."),
  sec("6A. First hour on us", ul(
-   "On homes with the First hour free badge, or with the FIRSTHOUR code or 200 reward points on other homes, the first hour of your slot is free, up to a maximum of ₹500 per booking. If one hour costs more than ₹500, you pay the difference.",
+   "On homes with the First hour free badge, or with the FIRSTHOUR code or 200 reward points on other homes, the first hour of your slot is free, up to a maximum of ₹500 per booking. If one hour costs more than ₹500, you pay the difference. The code and points come out of SkipNight's own fees, so on lower-priced 3-hour slots they can take off less than a full hour. You see the exact amount before you book.",
    "One first-hour offer per booking. If a home already gives the first hour free, the code and points are not added on top and stay unused for another home.",
    "The FIRSTHOUR code can be used once per account. It has no cash value and cannot be transferred.",
    "We may change or end this offer at any time; bookings already confirmed keep the offer they were booked with. We may cancel the offer on bookings that misuse it, such as several accounts for one person.")),

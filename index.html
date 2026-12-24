@@ -834,7 +834,7 @@ window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="/vendor/supabase-2.45.4.js"></script>
+<script src="/vendor/supabase-2.45.4.js"></script><script>window.supabase||document.write('<script src="/vendor/supabase-2.45.4.js?again"><\/script>')</script>
 <script>
 {
 const HOMES=[
@@ -869,7 +869,7 @@ let RULES=1,HCAP=500;
 const P2=x=>Math.round(x*100)/100;
 function splitPay({slot,h,base=slot,add=0,fho=false,code=0,codeHour=false,credit=0}){
  const fee=P2(base*FEE),comm=P2((base+add)*COMM),gross=P2(base+add+fee),share=P2(fee+comm),due=P2(base+add-comm);
- const fh=fho?P2(Math.min(HCAP,slot/h,due)):0,d=Math.min(code,Math.max(share-1,0));
+ const fh=fho?P2(Math.min(HCAP,base/h,due)):0,d=Math.min(code,Math.max(share-1,0));
  const dh=RULES<2&&codeHour?Math.min(Math.max(code-d,0),Math.max(due-fh,0)):0,cr=credit>0?P2(Math.max(Math.min(credit,share-d-1),0)):0;
  const cpd=P2(d+dh),tot=P2(gross-cpd-fh-cr),atProp=RULES<2?due:P2(due-fh);
  return{fee,gross,fh,cpd,cr,tot,atProp,payNow:Math.max(P2(tot-atProp),0)}}
@@ -1210,7 +1210,7 @@ function sheet(h,pre={}){
   $("#plan")&&($("#plan").onclick=()=>waShare(planText(h,{slot,time,ppl,tot})));
   $("#cpa")&&($("#cpa").onclick=async()=>{if(CPN){CPN=null;CPD0=0;CPH=false;return draw()}const c=$("#cpi").value.trim().toUpperCase();if(!c)return;
    if(!LIVE){if(c==="LAUNCH20"){CPN=c;CPD0=Math.min(Math.round(gross*.2),500);toast("Code applied")}else toast("That code doesn't exist");return draw()}
-   const {data,error}=await sb.rpc("check_coupon2",{p_code:c,p_total:Math.round(gross*100),p_hour_price:Math.round(PX[slot]/slot*100),p_listing:h.id});if(error){toast(error.message);return}if(!data){toast("That code isn't valid");return}if(data.error){toast(data.error);return}CPN=c;CPD0=data.amount/100;CPH=!!data.hour;toast("Code applied");draw()});
+   const {data,error}=await sb.rpc("check_coupon2",{p_code:c,p_total:Math.round(gross*100),p_hour_price:Math.round(PX[slot]*(NR&&NRP?1-NRP/100:1)/slot*100),p_listing:h.id});if(error){toast(error.message);return}if(!data){toast("That code isn't valid");return}if(data.error){toast(data.error);return}CPN=c;CPD0=data.amount/100;CPH=!!data.hour;toast("Code applied");draw()});
   $("#ucr")&&($("#ucr").onchange=e=>{USECR=e.target.checked;draw()});
   $("#sheet").querySelectorAll("[data-a]").forEach(c=>c.onchange=()=>{c.checked?adds.add(+c.dataset.a):adds.delete(+c.dataset.a);draw()});
   $("#book").onclick=()=>{if(!time||stuck)return;
