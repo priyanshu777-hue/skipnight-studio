@@ -77,7 +77,7 @@ input[type=range]{accent-color:#e8432f}.w.hero{padding-left:20px;padding-right:2
 """
 def page(path, title, desc, body, jsonld, extra_js=""):
     url = SITE + path
-    out = f"""<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    out = f"""<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8"><script>location.hostname==="www.skipnight.com"&&location.replace("https://skipnight.com"+location.pathname+location.search+location.hash)</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="SkipNight — Pause Anywhere"><meta property="og:image" content="{SITE}/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><meta name="color-scheme" content="only light">
