@@ -1411,17 +1411,20 @@ function askPhone(){return new Promise(ok=>{const d=document.createElement("div"
   const u=await sb.from("profiles").update({phone:t}).eq("id",UID);if(u.error)return say(/duplicate|unique/i.test(u.error.message)?"That number is on another account. Use a different one.":"Couldn't save. Try again.");USER.phone=t;saveU();end(true)}})}
 /* ---- payments: our RBI-authorised payment partner (UPI, cards, net banking, wallets) ---- */
 let CFP=null;function loadCf(){return window.Cashfree?Promise.resolve(true):CFP||(CFP=new Promise(ok=>{const sc=document.createElement("script");sc.src="https://sdk.cashfree.com/js/v3/cashfree.js";sc.onload=()=>ok(true);sc.onerror=()=>{CFP=null;ok(false)};document.head.append(sc)}))}
+/* our server asks the payment partner what happened, and this is what the guest hears: "paid", "closed" (nothing paid) or [headline, text] */
+const PAYSAY={slot_lost_refund_queued:["That time was just taken","Someone else booked it first. Your money is on its way back."],late_payment_refund_queued:["That booking was already cancelled","Your money is on its way back."],pending:["Your payment is still going through","We'll confirm it in Trips in a few minutes. Please don't pay again."]};
+const payAnswer=r=>["confirmed","already_done","paid_twice_refund_queued"].includes(r)?"paid":r==="not_paid"?"closed":PAYSAY[r]||(r?["We got your payment","We're confirming it. Check Trips in a minute."]:["We couldn't check your payment","Look in Trips in a minute before you pay again."]);
 async function payBooking(bid,h){
  if(LIVE&&!telOf(USER.phone)&&!await askPhone())return "Add your mobile number to pay. Your time is held, so you can also pay from Trips.";
  const o=await sb.functions.invoke("pay",{body:{action:"order",booking_id:bid}});
  if(o.error){let m="Payment could not start. Your slot is held — try again from Trips.";try{const j=await o.error.context.json();if(j.error)m=j.error==="Payments are not set up yet"?"Payments open soon. Unpaid holds expire after 15 minutes.":j.error}catch(e){}return m}
+ if(o.data.result)return payAnswer(o.data.result);
  if(!await loadCf())return "Couldn't load the payment window. Check your connection and pay from Trips.";
  const cf=Cashfree({mode:o.data.mode});
  const r=await cf.checkout({paymentSessionId:o.data.session,redirectTarget:"_modal"}).catch(e=>({error:e}));
  const v=await sb.functions.invoke("pay",{body:{action:"verify",booking_id:bid,order_id:o.data.order_id}});
- if(!v.error&&["confirmed","already_done"].includes(v.data?.result))return "paid";
- const got=["We got your payment","We're confirming it. Check Trips in a minute."];
- return v.data?.result==="not_paid"&&!(r&&r.paymentDetails)?"closed":got;
+ const bad=String(r?.error?.message||"");if(/domain|whitelist|approved|enabled|not active|session|invalid|blocked/i.test(bad))sb.rpc("log_error",{p_source:"payment window",p_message:bad,p_url:location.href.slice(0,300)}).then(()=>{},()=>{});
+ return payAnswer(v.error?null:v.data?.result);
 }
 function regionModal(){
  const d=document.createElement("div");d.className="cfwrap";d.innerHTML=`<div class="cf" role="dialog" aria-modal="true" aria-labelledby="rgT" style="max-width:520px;width:calc(100% - 32px)">
@@ -1584,8 +1587,12 @@ let tTab="upcoming",curTrip=null,curChat=null;
 /* same rule as the database: everything paid online comes back up to 24 hours before, nothing after that */
 function refundFor(t){return t.status==="confirmed"&&!t.nonref&&(t.start-new Date())>=864e5?tripMoney(t).now:0}
 function page(html){$("#guest").hidden=true;$("#host").hidden=true;$("#page").hidden=false;$("#pageIn").innerHTML=html;window.scrollTo(0,0)}
+async function checkPaid(){const held=TRIPS.filter(t=>t.status==="held").map(t=>t.id);if(!held.length)return;
+ const {data}=await sb.from("payments").select("booking_id").eq("kind","charge").eq("status","created").in("booking_id",held),ids=[...new Set((data||[]).map(x=>x.booking_id))];if(!ids.length)return;
+ const got=(await Promise.all(ids.map(id=>sb.functions.invoke("pay",{body:{action:"verify",booking_id:id}}).catch(()=>({}))))).map(x=>x.data?.result).filter(x=>x&&!["not_paid","pending"].includes(x));
+ if(!got.length)return;await loadTrips();const s=got.map(payAnswer).find(Array.isArray);toast(s?s.join(". "):"Payment received. You're booked")}
 async function trips(){
- if(LIVE){if(!USER.signedIn){after="#trips";location.hash="#login";return}page('<h1>Bookings</h1><p class="sub" role="status">Loading your trips…</p>');await loadTrips()}
+ if(LIVE){if(!USER.signedIn){after="#trips";location.hash="#login";return}page('<h1>Bookings</h1><p class="sub" role="status">Loading your trips…</p>');await loadTrips();await checkPaid()}
  const groups={upcoming:TRIPS.filter(t=>["confirmed","held","requested"].includes(t.status)),past:TRIPS.filter(t=>t.status==="completed"),cancelled:TRIPS.filter(t=>t.status==="cancelled"||t.status==="declined")};
  const draw=()=>{const L=groups[tTab];
   $("#tl").innerHTML=L.length?L.map(t=>{const h=homeOf(t),[sn,sc]=ST2[t.status];return `<button class="trip" data-trip="${t.id}"><div class="ph">${art(h)}</div><div><h3>${esc(h.name)}</h3><div class="sub">${dLong(t.start)}, ${hhmm(t.start)} to ${hhmm(endT(t))}</div><div class="sub">${esc(h.city)}</div></div><span class="pill ${sc}">${sn}</span></button>`}).join("")
@@ -1654,7 +1661,7 @@ function trip(){
  $("#vpdf").onclick=()=>t.names?visa():askNames(visa);
  $("#wd")&&($("#wd").onclick=async()=>{if(LIVE){const {error}=await sb.rpc("guest_withdraw",{p_booking:t.id});if(error){toast(error.message);return}await loadTrips()}else t.status="cancelled";toast("Request withdrawn");trip()});
  $("#pn")&&($("#pn").onclick=async()=>{if(!LIVE){t.status="confirmed";toast("Paid — you're booked");return trip()}const b=$("#pn");b.disabled=true;b.textContent="Opening payment…";const r=await payBooking(t.id,h);await loadTrips();
-  if(r==="paid"){toast("You're booked");curTrip=t.id;trip()}else{toast(r==="closed"?"Payment not finished":Array.isArray(r)?r.join(". "):r);b.disabled=false;b.textContent="Pay now"}});
+  if(r==="paid"){toast("You're booked");curTrip=t.id;trip()}else{toast(r==="closed"?"Payment not finished":Array.isArray(r)?r.join(". "):r);if(Array.isArray(r))return trip();b.disabled=false;b.textContent="Pay now"}});
  if(LIVE&&up&&t.status==="confirmed"){(async()=>{const [{data:A},{data:loc}]=await Promise.all([sb.from("listing_arrival").select("*").eq("listing_id",t.home).maybeSingle(),sb.rpc("home_location",{p_listing:t.home})]);
   const el=$("#arrv");if(!el)return;const rows=[["Address",loc?.exact?loc.address:null],["Check-in",A?.checkin_method],["Directions",A?.directions],["Parking",A?.parking],["Wi-Fi",A?.wifi_name?A.wifi_name+(A.wifi_password?" · password: "+A.wifi_password:""):null],["House manual",A?.house_manual]].filter(r=>r[1]);
   el.innerHTML=`<section class="box"><h2>Arrival guide</h2>${rows.length?rows.map(([k,v])=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><b>${k}</b><div class="sub" style="white-space:pre-wrap">${esc(v)}</div></div>`).join("")+(loc?.lat&&loc.exact?`<a class="btn sec" style="display:inline-flex;align-items:center;margin-top:8px;text-decoration:none;color:var(--ink)" href="https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}" target="_blank" rel="noopener">Get directions</a>`:""):'<p class="sub">Your arrival guide shows here 24 hours before your slot.</p>'}${rows.length&&!A&&hrsTo>24?'<p class="sub">Door code, Wi-Fi and directions show here 24 hours before.</p>':""}</section>`})()}

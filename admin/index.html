@@ -443,10 +443,10 @@ async function ids(){const L=await db.pendingIds(),K=L.map(p=>p.id);let H=[],A=[
 
 /* ---------- is everything switched on? Asks Cashfree without sending money or documents ---------- */
 const WHERE="Supabase → Edge Functions → Secrets";
-const PAYT={ok:["ok","Payments work","Cashfree accepts your keys. Guests can pay online."],
- test:["warn","Payments are in test mode",`No real money moves. When Cashfree approves you, put the live keys in ${WHERE} and set CASHFREE_ENV to production.`],
+const PAYT={ok:["ok","Payments work","Cashfree accepts your live keys. Guests can pay online."],
+ test:["warn","Payments are in test mode",`No real money moves. To take real payments, put your live Cashfree keys in ${WHERE}.`],
  no_keys:["bad","Payments aren't set up","Guests can't pay, so nobody can finish a booking. Add CASHFREE_APP_ID and CASHFREE_SECRET_KEY in "+WHERE+"."],
- bad_keys:["bad","Cashfree refuses the payment keys","Copy the App ID and Secret Key again. Live keys need CASHFREE_ENV set to production, test keys need sandbox."],
+ bad_keys:["bad","Cashfree refuses the payment keys","In Cashfree, open Payment Gateway → Developers → API Keys. Copy the App ID and Secret Key again and paste them in "+WHERE+"."],
  not_allowed:["bad","Cashfree is blocking payments","Your account may not be active yet. Ask Cashfree support."],
  down:["warn","Couldn't reach Cashfree","Try again in a few minutes."],unknown:["warn","Couldn't confirm that payments work","Make one real booking yourself to be sure, then refund it."]};
 const IDT={ok:["ok","Automatic ID check is on","Didit checks the ID photo and a live selfie. Only unclear ones come to you."],
@@ -466,7 +466,7 @@ async function drawHealth(){const box=$("#hl");if(!box)return;
  if(!$("#hl"))return;const own=!!(s.email_alerts||{}).owner;
  $("#hl").innerHTML=payRow(h.p)+idRow(h.i)
   +stRow(own?["ok","Emails to you are on","We email you when something needs you."]:["warn","Emails to you are off","You only see new IDs, homes and support messages when you open this page."],"",own?"":'<a class="btn sec sm" href="#emails">Switch on</a>')
-  +(paid?stRow(["ok","First online payment received",`${paid} paid so far.`]):stRow(["warn","No online payment yet","Once payments work, book your own home for real money, then refund it. That proves the whole path."]));
+  +(paid?stRow(["ok","First online payment received",`${paid} paid so far.`]):stRow(["warn","No online payment yet","In Cashfree → Payment Gateway → Developers → Whitelisting, check that https://skipnight.com is approved. Then book your own home for real money and refund it."]));
 }
 
 /* ---------- demand: what people look for, who's waiting, which homes are stuck ---------- */
