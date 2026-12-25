@@ -443,7 +443,7 @@ async function ids(){const L=await db.pendingIds(),K=L.map(p=>p.id);let H=[],A=[
 
 /* ---------- is everything switched on? Asks Cashfree without sending money or documents ---------- */
 const WHERE="Supabase → Edge Functions → Secrets";
-const PAYT={ok:["ok","Payments work","Cashfree accepts your live keys. Guests can pay online."],
+const PAYT={ok:["ok","Your Cashfree keys work","They are live keys, so real money moves."],
  test:["warn","Payments are in test mode",`No real money moves. To take real payments, put your live Cashfree keys in ${WHERE}.`],
  no_keys:["bad","Payments aren't set up","Guests can't pay, so nobody can finish a booking. Add CASHFREE_APP_ID and CASHFREE_SECRET_KEY in "+WHERE+"."],
  bad_keys:["bad","Cashfree refuses the payment keys","In Cashfree, open Payment Gateway → Developers → API Keys. Copy the App ID and Secret Key again and paste them in "+WHERE+"."],
@@ -466,7 +466,7 @@ async function drawHealth(){const box=$("#hl");if(!box)return;
  if(!$("#hl"))return;const own=!!(s.email_alerts||{}).owner;
  $("#hl").innerHTML=payRow(h.p)+idRow(h.i)
   +stRow(own?["ok","Emails to you are on","We email you when something needs you."]:["warn","Emails to you are off","You only see new IDs, homes and support messages when you open this page."],"",own?"":'<a class="btn sec sm" href="#emails">Switch on</a>')
-  +(paid?stRow(["ok","First online payment received",`${paid} paid so far.`]):stRow(["warn","No online payment yet","In Cashfree → Payment Gateway → Developers → Whitelisting, check that https://skipnight.com is approved. Then book your own home for real money and refund it."]));
+  +(paid?stRow(["ok","First online payment received",`${paid} paid so far.`]):stRow(["warn","Cashfree must approve your site","In Cashfree, open Payment Gateway → Developers → Whitelisting → Add New → Website URL and enter https://skipnight.com. Most are approved within 24 hours. Until then guests see an error when they pay. Once approved, book a home yourself for real money and refund it."]));
 }
 
 /* ---------- demand: what people look for, who's waiting, which homes are stuck ---------- */
