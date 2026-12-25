@@ -1,24 +1,24 @@
-/
-/how-it-works
-/host
-/blog/
-/blog/hosts-earn-from-daytime-hours
-/blog/pool-day-ideas-delhi
-/blog/what-is-an-hourly-stay
-/terms
-/privacy
-/refunds
-/host-agreement
-/contact
-/hourly-stays/lucknow
-/hourly-stays/delhi
-/hourly-stays/gurugram
-/hourly-stays/noida
-/hourly-stays/mumbai
-/hourly-stays/bengaluru
-/hourly-stays/pune
-/hourly-stays/hyderabad
-/hourly-stays/jaipur
-/hourly-stays/goa
-/hourly-stays/delhi-airport
-/hourly-stays/mumbai-airport
+/ 2026-12-25
+/how-it-works 2026-12-25
+/host 2026-12-25
+/hourly-stays/ 2026-12-25
+/hourly-stays/lucknow 2026-12-25
+/hourly-stays/delhi 2026-12-25
+/hourly-stays/gurugram 2026-12-25
+/hourly-stays/noida 2026-12-25
+/hourly-stays/mumbai 2026-12-25
+/hourly-stays/bengaluru 2026-12-25
+/hourly-stays/pune 2026-12-25
+/hourly-stays/hyderabad 2026-12-25
+/hourly-stays/jaipur 2026-12-25
+/hourly-stays/goa 2026-12-25
+/hourly-stays/delhi-airport 2026-12-25
+/hourly-stays/mumbai-airport 2026-12-25
+/blog/ 2026-12-25
+/about 2026-12-25
+/pricing 2026-12-25
+/terms 2026-12-25
+/privacy 2026-12-25
+/refunds 2026-12-25
+/host-agreement 2026-12-25
+/contact 2026-12-25

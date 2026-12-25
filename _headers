@@ -6,6 +6,7 @@
   Cache-Control: no-cache, must-revalidate
 /
   Cache-Control: no-cache, must-revalidate
+  Link: </llms.txt>; rel="alternate"; type="text/plain"
 /host/*
   Cache-Control: no-cache, must-revalidate
 /admin/*

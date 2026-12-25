@@ -1,5 +1,8 @@
+# Search engines and AI assistants may read and quote every public page.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes
 Allow: /
 Disallow: /host/
 Disallow: /admin/
+
 Sitemap: https://skipnight.com/sitemap.xml

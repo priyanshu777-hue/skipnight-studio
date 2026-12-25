@@ -3,11 +3,16 @@
 CONFIG = dict(
   company="Red Flag Homes Network Private Limited",
   address="GH 14, Paschim Vihar, New Delhi, India",
+  cin="", phone="", person="",  # empty = not shown. Filled in here, they appear on every page at the next build
   email="support@skipnight.com", whatsapp="",
   grievance_name="SkipNight Grievance Officer", grievance_email="support@skipnight.com",
   updated="25 December 2026",
 )
 C = CONFIG
+def who():
+    # Indian companies must show these on the home page of their website: name, registered office, CIN, phone, email and a contact person
+    tel = C["phone"] and f'<a href="tel:{"".join(x for x in C["phone"] if x.isdigit() or x=="+")}">{C["phone"]}</a>'
+    return ". ".join(x for x in [f"SkipNight is run by {C['company']}", C["cin"] and f"CIN {C['cin']}", C["address"], " · ".join(x for x in [tel, f'<a href="mailto:{C["email"]}">{C["email"]}</a>'] if x), C["person"] and f"Questions and complaints: {C['person']}"] if x)
 def sec(h, *ps): return ("<h2 id=\"first-hour\">" if "First hour on us" in h else "<h2>") + f"{h}</h2>" + "".join(p if p.startswith("<") else f"<p>{p}</p>" for p in ps)
 def ul(*items): return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 
@@ -93,7 +98,7 @@ REFUNDS = ("Cancellation & Refund Policy", "What happens to your money if a book
  sec("5. No-shows and late arrival", "If you don't arrive, the online payment is not refunded and half of it goes to the host. If you arrive late, the slot still ends at the booked time and you still pay the host the full amount due."),
  sec("6. How and when refunds arrive", "Refunds go back to the original payment method through our payment provider (in India; local providers in other countries), in the currency you paid. After we send a refund, banks usually take 5–7 working days to show it. You can see refund status in Trips."),
  sec("6A. Your legal rights", "This policy does not remove any rights you have under the consumer law of your country, such as statutory refund rights where a service is not provided as described."),
- sec("7. Contact", f"{C['email']}"),
+ sec("7. Contact", who()+"."),
 ])
 
 HOST = ("Host Agreement", "The terms for listing a home on SkipNight. These apply in addition to the Terms of Service.", [
@@ -113,9 +118,33 @@ HOST = ("Host Agreement", "The terms for listing a home on SkipNight. These appl
  sec("12. Contact", f"{C['email']} · {C['address']}"),
 ])
 
-CONTACT = ("Contact us", "Help with a booking, hosting, or your account.", [
- sec("Support", ul(f"Email: {C['email']}", "In the app: Messages → Contact support"), "We reply within 24 hours, faster for bookings happening today."),
- sec("Company", f"{C['company']}<br>{C['address']}<br>Company and tax registration numbers are printed on every invoice."),
- sec("Grievance Officer", f"{C['grievance_name']} · {C['grievance_email']}. We acknowledge complaints within 24 hours and resolve them within 30 days."),
+CONTACT = ("Contact us", f"Get help with a booking, hosting or your account. Email {C['email']} and we reply within 24 hours.", [
+ sec("Support", ul(*[x for x in [f"Email: <a href=\"mailto:{C['email']}\">{C['email']}</a>", C["phone"] and f"Phone: {C['phone']}", "In the app: Messages → Contact support"] if x]), "We reply within 24 hours, faster for bookings happening today."),
+ sec("Company", f"SkipNight is run by {C['company']}.<br>{C['address']}"+(f"<br>Company number (CIN): {C['cin']}" if C['cin'] else ""), "SkipNight is an online booking service for private homes by the hour. See <a href=\"/pricing.html\">prices and fees</a>, the <a href=\"/refunds.html\">refund policy</a> and the <a href=\"/terms.html\">terms</a>."),
+ sec("Grievance Officer", f"{C['person'] or C['grievance_name']} · {C['grievance_email']}{' · '+C['phone'] if C['phone'] else ''}. We acknowledge complaints within 24 hours and resolve them within 30 days."),
 ])
-PAGES = {"terms":TERMS, "privacy":PRIVACY, "refunds":REFUNDS, "host-agreement":HOST, "contact":CONTACT}
+ABOUT = ("About SkipNight", "SkipNight is a booking site from India for private homes by the hour.", [
+ sec("What you can do here", "Rent a whole farmhouse, villa or apartment for 3, 6 or 12 hours instead of a full night. You choose the start time, pay a small part online and pay the host the rest when you arrive.",
+   "A pool day, a birthday or a photo shoot doesn't need a night's stay, and many homes stand empty during the day. SkipNight brings the two together."),
+ sec("The facts in one place", "<table><tbody>"+"".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k,v in [
+   ("What you book","A whole private home, just for your group"),("For how long","3, 6 or 12 hours, starting when you want while the home is open"),
+   ("What guests pay","The host's price plus an 8% service fee. No deposit"),("When you pay","About 20% online to confirm, the rest to the host when you arrive, by cash or UPI"),
+   ("If plans change","Free cancellation up to 24 hours before the start"),("ID","Hosts are checked before their home goes live. Guests verify a government ID before check-in. IDs from any country work"),
+   ("Couples","Welcome, married or not"),("Age","18 or older"),("What hosts pay","Nothing to list. SkipNight keeps 12% of each booking")])+"</tbody></table>"),
+ sec("Where homes are open", "SkipNight is new and opens one city at a time. <a href=\"/hourly-stays/\">See the cities and how many homes are open in each</a>."),
+ sec("Who runs it", f"SkipNight is run by {C['company']}, {C['address']}. The homes belong to independent hosts, who set their own prices, hours and house rules."),
+ sec("Talk to us", f"Write to <a href=\"mailto:{C['email']}\">{C['email']}</a>, or read <a href=\"/how-it-works.html\">how booking works</a> and <a href=\"/host.html\">how hosting works</a>."),
+])
+row = lambda *c: "<tr>"+"".join(f"<{'th' if i==0 else 'td'}>{x}</{'th' if i==0 else 'td'}>" for i,x in enumerate(c))+"</tr>"
+PRICING = ("Prices and fees", "What a private home by the hour costs on SkipNight, in Indian rupees. You see the full price before you pay.", [
+ sec("Homes and prices right now", "<div id=\"live\"><p>Every home shows its own price for 3, 6 and 12 hours. <a href=\"/\">See the homes</a>.</p></div>"),
+ sec("What guests pay", ul("The host's price for 3, 6 or 12 hours", "SkipNight's service fee: 8% of that price", "Extras, only if you add them"), "There's no deposit and no cleaning fee."),
+ sec("Example: a home at ₹2,999 for 3 hours", "<table><tbody>"+row("Price for 3 hours","₹2,999")+row("Service fee, 8%","₹240")+row("Total","<b>₹3,239</b>")+row("You pay online to confirm","₹600")+row("You pay the host when you arrive","₹2,639")+"</tbody></table>"),
+ sec("Why there are two payments", "The part you pay online is SkipNight's own fee, and it confirms your booking. The rest belongs to the host, so you pay them directly when you arrive, by cash or UPI. SkipNight never holds the host's money."),
+ sec("How to pay online", "By UPI, debit card, credit card or net banking, through a licensed payment company. SkipNight never sees your card number or UPI PIN."),
+ sec("What you get, and when", "Nothing is shipped. Your confirmed booking shows up in Trips right after you pay, and we email you the details."),
+ sec("If plans change", "Cancel up to 24 hours before the start and you get back everything you paid online. Refunds go back the way you paid, usually within 5 to 7 working days. Read the full <a href=\"/refunds.html\">cancellation and refund policy</a>."),
+ sec("First hour free", "Some homes give you the first hour free. You see the badge on the home. <a href=\"/terms.html#first-hour\">T&amp;C apply</a>."),
+ sec("What hosts pay", "Listing a home is free. SkipNight keeps 12% of the price of each booking. For the example above, the host gets ₹2,639, straight from the guest. <a href=\"/host.html\">Become a host</a>."),
+])
+PAGES = {"about":ABOUT, "pricing":PRICING, "terms":TERMS, "privacy":PRIVACY, "refunds":REFUNDS, "host-agreement":HOST, "contact":CONTACT}

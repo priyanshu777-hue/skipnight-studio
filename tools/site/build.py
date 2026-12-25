@@ -1,26 +1,15 @@
 # Builds SkipNight's public marketing pages: owner landing + one SEO page per city + sitemap.
 # Change SITE to your real domain, then run: python3 build.py
-import json, os, html, re, urllib.parse
+import datetime, hashlib, json, os, html, re, sys, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import legal
 SITE = "https://skipnight.com"   # <-- your domain
 APP = "/"                         # guest app (index.html)
 HOST = "/host/"                   # host app
 OUT = os.path.join(os.path.dirname(__file__), "out")
 SB_URL = "https://nohqxxsqeckqgegdoorb.supabase.co"; SB_KEY = "sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn"
 e = html.escape
-CITIES = [
- ("lucknow","Lucknow","Gomti Nagar, Hazratganj and Sushant Golf City","birthday dinners, pre-wedding shoots and family get-togethers"),
- ("delhi","Delhi","South Delhi, Vasant Kunj and Chhatarpur farmhouses","anniversaries, team offsites and content shoots"),
- ("gurugram","Gurugram","Golf Course Road, DLF phases and Sohna Road","work-from-villa days, client meetings and parties"),
- ("noida","Noida","Sector 104, 128 and 150","small celebrations and quiet work days"),
- ("mumbai","Mumbai","Bandra, Juhu, Andheri and Lonavala","shoots, rooftop sundowners and private dinners"),
- ("bengaluru","Bengaluru","Indiranagar, Whitefield and Sarjapur Road","offsites, brunches and birthday surprises"),
- ("pune","Pune","Koregaon Park, Baner and Lavasa","team days, shoots and family time"),
- ("hyderabad","Hyderabad","Jubilee Hills, Gachibowli and Shamshabad","celebrations, shoots and meetings"),
- ("jaipur","Jaipur","C-Scheme, Vaishali Nagar and Amer","heritage shoots and pre-wedding events"),
- ("goa","Goa","Assagao, Anjuna and Candolim","pool days, sundowners and shoots"),
- ("delhi-airport","Delhi Airport (IGI)","Aerocity, Mahipalpur and Dwarka, close to Terminal 3","long layovers, delayed flights and a shower and nap between flights"),
- ("mumbai-airport","Mumbai Airport (BOM)","Andheri, Vile Parle and Santacruz near both terminals","long layovers, early arrivals and a quiet rest before an evening flight"),
-]
+CITIES = json.load(open(os.path.join(os.path.dirname(__file__), "../../functions/_cities.json")))  # the live pages read the same list
 LOGO = '<svg width="26" height="26" viewBox="1 7 28 21" aria-hidden="true"><path d="M3 22a12 12 0 0 1 24 0" fill="none" stroke="#f2542d" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="12" r="4" fill="#f2542d"/><path d="M3 26h24" stroke="#0f5b57" stroke-width="3" stroke-linecap="round"/></svg>'
 FONT = """@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;src:url(/fonts/inter-in.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20B9,U+20AC,U+0100-0101,U+012A-012B,U+0160-0161,U+016A-016B}
@@ -75,8 +64,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink)!important;outlin
 .dark{background:var(--navy)!important}
 input[type=range]{accent-color:#e8432f}.w.hero{padding-left:20px;padding-right:20px}
 """
+SAYS = {}  # path -> fingerprint of its words, for the "last changed" day in the sitemap
 def page(path, title, desc, body, jsonld, extra_js=""):
-    url = SITE + path
+    url = SITE + path; SAYS[path] = hashlib.sha1((title+desc+re.sub(r"(?s)<style>.*?</style>", "", body)).encode()).hexdigest()[:12]
     out = f"""<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8"><script>location.hostname==="www.skipnight.com"&&location.replace("https://skipnight.com"+location.pathname+location.search+location.hash)</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="SkipNight — Pause Anywhere"><meta property="og:image" content="{SITE}/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -84,7 +74,7 @@ def page(path, title, desc, body, jsonld, extra_js=""):
 <style>{FONT}{CSS}</style><script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"></head><body>
 <header><div class="w nav"><a class="logo" href="/">{LOGO}skipnight</a><nav style="display:flex;gap:8px"><a class="btn nh" href="/how-it-works.html">How it works</a><a class="btn" href="/blog/">Blog</a><a class="btn nh" href="/host.html">Become a host</a><a class="btn pri" href="{APP}">Find a home</a></nav></div></header>
 <main>{body}</main>
-<footer><div class="w"><p><b>SkipNight — Pause Anywhere.</b></p><p class="chips" style="margin:0 0 12px"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refunds.html">Cancellation &amp; refunds</a><a href="/host-agreement.html">Host agreement</a><a href="https://www.trustpilot.com/review/skipnight.com" target="_blank" rel="noopener">★ Review us on Trustpilot</a><a href="/contact.html">Contact</a><a href="/how-it-works.html">How it works</a><a href="/blog/">Blog</a></p><p>© 2026 SkipNight</p><div class="chips">{''.join(f'<a href="/hourly-stays/{s}.html">{n}</a>' for s,n,_,_ in CITIES)}</div></div></footer>
+<footer><div class="w"><p><b>SkipNight — Pause Anywhere.</b></p><p class="chips" style="margin:0 0 12px"><a href="/about.html">About</a><a href="/pricing.html">Prices</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refunds.html">Cancellation &amp; refunds</a><a href="/host-agreement.html">Host agreement</a><a href="https://www.trustpilot.com/review/skipnight.com" target="_blank" rel="noopener">★ Review us on Trustpilot</a><a href="/contact.html">Contact</a><a href="/how-it-works.html">How it works</a><a href="/blog/">Blog</a></p><p>{legal.who()}.</p><p>© 2026 SkipNight</p><div class="chips"><a href="/hourly-stays/">All cities</a>{''.join(f'<a href="/hourly-stays/{c["slug"]}.html">{c["name"]}</a>' for c in CITIES)}</div></div></footer>
 {extra_js}<script>(()=>{{const q=location.search;if(!q)return;try{{const p=new URLSearchParams(q);if(p.get("ref"))localStorage.setItem("sn_ref",p.get("ref").toUpperCase().slice(0,12));const s=p.get("src")||p.get("utm_source");if(s&&!localStorage.getItem("sn_src"))localStorage.setItem("sn_src",s.slice(0,60))}}catch(e){{}}document.querySelectorAll('a[href^="/host/"],a[href="/"]').forEach(a=>{{const u=new URL(a.href,location.href);new URLSearchParams(q).forEach((v,k)=>u.searchParams.set(k,v));a.href=u.pathname+u.search+u.hash}})}})()</script></body></html>"""
     # Cloudflare serves /terms from terms.html and redirects /terms.html to it, so link to /terms straight away
     return re.sub(r'((?:href=["\']|'+re.escape(SITE)+r')/[a-z0-9/_-]+)\.html', r'\1', out)
@@ -154,70 +144,87 @@ f.addEventListener('input',run);run();
     return page("/host.html","List your home by the hour | Earn more with SkipNight",
       "Rent your villa or apartment by the hour for 3, 6 or 12-hour slots. Verified guests, paid at check-in, free to list. Keep your nights on BnB.", body, ld, calc_js)
 
-# city centre and how far around it a home still counts, in km
-AREA = {'lucknow': (26.85, 80.95, 45), 'delhi': (28.61, 77.21, 45), 'gurugram': (28.46, 77.03, 25), 'noida': (28.54, 77.39, 25), 'mumbai': (19.08, 72.88, 45), 'bengaluru': (12.97, 77.59, 45), 'pune': (18.52, 73.86, 45), 'hyderabad': (17.39, 78.49, 45), 'jaipur': (26.91, 75.79, 45), 'goa': (15.49, 73.83, 60), 'delhi-airport': (28.556, 77.1, 14), 'mumbai-airport': (19.09, 72.866, 12)}
-def city_page(slug, name, areas, uses):
-    lat, lng, km = AREA[slug]; find = {"delhi-airport":"Aerocity, Delhi","mumbai-airport":"Vile Parle, Mumbai"}.get(slug, name)
-    faq = [(f"Can I book a private home by the hour in {name}?", f"Yes. SkipNight lists verified private homes in {name} that you can book for 3, 6 or 12 hours — no overnight stay needed."),
-           ("Is it safe?", "Every host shows a government ID before their home goes live, and guests verify theirs before check-in. You pay a small part online and the rest to the host at the door. The exact address is shared once you're booked."),
-           ("What does it cost?", "You see one all-in price before you pay, including the 8% service fee. No deposit and no cleaning fee."),
-           ("Can I cancel?", "Yes. Cancel up to 24 hours before your slot and you get back everything you paid online.")]
-    js = f"""<script type="module">
-const g=document.getElementById('homes'),A='{SB_URL}/rest/v1/',K={{apikey:'{SB_KEY}','Content-Type':'application/json'}},C=[{lat},{lng}],KM={km};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),inr=p=>'₹'+Math.round(p/100).toLocaleString('en-IN');
-const far=(a,b)=>{{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.hypot(x,y)*6371}};
-const link=l=>'/h/'+String(l.title).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)+'-'+l.id.slice(0,8);
-const join=()=>{{g.innerHTML=`<form class="card" id="wl" style="grid-column:1/-1;max-width:560px"><h3 style="margin:0 0 6px">Be first in {e(name)}</h3><p class="mut" style="margin:0 0 14px">No homes are open here yet. Leave your email and we'll write when the first one is.</p><label for="we">Email</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="we" type="email" autocomplete="email" required placeholder="you@mail.com" style="flex:1 1 220px;width:auto;background:#fff"><button class="btn pri">Tell me first</button></div><p id="wm" role="status" class="mut" style="margin:10px 0 0;font-size:15px">Own a home here? <a href="/host.html">List it for free</a>.</p></form>`;
- document.getElementById('wl').onsubmit=async e=>{{e.preventDefault();const b=e.target.querySelector('button'),m=document.getElementById('wm');b.disabled=true;
-  try{{const r=await fetch(A+'rpc/join_waitlist',{{method:'POST',headers:K,body:JSON.stringify({{p_email:document.getElementById('we').value,p_place:{json.dumps(name)},p_role:'guest'}})}});if(!r.ok)throw new Error((await r.json().catch(()=>({{}}))).message||'');e.target.innerHTML='<h3 style="margin:0 0 6px">You’re on the list</h3><p class="mut" style="margin:0">We’ll email you when the first home opens in {e(name)}.</p>'}}catch(x){{m.textContent=x.message||"That didn't go through. Please try again.";b.disabled=false}}}}}};
-try{{const [L,P]=await Promise.all([fetch(A+'listings?select=id,title,city,photos,rating_avg,review_count,slot_prices(hours,price_paise)&status=eq.listed&is_sample=eq.false&limit=200',{{headers:K}}).then(r=>r.ok?r.json():Promise.reject()),fetch(A+'rpc/public_locations',{{method:'POST',headers:K,body:'{{}}'}}).then(r=>r.ok?r.json():[]).catch(()=>[])]);
- const near=L.map(l=>{{const p=P.find(x=>x.id===l.id);return{{l,d:p&&p.lat?far(C,[+p.lat,+p.lng]):l.city&&l.city.toLowerCase()==={json.dumps(name.lower())}?0:1e9}}}}).filter(x=>x.d<=KM).sort((a,b)=>a.d-b.d).slice(0,12);
- if(!near.length)join();else g.innerHTML=near.map(({{l}})=>{{const p=(l.slot_prices||[]).filter(x=>x.price_paise>0).sort((a,b)=>a.hours-b.hours)[0];return `<a class="home" href="${{link(l)}}"><div class="ph">${{l.photos&&l.photos[0]?`<img src="${{esc(l.photos[0])}}" alt="${{esc(l.title)}}" loading="lazy">`:''}}</div><h3 style="margin-top:10px">${{esc(l.title)}}</h3><p class="mut" style="margin:4px 0">${{esc(l.city)}}${{p?' · '+inr(p.price_paise)+' for '+p.hours+' hours':''}}${{l.review_count?' · ★ '+(+l.rating_avg).toFixed(1):''}}</p></a>`}}).join('')
-}}catch(x){{g.innerHTML='<p class="mut">Homes couldn’t load just now. <a href="{APP}">See all homes</a>.</p>'}}
+# What a city page says that is true whether or not a home is open there. functions/hourly-stays/ puts in the homes, prices and answers about them.
+FAQ_CITY = [
+ ("What does it cost?", "Every host sets their own price for 3, 6 and 12 hours. You see the full price before you pay, with SkipNight's 8% service fee. There's no deposit and no cleaning fee."),
+ ("How do I pay?", "You pay a small part online to confirm. You pay the rest to the host when you arrive, by cash or UPI."),
+ ("Is it safe?", "Every host's ID is checked before their home goes live, and guests verify a government ID before check-in. You get the exact address once you're booked."),
+ ("Can unmarried couples book?", "Yes. Couples are welcome, married or not. Nobody asks for a marriage certificate."),
+ ("Can I cancel?", "Yes. Cancel up to 24 hours before your slot and you get back everything you paid online."),
+]
+GUIDES = [("hourly-hotel-or-private-home","Hourly hotel or private home: which one fits?"),("unmarried-couples-hourly-stay-india","Can unmarried couples book by the hour?"),("id-for-hotel-or-hourly-stay-india","What ID do you need?")]
+MORE = {"lucknow": dict(
+  guides=[("farmhouse-in-lucknow-by-the-hour","What a farmhouse in Lucknow costs")],
+  text="""<section><div class="w legal"><h2>Farmhouses near Lucknow, for a few hours</h2>
+<p>Most farmhouses around Lucknow are rented for a full day. If you only need an afternoon, a slot of 3, 6 or 12 hours can cost less. Three hours is enough for a cake, photos and a swim. Six hours fits a pool day with lunch.</p>
+<p>Farmhouses are outside the city, so add the drive to your plan. Bakshi Ka Talab, for example, is about 20 km north of Hazratganj, on the way to Sitapur. Your slot starts at the time you booked, so leave early.</p>
+<p>Planning music? Loudspeakers aren't allowed outdoors between 10 pm and 6 am, and many homes have quiet hours of their own. The house rules are on every home's page.</p></div></section>""")}
+def city_page(c):
+    slug, name, uses, more = c["slug"], c["name"], c["uses"], MORE.get(c["slug"], {}); find = c.get("search", name)
+    js = f"""<script>
+const wl=document.getElementById('wl');if(wl)wl.onsubmit=async e=>{{e.preventDefault();const f=e.target,b=f.querySelector('button'),m=document.getElementById('wm');b.disabled=true;
+ try{{const r=await fetch('{SB_URL}/rest/v1/rpc/join_waitlist',{{method:'POST',headers:{{apikey:'{SB_KEY}','Content-Type':'application/json'}},body:JSON.stringify({{p_email:document.getElementById('we').value,p_place:{json.dumps(name)},p_role:'guest'}})}});if(!r.ok)throw new Error((await r.json().catch(()=>({{}}))).message||'');
+  f.innerHTML='<h3 style="margin:0 0 6px">You’re on the list</h3><p class="mut" style="margin:0">We’ll email you when the first home opens in {e(name)}.</p>'}}catch(x){{m.textContent=x.message||"That didn't go through. Please try again.";b.disabled=false}}}};
 </script>"""
-    body = f"""<div class="w" style="padding:56px 20px 24px"><p class="mut" style="margin:0 0 8px"><a href="/">Home</a> › Hourly stays › {e(name)}</p>
+    links = "".join(f'<a href="/blog/{s}">{e(t)}</a>' for s,t in more.get("guides", [])+GUIDES)
+    body = f"""<div class="w" style="padding:56px 20px 24px"><p class="mut" style="margin:0 0 8px"><a href="/">Home</a> › <a href="/hourly-stays/">Hourly stays</a> › {e(name)}</p>
 <h1>Private homes by the hour in {e(name)}</h1>
-<p class="lead">Book a verified villa, penthouse or apartment in {e(name)} for 3, 6 or 12 hours — perfect for {e(uses)}. Popular areas: {e(areas)}.</p>
+<p class="lead">Rent a whole home for 3, 6 or 12 hours instead of a full night. Good for {e(uses)}.</p>
 <a class="btn pri" href="{APP}?city={urllib.parse.quote(find)}">Search homes in {e(name)}</a></div>
-<section style="border:0;padding-top:16px"><div class="w"><h2>Homes in {e(name)}</h2><div class="grid" id="homes" aria-live="polite"><p class="mut">Loading homes…</p></div></div></section>
+<section style="border:0;padding-top:16px"><div class="w"><h2>Homes in {e(name)}</h2><div class="grid" id="homes"><p class="mut">The homes can't be shown right now. <a href="{APP}">See all homes</a>.</p></div><div class="legal" id="facts" style="margin-top:24px" hidden></div>
+<form class="card" id="wl" style="max-width:560px;margin-top:24px" hidden><h3 style="margin:0 0 6px">Be first in {e(name)}</h3><p class="mut" style="margin:0 0 14px">No homes are open here yet. Leave your email and we'll write when the first one is.</p><label for="we">Email</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="we" type="email" autocomplete="email" required placeholder="you@mail.com" style="flex:1 1 220px;width:auto;background:#fff"><button class="btn pri">Tell me first</button></div><p id="wm" role="status" class="mut" style="margin:10px 0 0;font-size:15px">Own a home here? <a href="/host.html">List it for free</a>.</p></form></div></section>
 <section><div class="w g3" style="margin-top:0"><div class="card"><h3>Only pay for the hours you need</h3><p class="mut">No overnight rate for a 5-hour plan. Pick a slot and a start time.</p></div>
-<div class="card"><h3>Verified, private homes</h3><p class="mut">Every host's ID is checked before their home goes live. The home is yours alone for your slot.</p></div>
-<div class="card"><h3>Make it special</h3><p class="mut">Add decor, a cake or a photographer when you book — set up before you arrive.</p></div></div></section>
-<section><div class="w"><h2>Questions about hourly stays in {e(name)}</h2><div style="margin-top:16px">{''.join(f'<details><summary>{e(q)}</summary><p class="mut">{e(a)}</p></details>' for q,a in faq)}</div>
+<div class="card"><h3>Checked, private homes</h3><p class="mut">Every host's ID is checked before their home goes live. The home is yours alone for your slot.</p></div>
+<div class="card"><h3>Extras, if the host has them</h3><p class="mut">Some homes let you add things like decorations or a cake. You see them with the price when you book.</p></div></div></section>{more.get("text","")}
+<section><div class="w"><h2>Questions about hourly stays in {e(name)}</h2><div id="faq" style="margin-top:16px">{''.join(f'<details><summary>{e(q)}</summary><p class="mut">{e(a)}</p></details>' for q,a in FAQ_CITY)}</div>
+<h3 style="margin-top:32px">Good to read first</h3><div class="chips">{links}</div>
 <p style="margin-top:24px" class="mut">Own a home in {e(name)}? <a href="/host.html">Earn from its empty daytime hours</a>.</p></div></section>"""
     ld = {"@context":"https://schema.org","@graph":[
-      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE+"/"},{"@type":"ListItem","position":2,"name":f"Hourly stays in {name}","item":f"{SITE}/hourly-stays/{slug}.html"}]},
-      {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}]}
-    return page(f"/hourly-stays/{slug}.html", f"Hourly stays in {name} | Book private homes by the hour · SkipNight",
-      f"Book verified private villas and apartments in {name} for 3, 6 or 12 hours. All-in prices, no deposit. Ideal for {uses}.", body, ld, js)
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate([("Home",SITE+"/"),("Hourly stays",SITE+"/hourly-stays/"),(name,f"{SITE}/hourly-stays/{slug}")])]},
+      {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ_CITY]}]}
+    return page(f"/hourly-stays/{slug}.html", c.get("title") or f"Private homes by the hour in {name} | SkipNight",
+      f"Rent a whole private home in {name} for 3, 6 or 12 hours. Good for {uses}. Pay the host at the door, no deposit.", body, ld, js)
+def cities_page():
+    cards = "".join(f'<a class="card" href="/hourly-stays/{c["slug"]}.html" style="text-decoration:none"><h2 style="font-size:20px">{e(c["name"])}</h2><p class="mut" data-city="{c["slug"]}" style="margin:6px 0 0">See the homes</p></a>' for c in CITIES)
+    body = f"""<div class="w" style="padding:56px 20px"><h1>Private homes by the hour, city by city</h1><p class="lead">SkipNight is new and opens one city at a time. Where no home is open yet, leave your email and you'll hear first.</p>
+<div class="grid">{cards}</div><p style="margin-top:28px" class="mut">Your city isn't here? <a href="{APP}">Search any place</a>, or <a href="/host.html">list the first home</a>.</p></div>"""
+    return page("/hourly-stays/","Where to book a private home by the hour | SkipNight","The cities where you can book a private home for 3, 6 or 12 hours on SkipNight, and how many homes are open in each one.",body,
+      {"@context":"https://schema.org","@type":"CollectionPage","name":"Private homes by the hour, city by city","url":SITE+"/hourly-stays/"})
 
 os.makedirs(os.path.join(OUT,"hourly-stays"), exist_ok=True)
 open(os.path.join(OUT,"host.html"),"w").write(host_page())
 import howpage
 open(os.path.join(OUT,"how-it-works.html"),"w").write(howpage.how_page(page,e,SITE,APP))
-for c in CITIES: open(os.path.join(OUT,"hourly-stays",c[0]+".html"),"w").write(city_page(*c))
-import legal
+for c in CITIES: open(os.path.join(OUT,"hourly-stays",c["slug"]+".html"),"w").write(city_page(c))
+open(os.path.join(OUT,"hourly-stays","index.html"),"w").write(cities_page())
 for slug,(t,d,body) in legal.PAGES.items():
-    html_=f'<div class="w legal" style="padding:48px 20px;max-width:780px"><h1>{e(t)}</h1><p class="lead">{e(d)}</p><p class="mut">Last updated {legal.C["updated"]}</p>{"".join(body)}</div>'
-    open(os.path.join(OUT,slug+".html"),"w").write(page(f"/{slug}.html",f"{t} · SkipNight",d,html_,{"@context":"https://schema.org","@type":"WebPage","name":t}))
+    html_=f'<div class="w legal" style="padding:48px 20px;max-width:780px"><h1>{e(t)}</h1><p class="lead">{e(d)}</p>{"" if slug=="about" else f'<p class="mut">Last updated {legal.C["updated"]}</p>'}{"".join(body)}</div>'
+    open(os.path.join(OUT,slug+".html"),"w").write(page(f"/{slug}.html",f"{t} · SkipNight",d,html_,{"@context":"https://schema.org","@type":{"about":"AboutPage","contact":"ContactPage"}.get(slug,"WebPage"),"name":t,"url":f"{SITE}/{slug}"}))
 
-import blog, datetime
-posts = blog.load(os.path.join(os.path.dirname(__file__), "posts"))
+# the blog: only the frame. The posts live in the database (Admin > Blog) and functions/blog/ puts them in
 os.makedirs(os.path.join(OUT,"blog"), exist_ok=True)
-fd = lambda d: datetime.date.fromisoformat(d).strftime("%-d %b %Y")
-cards = "".join(f'<a class="bcard" href="/blog/{p["slug"]}.html"><span class="bcov">{p["cover"]}</span><span class="mut">{fd(p["date"])} · {p["mins"]} min read</span><h3>{e(p["title"])}</h3><p class="mut">{e(p["desc"])}</p></a>' for p in posts)
-BCSS = "<style>.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:28px}.bcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:22px;transition:transform .15s}.bcard:hover{transform:translateY(-2px)}.bcov{display:grid;place-items:center;height:150px;border-radius:14px;background:var(--soft);font-size:56px}.bcard p{margin:0}.post{max-width:720px;margin:0 auto;padding:48px 20px}.post h2{font-size:26px;margin:30px 0 8px}.post li{margin:6px 0}</style>"
-open(os.path.join(OUT,"blog","index.html"),"w").write(page("/blog/","The SkipNight blog · Ideas for hourly stays","Ideas, guides and stories about booking private homes by the hour, and earning from empty hours as a host.",
-  BCSS+f'<div class="w" style="padding:48px 20px"><h1>The SkipNight blog</h1><p class="lead mut">Ideas for the hours in between, and guides for hosts.</p><div class="bgrid">{cards}</div></div>',
-  {"@context":"https://schema.org","@type":"Blog","name":"The SkipNight blog","url":SITE+"/blog/"},'<script src="/blog/blog.js" data-mode="index" defer></script>'))
-open(os.path.join(OUT,"blog","post.html"),"w").write(page("/blog/post.html","The SkipNight blog","Ideas, guides and stories about booking private homes by the hour.",
-  BCSS+'<article class="post"><p class="mut">Loading…</p></article>',{"@context":"https://schema.org","@type":"WebPage","name":"SkipNight blog post"},'<script src="/blog/blog.js" data-mode="post" defer></script>'))
-for i,p in enumerate(posts):
-    more = "".join(f'<a class="bcard" href="/blog/{q["slug"]}.html"><span class="mut">{fd(q["date"])}</span><h3>{e(q["title"])}</h3></a>' for q in posts if q is not p)[:4000]
-    body = BCSS+f'<article class="post"><p class="mut"><a href="/blog/">← All posts</a></p><span class="bcov" aria-hidden="true">{p["cover"]}</span><h1 style="font-size:clamp(30px,5vw,46px);margin-top:20px">{e(p["title"])}</h1><p class="mut">{fd(p["date"])} · {p["mins"]} min read</p>{p["html"]}</article><div class="w" style="padding:0 20px 48px"><h2>More from the blog</h2><div class="bgrid">{more}</div></div>'
-    open(os.path.join(OUT,"blog",p["slug"]+".html"),"w").write(page(f"/blog/{p['slug']}.html",f"{p['title']} · SkipNight",p["desc"],body,
-      {"@context":"https://schema.org","@type":"BlogPosting","headline":p["title"],"description":p["desc"],"datePublished":p["date"],"author":{"@type":"Organization","name":"SkipNight"},"publisher":{"@type":"Organization","name":"SkipNight"},"mainEntityOfPage":SITE+f"/blog/{p['slug']}.html"},'<script src="/blog/blog.js" data-mode="static" data-slug="'+p["slug"]+'" defer></script>'))
-urls = ["/","/how-it-works.html","/host.html","/blog/"]+[f"/blog/{p['slug']}.html" for p in posts]+[f"/{k}.html" for k in legal.PAGES]+[f"/hourly-stays/{c[0]}.html" for c in CITIES]
-open(os.path.join(OUT,"sitemap-pages.txt"),"w").write("".join(u.removesuffix(".html")+"\n" for u in urls))  # functions/sitemap.xml.js adds live homes and posts
-open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nDisallow: /host/\nDisallow: /admin/\nSitemap: {SITE}/sitemap.xml\n")
+BCSS = "<style>.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:28px}.bcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:22px;transition:transform .15s}.bcard:hover{transform:translateY(-2px)}.bcov{display:grid;place-items:center;height:150px;border-radius:14px;background:var(--soft);font-size:56px}.bcard p{margin:0}.post{max-width:720px;margin:0 auto;padding:48px 20px}.post h2{font-size:26px;margin:30px 0 8px}.post li{margin:6px 0}.post .tw{overflow-x:auto;margin:14px 0}.post table{width:100%;border-collapse:collapse;font-size:16px}.post th,.post td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;text-align:left;vertical-align:top}.post th{font-weight:600}</style>"
+open(os.path.join(OUT,"blog","index.html"),"w").write(page("/blog/","The SkipNight blog | Guides to homes by the hour","Guides to booking private homes by the hour in India: prices, IDs, couples and pool days. And how hosts earn from empty hours.",
+  BCSS+'<div class="w" style="padding:48px 20px"><h1>The SkipNight blog</h1><p class="lead mut">Ideas for the hours in between, and guides for hosts.</p><div class="bgrid"></div></div>',
+  {"@context":"https://schema.org","@type":"Blog","name":"The SkipNight blog","url":SITE+"/blog/"}))
+open(os.path.join(OUT,"blog","post.html"),"w").write(page("/blog/post.html","The SkipNight blog","Guides to booking private homes by the hour.",
+  BCSS+'<article class="post"></article>',{"@context":"https://schema.org","@type":"WebPage","name":"SkipNight blog post"}))
+
+# the list of fixed pages and the day each one last said something new. functions/sitemap.xml.js adds the live homes and posts
+f = os.path.join(os.path.dirname(__file__),"../../index.html"); home = open(f).read()
+# the home page shows the same company details, and its data for search engines repeats the questions that are on the page
+home = re.sub(r"(?s)<!--company-->.*?<!--/company-->", lambda m: f"<!--company-->{legal.who()}.<!--/company-->", home)
+m = re.search(r'<script type="application/ld\+json">(.*?)</script>', home); ld = json.loads(m.group(1)); org = ld["@graph"][0]; C = legal.C
+street, town, pin = re.match(r"(.*), ([^,\d]+?)\s*(\d{6})?$", C["address"].removesuffix(", India")).groups()
+org["legalName"] = C["company"]; org["address"].update({"streetAddress":street, "addressLocality":town, **({"postalCode":pin} if pin else {})})
+if C["phone"]: org["telephone"] = org["contactPoint"]["telephone"] = C["phone"]
+if C["cin"]: org["identifier"] = {"@type":"PropertyValue","propertyID":"CIN","value":C["cin"]}
+ld["@graph"][2]["mainEntity"] = [{"@type":"Question","name":html.unescape(q),"acceptedAnswer":{"@type":"Answer","text":html.unescape(a)}} for q,a in re.findall(r"<details><summary>([^<]*)</summary><p>([^<]*)</p></details>", home[home.index('<main id="guest">'):])]
+home = home[:m.start(1)]+json.dumps(ld, ensure_ascii=False, separators=(",",":")).replace("<","\\u003c")+home[m.end(1):]; open(f,"w").write(home)
+SAYS["/"] = hashlib.sha1("".join(re.findall(r'(?s)<title>.*?</title>|<meta name="description"[^>]*>|<main id="guest">.*?</main>', home)).encode()).hexdigest()[:12]
+urls = ["/","/how-it-works.html","/host.html","/hourly-stays/"]+[f"/hourly-stays/{c['slug']}.html" for c in CITIES]+["/blog/"]+[f"/{k}.html" for k in legal.PAGES]
+f = os.path.join(os.path.dirname(__file__),"dates.json"); old = json.load(open(f)) if os.path.exists(f) else {}; today = datetime.date.today().isoformat()
+dates = {u: old[u] if old.get(u,[""])[0]==SAYS[u] else [SAYS[u],today] for u in urls}
+json.dump(dates, open(f,"w"), indent=1)
+open(os.path.join(OUT,"sitemap-pages.txt"),"w").write("".join(f"{u.removesuffix('.html')} {dates[u][1]}\n" for u in urls))
 print("built", len(urls), "pages")

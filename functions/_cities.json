@@ -1,0 +1,14 @@
+[
+ {"slug":"lucknow","name":"Lucknow","lat":26.85,"lng":80.95,"km":45,"uses":"pool days, birthdays and pre-wedding shoots","title":"Farmhouses and private homes by the hour in Lucknow | SkipNight"},
+ {"slug":"delhi","name":"Delhi","lat":28.61,"lng":77.21,"km":45,"uses":"birthdays, team days and photo shoots"},
+ {"slug":"gurugram","name":"Gurugram","lat":28.46,"lng":77.03,"km":25,"uses":"quiet work days, client meetings and parties"},
+ {"slug":"noida","name":"Noida","lat":28.54,"lng":77.39,"km":25,"uses":"small celebrations and quiet work days"},
+ {"slug":"mumbai","name":"Mumbai","lat":19.08,"lng":72.88,"km":45,"uses":"shoots, private dinners and birthdays"},
+ {"slug":"bengaluru","name":"Bengaluru","lat":12.97,"lng":77.59,"km":45,"uses":"team days, brunches and birthday surprises"},
+ {"slug":"pune","name":"Pune","lat":18.52,"lng":73.86,"km":45,"uses":"team days, shoots and family time"},
+ {"slug":"hyderabad","name":"Hyderabad","lat":17.39,"lng":78.49,"km":45,"uses":"celebrations, shoots and meetings"},
+ {"slug":"jaipur","name":"Jaipur","lat":26.91,"lng":75.79,"km":45,"uses":"pre-wedding shoots and family get-togethers"},
+ {"slug":"goa","name":"Goa","lat":15.49,"lng":73.83,"km":60,"uses":"pool days, birthdays and shoots"},
+ {"slug":"delhi-airport","name":"Delhi Airport (IGI)","lat":28.556,"lng":77.1,"km":14,"search":"Aerocity, Delhi","uses":"long layovers, delayed flights and a shower and a nap between flights"},
+ {"slug":"mumbai-airport","name":"Mumbai Airport (BOM)","lat":19.09,"lng":72.866,"km":12,"search":"Vile Parle, Mumbai","uses":"long layovers, early arrivals and a rest before an evening flight"}
+]
