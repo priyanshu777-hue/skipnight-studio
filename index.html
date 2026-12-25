@@ -374,7 +374,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink)!important;outlin
 
 .box .btn,.narrow .btn:not(.wide){min-height:40px!important;height:auto;padding:8px 16px!important;font-size:15px!important;line-height:1.2;width:auto;flex:0 0 auto}
 
-#sheet .lhd{text-align:left;padding-top:4px}.lkind{margin:0;color:#e8432f;font-weight:700;font-size:13px;letter-spacing:.02em}
+#sheet .lhd{text-align:left;padding-top:4px}.lkind{margin:0;color:#c73d1c;font-weight:700;font-size:13px;letter-spacing:.02em}
 #sheet .lt2{text-align:left;font:800 28px/1.15 Inter Tight,sans-serif;letter-spacing:-.03em;margin:4px 0 6px}
 .laddr{margin:0 0 12px;color:#4d5566;font-size:15px}.lmap{margin-left:6px;font-weight:600;color:#1b2232}
 .lrate{display:flex;align-items:center;gap:12px;margin:0 0 10px}.lscore{background:#1b2232;color:#fff;border-radius:10px 10px 10px 2px;padding:8px 10px;font:800 18px Inter Tight,sans-serif}
@@ -641,7 +641,7 @@ html,body{max-width:100%;overflow-x:clip}
 .psg button{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:9px 4px 10px;font:inherit;color:inherit;cursor:pointer;text-align:center;line-height:1.3}
 .psg small{display:block;font-size:12.5px;color:var(--mut);font-weight:500}.psg b{font:700 17px "Inter Tight",Inter,sans-serif}
 .psg button[aria-pressed=true]{border-color:#e8432f;background:#fff7f3}
-.spsv{margin:8px 0 0;font-size:13.5px;color:#0f7a3a;font-weight:600}.spsv s{color:#8a92a3;font-weight:500}
+.spsv{margin:8px 0 0;font-size:13.5px;color:#0f7a3a;font-weight:600}.spsv s{color:#626b7c;font-weight:500}
 .ftl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 0 8px;font-size:15px}.ftl b{font-weight:700}.ftl span{color:var(--mut);font-size:13.5px}
 .ftr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:1px 18px 2px}
 .ftr button{flex:none;min-height:44px;min-width:66px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
@@ -696,6 +696,41 @@ body.resmode #homes{padding-top:6px}
 a.nt{color:inherit;text-decoration:none;align-items:center}a.nt>div{flex:1;min-width:0}.ntc{margin-left:auto;font-size:24px;line-height:1;color:var(--mut,#5a6375);padding-left:10px}@media(hover:hover){a.nt:hover{background:#f7f8fa}}
 @media(min-width:901px){body.resmode #grid:not(:has(>:nth-child(3))){grid-template-columns:minmax(0,1fr)}body.resmode #grid:not(:has(>:nth-child(3)))>.cardL{aspect-ratio:16/11;height:auto;min-height:0;max-height:440px;width:100%}}
 .hd{padding-left:0;padding-right:0;max-width:1240px;width:calc(100% - 2*max(5vw,16px))}
+/* the last step: one page to confirm and pay */
+.co{position:fixed;inset:0;z-index:62;background:var(--bg);display:grid;justify-items:center;animation:coIn .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes coIn{from{opacity:0;transform:translateY(24px)}}
+.co-in{position:relative;scroll-padding:76px 0 190px;width:100%;max-width:600px;height:100%;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;background:var(--bg)}
+.co-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}.co-top .cb{background:none}
+.co-top h2{margin:0;font:700 19px/1.2 "Inter Tight",Inter,sans-serif;outline:0}
+.co form{display:grid;gap:12px;padding:14px 16px 20px}
+.co-s{display:block;border:1px solid var(--line);border-radius:22px;padding:16px;margin:0;min-width:0}.co-s h3{margin:0;font-size:18px}.co-s>.sub{margin:4px 0 0;font-size:14px}
+.co-hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.co .lnk,.co-lk .lnk,.co-fix .lnk{min-height:44px;margin:0;align-self:center;font-size:15px;text-underline-offset:3px}.co-hd .lnk{margin:-10px 0}
+.co-h{display:flex;gap:14px;align-items:center;padding-bottom:14px}.co-h img{width:76px;height:76px;border-radius:18px;object-fit:cover;flex:none}.co-h div{min-width:0}.co-h b{display:block;font:700 17px/1.25 "Inter Tight",Inter,sans-serif}.co-h div>span{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.ibk{color:#1d4ed8!important;font-weight:600;font-size:13.5px!important;margin-top:5px!important}.ibk .fhb{width:18px;height:20px}.ibh{filter:drop-shadow(0 2px 3px rgba(29,78,216,.35))!important}
+.co-r{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;margin:0}.co-r:last-child{padding-bottom:0}.co-r b{display:block;font-size:16px}.co-r div>span{display:block;color:var(--mut);font-size:14px;margin-top:1px}
+.co .fld{margin:12px 0 0}.co .fld input,.co-c input,.co textarea{min-height:52px;border:1.5px solid #c6cddb;border-radius:14px;padding:0 14px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);width:100%;min-width:0}.co textarea{padding:12px 14px;display:block}
+.co .fld input:focus-visible,.co-c input:focus-visible,.co textarea:focus-visible{outline:2px solid #1b2232;outline-offset:1px}
+.co .fe:empty,.co-fix:empty{display:none}.co-hint{font-size:13px}.co-fix{font-size:14.5px}
+.co-lk{display:flex;flex-wrap:wrap;gap:0 18px;margin:6px 0 -8px}.narrow .co-lk{margin:10px 0 0}
+.co-g{color:#1a7f4b}.co .paysplit{margin-bottom:0}.co .paysplit>div{border-radius:16px;padding:12px 14px}.co .paysplit .co-d{align-items:flex-start!important}
+.co-m summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;margin:-16px;padding:16px;min-height:56px}.co-m summary::-webkit-details-marker{display:none}.co-m summary::after{content:"+";font-size:24px;line-height:1;font-weight:400;color:var(--mut)}.co-m[open] summary::after{content:"−"}
+.co-m .lbl{display:block;margin:14px 0 6px;font-size:14px}.co-c{display:flex;gap:8px}.co-c input{flex:1;text-transform:uppercase}.co-c .btn{min-height:52px}
+.co-k{display:flex;gap:10px;align-items:center;font-weight:600}.co-k input{width:20px;height:20px;accent-color:#C73D1C}
+.co-l{margin:0;font-size:13px;line-height:1.5;color:var(--mut)}.co-l a{color:inherit}
+.co-bar{position:sticky;bottom:0;margin-top:auto;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));text-align:center}.co-bar p{margin:0}
+.co-bar .btn{margin:8px 0;min-height:54px;border-radius:999px;font-size:17px}.co-t{font-size:14.5px;color:var(--mut)}.co-t b{color:var(--ink);font:700 18px "Inter Tight",Inter,sans-serif}.co-sm{font-size:13px;line-height:1.4;color:var(--mut);text-wrap:balance}.co-late{color:#8a5000;font-weight:600}
+.co .btn.sec{padding:0 20px;min-height:48px;border:1.5px solid #dfe3ec;background:var(--card);color:var(--ink)}
+.co .ok{margin:auto 0;padding:36px 24px}.co .ok h2{margin:14px 0 8px}.co .ok>.btn,.co .ok .wab{display:flex;align-items:center;justify-content:center;width:100%;max-width:360px;min-height:52px;margin:12px auto 0;border-radius:999px;font-size:16px}
+body:has(.co) .toast{bottom:auto;top:72px}body:has(.co) .toast:not(.on){transform:translateX(-50%) translateY(-160px)}
+.co-tick{fill:none;stroke:#1a7f4b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.co-tick circle{fill:#eefaf3;stroke:none}.co-tick path{stroke-dasharray:44;animation:coTk .45s .15s ease-out both}@keyframes coTk{from{stroke-dashoffset:44}to{stroke-dashoffset:0}}
+.co-n{list-style:none;counter-reset:n;margin:18px 0;padding:0;text-align:left;display:grid;gap:14px}.co-n li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;column-gap:12px}.co-n li::before{content:counter(n);grid-row:span 2;width:34px;height:34px;border-radius:50%;background:#fff1ec;color:#c2410c;display:grid;place-items:center;font-weight:700}.co-n span{color:var(--mut);font-size:14.5px}
+.co-id{text-align:left;border:2px solid #e8432f;margin:14px 0}.co-id .sub{margin:6px 0 12px}
+@media(min-width:780px){.co{background:rgba(15,20,35,.5);place-items:center;padding:24px}.co-in{height:auto;max-height:94vh;border-radius:26px}body:has(.co) #ov .sheet{visibility:hidden}}
+.apf{max-width:420px;width:calc(100% - 32px);border-radius:24px!important;padding:22px!important}.apf h2{font-size:22px;margin:0 0 4px}
+#bk{margin-top:14px}#bk,#ldet,#lam,#lloc{scroll-margin-top:118px}.bkn{margin:10px 0 0;font-size:14px;color:var(--mut)}
+.toast{z-index:3100;width:max-content;max-width:min(92vw,460px);box-sizing:border-box;text-align:center}.cfwrap{z-index:90}
+.spn{display:flex;gap:6px;flex-wrap:wrap}.pv-bs{position:absolute;top:14px;left:14px;right:64px;z-index:2;display:flex;gap:6px;flex-wrap:wrap}.pv-bs .pv-badge{position:static!important}.ibt{color:#1d3fae!important}
 *{scrollbar-width:thin;scrollbar-color:#cfd5e0 transparent}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -717,7 +752,7 @@ window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason
 <main id="guest">
  <section class="band heroP"><div class="wrap hero">
   <div>
-   <ul class="trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Pay host at the door</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Free cancellation 24h before</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>ID-verified hosts</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Couple friendly</li></ul>
+   <ul class="trust" tabindex="0" aria-label="Why SkipNight"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Pay host at the door</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Free cancellation 24h before</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>ID-verified hosts</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Couple friendly</li></ul>
    <h1>Pause anywhere.</h1>
    <p>Book private homes for 3, 6, or 12 hours at up to 80% off nightly rates. Pool days, shoots, celebrations, or quiet workdays, all on your clock.</p>
    <form class="search" id="sForm">
@@ -799,7 +834,7 @@ window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason
  </div></section>
 
  <section class="band" aria-labelledby="nlH"><div class="wrap ln-nl" id="nlW">
-  <div><h2 id="nlH" class="ln-h">Stay in the loop.</h2><p class="sub">New homes and offers in your city, about twice a month. Join free and your first hour is <b>on us</b>.* Skip the night, not the fun. <a href="/terms" target="_blank" rel="noopener" style="color:inherit;font-size:.85em;opacity:.75">*T&amp;C apply</a></p></div>
+  <div><h2 id="nlH" class="ln-h">Stay in the loop.</h2><p class="sub">New homes and offers in your city, about twice a month. Join free and your first hour is <b>on us</b>.* Skip the night, not the fun. <a href="/terms" target="_blank" rel="noopener" style="color:inherit;font-size:.85em">*T&amp;C apply</a></p></div>
   <form id="nlForm"><label class="vh" for="nlE">Email</label><input id="nlE" type="email" required placeholder="you@email.com" autocomplete="email"><button class="btn pri">Sign me up</button></form>
  </div></section>
 </main>
@@ -965,8 +1000,9 @@ const nightOf=h=>h.night||Math.round((h.price[6]||h.price[3]*1.8)/0.4/10)*10;
 const strikeOf=(h,now)=>Math.round(Math.min(Math.max(nightOf(h),now*1.25),now*5)/10)*10;
 const dP=(h,n)=>{const b=h.price[n],now=h.disc?Math.round(b*(100+h.disc)/100):b;return `<s class="was" title="Nightly rate">${inr(strikeOf(h,now))}</s> ${inr(now)}`};
 /* ---- free times: one request for every home ---- */
-const AV={};
-async function loadAvail(hrs=st.slot,force){const c=AV[hrs];if(!LIVE)return c||null;if(c&&!force&&Date.now()-c._t<9e4)return c;
+const AV={},AVP={};
+const loadAvail=(hrs=st.slot,force)=>{const c=AV[hrs];if(!LIVE)return Promise.resolve(c||null);if(c&&!force&&Date.now()-c._t<9e4)return Promise.resolve(c);return AVP[hrs]||(AVP[hrs]=freshAvail(hrs).finally(()=>{delete AVP[hrs]}))};
+async function freshAvail(hrs){const c=AV[hrs];
  const {data,error}=await sb.rpc("homes_availability",{p_hours:hrs});if(error)return c||null;
  const o={_t:Date.now()};(data||[]).forEach(r=>{const h=H(r.listing_id),tz=tzOf(h);o[r.listing_id]={n:r.slots_week,soon:(r.soon||[]).filter(x=>endFits(x,hrs,tz))}});
  AV[hrs]=o;if(hrs===st.slot)st.week=Object.fromEntries(Object.entries(o).filter(([k])=>k!=="_t").map(([k,v])=>[k,v.n]));return o}
@@ -997,6 +1033,7 @@ const priceOn=(h,n)=>{const k=dayOn(h),q=k&&PQ[h.id+k];return q?q[n]/100:h.disc?
 async function fillPrices(L){if(!LIVE)return;const N=L.map(h=>[h,dayOn(h)]).filter(([h,k])=>k&&!(h.id+k in PQ));if(!N.length)return;
  await Promise.all(N.map(async([h,k])=>{PQ[h.id+k]=null;const {data}=await sb.rpc("price_quote",{p_listing:h.id,p_date:k});if(data)PQ[h.id+k]=data}));drawSoon()}
 const chipsOf=h=>[["👥",`${h.guests} guests`],h.rooms?["🛏",`${h.rooms} bedroom${h.rooms==1?"":"s"}`]:null,...["pool","jacuzzi","projector","bbq","garden","music","terrace"].filter(k=>(h.amen||[]).includes(k)).slice(0,2).map(k=>FAM[k])].filter(Boolean);
+const ibTag=h=>h.inst?`<span class="newb fhn ibt">${IBB}Instant Book</span>`:"";
 const fhTag=h=>h.fho?`<span class="newb fhn">${FHB}First hour free</span>`:h.top?'<span class="newb">⭐ Top host</span>':isNew(h)?'<span class="newb">✨ New here</span>':"";
 function timesHTML(h){const A=AV[st.slot],tz=tzOf(h),any=A?.[h.id]?.soon||[];
  if(!A||(WK!=="any"&&!WR))return `<div class="ftl"><b>Free times</b><span>Checking…</span></div><div class="ftr" aria-hidden="true">${'<span class="sk"></span>'.repeat(5)}</div>`;
@@ -1005,13 +1042,13 @@ function timesHTML(h){const A=AV[st.slot],tz=tzOf(h),any=A?.[h.id]?.soon||[];
  const k=dayKey(T[0],tz),D=T.filter(x=>dayKey(x,tz)===k);
  return `<div class="ftl"><b>${miss?"Next free: ":""}${dayName(k)}</b><span>${miss?"Not free "+WTX[WK]:"Tap a start time"}</span></div><div class="ftr">${D.map(x=>`<button type="button" data-spt="${x}" data-id="${h.id}" aria-label="Book ${esc(h.name)}, ${dayName(k)}, ${clock(x,tz)} for ${st.slot} hours">${clock(x,tz)}</button>`).join("")}</div>`}
 function spotHTML(h){const now=priceOn(h,st.slot),was=strikeOf(h,now),off=Math.round((1-now/was)*100);
- return `<article class="spot" data-spot="${h.id}"><button type="button" class="sph" data-id="${h.id}" aria-label="See ${esc(h.name)}">${art(h).replace('loading="lazy"','decoding="async"')}<span class="spn">${fhTag(h).replace('class="newb','style="position:static" class="newb')}</span>${(h.photos||[]).length>1?`<span class="sphc">${h.photos.length} photos</span>`:""}</button>
+ return `<article class="spot" data-spot="${h.id}"><button type="button" class="sph" data-id="${h.id}" aria-label="See ${esc(h.name)}">${art(h).replace('loading="lazy"','decoding="async"')}<span class="spn">${(fhTag(h)+ibTag(h)).replaceAll('class="newb','style="position:static" class="newb')}</span>${(h.photos||[]).length>1?`<span class="sphc">${h.photos.length} photos</span>`:""}</button>
  <div class="spb"><h3>${esc(h.name)}</h3><p class="spc">${esc(placeLine(h))}</p><ul class="spf">${chipsOf(h).map(([i,t])=>`<li>${i} ${esc(t)}</li>`).join("")}</ul>
  <div class="psg" role="group" aria-label="How long">${[3,6,12].map(n=>`<button type="button" data-sph="${n}" aria-pressed="${n===st.slot}"><small>${n} hours</small><b>${inr(priceOn(h,n))}</b></button>`).join("")}</div>
  <p class="spsv"><s>${inr(was)}</s> ${off}% off nightly rate</p>
  <div class="spt">${timesHTML(h)}</div>
  <div class="spx"><span class="pdl">${PDB}Pay at host's door</span><button type="button" class="btn dark" data-id="${h.id}">See the home</button></div></div></article>`}
-const pcard=h=>`<button class="pcard" data-id="${h.id}"><div class="ph" style="position:relative">${art(h)}${fhTag(h).replace('class="newb','style="left:auto;right:8px" class="newb')}</div><b>${esc(h.name)}</b><span class="sub">${esc(h.city)} · ${dP(h,3)} / 3h${saving(h)>=20?` · <span class="save">${saving(h)}% off nightly rate</span>`:""}<span class="pdl pds">${PDB}Pay at host's door</span></span>${nextLine(h)}</button>`;
+const pcard=h=>`<button class="pcard" data-id="${h.id}"><div class="ph" style="position:relative">${art(h)}${fhTag(h).replace('class="newb','style="left:auto;right:8px" class="newb')}</div><b>${esc(h.name)}</b><span class="sub">${esc(h.city)} · ${dP(h,3)} / 3h${saving(h)>=20?` · <span class="save">${saving(h)}% off nightly rate</span>`:""}<span class="pdl pds">${PDB}Pay at host's door</span>${h.inst?`<span class="pdl pds ibk">${IBB}Instant Book</span>`:""}</span>${nextLine(h)}</button>`;
 let SPOTS=new Set();const FEW=3;   // up to this many homes, each one gets a big card with its free times
 function drawSoon(){const w=$("#soon");if(!w)return;const L=HOMES.slice();w.hidden=!!st.results||!L.length;if(w.hidden)return;
  const few=L.length<=FEW,free=h=>WK==="any"?1:WR&&WR[h.id]?1:0;let S=L.sort((a,b)=>free(b)-free(a)||rankScore(b)-rankScore(a));if(!few)S=(WK==="any"?S.filter(h=>nextFree(h)):S.filter(h=>WR&&WR[h.id])).slice(0,FEW);
@@ -1071,7 +1108,7 @@ function renderGrid(){drawSoon();renderPicked();renderNew();const R=!!st.results
  const L=list();if(R){const n=L.length;$("#resH").textContent=st.coll?`${COLL[st.coll][0]}: ${n} home${n===1?"":"s"}`:st.place&&!st.place.near?`${n} home${n===1?"":"s"} in ${st.place.name}`:`${n} home${n===1?"":"s"}`}
  $("#grid").innerHTML=L.length?L.map((h,i)=>`<button class="cardL pcv" data-id="${h.id}" style="animation-delay:${i*60}ms" aria-label="${esc(h.name)}, ${esc(h.city)}">
   <div class="pv-ph">${art(h)}</div><div class="pv-sh"></div>
-  ${h.fho?'<span class="pv-badge fhn">'+FHB+'First hour free</span>':isNew(h)?'<span class="pv-badge">✨ New here</span>':h.top?'<span class="pv-badge">⭐ Top host</span>':""}
+  <span class="pv-bs">${h.fho?'<span class="pv-badge fhn">'+FHB+'First hour free</span>':isNew(h)?'<span class="pv-badge">✨ New here</span>':h.top?'<span class="pv-badge">⭐ Top host</span>':""}${h.inst?`<span class="pv-badge fhn ibt">${IBB}Instant Book</span>`:""}</span>
   <span class="heart pv-heart" data-fav="${h.id}" role="button" tabindex="0" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${st.fav.has(h.id)?"#f2542d":"rgba(0,0,0,.35)"}" stroke="#fff" stroke-width="2"/></svg></span>
   <div class="pv-body"><div class="pv-price">${h.disc?`<span class="dtag">${-h.disc}% off</span>`:""}${dP(h,st.slot)} <small>/ ${st.slot}h</small></div>
    <div class="pv-row"><div class="pv-nm"><b>${esc(h.name)}</b><span>${esc(placeLine(h))}</span></div>
@@ -1100,22 +1137,32 @@ function sheet(h,pre={}){
  if(!h)return;if(SHL)dropLayer(SHL);
  const tz=tzOf(h),AD=h.addons||(DEMO?ADDONS:[]),cap=h.guests||50,ttl=document.title;
  let PX={...h.price},slot=pre.slot||st.slot,day=pre.day||(pre.iso?dayKey(pre.iso,tz):DSET?$("#date").value:""),want=pre.iso?hm24(pre.iso,tz):pre.at||st.at||"",asked=pre.iso;
- let time=null,free=null,near=null,SEQ=0,DONE=false,seen=!!pre.jump,jump=!!pre.jump,dayIn=0,adds=new Set(pre.adds||[]),ppl=Math.max(1,Math.min(cap,+pre.ppl||+$("#guests").value||2));
+ let time=null,off=false,miss=false,free=null,near=null,SEQ=0,DONE=false,jump=!!pre.jump,dayIn=0,adds=new Set(pre.adds||[]),ppl=Math.max(1,Math.min(cap,+pre.ppl||+$("#guests").value||2));
  const ME=SHL=openLayer(()=>{SHL=null;document.title=ttl;$("#ov").classList.remove("on");$("#sheet").innerHTML=""},{url:homePath(h),nopush:pre.nopush});document.title=h.name+" | SkipNight";
- const loadFree=async()=>{const my=++SEQ;free=null;near=null;draw();
-  if(!LIVE){day=day||dayKey(Date.now(),tz);const busy=[((h.seq||0)*2)%8,((h.seq||0)*3+1)%8];free=TIMES.map(t=>istAt(day,+t.split(":")[0]).toISOString()).filter((x,i)=>+TIMES[i].split(":")[0]+slot<=22&&!busy.includes(i)&&new Date(x)>new Date())}
-  else{if(!day){const A=await loadAvail(slot);if(my!==SEQ)return;day=dayKey(A?.[h.id]?.soon?.[0]||Date.now(),tz);draw()}
+ /* the next free time is picked for the guest, so booking is one tap away. Times from the last check show at once, and the exact list replaces them */
+ const at=x=>hm24(x,tz),mins=t=>+t.slice(0,2)*60+ +t.slice(3,5);
+ const settle=(L,sure)=>{free=L;const w=want||(time?at(time):"");time=w&&L.find(x=>at(x)===w)||null;if(time||off||!L.length||w&&!sure)return;
+  if(asked){off=true;toast("That time was just taken. Pick another.");return}
+  time=w?L.reduce((a,b)=>Math.abs(mins(at(b))-mins(w))<Math.abs(mins(at(a))-mins(w))?b:a):L[0]};
+ const loadFree=async()=>{const my=++SEQ;free=null;near=null;miss=false;
+  if(!LIVE){day=day||dayKey(Date.now(),tz);const busy=[((h.seq||0)*2)%8,((h.seq||0)*3+1)%8];settle(TIMES.map(t=>istAt(day,+t.split(":")[0]).toISOString()).filter((x,i)=>+TIMES[i].split(":")[0]+slot<=22&&!busy.includes(i)&&new Date(x)>new Date()),1)}
+  else{const S=AV[slot]?.[h.id]?.soon||[];if(!day&&S[0])day=dayKey(S[0],tz);const P=S.filter(x=>dayKey(x,tz)===day);if(P.length)settle(P);draw();
+   if(!day){const A=await loadAvail(slot);if(my!==SEQ)return;day=dayKey(A?.[h.id]?.soon?.[0]||Date.now(),tz);draw()}
    const [F,Q]=await Promise.all([sb.rpc("available_starts",{p_listing:h.id,p_date:day,p_hours:slot}),sb.rpc("price_quote",{p_listing:h.id,p_date:day})]);if(my!==SEQ)return;
-   if(Q.data)PX={3:Q.data[3]/100,6:Q.data[6]/100,12:Q.data[12]/100};free=F.error?[]:F.data.map(r=>r.start_at).filter(x=>endFits(x,slot,tz))}
-  if(want){time=free.find(x=>hm24(x,tz)===want)||null;want="";if(asked&&!time)toast("That time was just taken. Pick another.");asked=null}
+   if(Q.data)PX={3:Q.data[3]/100,6:Q.data[6]/100,12:Q.data[12]/100};
+   if(F.error){free=null;time=null;miss=true;draw();return}
+   settle(F.data.map(r=>r.start_at).filter(x=>endFits(x,slot,tz)),1)}
+  want="";asked=null;
   if(!free.length&&LIVE){const A=await loadAvail(slot);if(my!==SEQ)return;near=(A?.[h.id]?.soon||[]).filter(x=>dayKey(x,tz)!==day)}
-  draw()};
- let REQ=false,NRP=0,NR=false,CPN=null,CPD0=0,CPH=false,USECR=false,NOTE="";if(LIVE)sb.rpc("needs_approval",{p_listing:h.id}).then(({data})=>{if(data){REQ=true;draw()}});
+  draw();coDraw()};
+ let REQ=LIVE&&!h.inst,NRP=0,NR=false,CPN=null,CPD0=0,CPH=false,USECR=false,NOTE="";if(REQ)sb.rpc("needs_approval",{p_listing:h.id}).then(({data})=>{if(data===false){REQ=false;draw();coDraw()}});
+ const calc=()=>{const base=PX[slot]*(NR&&NRP?(1-NRP/100):1),add=[...adds].reduce((a,i)=>a+AD[i][1],0),M=splitPay({slot:PX[slot],h:slot,base,add,fho:!!h.fho,code:CPD0,codeHour:CPH,credit:USECR?CREDIT:0});
+  return{...M,base,add,CPD:M.cpd,crUse:M.cr,span:time?`${clock(time,tz)} to ${clock(new Date(time).getTime()+slot*36e5,tz)}`:"",late:time&&new Date(time)-Date.now()<864e5,stuck:LIVE&&M.payNow<1,each:Math.ceil(M.tot/ppl)}};
  let LOC=null;
   if(LIVE)sb.rpc("approx_location",{p_listing:h.id}).then(({data})=>{if(data&&data[0]){LOC=[data[0].lat,data[0].lng];draw()}});
   let MAP=null,MAPEL=null,MAPLL=null;const drawMap=()=>{const el=$("#lmap");const ll=LOC||h.ll||CITY_LL[h.city];if(!el||!ll)return;if(MAPEL&&MAPLL===ll){el.replaceWith(MAPEL);setTimeout(()=>MAP.invalidateSize(),0);return}
    loadLeaflet().then(L=>{if(!document.body.contains(el))return;try{MAP&&MAP.remove()}catch(e){}el.innerHTML="";el.classList.add("live");MAP=L.map(el,{zoomControl:false,attributionControl:true,dragging:!L.Browser.mobile,scrollWheelZoom:false,tap:false}).setView(ll,LOC?14:12);MAPEL=el;MAPLL=ll;
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenStreetMap"}).addTo(MAP);L.circle(ll,{radius:LOC?600:2500,color:"#e8432f",weight:1.5,dashArray:"4 4",fillColor:"#e8432f",fillOpacity:.08}).addTo(MAP);L.marker(ll,{icon:L.divIcon({className:"",html:'<span style="display:block;width:16px;height:16px;border-radius:50%;background:#e8432f;border:3px solid #fff;box-shadow:0 0 0 2px #e8432f"></span>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(MAP);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenStreetMap"}).addTo(MAP);L.circle(ll,{radius:LOC?600:2500,color:"#e8432f",weight:1.5,dashArray:"4 4",fillColor:"#e8432f",fillOpacity:.08}).addTo(MAP);L.marker(ll,{interactive:false,keyboard:false,icon:L.divIcon({className:"",html:'<span style="display:block;width:16px;height:16px;border-radius:50%;background:#e8432f;border:3px solid #fff;box-shadow:0 0 0 2px #e8432f"></span>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(MAP);
     const me=p=>{const u=[p.coords.latitude,p.coords.longitude];if(!document.body.contains(el))return;if(MAP._me)MAP._me.setLatLng(u);else MAP._me=L.marker(u,{icon:L.divIcon({className:"",html:'<span class="youdot"></span>',iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:1000}).bindTooltip("You are here").addTo(MAP);
      const R=6371,dLa=(ll[0]-u[0])*Math.PI/180,dLo=(ll[1]-u[1])*Math.PI/180,x=Math.sin(dLa/2)**2+Math.cos(u[0]*Math.PI/180)*Math.cos(ll[0]*Math.PI/180)*Math.sin(dLo/2)**2,km=2*R*Math.asin(Math.sqrt(x));
      let b=el.parentNode.querySelector(".ac-dist");if(!b){b=document.createElement("span");b.className="ac-dist";el.parentNode.appendChild(b)}b.textContent=km<1?"Less than 1 km from you":`${km<10?km.toFixed(1):Math.round(km)} km from you`;
@@ -1124,9 +1171,8 @@ function sheet(h,pre={}){
    }).catch(()=>{})};
   let HC=null;if(LIVE)sb.rpc("host_card",{p_listing:h.id}).then(({data})=>{if(data){HC=data;draw()}});let RV=null;const loadRv=async()=>{if(!LIVE){RV=[];return}const {data}=await sb.from("reviews").select("rating,body,created_at,host_reply,categories").eq("listing_id",h.id).eq("target","listing").not("published_at","is",null).order("created_at",{ascending:false}).limit(6);RV=data||[];draw()};loadRv();
  const draw=()=>{if(DONE||SHL!==ME)return;const KEEP=["#gal",".gthumbs",".dchips"].map(q=>$("#sheet "+q)?.scrollLeft||0);
-  const base=PX[slot]*(NR&&NRP?(1-NRP/100):1),add=[...adds].reduce((a,i)=>a+AD[i][1],0),M=splitPay({slot:PX[slot],h:slot,base,add,fho:!!h.fho,code:CPD0,codeHour:CPH,credit:USECR?CREDIT:0}),{fee,gross,fh,tot,atProp,payNow}=M,CPD=M.cpd,crUse=M.cr;
+  const {base,add,fee,CPD,fh,crUse,tot,atProp,payNow,span,late,stuck,each}=calc();
   window._PXD={orig:PX[slot],base,add,fee,cpd:CPD,fh,cr:crUse,tot,payNow,atProp,slot,disc:h.disc||0,fho:!!h.fho,name:h.name};
-  const endAt=time?new Date(time).getTime()+slot*36e5:0,span=time?`${clock(time,tz)} to ${clock(endAt,tz)}`:"",late=time&&new Date(time)-Date.now()<864e5,stuck=LIVE&&payNow<1,each=Math.ceil(tot/ppl);
   const PH=(h.photos&&h.photos.length?h.photos:[null]),HL={peaceful:["🌿","Peaceful","A calm, quiet space to switch off."],unique:["✨","One of a kind","A home with real character you won't find elsewhere."],family:["👨‍👩‍👧","Family-friendly","Space and comfort for all ages."],stylish:["🛋️","Stylish design","Thoughtfully designed rooms that look great."],central:["📍","Central location","Easy to reach, close to the action."],spacious:["🏡","Spacious","Plenty of room to spread out."],party:["🎉","Great for celebrations","Set up for birthdays and get-togethers."],shoot:["📸","Shoot-ready","Great light and backdrops for photo and video shoots."]};
   const amen=(h.amen||[]).map(k=>FAM[k]||["✓",String(k).replace(/_/g," ")]),hl=(h.hl||[]).map(k=>HL[k]).filter(Boolean).slice(0,3);
   const facts=[`${h.guests} guests`,h.rooms!=null?`${h.rooms} bedroom${h.rooms==1?"":"s"}`:"",h.beds!=null?`${h.beds} bed${h.beds==1?"":"s"}`:"",h.baths!=null?`${h.baths} bathroom${h.baths==1?"":"s"}`:""].filter(Boolean).join(" · ");
@@ -1134,41 +1180,33 @@ function sheet(h,pre={}){
   const rnum=h.rc?(+h.ravg).toFixed(2):null,hrs=t=>t?String(t).slice(0,5):"",FV=st.fav.has(String(h.id));
   $("#sheet").innerHTML=`<div class="lp">
   <div class="tbar" id="tbar"><button class="cb" id="x" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><span class="tbt">${esc(h.name)}</span><button class="cb" id="shr" aria-label="Share this home"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg></button><button class="cb" id="sfav" aria-label="${FV?"Remove from wishlist":"Save to wishlist"}" aria-pressed="${FV}"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" ${FV?'fill="#f2542d" stroke="#f2542d"':""}/></svg></button></div>
-  <div class="gwrap"><div class="gal" id="gal" tabindex="0" aria-label="Photos">${PH.map(u=>`<div class="gi">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:art(h,1)}</div>`).join("")}</div>${PH.length>1?`<span class="gcount" id="gc">1 / ${PH.length}</span>`:""}</div>${PH.length>1?`<div class="gthumbs">${PH.map((u,i)=>`<button type="button" data-gt="${i}" aria-label="Photo ${i+1}">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:""}</button>`).join("")}</div>`:""}
+  <div class="gwrap"><div class="gal" id="gal" role="group" tabindex="0" aria-label="Photos">${PH.map(u=>`<div class="gi">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:art(h,1)}</div>`).join("")}</div>${PH.length>1?`<span class="gcount" id="gc">1 / ${PH.length}</span>`:""}</div>${PH.length>1?`<div class="gthumbs">${PH.map((u,i)=>`<button type="button" data-gt="${i}" aria-label="Photo ${i+1}">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:""}</button>`).join("")}</div>`:""}
   <div class="lpb">
   <div class="lhd"><p class="lkind">${ptype}</p><div class="lttl"><h2 id="dTitle" class="lt2">${esc(h.name)}</h2><a href="#lloc" class="lmap lpill">📍 ${esc([...new Set(String(h.area||h.city).split(/,\s*/))].join(", "))}${h.area&&h.area!==h.city?", "+esc(h.city):""}</a></div>
     <div class="lstat"><span>👥 ${h.guests} guests</span>${h.rooms!=null?`<span>🛏 ${h.rooms} bedroom${h.rooms==1?"":"s"}</span>`:""}${h.baths!=null?`<span>🛁 ${h.baths} bath${h.baths==1?"":"s"}</span>`:""}</div><div class="vbadge"><svg class="vhex" viewBox="0 0 40 44" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#d9336b"/></linearGradient></defs><path d="M20 2l16 9v22l-16 9-16-9V11z" fill="url(#vg)"/><path d="M13 22l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${h.top?"Top host":"Verified host"}</b><small>ID-checked by SkipNight</small></div></div>
   <div class="lrv"><span class="lrg">${rnum?`Rating ${(+rnum).toFixed(2)} ★★★★★`:"✨ New on SkipNight"}</span><span class="lrn">${h.rc?h.rc+" reviews":"No reviews yet"}</span></div>
-  <div class="lchips">${h.fho?`<span class="fhn" style="background:#fff1e8;color:#c2410c;border:1px solid #ffd2bd">${FHB}First hour free</span>`:""}<span class="lchip pdl" style="background:#ecfdf3;color:#0f7a3a;border:1px solid #bbe5c9">${PDB}Pay at host's door</span><span>↩ Free cancellation 24h</span></div></div></div>
+  <div class="lchips">${h.fho?`<span class="fhn" style="background:#fff1e8;color:#c2410c;border:1px solid #ffd2bd">${FHB}First hour free</span>`:""}<span class="lchip pdl" style="background:#ecfdf3;color:#0f7a3a;border:1px solid #bbe5c9">${PDB}Pay at host's door</span>${REQ?"":`<span class="pdl" style="background:#eef4ff;color:#1d4ed8;border:1px solid #c9dafc">${IBB}Instant Book</span>`}<span>↩ Free cancellation 24h</span></div></div></div>
   <nav class="ltabs" aria-label="Sections"><a href="#bk">Book</a><a href="#ldet">Details</a>${(h.amen||[]).length?'<a href="#lam">Amenities</a>':""}<a href="#lloc">Location</a></nav>
-  ${hl.length?`<div class="sec">${hl.map(([i,t,d])=>`<div class="hlr"><span class="hli">${i}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}</div>`:""}
-  <div class="sec hostc"><span class="hav2">${HC?esc(HC.name[0]):"S"}<svg class="vhex sm" viewBox="0 0 40 44" aria-hidden="true"><defs><linearGradient id="vg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#d9336b"/></linearGradient></defs><path d="M20 2l16 9v22l-16 9-16-9V11z" fill="url(#vg2)"/><path d="M13 22l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Hosted by ${HC?esc(HC.name):"a verified host"}</b><p>${HC?`${HC.top?"Top host · ":""}Hosting since ${HC.since}`:"ID-checked by SkipNight"}</p></div></div>
-  ${h.desc?`<div class="sec" id="ldet"><p class="desc" id="desc">${esc(h.desc)}</p>${h.desc.length>260?'<button class="btn sec wide" id="more">Show more</button>':""}</div>`:""}
   <section class="sec" id="bk"><h3>Book your hours</h3>
   <div class="lbl">How long?</div><div class="slotc" id="dSeg">${[3,6,12].map(n=>`<button type="button" data-h="${n}" aria-pressed="${n===slot}"><span class="sc-r"></span><span class="sc-m"><b>${n} hours</b><small>${n===3?"Quick break":n===6?"Half day":"Full day"}, ${inr(PX[n]/n)} an hour</small><em class="pdl">${PDB}Pay rest at host's door</em></span><span class="sc-p">${inr(PX[n])}</span></button>`).join("")}</div>
   <div class="lbl">Which day?</div><div class="dchips">${[...Array(21)].map((_,i)=>{const v=keyPlus(dayKey(Date.now(),tz),i);return `<button type="button" data-d="${v}" aria-pressed="${v===day}"><small>${i===0?"Today":i===1?"Tmrw":keyFmt(v,{weekday:"short"})}</small><b>${+v.slice(8)}</b><small>${keyFmt(v,{month:"short"})}</small></button>`}).join("")}</div>
-  <div class="lbl">Start time</div>${free==null?'<div class="tgs"><span role="status">Checking free times…</span></div>':free.length?`<div class="tgs">${[["Morning",0,12],["Afternoon",12,17],["Evening",17,24]].map(([n,a,b])=>{const T=free.filter(x=>{const q=+hm24(x,tz).slice(0,2);return q>=a&&q<b});return T.length?`<span>${n}</span><div class="times">${T.map(x=>`<button type="button" data-iso="${x}" aria-pressed="${x===time}">${clock(x,tz)}</button>`).join("")}</div>`:""}).join("")}</div>`:`<div class="tgs"><span>Nothing free on this day for ${slot} hours.</span>${near&&near.length?`<span style="color:var(--ink);font-weight:600;font-size:15px">Next free: ${dayName(dayKey(near[0],tz))}</span><div class="times">${near.filter(x=>dayKey(x,tz)===dayKey(near[0],tz)).slice(0,8).map(x=>`<button type="button" data-jmp="${x}">${clock(x,tz)}</button>`).join("")}</div>`:""}</div>`}
+  <div class="lbl">Start time</div>${miss?'<div class="tgs"><span role="status">The free times didn\'t load.</span><button type="button" class="btn sec" id="ftry">Try again</button></div>':free==null?'<div class="tgs"><span role="status">Checking free times…</span></div>':free.length?`<div class="tgs">${[["Morning",0,12],["Afternoon",12,17],["Evening",17,24]].map(([n,a,b])=>{const T=free.filter(x=>{const q=+hm24(x,tz).slice(0,2);return q>=a&&q<b});return T.length?`<span>${n}</span><div class="times">${T.map(x=>`<button type="button" data-iso="${x}" aria-pressed="${x===time}">${clock(x,tz)}</button>`).join("")}</div>`:""}).join("")}</div>`:`<div class="tgs"><span>Nothing free on this day for ${slot} hours.</span>${near&&near.length?`<span style="color:var(--ink);font-weight:600;font-size:15px">Next free: ${dayName(dayKey(near[0],tz))}</span><div class="times">${near.filter(x=>dayKey(x,tz)===dayKey(near[0],tz)).slice(0,8).map(x=>`<button type="button" data-jmp="${x}">${clock(x,tz)}</button>`).join("")}</div>`:""}</div>`}
   ${time?`<div class="picked" role="status"><span aria-hidden="true">✓</span><span>${dayName(day)}, ${span}</span></div>`:""}
   <div class="lbl">How many people?</div><div class="stp"><span><b>${ppl} ${ppl===1?"person":"people"}</b><small>This home takes up to ${cap}</small></span><span><button type="button" data-pp="-1" aria-label="One less" ${ppl<=1?"disabled":""}>−</button><output aria-live="polite">${ppl}</output><button type="button" data-pp="1" aria-label="One more" ${ppl>=cap?"disabled":""}>+</button></span></div>
   ${AD.length?'<div class="lbl">Make it special</div>':""}${AD.map((a,i)=>`<label class="add"><input type="checkbox" data-a="${i}" ${adds.has(i)?"checked":""}><span>${esc(a[0])}</span><span>${inr(a[1])}</span></label>`).join("")}
-  <div style="margin-top:14px"><div class="row"><span>${slot} hours</span><span>${inr(base)}</span></div>
-  ${add?`<div class="row"><span>Extras</span><span>${inr(add)}</span></div>`:""}
-  <div class="row"><span>Service fee</span><span>${inr(fee)}</span></div>
-  ${CPD?`<div class="row" style="color:#1a7f4b"><span>Code ${esc(CPN)}</span><span>−${inr(CPD)}</span></div>`:""}${fh?`<div class="row" style="color:#1a7f4b"><span class="pdl">${FHB} First hour on us*</span><span>−${inr(fh)}</span></div>`:""}${crUse?`<div class="row" style="color:#1a7f4b"><span>SkipNight credit</span><span>−${inr(crUse)}</span></div>`:""}
-  <div class="row tot"><span>Total</span><span>${inr(tot)}</span></div>
+  <div style="margin-top:14px"><div class="row tot"><span>Total</span><span>${inr(tot)}</span></div>
   <div class="paysplit"><div><b>${inr(payNow)}</b><span>${REQ?"Pay online once the host says yes":"Pay online now to confirm"}</span></div><div><b>${inr(atProp)}</b><span>Pay the host at the door, cash or UPI</span></div></div>
-  ${ppl>1?`<div class="pps"><div><b>${inr(each)} each</b><span>if ${ppl} of you split it</span></div><button type="button" class="wab" id="plan">${WAI}Send the plan</button></div>`:""}
-  ${USER.signedIn?`<details style="margin-top:6px" ${CPN?"open":""}><summary class="sub" style="cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px">Have a code?</summary><div style="display:flex;gap:8px;margin-top:6px"><label class="vh" for="cpi">Coupon code</label><input id="cpi" value="${esc(CPN||"")}" placeholder="Enter code" style="flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:inherit;text-transform:uppercase"><button type="button" class="btn sec" id="cpa">${CPN?"Remove":"Apply"}</button></div></details>
-  ${CREDIT>0?`<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="ucr" ${USECR?"checked":""} style="accent-color:#C73D1C"> Use my ${inr(CREDIT)} credit</label>`:""}`:""}${PREF.cur!=="INR"?`<p class="sub">You'll be charged ${charged(tot)} (INR). Your bank sets the final exchange rate.</p><p class="sub">Times are local to the home (${tz.split("/")[1].replace("_"," ")}).</p>`:""}</div>
-  ${late?`<div style="background:#fff6e8;color:#8a5000;border-radius:14px;padding:11px 14px;margin:10px 0;font-size:14px">This slot starts in less than 24 hours, so it can't be cancelled for a refund.</div>`:""}
-  ${USER.signedIn?`<label class="lbl" for="gnote" style="display:block;margin-top:10px">Note for the host <span class="sub">(optional)</span></label><textarea id="gnote" maxlength="500" rows="2" placeholder="e.g. We're celebrating a birthday" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;margin-bottom:8px">${esc(NOTE)}</textarea>`:""}
-  ${stuck?`<p class="sub" style="margin-top:10px">${slot} hours can't be booked online at this home yet. Please pick a longer stay.</p>`:""}<button class="btn pri wide" id="book" ${time&&!stuck?"":'disabled style="opacity:.5"'}>${time?`${REQ?"Request":"Reserve"} ${span}`:"Pick a start time"}</button>${REQ?`<p class="sub" style="font-size:13.5px;margin-top:8px">This host approves each booking, usually within 24 hours. You pay nothing unless they say yes.</p>`:""}
-  <p class="sub" style="font-size:13px;margin-top:8px">By booking you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/refunds" target="_blank" rel="noopener">Cancellation Policy</a>.${fh?" *T&amp;C apply.":""}</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><span style="background:#eaf7ef;color:#1f7a45;border-radius:99px;padding:5px 10px;font-size:12.5px">🛡️ Secure payment</span><span style="background:#eaf7ef;color:#1f7a45;border-radius:99px;padding:5px 10px;font-size:12.5px">🔒 Encrypted data</span></div><button class="btn sec wide" id="ask" style="margin-top:8px">Message the host</button></section>
+  ${ppl>1?`<div class="pps"><div><b>${inr(each)} each</b><span>if ${ppl} of you split it</span></div><button type="button" class="wab" id="plan">${WAI}Send the plan</button></div>`:""}</div>
+  ${stuck?`<p class="sub" style="margin-top:10px">${slot} hours can't be booked online at this home yet. Please pick a longer stay.</p>`:""}<button class="btn pri wide" id="book" ${time&&!stuck?"":'disabled style="opacity:.5"'}>${time?`${REQ?"Request":"Book"} ${span}`:"Pick a start time"}</button>
+  <p class="bkn">${REQ?"This host says yes to each booking first, usually within 24 hours. You pay nothing until then.":`<span class="pdl ibk" style="margin:0!important">${IBB}Instant Book</span> Your booking is confirmed as soon as you pay.`}</p><button class="btn sec wide" id="ask" style="margin-top:10px">Message the host</button></section>
+  ${hl.length?`<div class="sec">${hl.map(([i,t,d])=>`<div class="hlr"><span class="hli">${i}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}</div>`:""}
+  <div class="sec hostc"><span class="hav2">${HC?esc(HC.name[0]):"S"}<svg class="vhex sm" viewBox="0 0 40 44" aria-hidden="true"><defs><linearGradient id="vg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#d9336b"/></linearGradient></defs><path d="M20 2l16 9v22l-16 9-16-9V11z" fill="url(#vg2)"/><path d="M13 22l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Hosted by ${HC?esc(HC.name):"a verified host"}</b><p>${HC?`${HC.top?"Top host · ":""}Hosting since ${HC.since}`:"ID-checked by SkipNight"}</p></div></div>
+  ${h.desc?`<div class="sec" id="ldet"><p class="desc" id="desc">${esc(h.desc)}</p>${h.desc.length>260?'<button class="btn sec wide" id="more">Show more</button>':""}</div>`:""}
   ${amen.length?`<div class="sec" id="lam"><h3>Amenities</h3>${amen.slice(0,6).map(([i,t])=>`<div class="am"><span>${i}</span>${esc(t)}</div>`).join("")}${amen.length>6?`<details><summary class="btn sec wide">Show all ${amen.length} amenities</summary>${amen.slice(6).map(([i,t])=>`<div class="am"><span>${i}</span>${esc(t)}</div>`).join("")}</details>`:""}</div>`:""}
   <div class="sec"><div class="big">${rnum?`<b>${rnum}</b><span>${h.top?"A Top host's home":"Guest rating"}</span><p class="sub">From ${h.rc} review${h.rc==1?"":"s"} by guests who booked on SkipNight.</p>`:`<b>New</b><span>No reviews yet</span><p class="sub">Be one of the first to stay. Only guests who booked can leave a review.</p>`}</div>
   ${RV&&RV.length?`<div class="rvs">${RV.map(r=>`<article class="rv"><div>${"★".repeat(r.rating)}<span class="sub"> · ${new Date(r.created_at).toLocaleDateString(PREF.locale,{month:"short",year:"numeric"})}</span></div><p>${esc(r.body)}</p>${r.host_reply?`<p class="sub"><b>Host:</b> ${esc(r.host_reply)}</p>`:""}</article>`).join("")}</div>`:""}</div>
   <div class="sec" id="lloc"><div class="areacard"><div class="ac-top"><span class="ac-ico">📍</span><div><small>The area</small><b>${esc(h.area||h.city)}</b>${h.area&&h.area!==h.city?`<span class="sub">${esc(h.city)}</span>`:""}</div></div>
-   <div class="mapbox ac-map" id="lmap" role="img" aria-label="Approximate area of ${esc(h.area||h.city)}"></div><p class="ac-note">🔒 Exact address after booking</p><button type="button" class="ac-share" id="acShare" aria-label="Share this home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e8432f" stroke-width="2" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg></button></div>
+   <div class="mapbox ac-map" id="lmap" role="group" aria-label="Approximate area of ${esc(h.area||h.city)}"></div><p class="ac-note">🔒 Exact address after booking</p><button type="button" class="ac-share" id="acShare" aria-label="Share this home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e8432f" stroke-width="2" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg></button></div>
   <div class="hcv"><div class="hcv-bg" style="${(h.photos||[])[0]?`background-image:url('${esc(h.photos[0])}')`:""}"></div><div class="hcv-fade"></div>
    <div class="hcv-in"><div class="hcv-av">${HC&&HC.photo?`<img src="${esc(HC.photo)}" alt="">`:esc((HC?HC.name:"H")[0])}${HC&&HC.verified!==false?'<span>✓</span>':""}</div>
    <b class="hcv-nm">${HC?esc(HC.name):"Your host"}</b><p class="hcv-tl">${HC&&HC.top?"Top-rated host on SkipNight":"Hosting with care on SkipNight"}</p>
@@ -1183,19 +1221,18 @@ function sheet(h,pre={}){
    <div class="hlr"><span class="hli">📅</span><div><b>Cancellation</b><p>${esc(polOf(h))}</p></div></div>
    <button type="button" class="rep" id="repL" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;text-decoration:underline">⚑ Report this listing</button><div id="repF"></div></div>
   </div>
-  <div class="sbar"><div class="sbp pxbtn" id="pxd" role="button" tabindex="0" aria-label="See price details">${time?`<b>${inr(tot)}</b> <span class="sub">total</span><small>${dayName(day)}, ${span}</small><small class="g">${inr(payNow)} online, rest at the door</small>`:`<s class="was">${inr(strikeOf(h,PX[slot]))}</s> <b>${inr(PX[slot])}</b><small>for ${slot} hours, <u>see details</u></small><small class="g">${Math.round((1-PX[slot]/strikeOf(h,PX[slot]))*100)}% off nightly rate</small>`}</div><div style="text-align:center"><button class="btn pri" id="rsv">${time?(REQ?"Request":"Reserve"):"Pick a time"}</button><div class="sub" style="font-size:12px;margin-top:4px">${late?"No deposit":"Free cancellation"}</div></div></div>
+  <div class="sbar"><div class="sbp pxbtn" id="pxd" role="button" tabindex="0" aria-label="See price details">${time?`<b>${inr(tot)}</b> <span class="sub">total</span><small>${dayName(day)}, ${span}</small><small class="g">${inr(payNow)} online, rest at the door</small>`:`<s class="was">${inr(strikeOf(h,PX[slot]))}</s> <b>${inr(PX[slot])}</b><small>for ${slot} hours, <u>see details</u></small><small class="g">${Math.round((1-PX[slot]/strikeOf(h,PX[slot]))*100)}% off nightly rate</small>`}</div><div style="text-align:center"><button class="btn pri" id="rsv">${time?(REQ?"Request":"Book"):free==null&&!miss?"One moment…":"Pick a time"}</button><div class="sub" style="font-size:12px;margin-top:4px">${late?"No deposit":"Free cancellation"}</div></div></div>
   </div>`;
 
   drawMap();["#gal",".gthumbs",".dchips"].forEach((q,i)=>{const x=$("#sheet "+q);if(x&&KEEP[i])x.scrollLeft=KEEP[i]});
   if(day&&dayIn!==day){dayIn=day;const x=$(`#sheet .dchips [aria-pressed=true]`),w=$("#sheet .dchips");if(x)w.scrollLeft=x.offsetLeft-w.offsetLeft-w.clientWidth/2+x.offsetWidth/2}
-  const review=()=>{const y=$("#sheet .paysplit");seen=true;y&&y.scrollIntoView({behavior:"smooth",block:"center"})};
   if(jump&&free){jump=false;setTimeout(()=>{(time?$("#sheet .picked"):$("#bk"))?.scrollIntoView({block:"start"});$("#sheet").scrollBy(0,-120)},30)}
   $("#x").onclick=closeSheet;$("#sfav").onclick=()=>{toggleFav(String(h.id));draw()};
   document.querySelectorAll(".ltabs a,.lmap").forEach(x=>x.onclick=e=>{e.preventDefault();const t=document.querySelector(x.getAttribute("href"));t&&t.scrollIntoView({behavior:"smooth",block:"start"})});$("#repL")&&($("#repL").onclick=()=>{if(!USER.signedIn){toast("Log in to report a listing");return}$("#repF").innerHTML=`<div class="box" style="margin-top:10px"><b>What's wrong with this listing?</b><select id="repR" style="width:100%;margin:8px 0;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 8px;font:inherit"><option>It's not accurate</option><option>It's a scam or fake</option><option>It's offensive</option><option>Safety concern</option><option>Something else</option></select><textarea id="repT" rows="3" placeholder="Tell us what happened (at least 10 characters)" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn pri" id="repS">Send report</button><button type="button" class="btn" id="repC">Cancel</button></div></div>`;
   $("#repC").onclick=()=>{$("#repF").innerHTML=""};$("#repS").onclick=async()=>{const r=$("#repR").value,t=$("#repT").value.trim();if(t.length<10){toast("Tell us a bit more (10+ characters)");return}
    if(LIVE){const {error}=await sb.rpc("open_ticket",{p_category:r==="Safety concern"?"safety":"listing_issue",p_subject:"Report: "+h.name+" ("+r+")",p_body:t+"\n\nListing: "+h.name+" · "+h.id,p_booking:null});if(error){toast(error.message);return}}
-   $("#repF").innerHTML='<p class="sub" style="margin-top:8px">✅ Thanks. Our team will review this listing, usually within 24 hours.</p>'}});$("#hcvMsg")&&($("#hcvMsg").onclick=()=>$("#ask")?.click());document.querySelectorAll("[data-gt]").forEach(b=>b.onclick=()=>{const G=$("#gal");G&&G.scrollTo({left:G.clientWidth*+b.dataset.gt,behavior:"smooth"})});$("#acShare")&&($("#acShare").onclick=()=>$("#shr")?.click());$("#gnote")&&($("#gnote").oninput=e=>{NOTE=e.target.value});
-  $("#rsv").onclick=()=>{if(time&&seen)$("#book").click();else if(time)review();else{$("#bk").scrollIntoView({behavior:"smooth",block:"start"});toast("Pick a start time")}};
+   $("#repF").innerHTML='<p class="sub" style="margin-top:8px">✅ Thanks. Our team will review this listing, usually within 24 hours.</p>'}});$("#hcvMsg")&&($("#hcvMsg").onclick=()=>$("#ask")?.click());document.querySelectorAll("[data-gt]").forEach(b=>b.onclick=()=>{const G=$("#gal");G&&G.scrollTo({left:G.clientWidth*+b.dataset.gt,behavior:"smooth"})});$("#acShare")&&($("#acShare").onclick=()=>$("#shr")?.click());
+  $("#rsv").onclick=()=>{if(time&&!stuck)return checkout();$("#bk").scrollIntoView({behavior:"smooth",block:"start"});if(free)toast(stuck?"Pick a longer stay":"Pick a start time")};$("#book").onclick=checkout;$("#ftry")&&($("#ftry").onclick=()=>{draw();loadFree()});
   $("#more")&&($("#more").onclick=()=>{$("#desc").classList.toggle("open");$("#more").textContent=$("#desc").classList.contains("open")?"Show less":"Show more"});
   const G=$("#gal");G&&$("#gc")&&(G.onscroll=()=>{$("#gc").textContent=`${Math.round(G.scrollLeft/G.clientWidth)+1} / ${PH.length}`});
   const SC=$("#sheet");SC.onscroll=()=>$("#tbar")?.classList.toggle("solid",SC.scrollTop>220);$("#tbar")?.classList.toggle("solid",SC.scrollTop>220);
@@ -1203,43 +1240,105 @@ function sheet(h,pre={}){
   $("#shr").onclick=async()=>{let ref="";try{ref=USER.signedIn&&window._myRef?"&ref="+window._myRef:""}catch(e){}
    const url=`${SITE}${homePath(h)}?src=share${ref}`;try{if(navigator.share){await navigator.share({title:h.name,text:`${h.name}, ${placeLine(h)}. Book it for a few hours from ${inr(h.price[3])}.`,url});return}await navigator.clipboard.writeText(url);toast("Link copied")}catch(e){if(e&&e.name==="AbortError")return;toast("Couldn't share. Try again.")}};
   $("#ask").onclick=async()=>{if(!USER.signedIn){keepPick({id:h.id,ask:1});close();after="#explore";location.hash="#login";toast("Log in to message the host");return}if(!LIVE){close();location.hash="#inbox";return}const {data,error}=await sb.rpc("open_thread",{p_listing:h.id});if(error){toast(error.message);return}close();location.hash="#inbox?t="+data};
-  $("#sheet .dchips").onclick=e=>{const b=e.target.closest("[data-d]");if(!b||b.dataset.d===day)return;want=time?hm24(time,tz):"";day=dayIn=b.dataset.d;time=null;loadFree()};
-  $("#dSeg").onclick=e=>{const b=e.target.closest("button");if(!b||+b.dataset.h===slot)return;want=time?hm24(time,tz):"";slot=+b.dataset.h;time=null;loadFree()};
-  $("#sheet").querySelectorAll(".times").forEach(w=>w.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.jmp){day=dayKey(b.dataset.jmp,tz);want=hm24(b.dataset.jmp,tz);seen=true;loadFree();return}time=time===b.dataset.iso?null:b.dataset.iso;seen=true;draw()});
+  $("#sheet .dchips").onclick=e=>{const b=e.target.closest("[data-d]");if(!b||b.dataset.d===day)return;want=time?at(time):"";day=dayIn=b.dataset.d;time=null;off=false;loadFree()};
+  $("#dSeg").onclick=e=>{const b=e.target.closest("button");if(!b||+b.dataset.h===slot)return;want=time?at(time):"";slot=+b.dataset.h;time=null;off=false;loadFree()};
+  $("#sheet").querySelectorAll(".times").forEach(w=>w.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.jmp){day=dayKey(b.dataset.jmp,tz);want=at(b.dataset.jmp);off=false;loadFree();return}time=time===b.dataset.iso?null:b.dataset.iso;off=!time;draw()});
   $("#sheet").querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>{ppl=Math.max(1,Math.min(cap,ppl+ +b.dataset.pp));const k=b.dataset.pp;draw();const x=$(`#sheet [data-pp="${k}"]`);x&&!x.disabled&&x.focus({preventScroll:true})});
   $("#plan")&&($("#plan").onclick=()=>waShare(planText(h,{slot,time,ppl,tot})));
-  $("#cpa")&&($("#cpa").onclick=async()=>{if(CPN){CPN=null;CPD0=0;CPH=false;return draw()}const c=$("#cpi").value.trim().toUpperCase();if(!c)return;
-   if(!LIVE){if(c==="LAUNCH20"){CPN=c;CPD0=Math.min(Math.round(gross*.2),500);toast("Code applied")}else toast("That code doesn't exist");return draw()}
-   const {data,error}=await sb.rpc("check_coupon2",{p_code:c,p_total:Math.round(gross*100),p_hour_price:Math.round(PX[slot]*(NR&&NRP?1-NRP/100:1)/slot*100),p_listing:h.id});if(error){toast(error.message);return}if(!data){toast("That code isn't valid");return}if(data.error){toast(data.error);return}CPN=c;CPD0=data.amount/100;CPH=!!data.hour;toast("Code applied");draw()});
-  $("#ucr")&&($("#ucr").onchange=e=>{USECR=e.target.checked;draw()});
   $("#sheet").querySelectorAll("[data-a]").forEach(c=>c.onchange=()=>{c.checked?adds.add(+c.dataset.a):adds.delete(+c.dataset.a);draw()});
-  $("#book").onclick=()=>{if(!time||stuck)return;
-   const leave=(to,msg)=>{keepPick({id:h.id,slot,iso:time,day,ppl,adds:[...adds]});close();after="#explore";location.hash=to;toast(msg)};
-   if(!USER.signedIn)return leave("#login","Log in to finish your booking");
-   if(LIVE&&USER.emailOk===false)return leave("#verify-email","Verify your email to finish your booking");
-   const line=`${esc(h.name)}<br>${dayName(day)}, ${span}`,plan=planText(h,{slot,time,ppl,tot}),fin=(html,first)=>{DONE=true;$("#sheet").innerHTML=`<div class="ok" style="grid-column:1/-1">${html}</div>`;$("#sheet").scrollTop=0;const g=$("#oPlan");g&&(g.onclick=()=>waShare(plan));const f=$("#"+first);f&&f.focus()};
-   const planBtn=ppl>1?`<div style="margin-top:14px"><button type="button" class="wab" id="oPlan">${WAI}Send the plan to your group</button></div>`:"";
-   if(LIVE){const bt=$("#book");bt.disabled=true;bt.textContent=REQ?"Sending your request…":"Holding your slot…";DONE=true;
-    sb.rpc("create_booking_v3",{p_listing:h.id,p_start:time,p_hours:slot,p_guests:ppl,p_addons:[...adds].map(i=>AD[i][2]),p_nonref:NR,p_coupon:CPN,p_use_credit:USECR}).then(async({data:bid,error})=>{
-     if(error){DONE=false;toast(error.message);time=null;loadFree();return}
-     if(NOTE.trim())sb.rpc("set_booking_note",{p_booking:bid,p_note:NOTE}).then(()=>{});
-     delete AV[slot];const {data:bs}=await sb.from("bookings").select("status,total_paise,upfront_paise,due_at_property_paise").eq("id",bid).single();
-     const T=bs?bs.total_paise/100:tot,N=bs?bs.upfront_paise/100:payNow,D=bs?bs.due_at_property_paise/100:atProp,go=()=>{close();curTrip=bid;location.hash="#trip"};
-     const paid=()=>{fin(`<h2>You're booked</h2><p>${line}</p><p class="sub">Paid online ${charged(N)}. Pay the host ${charged(D)} at the door, by cash or UPI.</p><p class="sub">The address is in your trip now. Door code and Wi-Fi show there 24 hours before.</p>${USER.id!=="verified"?`<div class="box" style="text-align:left;border:2px solid var(--accent,#e8432f);margin:12px 0"><b>One thing left: your ID</b><p class="sub" style="margin:6px 0 10px">${USER.id==="pending"?"Our team is checking it. Your host needs it before check-in.":"Have your driving licence, passport, voter ID or PAN card ready. It takes about a minute, and your host can welcome you."}</p>${USER.id==="pending"?"":`<button class="btn pri" id="goId">Verify my ID now</button>`}</div>`:""}<button class="btn ${USER.id!=="verified"?"sec":"pri"}" id="done">See my trip</button>${planBtn}`,USER.id==="none"||USER.id==="rejected"?"goId":"done");$("#done").onclick=go;$("#goId")&&($("#goId").onclick=()=>{close();after="#trips";location.hash="#verify"});loadTrips()};
-     const held=msg=>{fin(`<h2>Your slot is held for 15 minutes</h2><p>${line}</p><p class="sub">${esc(msg)}</p><button class="btn pri" id="done">See my trip</button>`,"done");$("#done").onclick=go;loadTrips()};
-     if(bs?.status==="requested"){fin(`<h2>Request sent</h2><p>${line}</p><p class="sub">The host has up to 24 hours to reply. You pay nothing unless they say yes. Then it's ${charged(N)} online and ${charged(D)} at the door.</p>
-       <form id="rqm" style="text-align:left"><label class="lbl" for="rqt">Say hello to your host</label><textarea id="rqt" maxlength="2000" placeholder="Who's coming and what's the occasion?" style="width:100%;min-height:80px;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:10px"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn pri">Send message</button><button type="button" class="btn sec" id="done">See my trip</button></div></form>${planBtn}`,"rqt");
-      $("#done").onclick=go;
-      $("#rqm").onsubmit=async e=>{e.preventDefault();const body=$("#rqt").value.trim();if(!body){go();return}const cb=contactBits(body);if(cb.length){blockedModal(cb,()=>$("#rqt").focus());return}const {data:tid}=await sb.rpc("open_thread",{p_listing:h.id});if(tid){const {error}=await sb.from("messages").insert({thread_id:tid,sender_id:UID,body});const b=dbBlocked(error);if(b){blockedModal(b,()=>$("#rqt").focus());return}if(error){toast("Not sent. Try again from Messages.");return}}toast("Message sent");go()};
-      loadTrips();return}
-     bt.textContent="Opening payment…";
-     const r=await payBooking(bid,h);
-     r==="paid"?paid():held(r==="closed"?"Payment isn't finished. Pay from your trip within 15 minutes to keep this slot.":r);
-    });return}
-   fin(`<h2>You're booked</h2><p>${line}</p><button class="btn pri" id="done">See my trips</button>${planBtn}`,"done");
-   TRIPS.unshift({id:"T"+Date.now(),home:h.id,start:new Date(time),hours:slot,guests:ppl,addons:[...adds],status:"confirmed"});$("#done").onclick=()=>{close();location.hash="#trips"};
-  };
  };
+ /* ---- the last step, all on one page: what, who, price, pay ---- */
+ let CO=null,KNOWN="",BUSY="",OPENM=false,JOINED=false,MAILOK="",GO=false;const D=WHO;
+ const needName=()=>LIVE&&USER.signedIn&&String(USER.legal||"").trim().length<2,needTel=()=>LIVE&&USER.signedIn&&!REQ&&!telOf(USER.phone),mailNow=()=>USER.signedIn?USER.email:D.em.trim();
+ const bad=(id,m)=>{const e=$("#"+id),s=$("#"+id+"E");if(s)s.textContent=m;if(e){e.setAttribute("aria-invalid","true");e.focus()}return false};
+ const goTxt=()=>KNOWN==="who"?"Email me a code":KNOWN?"Continue":REQ?"Send request":`Pay ${inr(calc().payNow)} and book`;
+ const coDraw=()=>{const C=$("#co .co-in");if(!C||DONE)return;const {base,add,fee,CPD,fh,crUse,tot,atProp,payNow,span,late}=calc(),join=LIVE&&!USER.signedIn,y=C.scrollTop,A=document.activeElement,keep=C.contains(A)?A.id:"",cur=keep&&A.selectionStart;
+  const f=(id,l,type,ac,k,ph="",hint="")=>`<div class="fld"><label for="${id}">${l}</label><input id="${id}" type="${type}" ${type==="tel"?'inputmode="tel"':type==="email"?'inputmode="email" autocapitalize="none" spellcheck="false"':""} autocomplete="${ac}" value="${esc(D[k])}" data-k="${k}" placeholder="${ph}" aria-describedby="${id}E"><span class="fe" id="${id}E" role="alert"></span>${hint}</div>`,
+   nm=()=>f("coN","Full name","text","name","nm"),tel=()=>f("coP","Mobile number","tel","tel","ph","98765 43210",'<span class="sub co-hint">Outside India? Start with + and your country code.</span>'),em=()=>f("coM","Email","email","email","em","you@mail.com",'<span class="co-fix" id="coMF"></span>'),
+   lk=(k,t)=>`<button type="button" class="lnk" data-kn="${k}">${t}</button>`;
+  const who=KNOWN==="who"?`<section class="co-s"><h3>Log in</h3>${em()}<p class="co-lk">${lk("","I'm new here")}</p></section>`
+   :KNOWN==="pw"?`<section class="co-s"><h3>Welcome back</h3><p class="sub">Enter the password for <b>${esc(mailNow())}</b>.</p><div class="fld"><label for="coC">Password</label><input id="coC" type="password" autocomplete="current-password" aria-describedby="coCE"><span class="fe" id="coCE" role="alert"></span></div><p class="co-lk">${lk("code","Email me a code")}${lk("who","Change email")}</p></section>`
+   :KNOWN==="code"?`<section class="co-s"><h3>Check your email</h3><p class="sub">We sent a 6-digit code to <b>${esc(mailNow())}</b>.</p><div class="fld"><label for="coC">Code</label><input id="coC" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="coCE"><span class="fe" id="coCE" role="alert"></span></div><p class="co-lk">${lk("code","Send again")}${USER.signedIn?"":lk("pw","Use password")+lk("who","Change email")}</p></section>`
+   :join?`<section class="co-s"><div class="co-hd"><h3>Your details</h3>${lk("who","Log in")}</div><p class="sub">No password to remember. Next time, we email you a code.</p>${nm()}${tel()}${em()}</section>`
+   :needName()||needTel()?`<section class="co-s"><h3>One last detail</h3>${needName()?nm():""}${needTel()?tel():""}</section>`:"";
+  const row=(a,b,g)=>`<div class="row${g?" co-g":""}"><span>${a}</span><span>${b}</span></div>`;
+  C.innerHTML=`<div class="co-top"><button type="button" class="cb" id="coX" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><h2 id="coT" tabindex="-1">${REQ?"Send your request":"Confirm and pay"}</h2></div>
+  <form id="coF" novalidate>
+  <section class="co-s"><div class="co-h">${(h.photos||[])[0]?`<img src="${esc(h.photos[0])}" alt="">`:""}<div><b>${esc(h.name)}</b><span>${esc(placeLine(h))}</span>${REQ?"":`<span class="pdl ibk">${IBB}Instant Book</span>`}</div></div>
+  <div class="co-r"><div><b>${dayName(day)}</b><span>${span}, ${slot} hours</span></div><button type="button" class="lnk" id="coCh">Change</button></div>
+  <div class="co-r stp"><span><b>${ppl} ${ppl===1?"person":"people"}</b><small>This home takes up to ${cap}</small></span><span><button type="button" data-cp="-1" aria-label="One less" ${ppl<=1?"disabled":""}>−</button><button type="button" data-cp="1" aria-label="One more" ${ppl>=cap?"disabled":""}>+</button></span></div></section>
+  ${who}
+  <section class="co-s"><h3>Price</h3>${row(slot+" hours",inr(base))}${add?row("Extras",inr(add)):""}${row("Service fee",inr(fee))}${CPD?row("Code "+esc(CPN),"−"+inr(CPD),1):""}${fh?row(`<span class="pdl">${FHB} First hour on us*</span>`,"−"+inr(fh),1):""}${crUse?row("SkipNight credit","−"+inr(crUse),1):""}
+  <div class="row tot"><span>Total</span><span>${inr(tot)}</span></div>
+  <div class="paysplit"><div><b>${inr(payNow)}</b><span>${REQ?"Online, once the host says yes":"Online now"}</span></div><div><b>${inr(atProp)}</b><span class="pdl co-d">${PDB}At host's door, cash or UPI</span></div></div>${PREF.cur!=="INR"?`<p class="sub">You'll be charged ${charged(tot)} (INR). Your bank sets the final exchange rate. Times are local to the home (${tz.split("/")[1].replace("_"," ")}).</p>`:""}</section>
+  <details class="co-s co-m" ${OPENM||CPN?"open":""}><summary>Add a code or a note</summary><label class="lbl" for="cpi">Code</label><div class="co-c"><input id="cpi" data-k="cp" value="${esc(CPN||D.cp)}" autocapitalize="characters" autocomplete="off" aria-describedby="cpiE" ${CPN?"readonly":""}><button type="button" class="btn sec" id="cpa">${CPN?"Remove":"Apply"}</button></div><span class="fe" id="cpiE" role="alert"></span>
+  <label class="lbl" for="gnote">Note for the host</label><textarea id="gnote" maxlength="500" rows="2" placeholder="We're celebrating a birthday">${esc(NOTE)}</textarea></details>
+  ${CREDIT>0?`<label class="co-s co-k"><input type="checkbox" id="ucr" ${USECR?"checked":""}> Use my ${inr(CREDIT)} credit</label>`:""}
+  <p class="co-l">By booking you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a>, <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/refunds" target="_blank" rel="noopener">Cancellation Policy</a>.${fh?" *T&amp;C apply.":""}</p></form>
+  <div class="co-bar"><p class="fe" id="coE" role="alert"></p>${KNOWN?"":`<p class="co-t"><b>${inr(tot)}</b> total, ${inr(atProp)} of it at the door</p>`}<button class="btn pri wide" form="coF" id="coGo" ${BUSY?"disabled":""}>${BUSY||goTxt()}</button>${KNOWN?"":`<p class="co-sm${late&&!REQ?" co-late":""}">${REQ?"You pay nothing now. The host replies within 24 hours.":late?"It starts in less than 24 hours, so there's no refund if you cancel.":"Free to cancel until 24 hours before. Pay by UPI, card or net banking."}</p>`}</div>`;
+  C.scrollTop=y;if(keep){const n=$("#"+keep);if(n){n.focus({preventScroll:true});try{cur!=null&&n.setSelectionRange(cur,cur)}catch(e){}}}
+  $("#coX").onclick=()=>BUSY||closeCO();$("#coCh").onclick=()=>{if(BUSY)return;closeCO();setTimeout(()=>$("#bk")?.scrollIntoView({behavior:"smooth",block:"start"}),120)};
+  C.querySelectorAll("[data-k]").forEach(i=>i.oninput=()=>{D[i.dataset.k]=i.value;i.removeAttribute("aria-invalid");const s=$("#"+i.id+"E");if(s)s.textContent=""});
+  $("#coM")&&($("#coM").onchange=mailHint);
+  C.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{if(BUSY)return;ppl=Math.max(1,Math.min(cap,ppl+ +b.dataset.cp));draw();coDraw();$(`#co [data-cp="${b.dataset.cp}"]:not(:disabled)`)?.focus({preventScroll:true})});
+  C.querySelectorAll("[data-kn]").forEach(b=>b.onclick=async()=>{if(BUSY)return;const k=b.dataset.kn;b.disabled=true;if(!KNOWN||!k)GO=false;KNOWN=k;if(k==="code"){const r=await sendCode(mailNow()).catch(()=>"");if(r!=="code"){KNOWN=USER.signedIn?"code":"pw";toast("Couldn't send a code. Try again in a minute.")}else toast("Code sent")}coDraw();whoTop()});
+  $("#coC")&&KNOWN==="code"&&($("#coC").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"");$("#coCE").textContent="";if(e.target.value.length===6&&!BUSY)$("#coGo").click()});
+  $(".co-m").ontoggle=e=>{OPENM=e.target.open};$("#gnote").oninput=e=>{NOTE=e.target.value};
+  $("#ucr")&&($("#ucr").onchange=e=>{USECR=e.target.checked;draw();coDraw()});
+  $("#cpi").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#cpa").click()}};
+  $("#cpa").onclick=async()=>{if(CPN){CPN=null;CPD0=0;CPH=false;D.cp="";draw();return coDraw()}const c=D.cp.trim().toUpperCase(),{gross}=calc();if(!c)return bad("cpi","Type your code first");OPENM=true;
+   if(!LIVE){if(c!=="LAUNCH20")return bad("cpi","That code doesn't exist");CPN=c;CPD0=Math.min(Math.round(gross*.2),500);draw();return coDraw()}
+   const {data,error}=await sb.rpc("check_coupon2",{p_code:c,p_total:Math.round(gross*100),p_hour_price:Math.round(PX[slot]*(NR&&NRP?1-NRP/100:1)/slot*100),p_listing:h.id});
+   if(error||!data||data.error)return bad("cpi",error?error.message:data?data.error:"That code isn't valid");CPN=c;CPD0=data.amount/100;CPH=!!data.hour;draw();coDraw();toast("Code applied")};
+  $("#coF").onsubmit=async e=>{e.preventDefault();if(BUSY)return;$("#coE").textContent="";if(!LIVE)return demoDone();const cb=contactBits(NOTE);if(cb.length){OPENM=$(".co-m").open=true;return blockedModal(cb,()=>$("#gnote").focus())}if(!KNOWN)GO=true;
+   say("One moment…");let ok=false;try{ok=await ensure()}catch(x){$("#coE").textContent="Couldn't connect. Check your internet and try again."}
+   if(!ok||!CO)return say("");say(REQ?"Sending your request…":"Holding your time…");bookNow()}};
+ const say=t=>{BUSY=t;const b=$("#coGo");if(b){b.disabled=!!t;b.textContent=t||goTxt()}};
+ const whoTop=()=>{const s=$("#coC,#coM,#coN,#coP")?.closest(".co-s"),C=$("#co .co-in");if(!s||!C)return;C.scrollTop=Math.max(0,s.offsetTop-76);$("#coC,#coN,#coM,#coP")?.focus({preventScroll:true})};
+ const mailHint=()=>{const g=mailFix(D.em),e=$("#coMF");if(!e)return;e.innerHTML=g&&MAILOK!==D.em?`Did you mean <button type="button" class="lnk">${esc(g)}</button>?`:"";if(e.firstElementChild)e.firstElementChild.onclick=()=>{D.em=$("#coM").value=g;e.innerHTML="";$("#coME").textContent=""};return g};
+ /* makes sure we know who books: makes the account, logs in someone we know, or saves the missing detail. False means the guest has something to do first */
+ const ensure=async()=>{const ask=k=>{KNOWN=k;coDraw();whoTop();return false};
+  if(KNOWN==="who"){if(!mailOk(D.em))return bad("coM","Enter a valid email");const k=await sendCode(D.em);if(k==="none"){ask("");$("#coME").textContent="No account with this email yet. Add your name and number.";return false}return ask(k)}
+  if(KNOWN){const pw=KNOWN==="pw",v=$("#coC").value.trim();if(!v)return bad("coC",pw?"Enter your password":"Enter the 6-digit code");
+   const r=pw?await pwIn(mailNow(),v):await codeIn(mailNow(),v);if(r.error)return bad("coC",pw?"That password isn't right":"That code isn't right, or it has run out");
+   await loadProfile();KNOWN="";coDraw();if(!GO)return false}
+  else if(!USER.signedIn){if(D.nm.trim().length<2)return bad("coN","Enter your name");if(!telOf(D.ph))return bad("coP","Enter a 10-digit mobile number");if(!mailOk(D.em))return bad("coM","Enter a valid email");
+   if(MAILOK!==D.em&&mailHint()){MAILOK=D.em;return bad("coM","Check your email address")}
+   const r=await quickJoin(D.em,D.nm.trim());if(r.known)return ask(r.known);if(r.err)return bad("coM",r.err);await loadProfile();JOINED=true}
+  if(!USER.signedIn)return false;
+  if(USER.emailOk===false){if(await sendCode(USER.email)!=="code"){$("#coE").textContent="We need to check your email first, and the code couldn't be sent. Try again in a minute.";return false}return ask("code")}
+  const up={},save=async()=>(await sb.from("profiles").update(up).eq("id",UID)).error,taken=x=>x&&/duplicate|unique/i.test(x.message);
+  if(needName()){if(D.nm.trim().length<2){coDraw();return bad("coN","Enter your name")}up.full_name=D.nm.trim()}
+  if(needTel()||JOINED&&!USER.phone){if(!telOf(D.ph)){coDraw();return bad("coP","Enter a 10-digit mobile number")}up.phone=telOf(D.ph)}
+  if(up.full_name||up.phone){let x=await save();if(taken(x)&&REQ){delete up.phone;x=up.full_name?await save():null}   // a request can go out without a number
+   if(x){noNet(x);coDraw();return $("#coP")?bad("coP",taken(x)?"That number is on another account. Use a different one.":"Couldn't save. Try again."):bad("coN","Couldn't save. Try again.")}
+   if(up.full_name)USER.legal=up.full_name;if(up.phone)USER.phone=up.phone;saveU()}
+  return true};
+ const closeCO=()=>CO&&closeLayer(CO);
+ const checkout=()=>{if(!time||DONE||CO||calc().stuck)return;const d=document.createElement("div");d.id="co";d.className="co";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","coT");d.innerHTML='<div class="co-in"></div>';
+  const back=[...document.body.children].filter(n=>!n.inert&&!n.matches(".toast,.cfwrap,script,style"));back.forEach(n=>n.inert=true);CO=openLayer(()=>{d.remove();CO=null;BUSY="";back.forEach(n=>n.inert=false);if(DONE)setTimeout(()=>{if(SHL===ME)close()},0);else $("#rsv")?.focus({preventScroll:true})});
+  document.body.append(d);KNOWN="";BUSY="";if(LIVE&&!REQ)loadCf();coDraw();$("#coT").focus({preventScroll:true});d.onkeydown=e=>{if(e.key==="Escape"){e.stopPropagation();if(!BUSY)closeCO()}};d.onclick=e=>{if(e.target===d&&!BUSY)closeCO()}};
+ const fin=(html,first)=>{DONE=true;BUSY="";const C=$("#co .co-in")||$("#sheet");C.innerHTML=`<div class="ok">${html}</div>`;C.scrollTop=0;const g=$("#oPlan");g&&(g.onclick=()=>waShare(planText(h,{slot,time,ppl,tot:calc().tot})));$("#"+first)?.focus()};
+ const TICK='<svg class="co-tick" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34"/><path d="M22 37l10 10 19-21"/></svg>';
+ const lineOf=()=>`${esc(h.name)}<br>${dayName(day)}, ${calc().span}`,planOf=()=>ppl>1?`<div style="margin-top:14px"><button type="button" class="wab" id="oPlan">${WAI}Send the plan to your group</button></div>`:"",
+  mineOf=()=>JOINED?`<p class="sub">Your account is <b>${esc(USER.email)}</b>. To log in later, we email you a code.</p>`:"";
+ const demoDone=()=>{TRIPS.unshift({id:"T"+Date.now(),home:h.id,start:new Date(time),hours:slot,guests:ppl,addons:[...adds],status:"confirmed"});fin(`${TICK}<h2>You're booked</h2><p>${lineOf()}</p><button class="btn pri" id="done">See my trips</button>${planOf()}`,"done");$("#done").onclick=()=>{close();location.hash="#trips"}};
+ const bookNow=async()=>{const line=lineOf(),{tot,payNow,atProp}=calc(),was=hm24(time,tz);
+  const {data:bid,error}=await sb.rpc("create_booking_v3",{p_listing:h.id,p_start:time,p_hours:slot,p_guests:ppl,p_addons:[...adds].map(i=>AD[i][2]),p_nonref:NR,p_coupon:CPN,p_use_credit:USECR});
+  if(error){const m=error.message||"";BUSY="";coDraw();
+   if(/just booked|blocked|open hours|ahead|same-day|away|slot length/i.test(m)){closeCO();toast(m);want=was;time=null;loadAvail(slot,1);loadFree();return}
+   if(/permission denied|log in to book|jwt/i.test(m)){USER.signedIn=false;saveU();coDraw();if(CO)$("#coE").textContent="You were logged out. Fill this in to finish.";return}
+   if(!CO)return toast(m);if(!/fetch|network|own home|code|too many guests|cannot book/i.test(m))window.sbLog&&window.sbLog("booking",m);$("#coE").textContent=/fetch|network/i.test(m)?"Couldn't connect. Look in Trips before you try again.":m||"That didn't work. Try again.";return}
+  if(NOTE.trim())sb.rpc("set_booking_note",{p_booking:bid,p_note:NOTE}).then(()=>{},()=>{});
+  delete AV[slot];const {data:bs}=await sb.from("bookings").select("status,total_paise,upfront_paise,due_at_property_paise").eq("id",bid).single();
+  const N=bs?bs.upfront_paise/100:payNow,due=bs?bs.due_at_property_paise/100:atProp,go=()=>{close();curTrip=bid;location.hash="#trip"};
+  const paid=()=>{const idn=USER.id!=="verified",wait=USER.id==="pending";fin(`${TICK}<h2>You're booked</h2><p>${line}</p><p class="sub">Paid online ${charged(N)}. Pay the host ${charged(due)} at the door, by cash or UPI.</p><p class="sub">The address is in your trip now. Door code and Wi-Fi show there 24 hours before.</p>${mineOf()}${idn?`<div class="co-s co-id"><b>One thing left: your ID</b><p class="sub">${wait?"Our team is checking it. Your host needs it before check-in.":"Have your driving licence, passport, voter ID or PAN card ready. It takes about a minute, and your host can welcome you."}</p>${wait?"":`<button class="btn pri" id="goId">Verify my ID now</button>`}</div>`:""}<button class="btn ${idn?"sec":"pri"}" id="done">See my trip</button>${planOf()}`,idn&&!wait?"goId":"done");
+   $("#done").onclick=go;$("#goId")&&($("#goId").onclick=()=>{close();after="#trips";location.hash="#verify"});loadTrips()};
+  const held=(msg,head="Your time is held for 15 minutes",again=true)=>{fin(`<h2>${head}</h2><p>${line}</p><p class="sub">${esc(msg)}</p>${again?'<button class="btn pri" id="again">Try the payment again</button> ':""}<button class="btn ${again?"sec":"pri"}" id="done">See my trip</button>`,again?"again":"done");$("#done").onclick=go;$("#again")&&($("#again").onclick=pay);loadTrips()};
+  const pay=async()=>{const b=$("#again")||$("#coGo");if(b){b.disabled=true;b.textContent="Opening payment…"}const r=await payBooking(bid,h);r==="paid"?paid():Array.isArray(r)?held(r[1],r[0],false):held(r==="closed"?"Your payment isn't finished yet.":r)};
+  if(bs?.status!=="requested")return pay();
+  fin(`${TICK}<h2>Request sent</h2><p>${line}</p><ol class="co-n"><li><b>The host says yes or no within 24 hours</b><span>We'll email you at ${esc(USER.email)}.</span></li><li><b>You pay ${charged(N)} online</b><span>Only after a yes. That confirms your booking.</span></li><li><b>You pay ${charged(due)} at the door</b><span>Cash or UPI, when you arrive.</span></li></ol>${mineOf()}<button class="btn pri" id="done">See my trip</button> <button type="button" class="btn sec" id="hi">Message the host</button>${planOf()}`,"done");
+  $("#done").onclick=go;$("#hi").onclick=async()=>{const {data:t,error:x}=await sb.rpc("open_thread",{p_listing:h.id});if(x)return toast(x.message);close();location.hash="#inbox?t="+t};loadTrips()};
  $("#ov").classList.add("on");$("#sheet").scrollTop=0;draw();loadFree();$("#x").focus();
 }
 let _LL=null;function loadLeaflet(){if(window.L&&L.map)return Promise.resolve(L);return _LL||(_LL=new Promise((ok,no)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="/vendor/leaflet/leaflet.css";document.head.appendChild(c);const j=document.createElement("script");j.src="/vendor/leaflet/leaflet.js";j.onload=()=>ok(window.L);j.onerror=()=>{_LL=null;no()};document.head.appendChild(j)}))}
@@ -1249,14 +1348,71 @@ function blockedModal(bits,onEdit){const d=document.createElement("div");d.class
  <button class="btn ghost" id="bmX" aria-label="Close" style="float:right;margin:-12px -8px 0 0">✕</button><h2 id="bmT" style="clear:both;font-size:26px;margin:8px 0 12px">Sorry, we can't send your message yet</h2>
  <p class="sub">Links and contact details can't be shared until a booking is confirmed.</p><p class="sub">Please remove this before sending:</p>
  ${bits.map(b=>`<p style="font-size:18px;color:var(--mut)">“${esc(b.trim())}”</p>`).join("")}<button class="btn pri" id="bmE" style="width:100%;margin-top:12px">Edit message</button></div>`;
- document.body.append(d);const c=()=>{d.remove();onEdit&&onEdit()};$("#bmE").focus();$("#bmE").onclick=c;$("#bmX").onclick=c;d.onkeydown=e=>{if(e.key==="Escape")c()}}
+ document.body.append(d);const c=()=>{d.remove();onEdit&&onEdit()};$("#bmE").focus();$("#bmE").onclick=c;$("#bmX").onclick=c;d.onkeydown=e=>{if(e.key==="Escape"){e.stopPropagation();c()}}}
 const dbBlocked=err=>{const m=/CONTACT_BLOCKED:(.*)/.exec(err?.message||"");return m?m[1].split("|"):null};
+/* shared: start. Change tools/shared/join.js, then run tools/shared/sync.py */
+/* ---- logging in without a password, for guests and hosts. New people give a name and an email; people we know get a 6-digit code ---- */
+const IBB=`<img class="fhb ibh" alt="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 70%22 aria-hidden=%22true%22%3E%3Cdefs%3E%3ClinearGradient id=%22ibR%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%23b9bec8%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f4f5f7%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22ibG%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%237db4ff%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%232f6df6%22/%3E%3Cstop offset=%221%22 stop-color=%22%231b3fb5%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M32 2l28 16v34L32 68 4 52V18z%22 fill=%22url%28%23ibR%29%22/%3E%3Cpath d=%22M32 7l24 13.8v28.4L32 63 8 49.2V20.8z%22 fill=%22url%28%23ibG%29%22/%3E%3Cpath d=%22M10 30c10-6 18 4 28-2s14-2 16 0%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.45%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10 44c10-6 18 4 28-2s14-2 16 0%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.28%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M36.5 16L20.5 38.5h9.6L27 54l16.5-23H33.6z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M48 12l1.6 3.4 3.4 1.6-3.4 1.6L48 22l-1.6-3.4L43 17l3.4-1.6z%22 fill=%22%23fff%22/%3E%3C/svg%3E">`;
+const WHO={nm:"",ph:"",em:"",cp:""};   // what someone typed, kept while they look around
+const mailOk=s=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s).trim());
+/* catches the usual slips, so the booking doesn't go to an address that isn't theirs */
+const mailFix=s=>{const m=/^(.+)@(.+)$/.exec(String(s).trim().toLowerCase()),g=m&&(/^(g(mial|amil|mai|mal|mil|nail|maill|meil|mali)\.com?|gmail\.(co|con|cm|om|in|comm|coom|vom|xom))$/.test(m[2])?"gmail.com":/^(ya(ho|hho|hooo|oo)\.com|yahoo\.(con|co|cm))$/.test(m[2])?"yahoo.com":/^(hotm(ial|al|ai|il)\.com|hotmail\.(con|co))$/.test(m[2])?"hotmail.com":/^(outl(ok|ook)\.(con|co)|outlok\.com)$/.test(m[2])?"outlook.com":/^(icl?oud\.(con|co)|iclod\.com|icoud\.com)$/.test(m[2])?"icloud.com":"");return g?m[1]+"@"+g:""};
+/* no internet is not a wrong code: let the page say so */
+const noNet=e=>{if(e&&/fetch|network|load failed/i.test(e.message||""))throw e;return e};
+/* emails a 6-digit code. "code": it's on its way. "none": nobody has this email. "pw": codes can't be sent right now, so ask for the password */
+async function sendCode(email){const e=noNet((await sb.auth.signInWithOtp({email:email.trim(),options:{shouldCreateUser:false}})).error);
+ return !e||/after \d+ sec/i.test(e.message)?"code":/not allowed|not found|signups/i.test(e.message)?"none":"pw"}
+/* makes the account and logs in: {id}. If the email already has one, says how that person gets in: {known:"code"} or {known:"pw"} */
+async function quickJoin(email,name){email=email.trim();const pw="Aa1!"+[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,"0")).join("");
+ const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{full_name:name},emailRedirectTo:location.origin+"/"}}),has=noNet(error)?/registered|exists/i.test(error.message):!data.session;
+ if(has){const k=await sendCode(email);return{known:k==="none"?"pw":k}}
+ if(error)return{err:/rate|too many|after \d+ sec/i.test(error.message)?"Too many tries. Wait a minute and try again.":/invalid|valid email/i.test(error.message)?"That email doesn't look right. Check it.":"Couldn't make your account. Try again."};
+ return{id:data.user.id}}
+const codeIn=async(email,token)=>{const r=await sb.auth.verifyOtp({email:email.trim(),token,type:"email"});if(!noNet(r.error))await sb.rpc("mark_email_verified");return r},pwIn=async(email,password)=>{const r=await sb.auth.signInWithPassword({email:email.trim(),password});noNet(r.error);return r};
+/* the login page: one box. put(html) shows it, done(message) runs once someone is in */
+function joinBox({put,done,sub,step="who"}){let email=WHO.em,name=WHO.nm,msg="",okd="";
+ const T={who:"Log in or sign up",code:"Check your email",pw:"Log in with your password",new:"Create your account",forgot:"Reset your password"},B={who:"Continue",code:"Log in",pw:"Log in",new:"Create my account",forgot:"Email me a reset link"};
+ const fld=(id,l,a,v="",x="")=>`<div class="fld"><label for="${id}">${l}</label><input id="${id}" ${a} value="${esc(v)}" aria-describedby="${id}E"><span class="fe" id="${id}E" role="alert"></span>${x}</div>`,lk=(k,t)=>`<button type="button" class="lnk" data-st="${k}">${t}</button>`;
+ const draw=()=>{const em=fld("who","Email",'type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="email" placeholder="you@mail.com"',email,'<span class="co-fix" id="whoF"></span>');
+  put(`<h1 style="margin-top:8px">${T[step]}</h1>
+  <p class="sub">${msg||(step==="code"?`We sent a 6-digit code to <b>${esc(email)}</b>.`:step==="forgot"?"We email you a link to set a new one.":step==="pw"?"":sub)}</p>
+  <form id="lf" novalidate>${step==="new"?fld("nm","Full name",'autocomplete="name"',name):""}${step==="code"?fld("code","Code",'class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"'):em}${step==="pw"?fld("pw","Password",'type="password" autocomplete="current-password"'):""}
+  <button class="btn pri wide">${B[step]}</button>${step==="who"||step==="new"?'<p class="co-l" style="margin-top:12px">By carrying on you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>':""}</form>
+  <p class="co-lk">${{who:lk("pw","Use a password"),code:lk("code","Send it again")+lk("pw","Use my password instead")+lk("who","Use another email"),pw:lk("code","Email me a code instead")+lk("forgot","Forgot password?"),new:lk("who","I already have an account"),forgot:lk("pw","Back")}[step]}</p>`);
+  msg="";const first=$("#code")||(step==="new"&&!name?$("#nm"):step==="pw"&&email?$("#pw"):$("#who"));first.focus();
+  const W=$("#who"),hint=()=>{const g=mailFix(W.value),e=$("#whoF");e.innerHTML=g&&okd!==W.value?`Did you mean <button type="button" class="lnk">${esc(g)}</button>?`:"";if(e.firstElementChild)e.firstElementChild.onclick=()=>{W.value=email=g;e.innerHTML="";$("#whoE").textContent=""};return g};if(W)W.onchange=hint;
+  const bt=$("#lf .btn.pri"),busy=t=>{bt.disabled=!!t;bt.textContent=t||B[step]},err=(id,m)=>{busy("");$("#"+id+"E").textContent=m;$("#"+id).setAttribute("aria-invalid","true");$("#"+id).focus()},to=(s,m="")=>{step=s;msg=m;draw()};
+  const code=async()=>{const k=await sendCode(email);k==="code"?to("code"):k==="none"?to("new",`We don't have an account for <b>${esc(email)}</b> yet. Add your name and you're in.`):to("pw","We can't email codes right now. Use your password.")};
+  $("#lf").querySelectorAll("input").forEach(i=>i.oninput=()=>{i.removeAttribute("aria-invalid");$("#"+i.id+"E").textContent="";if(i.id==="code"){i.value=i.value.replace(/\D/g,"");if(i.value.length===6)$("#lf .btn.pri").click()}});
+  document.querySelectorAll("[data-st]").forEach(b=>b.onclick=async()=>{const k=b.dataset.st;if(W)email=W.value.trim();if($("#nm"))name=$("#nm").value.trim();if(k!=="code")return to(k);if(!mailOk(email))return to("who");b.disabled=true;await code().catch(()=>{b.disabled=false;toast("Couldn't connect. Check your internet.")})});
+  $("#lf").onsubmit=async e=>{e.preventDefault();if(bt.disabled)return;
+   if(W){email=W.value.trim();if(!mailOk(email))return err("who","Enter a valid email");if((step==="who"||step==="new")&&okd!==email&&hint()){okd=email;return err("who","Check your email address")}}
+   busy("One moment…");
+   try{
+    if(step==="who")return await code();
+    if(step==="code"){const r=await codeIn(email,$("#code").value.trim());return r.error?err("code","That code isn't right, or it has run out"):await done()}
+    if(step==="pw"){const {error}=await pwIn(email,$("#pw").value);return error?err("pw",/confirm/i.test(error.message)?"Confirm your email first. Check your inbox.":"Wrong email or password"):await done()}
+    if(step==="forgot"){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/#reset"});if(error)return err("who",error.message);put(`<h1>Check your email</h1><p>If <b>${esc(email)}</b> has an account, a link to set a new password is on its way.</p><button type="button" class="btn sec" id="lgB">Back to log in</button>`);$("#lgB").onclick=()=>to("who");return}
+    name=$("#nm").value.trim();if(name.length<2)return err("nm","Enter your name");
+    const r=await quickJoin(email,name);if(r.known)return to(r.known,r.known==="code"?`You already have an account. We sent a 6-digit code to <b>${esc(email)}</b>.`:"You already have an account. Use your password.");if(r.err)return err("who",r.err);
+    await sb.from("profiles").update({full_name:name}).eq("id",r.id);await done("Welcome to SkipNight");
+   }catch(x){busy("");toast("Couldn't connect. Check your internet.")}
+  }};
+ draw();
+}
+/* shared: end */
+/* a 10-digit Indian number, or any number that starts with + and its country code */
+const telOf=s=>{const t=String(s||"").trim(),d=t.replace(/\D/g,"");return t[0]==="+"?(d.length>=10&&d.length<=15?"+"+d:""):/^0?[6-9]\d{9}$/.test(d)?"+91"+d.slice(-10):/^91[6-9]\d{9}$/.test(d)?"+"+d:""};
+/* asks for a mobile number when a payment needs one */
+function askPhone(){return new Promise(ok=>{const d=document.createElement("div");d.className="cfwrap";
+ d.innerHTML=`<form class="cf apf" role="dialog" aria-modal="true" aria-labelledby="apT" novalidate><h2 id="apT">Your mobile number</h2><p class="sub">The payment page needs it.</p><div class="fld"><label for="apN">Mobile number</label><input id="apN" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" aria-describedby="apNE"><span class="fe" id="apNE" role="alert"></span></div><button class="btn pri wide">Continue to payment</button><button type="button" class="btn ghost wide" id="apX">Not now</button></form>`;
+ document.body.append(d);const end=v=>{d.remove();ok(v)},n=$("#apN");n.focus();$("#apX").onclick=()=>end(false);d.onkeydown=e=>{if(e.key==="Escape"){e.stopPropagation();end(false)}};
+ d.firstChild.onsubmit=async e=>{e.preventDefault();const t=telOf(n.value),say=m=>{$("#apNE").textContent=m;n.setAttribute("aria-invalid","true");n.focus()};if(!t)return say("Enter a 10-digit mobile number");
+  const u=await sb.from("profiles").update({phone:t}).eq("id",UID);if(u.error)return say(/duplicate|unique/i.test(u.error.message)?"That number is on another account. Use a different one.":"Couldn't save. Try again.");USER.phone=t;saveU();end(true)}})}
 /* ---- payments: our RBI-authorised payment partner (UPI, cards, net banking, wallets) ---- */
-function loadCf(){return window.Cashfree?Promise.resolve(true):new Promise(ok=>{const sc=document.createElement("script");sc.src="https://sdk.cashfree.com/js/v3/cashfree.js";sc.onload=()=>ok(true);sc.onerror=()=>ok(false);document.head.append(sc)})}
+let CFP=null;function loadCf(){return window.Cashfree?Promise.resolve(true):CFP||(CFP=new Promise(ok=>{const sc=document.createElement("script");sc.src="https://sdk.cashfree.com/js/v3/cashfree.js";sc.onload=()=>ok(true);sc.onerror=()=>{CFP=null;ok(false)};document.head.append(sc)}))}
 async function payBooking(bid,h){
- if(LIVE&&!/^\d{10}$/.test(String(USER.phone||"").replace(/\D/g,"").slice(-10))){const ph=(prompt("Your 10-digit mobile number (the payment page needs it):")||"").replace(/\D/g,"").slice(-10);
-  if(ph.length!==10)return "Add your 10-digit mobile number to pay. Your slot is held — pay from Trips.";
-  const u=await sb.from("profiles").update({phone:ph}).eq("id",UID);if(u.error)return /duplicate|unique/i.test(u.error.message)?"That number is already on another account. Use a different one.":"Couldn't save your number — try again.";USER.phone=ph;saveU()}
+ if(LIVE&&!telOf(USER.phone)&&!await askPhone())return "Add your mobile number to pay. Your time is held, so you can also pay from Trips.";
  const o=await sb.functions.invoke("pay",{body:{action:"order",booking_id:bid}});
  if(o.error){let m="Payment could not start. Your slot is held — try again from Trips.";try{const j=await o.error.context.json();if(j.error)m=j.error==="Payments are not set up yet"?"Payments open soon. Unpaid holds expire after 15 minutes.":j.error}catch(e){}return m}
  if(!await loadCf())return "Couldn't load the payment window. Check your connection and pay from Trips.";
@@ -1264,8 +1420,8 @@ async function payBooking(bid,h){
  const r=await cf.checkout({paymentSessionId:o.data.session,redirectTarget:"_modal"}).catch(e=>({error:e}));
  const v=await sb.functions.invoke("pay",{body:{action:"verify",booking_id:bid,order_id:o.data.order_id}});
  if(!v.error&&["confirmed","already_done"].includes(v.data?.result))return "paid";
- if(v.data?.result==="not_paid")return r&&r.paymentDetails?"We got your payment and are confirming it. Check Trips in a minute.":"closed";
- return "We got your payment and are confirming it. Check Trips in a minute.";
+ const got=["We got your payment","We're confirming it. Check Trips in a minute."];
+ return v.data?.result==="not_paid"&&!(r&&r.paymentDetails)?"closed":got;
 }
 function regionModal(){
  const d=document.createElement("div");d.className="cfwrap";d.innerHTML=`<div class="cf" role="dialog" aria-modal="true" aria-labelledby="rgT" style="max-width:520px;width:calc(100% - 32px)">
@@ -1498,7 +1654,7 @@ function trip(){
  $("#vpdf").onclick=()=>t.names?visa():askNames(visa);
  $("#wd")&&($("#wd").onclick=async()=>{if(LIVE){const {error}=await sb.rpc("guest_withdraw",{p_booking:t.id});if(error){toast(error.message);return}await loadTrips()}else t.status="cancelled";toast("Request withdrawn");trip()});
  $("#pn")&&($("#pn").onclick=async()=>{if(!LIVE){t.status="confirmed";toast("Paid — you're booked");return trip()}const b=$("#pn");b.disabled=true;b.textContent="Opening payment…";const r=await payBooking(t.id,h);await loadTrips();
-  if(r==="paid"){toast("You're booked");curTrip=t.id;trip()}else{toast(r==="closed"?"Payment not finished":r);b.disabled=false;b.textContent="Pay now"}});
+  if(r==="paid"){toast("You're booked");curTrip=t.id;trip()}else{toast(r==="closed"?"Payment not finished":Array.isArray(r)?r.join(". "):r);b.disabled=false;b.textContent="Pay now"}});
  if(LIVE&&up&&t.status==="confirmed"){(async()=>{const [{data:A},{data:loc}]=await Promise.all([sb.from("listing_arrival").select("*").eq("listing_id",t.home).maybeSingle(),sb.rpc("home_location",{p_listing:t.home})]);
   const el=$("#arrv");if(!el)return;const rows=[["Address",loc?.exact?loc.address:null],["Check-in",A?.checkin_method],["Directions",A?.directions],["Parking",A?.parking],["Wi-Fi",A?.wifi_name?A.wifi_name+(A.wifi_password?" · password: "+A.wifi_password:""):null],["House manual",A?.house_manual]].filter(r=>r[1]);
   el.innerHTML=`<section class="box"><h2>Arrival guide</h2>${rows.length?rows.map(([k,v])=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><b>${k}</b><div class="sub" style="white-space:pre-wrap">${esc(v)}</div></div>`).join("")+(loc?.lat&&loc.exact?`<a class="btn sec" style="display:inline-flex;align-items:center;margin-top:8px;text-decoration:none;color:var(--ink)" href="https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}" target="_blank" rel="noopener">Get directions</a>`:""):'<p class="sub">Your arrival guide shows here 24 hours before your slot.</p>'}${rows.length&&!A&&hrsTo>24?'<p class="sub">Door code, Wi-Fi and directions show here 24 hours before.</p>':""}</section>`})()}
@@ -1609,49 +1765,8 @@ function login(){
   ($("#who")||$("#code")).focus()};
  draw();
 }
-async function loginLive(){
- let mode=location.hash.startsWith("#signup")?"signup":"login",email="",name="",codeStep=false;
- const pwEye='';
- const draw=()=>{page(`<div class="narrow">${back("#explore","Back")}<h1 style="margin-top:8px">${mode==="signup"?"Create your account":mode==="code"?"Log in with a code":mode==="forgot"?"Reset your password":"Welcome back"}</h1>
-  <p class="sub">${after&&after[0]==="/"?"Then you can list your home.":"One account for booking and hosting."}</p>
-  ${mode==="login"||mode==="signup"?`<div class="seg" role="tablist" style="margin:12px 0"><button type="button" data-m="login" aria-pressed="${mode==="login"}">Log in</button><button type="button" data-m="signup" aria-pressed="${mode==="signup"}">Sign up</button></div>`:""}
-  <form id="lf" novalidate>
-  ${mode==="signup"?`<div class="fld"><label for="nm">Full name</label><input id="nm" autocomplete="name" value="${esc(name)}"><span class="fe" id="nmE"></span></div>`:""}
-  ${!codeStep?`<div class="fld"><label for="who">Email</label><input id="who" type="email" autocomplete="email" value="${esc(email)}" placeholder="you@mail.com"><span class="fe" id="whoE"></span></div>`:""}
-  ${mode==="login"||mode==="signup"?`<div class="fld"><label for="pw">Password</label><input id="pw" type="password" autocomplete="${mode==="signup"?"new-password":"current-password"}" ${mode==="signup"?'aria-describedby="pwH"':""}><span class="sub" id="pwH" style="font-size:13px">${mode==="signup"?"At least 8 characters.":""}</span><span class="fe" id="pwE"></span>${pwEye}</div>`:""}
-  ${codeStep?`<p>We sent a 6-digit code to <b>${esc(email)}</b>.</p><div class="fld"><label for="code">Code</label><input id="code" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><span class="fe" id="codeE"></span></div>`:""}
-  <button class="btn pri wide">${mode==="signup"?"Create account":mode==="login"?"Log in":mode==="forgot"?"Email me a reset link":codeStep?"Verify":"Send code"}</button>
-  ${mode==="signup"?'<p class="sub" style="font-size:13px">By signing up you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>':""}
-  </form>
-  <p class="sub" style="margin-top:14px">${mode==="login"?'<a href="#" id="fg">Forgot password?</a> · <a href="#" id="toCode">Email me a code instead</a>':'<a href="#" id="toLogin">Back to log in</a>'}</p></div>`);
-  ($("#nm")||$("#who")||$("#code")).focus();
-  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{email=$("#who")?.value.trim()||email;mode=b.dataset.m;draw()});
-  $("#eye")&&($("#eye").onclick=()=>{const p=$("#pw");p.type=p.type==="password"?"text":"password";$("#eye").textContent=p.type==="password"?"Show password":"Hide password"});
-  $("#fg")&&($("#fg").onclick=e=>{e.preventDefault();email=$("#who").value.trim();mode="forgot";draw()});
-  $("#toCode")&&($("#toCode").onclick=e=>{e.preventDefault();email=$("#who").value.trim();mode="code";codeStep=false;draw()});
-  $("#toLogin")&&($("#toLogin").onclick=e=>{e.preventDefault();mode="login";codeStep=false;draw()});
-  $("#lf").onsubmit=async e=>{e.preventDefault();const bt=$("#lf .btn.pri");const err=(id,m)=>{const el=$("#"+id);el&&el.setAttribute("aria-invalid","true");$("#"+id+"E").textContent=m;el&&el.focus()};
-   if(!codeStep){email=$("#who").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return err("who","Enter a valid email")}
-   const done=async()=>{await loadProfile();toast("You're logged in");goTo(USER.legal?(after||"#menu"):"#personal")};
-   bt.disabled=true;
-   try{
-   if(mode==="signup"){name=$("#nm").value.trim();const pw=$("#pw").value;if(name.length<2){bt.disabled=false;return err("nm","Enter your name")}if(pw.length<8){bt.disabled=false;return err("pw","Use at least 8 characters")}
-    const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{full_name:name},emailRedirectTo:location.origin+"/"}});
-    if(error){bt.disabled=false;return err("who",/registered|exists/i.test(error.message)?"This email already has an account. Log in instead.":error.message)}
-    if(!data.session){const li=await sb.auth.signInWithPassword({email,password:pw});if(li.error){page(`<div class="narrow"><h1>Account created</h1><p>Log in with <b>${esc(email)}</b> and your password. You can verify your email any time from your profile.</p><a class="btn pri" href="#login">Log in</a></div>`);return}}
-    await sb.from("profiles").update({full_name:name}).eq("id",data.user.id);return done()}
-   if(mode==="login"){const {error}=await sb.auth.signInWithPassword({email,password:$("#pw").value});
-    if(error){bt.disabled=false;return err("pw",/confirm/i.test(error.message)?"Confirm your email first (check your inbox).":"Wrong email or password.")}return done()}
-   if(mode==="forgot"){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/#reset"});bt.disabled=false;
-    if(error)return err("who",error.message);page(`<div class="narrow"><h1>Check your email</h1><p>If <b>${esc(email)}</b> has an account, a link to set a new password is on its way.</p><a class="btn sec" href="#login">Back to log in</a></div>`);return}
-   if(mode==="code"&&!codeStep){const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});bt.disabled=false;if(error)return err("who","No account with this email. Sign up instead.");codeStep=true;draw();return}
-   const {error}=await sb.auth.verifyOtp({email,token:$("#code").value.trim(),type:"email"});
-   if(error){bt.disabled=false;return err("code","That code doesn't match or has expired.")}
-   await sb.rpc("mark_email_verified");return done();
-   }catch(x){bt.disabled=false;toast("Couldn't connect — check your internet")}
-  }};
- draw();
-}
+const loginLive=()=>joinBox({step:location.hash.startsWith("#signup")?"new":"who",put:h=>page(`<div class="narrow">${back("#explore","Back")}${h}</div>`),sub:after&&after[0]==="/"?"Then you can list your home.":"One account for booking and hosting. No password to remember.",
+ done:async t=>{await loadProfile();toast(t||"You're logged in");goTo(USER.legal?(after||"#menu"):"#personal")}});
 function LIVE_AUTH_HOOK(){try{if(typeof sb!=="undefined"&&sb)sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")location.hash="#reset"})}catch(e){}}
 function resetPw(){page(`<div class="narrow"><h1>Set a new password</h1><form id="rf" novalidate><div class="fld"><label for="np">New password</label><input id="np" type="password" autocomplete="new-password"><span class="fe" id="npE"></span></div><button class="btn pri wide">Save password</button></form></div>`);
  $("#np").focus();$("#rf").onsubmit=async e=>{e.preventDefault();const v=$("#np").value;if(v.length<8){$("#npE").textContent="Use at least 8 characters";return}
@@ -1766,12 +1881,12 @@ function payments(){
 async function security(){if(!USER.signedIn){after="#security";location.hash="#login";return}
  let last="";if(LIVE){const {data}=await sb.auth.getUser();const t=data?.user?.last_sign_in_at;if(t)last=new Date(t).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}
  page(`<div class="narrow">${back("#account","Account")}<h1 style="margin-top:8px">Login &amp; security</h1>
- <div class="list" style="padding:18px"><h3 style="margin:0 0 4px">Change password</h3><p class="mut" style="margin:0 0 12px">Use at least 8 characters.</p>
+ <div class="list" style="padding:18px"><h3 style="margin:0 0 4px">Password</h3><p class="mut" style="margin:0 0 12px">You can always log in with a code we email you. If you'd like a password too, use at least 8 characters.</p>
  <div class="f"><label for="np1">New password</label><input id="np1" type="password" autocomplete="new-password"></div><div class="f"><label for="np2">Confirm new password</label><input id="np2" type="password" autocomplete="new-password"></div>
- <button class="btn pri" id="npS" style="margin-top:10px">Update password</button></div>
+ <button class="btn pri" id="npS" style="margin-top:10px">Save password</button></div>
  <div class="list" style="padding:18px;margin-top:16px"><h3 style="margin:0 0 4px">Devices</h3><p class="mut" style="margin:0 0 12px">${last?"Last sign-in: "+last+". ":""}Lost a phone or used a shared computer? Sign out everywhere, including this device.</p><button class="btn sec" id="soAll">Sign out of all devices</button></div></div>`);
  $("#npS").onclick=async()=>{const a=$("#np1").value,b=$("#np2").value;if(a.length<8){toast("Password needs at least 8 characters");return}if(a!==b){toast("Passwords don't match");return}
-  if(LIVE){const {error}=await sb.auth.updateUser({password:a});if(error){toast(error.message);return}}$("#np1").value=$("#np2").value="";toast("Password updated")};
+  if(LIVE){const {error}=await sb.auth.updateUser({password:a});if(error){toast(error.message);return}}$("#np1").value=$("#np2").value="";toast("Password saved")};
  $("#soAll").onclick=async()=>{if(!confirm("Sign out of SkipNight on every device?"))return;if(LIVE)await sb.auth.signOut({scope:"global"});toast("Signed out everywhere");setTimeout(()=>{location.hash="#login";location.reload()},600)}}
 function privacy(){if(!USER.signedIn){after="#privacy";location.hash="#login";return}
  page(`<div class="narrow">${back("#account","Account")}<h1 style="margin-top:8px">Privacy</h1>
@@ -1917,10 +2032,10 @@ async function loadTrips(){
  const R=new Set((mr||[]).map(x=>x.booking_id));TRIPS.forEach(t=>{t.reviewed=R.has(t.id);if(t.status==="confirmed"&&endT(t)<new Date())t.status="completed"});
 }
 /* ---- homes: paint from the last visit first, then the fresh list ---- */
-const HCOLS="id,title,city,tags,max_guests,is_sample,timezone,currency,country,rating_avg,review_count,photos,cancellation_policy,top_host,nightly_price_paise,first_hour_offer,created_at,submitted_at,amenities,highlights,place_type,bedrooms,bathrooms,beds,description,house_rules,open_from,open_to,safety,area_label,slot_prices(hours,price_paise),addon_items(id,name,price_paise,active)";
+const HCOLS="id,title,city,tags,max_guests,is_sample,timezone,currency,country,rating_avg,review_count,photos,booking_mode,cancellation_policy,top_host,nightly_price_paise,first_hour_offer,created_at,submitted_at,amenities,highlights,place_type,bedrooms,bathrooms,beds,description,house_rules,open_from,open_to,safety,area_label,slot_prices(hours,price_paise),addon_items(id,name,price_paise,active)";
 function applyHomes({homes,loc,disc,score}){HOMES.length=0;
  (homes||[]).forEach((l,i)=>{const pr={};(l.slot_prices||[]).forEach(p=>pr[p.hours]=p.price_paise/100);if(!pr[3]||!pr[6]||!pr[12])return;
-  HOMES.push({fho:!!l.first_hour_offer,night:l.nightly_price_paise?l.nightly_price_paise/100:null,born:l.submitted_at||l.created_at,id:l.id,seq:i,name:l.title,city:l.city,tags:l.tags?.length?l.tags:["Home"],rate:l.review_count?(+l.rating_avg).toFixed(2)+` (${l.review_count})`:"New",price:pr,hue:HUES[i%HUES.length],guests:l.max_guests,sample:l.is_sample,tz:l.timezone,cur:l.currency,photo:(l.photos||[])[0]||null,top:l.top_host,pol:l.cancellation_policy,amen:l.amenities||[],hl:l.highlights||[],area:l.area_label||l.city,rooms:l.bedrooms,baths:l.bathrooms,beds:l.beds,photos:l.photos||[],desc:l.description||"",rules:l.house_rules||"",ofrom:l.open_from,oto:l.open_to,ptype:l.place_type,safety:l.safety,rc:l.review_count||0,ravg:l.rating_avg,
+  HOMES.push({fho:!!l.first_hour_offer,inst:l.booking_mode==="instant",night:l.nightly_price_paise?l.nightly_price_paise/100:null,born:l.submitted_at||l.created_at,id:l.id,seq:i,name:l.title,city:l.city,tags:l.tags?.length?l.tags:["Home"],rate:l.review_count?(+l.rating_avg).toFixed(2)+` (${l.review_count})`:"New",price:pr,hue:HUES[i%HUES.length],guests:l.max_guests,sample:l.is_sample,tz:l.timezone,cur:l.currency,photo:(l.photos||[])[0]||null,top:l.top_host,pol:l.cancellation_policy,amen:l.amenities||[],hl:l.highlights||[],area:l.area_label||l.city,rooms:l.bedrooms,baths:l.bathrooms,beds:l.beds,photos:l.photos||[],desc:l.description||"",rules:l.house_rules||"",ofrom:l.open_from,oto:l.open_to,ptype:l.place_type,safety:l.safety,rc:l.review_count||0,ravg:l.rating_avg,
    addons:(l.addon_items||[]).filter(a=>a.active).map(a=>[a.name,a.price_paise/100,a.id])});st.open[l.id]=true});
  (score||[]).forEach(r=>{const h=H(r.listing_id);if(h)h.ss=+r.static_score});(loc||[]).forEach(r=>{const h=H(r.id);if(h)h.ll=[+r.lat,+r.lng]});(disc||[]).forEach(r=>{const h=H(r.listing_id);if(h)h.disc=r.pct});
  const n=!HOMES.length;$("#soonW").hidden=!n}
@@ -1982,8 +2097,8 @@ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){er.textContent="Enter a valid email";r
 var done=function(){d.querySelector(".obody").innerHTML='<h2>Your code</h2><div class="ocode" id="oCode">FIRSTHOUR</div><p style="color:#5a6375;margin:10px 0 20px">Enter it at checkout on any home and your first hour is free. One use per account. Homes with the first-hour badge already include it, so the code is not added on top. <a href="/terms" target="_blank" rel="noopener" style="color:#1b2232;font-weight:600">T&amp;C apply</a>.</p><button class="btn" id="oCp" type="button" style="background:#1b2232;margin-bottom:10px">Copy code</button><button class="btn" id="oOk" type="button">Find a home</button>';document.getElementById("oCp").onclick=function(){try{navigator.clipboard.writeText("FIRSTHOUR")}catch(x){}this.textContent="Copied ✓"};document.getElementById("oOk").onclick=function(){close();var c=document.getElementById("city");c&&c.focus()}};
 try{if(window.snJoin){window.snJoin(v.toLowerCase(),"first_hour_popup").then(done,done);return}}catch(x){}done()}})()</script>
 <script>/* eye toggle on every password field */(function(){var on='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',off='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.6 17.6 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
-function add(i){if(i.dataset.eye)return;i.dataset.eye=1;var w=document.createElement("span");w.style.cssText="position:relative;display:block";i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingRight="52px";var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Show password");b.innerHTML=on;b.style.cssText="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:inherit;opacity:.7;cursor:pointer;display:grid;place-items:center";
-b.onclick=function(){var s=i.type==="password";i.type=s?"text":"password";b.innerHTML=s?off:on;b.setAttribute("aria-label",s?"Hide password":"Show password")};w.appendChild(b)}
+function add(i){if(i.dataset.eye)return;i.dataset.eye=1;var had=document.activeElement===i,w=document.createElement("span");w.style.cssText="position:relative;display:block";i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingRight="52px";i.style.width="100%";var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Show password");b.innerHTML=on;b.style.cssText="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:inherit;opacity:.7;cursor:pointer;display:grid;place-items:center";
+b.onclick=function(){var s=i.type==="password";i.type=s?"text":"password";b.innerHTML=s?off:on;b.setAttribute("aria-label",s?"Hide password":"Show password")};w.appendChild(b);if(had)i.focus({preventScroll:true})}
 function scan(){document.querySelectorAll('input[type=password]').forEach(add)}new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan()})()</script>
 <script>(function(){
 var NS="http://www.w3.org/2000/svg",R=92,C=2*Math.PI*R;
