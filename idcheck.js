@@ -38,7 +38,7 @@
     };
     const say = t => { let x = el.querySelector(".idc-why"); if (!x) { x = document.createElement("p"); x.className = "idc-why"; el.querySelector(".idc").prepend(x) } x.textContent = t };
     const start = (why, label = "Start the check") => { box(`${why ? `<p class="idc-why">${esc(why)}</p>` : ""}<h2>${why ? "Let's try once more" : "Get verified in about a minute"}</h2>
-      <ol><li><i>${CARD}</i><span><b>Photo of your ID</b><small>Driving licence, passport, voter ID or PAN card</small></span></li><li><i>${FACE}</i><span><b>Quick selfie</b><small>So we know it's really you</small></span></li></ol>
+      <ol><li><i>${CARD}</i><span><b>Photo of your ID</b><small>Passport, ID card or driving licence, from any country</small></span></li><li><i>${FACE}</i><span><b>Quick selfie</b><small>So we know it's really you</small></span></li></ol>
       <button type="button" class="btn pri" data-idgo>${label}</button><p class="fine">Our partner Didit checks both and tells us the result. SkipNight keeps your name and the result, not the photos. <a href="/privacy">How we use your data</a></p>${alt}`); bind() };
 
     const back = mark.get(), returned = !!(back && back.back && back.to === o.to);

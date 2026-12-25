@@ -24,7 +24,7 @@ export async function workflow(): Promise<{ id?: string; http: number }> {
 }
 
 const tidy = (n: string) => n.replace(/[^\p{L}\s.'-]/gu, " ").replace(/\s+/g, " ").trim().toLowerCase().replace(/(^|[\s.'-])\p{L}/gu, (c) => c.toUpperCase()).slice(0, 80);
-const kind = (t: string) => /passport/i.test(t) ? "PASSPORT" : /driv/i.test(t) ? "DRIVING_LICENCE" : "ID_CARD";
+const kind = (t: string) => /passport/i.test(t) ? "PASSPORT" : /driv/i.test(t) ? "DRIVING_LICENCE" : /residence/i.test(t) ? "RESIDENCE_PERMIT" : "ID_CARD";
 const YOUNG = "You need to be 18 or older to use SkipNight.";
 function why(risks: string) {
   return /EXPIRED/.test(risks) ? "That document has expired. Please use one that's still valid."
@@ -58,7 +58,7 @@ export async function settle(db: any, s: { session_id: string; user_id: string }
     const age = Number(d.age) || (d.date_of_birth ? Math.floor((Date.now() - +new Date(d.date_of_birth)) / 31557600000) : null);
     if (age !== null && age < 18) return reject(YOUNG);
     if (status === "Approved" && name.length >= 3) {
-      const { error } = await db.from("profiles").update({ id_status: "verified", full_name: name, id_doc_type: kind(String(d.document_type || "")), id_verified_by: "auto:didit", id_note: null }).eq("id", s.user_id);
+      const { error } = await db.from("profiles").update({ id_status: "verified", full_name: name, id_doc_type: kind(String(d.document_type || "")), id_doc_country: String(d.issuing_state_name || d.issuing_state || "").slice(0, 60) || null, id_verified_by: "auto:didit", id_note: null }).eq("id", s.user_id);
       if (error) return { result: "wait" };
       await save(true); await log();
       return { result: "verified", name };

@@ -1,14 +1,16 @@
-// SkipNight ID check. The automatic check runs at Didit: a photo of the ID and a live selfie, checked for fakes and compared.
+// SkipNight ID check, for documents from any country. The automatic check runs at Didit: a photo of the ID and a live selfie, checked for fakes and compared.
 // POST {state:true}  -> {auto, result, reason?, name?}: where things stand for this person
 // POST {start:true}  -> {url} of the check, or {auto:false} when it can't run, so the page offers the photo upload instead
-// POST {doc_type}    -> after a photo upload: a person in the admin panel checks it
+// POST {doc_type, doc_country} -> after a photo upload: a person in the admin panel checks it
 // POST {check:true}  -> staff only: does the automatic check work?
+// POST {photos:id}   -> staff only: links to the ID photos someone sent us, good for 5 minutes
+// POST {forget:id}   -> staff only: deletes those photos for good, when the person asks. They stay verified
 // Secret: DIDIT_API_KEY (business.didit.me). Nothing else to set.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { didit, hasKey, settle, workflow } from "./didit.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
-const TYPES = ["AADHAAR", "PASSPORT", "DRIVING_LICENCE", "VOTER_ID", "PAN"];
+const TYPES = ["AADHAAR", "PASSPORT", "DRIVING_LICENCE", "VOTER_ID", "PAN", "ID_CARD", "RESIDENCE_PERMIT"];
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -25,6 +27,33 @@ Deno.serve(async (req) => {
     if (!auto) return json({ state: "no_keys" });
     const w = await workflow();
     return json({ state: w.id ? "ok" : [401, 403].includes(w.http) ? "bad_keys" : w.http === 0 || w.http >= 500 ? "down" : "unknown", http: w.http });
+  }
+
+  if (body.photos || body.forget) {
+    if (!["staff", "admin"].includes(p.role)) return json({ error: "Staff only" }, 403);
+    const who = String(body.photos || body.forget);
+    if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(who)) return json({ error: "Unknown person" }, 400);
+    const { data: them } = await admin.from("profiles").select("id_status").eq("id", who).maybeSingle();
+    if (!them) return json({ error: "Unknown person" }, 404);
+    const box = admin.storage.from("id-docs"), { data: list, error } = await box.list(who, { limit: 100 });
+    if (error) return json({ error: "Couldn't reach the photos. Try again." }, 502);
+    const paths = (list || []).filter((x: any) => x.id).map((x: any) => `${who}/${x.name}`);
+    const log = (action: string) => admin.from("audit_log").insert({ staff_id: user.id, action, target_table: "profiles", target_id: who, detail: { photos: paths.length } });
+    if (body.photos) {
+      if (!paths.length) return json({ urls: [] });
+      const { data: links, error: e } = await box.createSignedUrls(paths, 300);
+      if (e) return json({ error: "Couldn't open the photos. Try again." }, 502);
+      await log("id_photo_opened");
+      return json({ urls: (links || []).map((x: any) => x.signedUrl).filter(Boolean) });
+    }
+    if (them.id_status === "pending") return json({ error: "This ID still waits in ID checks. Approve or reject it first." }, 409);
+    if (paths.length) {
+      const { error: e } = await box.remove(paths);
+      if (e) return json({ error: "Couldn't delete the photo. Try again." }, 502);
+      await log("id_photo_deleted");
+    }
+    await admin.from("profiles").update({ id_doc_path: null }).eq("id", who);
+    return json({ deleted: paths.length });
   }
 
   const { data: last } = await admin.from("id_checks").select("session_id,user_id,url,status,created_at,done_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(1).maybeSingle();
@@ -63,6 +92,6 @@ Deno.serve(async (req) => {
   if (!p.id_doc_path || !p.id_doc_path.startsWith(user.id + "/")) return json({ error: "Upload your ID first" }, 400);
   if (p.id_status === "verified") return json({ result: "verified" });
   const reason = "Our team will check your document shortly.";
-  await admin.from("profiles").update({ id_doc_type: TYPES.includes(body.doc_type) ? body.doc_type : null, id_note: null }).eq("id", user.id);
+  await admin.from("profiles").update({ id_doc_type: TYPES.includes(body.doc_type) ? body.doc_type : null, id_doc_country: /^[A-Z]{2}$/.test(String(body.doc_country)) ? body.doc_country : null, id_note: null }).eq("id", user.id);
   return json({ result: "pending", reason });
 });

@@ -50,7 +50,7 @@ PRIVACY = ("Privacy Policy", "How SkipNight collects, uses and protects your per
  sec("1. Who is responsible", f"{C['company']} ({C['address']}) is the Data Fiduciary (data controller) for SkipNight. This policy is written to meet India's Digital Personal Data Protection Act, 2023, and, for users outside India, the EU/UK GDPR and US state privacy laws such as the California Consumer Privacy Act. Questions or complaints: our Grievance Officer at {C['grievance_email']}."),
  sec("2. What we collect", ul(
    "<b>Account:</b> name, email, phone number, profile photo (optional), language and currency choice.",
-   "<b>Identity check (guests and hosts):</b> your name, the type of document and the result. In the automatic check, our partner Didit takes a photo of your ID and a selfie, compares them and tells us the result. If you send a photo to our team instead, we keep that photo.",
+   "<b>Identity check (guests and hosts):</b> your name, the type of document, the country it is from and the result. In the automatic check, our partner Didit takes a photo of your ID and a selfie, compares them and tells us the result. If you send a photo to our team instead, we keep that photo.",
    "<b>Hosts:</b> home address and map location, photos, payout details (bank account and IFSC or UPI ID), PAN for tax records, optional GSTIN.",
    "<b>Bookings and payments:</b> what you booked and paid, refunds, and the payment reference from our payment gateway. We never receive your full card or UPI PIN.",
    "<b>Messages and reviews</b> you send on SkipNight.",
@@ -67,7 +67,7 @@ PRIVACY = ("Privacy Policy", "How SkipNight collects, uses and protects your per
    "<b>Service providers</b> who process data for us under contract: Supabase (database and storage, servers in Mumbai, India), Didit (automatic identity checks, servers in the European Union), our payment gateway (payments), our email provider, Meta (WhatsApp messages, if you opt in), and OpenStreetMap (map display for hosts).",
    "<b>Authorities</b> when the law requires it.")),
  sec("4A. International transfers", "Our main database is in India. If you book or host in another country, your data may be processed there and by our service providers abroad. We use contracts with recognised safeguards (such as the EU Standard Contractual Clauses) when the law requires them."),
- sec("5. How long we keep it", "We keep account data while your account is open. Booking, payment and tax records are kept for as long as Indian law requires (usually 8 years). ID images are kept only as long as needed for verification and safety, and deleted when you close your account unless the law requires otherwise. Photos from the automatic identity check stay with Didit for up to one year. Messages are kept while the account is open."),
+ sec("5. How long we keep it", "We keep account data while your account is open. Booking, payment and tax records are kept for as long as Indian law requires (usually 8 years). ID photos sent to our team are kept only as long as needed for verification, safety and legal duties such as police requests. We delete yours when you ask us or when you close your account, unless the law requires us to keep it. Photos from the automatic identity check stay with Didit for up to one year. Messages are kept while the account is open."),
  sec("6. Your rights", ul(
    "Ask for a summary of your data and how we use it.",
    "Correct or update your data (most of it you can edit in your profile).",
