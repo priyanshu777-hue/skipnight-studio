@@ -21,8 +21,11 @@ insert into public.reward_program(levels) values ('[
 alter table public.reward_program enable row level security;
 revoke all on public.reward_program from anon, authenticated;
 grant select on public.reward_program to authenticated;
-drop policy if exists "staff read the programme" on public.reward_program;
-create policy "staff read the programme" on public.reward_program for select to authenticated using ((select public.is_staff()));
+do $do$ begin
+ if not exists(select 1 from pg_policies where schemaname='public' and tablename='reward_program' and policyname='staff read the programme') then
+  create policy "staff read the programme" on public.reward_program for select to authenticated using ((select public.is_staff()));
+ end if;
+end $do$;
 
 -- The numbers are copied into the row when a host gets there, so a later change never takes away what was promised.
 create table if not exists public.host_rewards (
@@ -47,8 +50,11 @@ create index if not exists host_rewards_open_idx on public.host_rewards(status) 
 alter table public.host_rewards enable row level security;
 revoke all on public.host_rewards from anon, authenticated;
 grant select on public.host_rewards to authenticated;
-drop policy if exists "own rewards" on public.host_rewards;
-create policy "own rewards" on public.host_rewards for select to authenticated using (host_id=(select auth.uid()) or (select public.is_staff()));
+do $do$ begin
+ if not exists(select 1 from pg_policies where schemaname='public' and tablename='host_rewards' and policyname='own rewards') then
+  create policy "own rewards" on public.host_rewards for select to authenticated using (host_id=(select auth.uid()) or (select public.is_staff()));
+ end if;
+end $do$;
 
 -- 2. The badge on a home. 0 = none. Only these functions can set it.
 alter table public.listings add column if not exists host_level smallint not null default 0;
