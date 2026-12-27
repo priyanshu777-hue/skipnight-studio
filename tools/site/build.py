@@ -94,6 +94,8 @@ def host_page():
 const f=document.getElementById('calc'),o=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 function run(){const p=+f.p.value||0,s=+f.s.value||0,d=+f.d.value||0,m=p*s*d*4.33*0.88;document.getElementById('res').textContent=o(m);document.getElementById('yr').textContent=o(m*12)}
 f.addEventListener('input',run);run();
+fetch('"""+SB_URL+"""/rest/v1/rpc/rewards_public',{headers:{apikey:'"""+SB_KEY+"""'}}).then(r=>r.ok?r.json():null).then(P=>{if(!P||!P.on)return;const m=p=>'₹'+(p/100).toLocaleString('en-IN'),x=s=>{const d=document.createElement('i');d.textContent=s;return d.innerHTML};
+document.getElementById('how').insertAdjacentHTML('beforebegin','<section id="rwt"><div class="w"><h2>Host well, get cash on top</h2><p class="mut" style="margin:10px 0 0">Your bookings add up and never reset. At each level we send you a reward.</p><div class="g3">'+P.levels.map((l,i)=>'<div class="card" style="text-align:center"><img src="/img/gem-'+(i+1)+'.svg" alt="" width="120" height="120" loading="lazy"><h3 style="margin:12px 0 4px">'+x(l.name)+'</h3><p style="margin:0"><b>'+[l.cash_paise&&m(l.cash_paise)+' cash',l.trip_paise&&'a trip worth '+m(l.trip_paise)].filter(Boolean).join(' and ')+'</b></p><p class="mut" style="margin:4px 0 0">at '+m(l.target_paise)+' in bookings</p></div>').join('')+'</div><p style="margin:22px 0 0"><a class="btn" href="/rewards">See how rewards work</a></p></div></section>')}).catch(()=>{});
 </script>"""
     faq = ''.join(f'<details><summary>{e(q)}</summary><p class="mut">{e(a)}</p></details>' for q,a in FAQ_HOST)
     body = f"""<style>.why6{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}}@media(max-width:900px){{.why6{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}@media(max-width:620px){{.why6{{grid-template-columns:minmax(0,1fr)}}}}.why6 .card h3{{font-size:19px;margin:8px 0 4px}}.ico{{font-size:26px}}.cmpT{{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}}.cmpT th,.cmpT td{{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}}.cmpT td:last-child,.cmpT th:last-child{{font-weight:700}}@media(max-width:480px){{.cmpT{{font-size:14.5px}}.cmpT th,.cmpT td{{padding:10px 8px 10px 0;overflow-wrap:anywhere}}}}.steps4{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}}.dark{{background:#141a28;color:#f2f4f8;padding:56px 0}}.dark h2{{color:#fff}}.dark .mut{{color:#b9bcbf}}.req li{{margin:8px 0}}</style>
@@ -200,6 +202,9 @@ open(os.path.join(OUT,"hourly-stays","index.html"),"w").write(cities_page())
 for slug,(t,d,body) in legal.PAGES.items():
     html_=f'<div class="w legal" style="padding:48px 20px;max-width:780px"><h1>{e(t)}</h1><p class="lead">{e(d)}</p>{"" if slug=="about" else f'<p class="mut">Last updated {legal.C["updated"]}</p>'}{"".join(body)}</div>'
     open(os.path.join(OUT,slug+".html"),"w").write(page(f"/{slug}.html",f"{t} · SkipNight",d,html_,{"@context":"https://schema.org","@type":{"about":"AboutPage","contact":"ContactPage"}.get(slug,"WebPage"),"name":t,"url":f"{SITE}/{slug}"}))
+
+# /rewards: only the frame. functions/rewards.js puts everything in, and only while rewards are switched on (Admin > Host rewards)
+open(os.path.join(OUT,"rewards.html"),"w").write(page("/rewards.html","Host rewards | SkipNight","Cash rewards for hosts on SkipNight.",'<div class="w" style="padding:80px 20px"></div>',{"@context":"https://schema.org","@type":"WebPage","name":"Host rewards","url":SITE+"/rewards"}))
 
 # the blog: only the frame. The posts live in the database (Admin > Blog) and functions/blog/ puts them in
 os.makedirs(os.path.join(OUT,"blog"), exist_ok=True)

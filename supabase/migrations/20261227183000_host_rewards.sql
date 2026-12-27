@@ -76,6 +76,11 @@ end $function$;
 create or replace function public._inr(p bigint)
 returns text language sql immutable set search_path to 'public' as $function$ select '₹'||to_char(p/100,'FM99,99,99,99,990') $function$;
 
+create or replace function public._levels_text(l jsonb)
+returns text language sql immutable set search_path to 'public' as $function$
+ select string_agg((e->>'name')||' '||_inr((e->>'target_paise')::bigint)||' for '||_inr((e->>'cash_paise')::bigint)||case when (e->>'trip_paise')::bigint>0 then ' + trip '||_inr((e->>'trip_paise')::bigint) else '' end,', ' order by n)
+ from jsonb_array_elements(l) with ordinality x(e,n) $function$;
+
 create or replace function public._admin_or_die()
 returns uuid language plpgsql stable security definer set search_path to 'public' as $function$
 begin
@@ -90,7 +95,7 @@ returns table(booking_id uuid, host_id uuid, guest_id uuid, home text, start_at 
 language sql stable security definer set search_path to 'public' as $function$
  select x.id, x.hid, x.gid, x.title, x.s, x.e, x.done, x.price, case when x.why is null then x.price else 0 end, case when x.why is null then x.earned else 0 end, x.why
  from (
-  select b.id, b.host_id hid, b.guest_id gid, l.title, b.start_at s, b.end_at e, (b.status in ('completed','no_show') or b.end_at<now()) done,
+  select b.id, b.host_id hid, b.guest_id gid, l.title, b.start_at s, b.end_at e, (b.status='no_show' or b.end_at<now()) done,
    greatest(b.slot_price_paise::bigint+b.addons_paise-coalesce(b.host_discount_paise,0),0) price,
    b.service_fee_paise::bigint+b.commission_paise-(b.discount_paise-coalesce(b.host_discount_paise,0))-b.credit_used_paise earned,
    case when b.status='no_show' then 'no_show'
@@ -250,7 +255,7 @@ declare me uuid := _admin_or_die(); was reward_program; fee numeric := _reward_f
  insert into settings(key,value,updated_at) values ('host_levels',case when coalesce(p_on,was.is_on) then jsonb_build_object('on',true,'names',(select jsonb_agg(e->>'name') from jsonb_array_elements(clean) e)) else '{"on":false}'::jsonb end,now())
   on conflict (key) do update set value=excluded.value, updated_at=now();
  if coalesce(p_on,was.is_on)<>was.is_on then perform _audit(case when p_on then 'rewards_on' else 'rewards_off' end,'reward_program',null,'{}'); end if;
- if clean<>was.levels then perform _audit('rewards_numbers','reward_program',null,jsonb_build_object('from',was.levels,'to',clean)); end if;
+ if clean<>was.levels then perform _audit('rewards_numbers','reward_program',null,jsonb_build_object('before',_levels_text(was.levels),'now',_levels_text(clean))); end if;
  perform refresh_host_rewards(); perform refresh_top_hosts();
  return jsonb_build_object('on',coalesce(p_on,was.is_on),'levels',clean);
 end $function$;
@@ -274,7 +279,7 @@ declare me uuid := _admin_or_die(); r host_rewards; begin
   perform notify(r.host_id,'reward','Your '||r.name||' reward is approved',
    _inr(r.cash_paise)||case when r.trip_paise>0 then ' and a trip worth '||_inr(r.trip_paise) else '' end||case when exists(select 1 from host_profiles where user_id=r.host_id and (bank_account is not null or upi_id is not null)) then ' is on the way.' else ' is ready. Add your bank or UPI details so we can send it.' end,
    case when exists(select 1 from host_profiles where user_id=r.host_id and (bank_account is not null or upi_id is not null)) then 'host#rewards' else 'host#payoutinfo' end);
-  perform _audit('reward_approved','host_rewards',p_id,jsonb_build_object('level',r.name,'cash',r.cash_paise,'trip',r.trip_paise));
+  perform _audit('reward_approved','host_rewards',p_id,jsonb_build_object('level',r.name,'cash',_inr(r.cash_paise),'trip',case when r.trip_paise>0 then _inr(r.trip_paise) end));
  else
   if coalesce(trim(p_note),'')='' then raise exception 'Say why. The host sees it.'; end if;
   update host_rewards set status='declined', ready=false, decided_at=now(), note=left(trim(p_note),300) where id=p_id;
@@ -300,7 +305,7 @@ declare me uuid := _admin_or_die(); r host_rewards; tax bigint; begin
  update host_rewards set status='paid', paid_at=now(), pay_ref=left(trim(p_ref),80), tax_paise=tax where id=p_id;
  perform notify(r.host_id,'reward',_inr(r.cash_paise-tax)||' sent for reaching '||r.name,
   case when tax>0 then _inr(tax)||' was held back as tax and is paid in your name. ' else '' end||'Transfer reference: '||left(trim(p_ref),80)||'.'||case when r.trip_paise>0 then ' We''ll contact you to plan your trip.' else '' end,'host#rewards');
- perform _audit('reward_paid','host_rewards',p_id,jsonb_build_object('level',r.name,'sent',r.cash_paise-tax,'tax',tax,'utr',left(trim(p_ref),80)));
+ perform _audit('reward_paid','host_rewards',p_id,jsonb_build_object('level',r.name,'sent',_inr(r.cash_paise-tax),'tax',_inr(tax),'utr',left(trim(p_ref),80)));
  return jsonb_build_object('sent',r.cash_paise-tax,'tax',tax);
 end $function$;
 
@@ -372,7 +377,7 @@ end $q$);
 end $do$;
 
 -- 9. Who may call what
-revoke all on function public._inr(bigint), public._admin_or_die(), public._reward_bookings(uuid,timestamptz), public._reward_tax(uuid), public._reward_fee_pct(), public.refresh_host_rewards(uuid) from public, anon, authenticated;
+revoke all on function public._inr(bigint), public._levels_text(jsonb), public._admin_or_die(), public._reward_bookings(uuid,timestamptz), public._reward_tax(uuid), public._reward_fee_pct(), public.refresh_host_rewards(uuid) from public, anon, authenticated;
 revoke all on function public.my_host_level(), public.admin_rewards(), public.admin_save_rewards(boolean,jsonb), public.admin_reward_decide(uuid,boolean,text), public.admin_reward_paid(uuid,text) from public, anon;
 grant execute on function public.my_host_level(), public.admin_rewards(), public.admin_save_rewards(boolean,jsonb), public.admin_reward_decide(uuid,boolean,text), public.admin_reward_paid(uuid,text) to authenticated;
 revoke all on function public.rewards_public(text) from public;

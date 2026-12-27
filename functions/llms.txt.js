@@ -1,9 +1,9 @@
 // /llms.txt: the facts about SkipNight in plain text for AI assistants, with the homes that are open right now.
-import { SITE, reply, get, liveHomes, homePath, about, costs, hoursText } from "./_lib.js";
+import { SITE, reply, get, liveHomes, homePath, about, costs, hoursText, money } from "./_lib.js";
 
 export async function onRequest({ request, env }) {
   if (!["GET", "HEAD"].includes(request.method)) return new Response("Method not allowed", { status: 405 });
-  const [homes, posts] = await Promise.all([liveHomes(env).catch(() => null), get(env, "blog_posts?select=slug,title,excerpt&published=eq.true&order=created_at.desc&limit=50").catch(() => [])]);
+  const [homes, posts, rw] = await Promise.all([liveHomes(env).catch(() => null), get(env, "blog_posts?select=slug,title,excerpt&published=eq.true&order=created_at.desc&limit=50").catch(() => []), get(env, "rpc/rewards_public").catch(() => null)]);
   const cities = [...new Map((homes || []).filter(h => h.metro).map(h => [h.metro.slug, h.metro.name]))];
   const body = `# SkipNight
 
@@ -19,7 +19,7 @@ export async function onRequest({ request, env }) {
 - Safety: every host's ID is checked before their home goes live, and every guest verifies a government ID before check-in. IDs from any country work. Guests must be 18 or older.
 - Couples: welcome, married or not. Nobody asks for a marriage certificate.
 - Hosts: listing is free. SkipNight keeps 12% of each booking.
-- Company: Red Flag Homes Network Private Limited, New Delhi, India. Support: support@skipnight.com
+${rw?.on ? `- Host rewards: one-time rewards for finished bookings that add up and never reset: ${rw.levels.map(l => `${l.name} at ${money(l.target_paise)} (${[l.cash_paise && money(l.cash_paise) + " cash", l.trip_paise && "a trip worth " + money(l.trip_paise)].filter(Boolean).join(" and ")})`).join(", ")}. Details: ${SITE}/rewards\n` : ""}- Company: Red Flag Homes Network Private Limited, New Delhi, India. Support: support@skipnight.com
 - SkipNight is new and opens city by city. The list below is live: a home or city that isn't on it can't be booked yet.
 
 ## Homes you can book now
