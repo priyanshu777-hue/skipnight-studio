@@ -1037,7 +1037,7 @@ const priceOn=(h,n)=>{const k=dayOn(h),q=k&&PQ[h.id+k];return q?q[n]/100:h.disc?
 async function fillPrices(L){if(!LIVE)return;const N=L.map(h=>[h,dayOn(h)]).filter(([h,k])=>k&&!(h.id+k in PQ));if(!N.length)return;
  await Promise.all(N.map(async([h,k])=>{PQ[h.id+k]=null;const {data}=await sb.rpc("price_quote",{p_listing:h.id,p_date:k});if(data)PQ[h.id+k]=data}));drawSoon()}
 const chipsOf=h=>[["👥",`${h.guests} guests`],h.rooms?["🛏",`${h.rooms} bedroom${h.rooms==1?"":"s"}`]:null,...["pool","jacuzzi","projector","bbq","garden","music","terrace"].filter(k=>(h.amen||[]).includes(k)).slice(0,2).map(k=>FAM[k])].filter(Boolean);
-/* host levels (Sapphire, Emerald, Black): names come from settings, and only while the owner has rewards switched on */
+/* host levels (Sapphire, Emerald, Black Diamond): names come from settings, and only while the owner has rewards switched on */
 let LVN=null;const lvName=n=>n>0&&LVN?.[n-1]||"",lvLine=n=>lvName(n)?`<span class="lvl"><img src="/img/level-${n}.svg" alt="" width="18" height="18">${esc(lvName(n))} host</span>`:"";
 const ibTag=h=>h.inst?`<span class="newb fhn ibt">${IBB}Instant Book</span>`:"";
 const fhTag=h=>h.fho?`<span class="newb fhn">${FHB}First hour free</span>`:h.top?'<span class="newb">⭐ Top host</span>':isNew(h)?'<span class="newb">✨ New here</span>':"";

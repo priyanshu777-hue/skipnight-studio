@@ -1,4 +1,4 @@
--- Host rewards: three levels (Sapphire, Emerald, Black) that hosts reach with real bookings.
+-- Host rewards: three levels (Sapphire, Emerald, Black Diamond) that hosts reach with real bookings.
 -- Switched OFF until the owner turns it on in Admin -> Rewards. While it's off, hosts and guests see nothing new.
 -- What counts: finished rupee bookings, paid through SkipNight, by a guest whose ID is checked, with no money given back.
 -- The total never resets and each reward is given once. SkipNight never sends the money by itself:
@@ -17,7 +17,7 @@ create table if not exists public.reward_program (
 insert into public.reward_program(levels) values ('[
   {"name":"Sapphire","target_paise":20000000,"cash_paise":500000,"trip_paise":0},
   {"name":"Emerald","target_paise":100000000,"cash_paise":2500000,"trip_paise":0},
-  {"name":"Black","target_paise":500000000,"cash_paise":10000000,"trip_paise":5000000}]') on conflict do nothing;
+  {"name":"Black Diamond","target_paise":500000000,"cash_paise":10000000,"trip_paise":5000000}]') on conflict do nothing;
 alter table public.reward_program enable row level security;
 revoke all on public.reward_program from anon, authenticated;
 grant select on public.reward_program to authenticated;
@@ -208,26 +208,29 @@ declare me uuid := _staff_or_die(); pr reward_program; boss boolean; begin
  perform refresh_host_rewards();
  select * into pr from reward_program;
  select role='admin' into boss from profiles where id=me;
- return jsonb_build_object('on',pr.is_on,'levels',pr.levels,'min_rating',pr.min_rating,'min_reviews',pr.min_reviews,'key',pr.preview_key,'since',pr.on_since,'fee_pct',_reward_fee_pct(),'can_edit',boss,
-  'rewards',(with t as (select x.host_id, sum(x.counted) total, sum(x.earned) earned, count(*) n, count(distinct x.guest_id) guests from _reward_bookings() x where x.done and x.counted>0 group by 1)
-    select coalesce(jsonb_agg(jsonb_build_object('id',r.id,'host_id',r.host_id,'host',coalesce(nullif(p.full_name,''),p.email,'Host'),'email',p.email,'phone',p.phone,
+ return (with
+  b as materialized (select * from _reward_bookings() x where x.counted>0),
+  t as (select b.host_id, sum(b.counted) filter (where b.done) total, sum(b.counted) filter (where not b.done) coming, sum(b.earned) filter (where b.done) earned, count(*) filter (where b.done) n, count(distinct b.guest_id) filter (where b.done) guests from b group by 1),
+  -- the newest 300 is plenty: what waits for the owner always comes first
+  r as materialized (select w.*, row_number() over (order by case w.status when 'approved' then 1 when 'reached' then case when w.ready then 0 else 2 end when 'paid' then 3 else 4 end, coalesce(w.paid_at,w.reached_at) desc, w.level) ord from host_rewards w order by ord limit 300),
+  g as (select b.host_id, b.guest_id, count(*) n, sum(b.counted) total, row_number() over (partition by b.host_id order by count(*) desc, sum(b.counted) desc) rk from b where b.done and b.host_id in (select r.host_id from r where r.status in ('reached','approved')) group by 1,2),
+  m as (select g.host_id, jsonb_agg(jsonb_build_object('name',coalesce(nullif(q.full_name,''),q.email,'Guest'),'n',g.n,'total',g.total) order by g.rk) most from g join profiles q on q.id=g.guest_id where g.rk<=5 group by 1)
+  select jsonb_build_object('on',pr.is_on,'levels',pr.levels,'min_rating',pr.min_rating,'min_reviews',pr.min_reviews,'key',pr.preview_key,'since',pr.on_since,'fee_pct',_reward_fee_pct(),'can_edit',boss,
+   'rewards',(select coalesce(jsonb_agg(jsonb_build_object('id',r.id,'host_id',r.host_id,'host',coalesce(nullif(p.full_name,''),p.email,'Host'),'email',p.email,'phone',p.phone,
       'level',r.level,'name',r.name,'target',r.target_paise,'cash',r.cash_paise,'trip',r.trip_paise,'status',r.status,'ready',r.ready,'reached_at',r.reached_at,'decided_at',r.decided_at,'paid_at',r.paid_at,'ref',r.pay_ref,'note',r.note,
       'tax',case when r.status='paid' then r.tax_paise else _reward_tax(r.id) end,
       'total',coalesce(t.total,0),'earned',coalesce(t.earned,0),'count',coalesce(t.n,0),'guests',coalesce(t.guests,0),
       'spent',(select coalesce(sum(o.cash_paise+o.trip_paise),0) from host_rewards o where o.host_id=r.host_id and o.id<>r.id and o.status in ('approved','paid')),
-      'rating',rt.rating,'reviews',rt.n,
-      'pay',case when h.user_id is null then null else jsonb_build_object('holder',h.account_holder,'account',h.bank_account,'ifsc',h.bank_ifsc,'upi',h.upi_id,'pan',h.pan) end)
-      order by case r.status when 'approved' then 1 when 'reached' then case when r.ready then 0 else 2 end when 'paid' then 3 else 4 end, r.reached_at desc),'[]')
-    from host_rewards r join profiles p on p.id=r.host_id left join host_profiles h on h.user_id=r.host_id left join t on t.host_id=r.host_id
-    left join lateral (select round(avg(v.rating)::numeric,2) rating, count(*) n from reviews v join listings l on l.id=v.listing_id where l.host_id=r.host_id and v.target='listing' and v.published_at is not null and not v.hidden) rt on true),
-  'hosts',(select coalesce(jsonb_agg(to_jsonb(q) order by q.total desc),'[]') from (
-    select coalesce(nullif(p.full_name,''),p.email,'Host') host, sum(x.counted) filter (where x.done) total, sum(x.counted) filter (where not x.done) coming, count(*) filter (where x.done) n,
-     (select coalesce(max(l.host_level),0) from listings l where l.host_id=x.host_id) level
-    from _reward_bookings() x join profiles p on p.id=x.host_id where x.counted>0 group by x.host_id, p.full_name, p.email order by 2 desc nulls last limit 50) q),
-  'sum',(select jsonb_build_object('counted',coalesce(sum(x.counted),0),'earned',coalesce(sum(x.earned),0),'hosts',count(distinct x.host_id)) from _reward_bookings() x where x.done and x.counted>0),
-  'given',(select coalesce(sum(cash_paise+trip_paise),0) from host_rewards where status='paid'),
-  'owed',(select coalesce(sum(cash_paise+trip_paise),0) from host_rewards where status='approved' or (status='reached' and ready)),
-  'tax_held',(select coalesce(sum(tax_paise),0) from host_rewards where status='paid'));
+      'rating',rt.rating,'reviews',rt.n,'most',case when r.status in ('reached','approved') then m.most end,
+      'pay',case when h.user_id is null then null else jsonb_build_object('holder',h.account_holder,'account',h.bank_account,'ifsc',h.bank_ifsc,'upi',h.upi_id,'pan',h.pan) end) order by r.ord),'[]')
+     from r join profiles p on p.id=r.host_id left join host_profiles h on h.user_id=r.host_id left join t on t.host_id=r.host_id left join m on m.host_id=r.host_id
+     left join lateral (select round(avg(v.rating)::numeric,2) rating, count(*) n from reviews v join listings l on l.id=v.listing_id where l.host_id=r.host_id and v.target='listing' and v.published_at is not null and not v.hidden) rt on true),
+   'hosts',(select coalesce(jsonb_agg(to_jsonb(q) order by q.total desc nulls last),'[]') from (select coalesce(nullif(p.full_name,''),p.email,'Host') host, t.total, t.coming, t.n,
+      (select coalesce(max(l.host_level),0) from listings l where l.host_id=t.host_id) level from t join profiles p on p.id=t.host_id order by t.total desc nulls last limit 50) q),
+   'sum',(select jsonb_build_object('counted',coalesce(sum(t.total),0),'earned',coalesce(sum(t.earned),0),'hosts',count(*) filter (where t.n>0)) from t),
+   'given',(select coalesce(sum(cash_paise+trip_paise),0) from host_rewards where status='paid'),
+   'owed',(select coalesce(sum(cash_paise+trip_paise),0) from host_rewards where status='approved' or (status='reached' and ready)),
+   'tax_held',(select coalesce(sum(tax_paise),0) from host_rewards where status='paid')));
 end $function$;
 
 -- Change the numbers or the switch. It refuses numbers that would cost more than SkipNight earns.
@@ -238,7 +241,7 @@ declare me uuid := _admin_or_die(); was reward_program; fee numeric := _reward_f
  if p_levels is null or jsonb_typeof(p_levels)<>'array' or jsonb_array_length(p_levels)<>3 then raise exception 'There have to be three levels'; end if;
  for i in 1..3 loop
   lv := p_levels->(i-1); nm := regexp_replace(trim(coalesce(lv->>'name','')),'\s+',' ','g');
-  if nm !~ '^[[:alnum:]][[:alnum:] ]{1,15}$' then raise exception 'Level % needs a name with 2 to 16 letters', i; end if;
+  if length(nm) not between 2 and 16 or nm ~ '[<>&"\\]' or nm ~ '[[:cntrl:]]' then raise exception 'Level % needs a name with 2 to 16 letters', i; end if;
   if lower(nm)=any(names) then raise exception 'Two levels are both called %', nm; end if;
   names := names||lower(nm);
   begin tg := (lv->>'target_paise')::bigint; ca := (lv->>'cash_paise')::bigint; tr := coalesce((lv->>'trip_paise')::bigint,0);

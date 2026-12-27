@@ -1,5 +1,5 @@
 /* SkipNight host levels: three gems drawn from their real cuts, seen from above.
-   1 Sapphire (round brilliant), 2 Emerald (step cut), 3 Black (princess cut on its point).
+   1 Sapphire (round brilliant), 2 Emerald (step cut), 3 Black Diamond (princess cut on its point).
    The gem is the progress bar: facets light up from the bottom as bookings come in.
    GEM.svg(level,{p,soon,label,still}) big gem. p = how much is earned (0 to 1), soon = booked but not finished yet.
    GEM.mini(level) small one for badges. GEM.css goes into the page once.
