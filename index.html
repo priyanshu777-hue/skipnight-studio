@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-IN">
 <head>
-<meta charset="utf-8"><script>location.hostname==="www.skipnight.com"&&location.replace("https://skipnight.com"+location.pathname+location.search+location.hash)</script>
+<meta charset="utf-8"><script>/* older phones: two commands they don't know */String.prototype.replaceAll||(String.prototype.replaceAll=function(a,b){return a instanceof RegExp?this.replace(a,b):this.split(a).join(b)});Array.prototype.at||(Array.prototype.at=function(n){n=Math.trunc(n)||0;return this[n<0?n+this.length:n]});location.hostname==="www.skipnight.com"&&location.replace("https://skipnight.com"+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Private homes by the hour, for 3, 6 or 12 hours | SkipNight</title>
 <meta name="description" content="Rent a whole farmhouse, villa or apartment for 3, 6 or 12 hours at up to 80% off nightly rates. Pool days, birthdays, shoots and quiet workdays. Pay the host at the door.">
@@ -891,6 +891,7 @@ const $=s=>document.querySelector(s);
 /* ---- sample homes only ever show in a local preview, never on the live site ---- */
 const DEMO=location.protocol==="file:",WEB=location.protocol.startsWith("http");
 if(!DEMO)HOMES.length=0;
+let homesDone;const homesIn=new Promise(r=>homesDone=r);   // true: the homes have loaded, false: they can't be loaded
 /* ---- days and times, always in the home's own time ---- */
 const IST="Asia/Kolkata";
 const clock=(d,tz)=>new Date(d).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:tz||IST}).toLowerCase().replace(":00","").replace(/\s*([ap])\.?m\.?/," $1m");
@@ -1092,7 +1093,7 @@ document.addEventListener("submit",async e=>{const f=e.target.closest(".wl");if(
  b.disabled=true;if(LIVE){const {error}=await sb.rpc("join_waitlist",{p_email:v,p_place:f.dataset.place||"Anywhere",p_role:f.dataset.role});if(error){b.disabled=false;toast(error.message);return}}
  const o=document.createElement("div");o.className="wlok";o.setAttribute("role","status");o.innerHTML=`<span aria-hidden="true">✓</span><span>You're on the list${f.dataset.place?" for "+esc(f.dataset.place):""}. We'll email you when a home opens there.</span>`;f.replaceWith(o)});
 /* what people search for, without who searched: shows the team where homes are needed */
-const LOGD=new Set();function logSearch(n){const p=st.place;if(!LIVE||!p||p.near)return;const k=p.name+st.slot;if(LOGD.has(k))return;LOGD.add(k);sb.rpc("log_search",{p_place:String(p.name).slice(0,60),p_hours:st.slot,p_found:n}).then(()=>{},()=>{})}
+const LOGD=new Set();function logSearch(n){const p=st.place;if(!LIVE||!p||p.near)return;const k=p.name+st.slot;if(LOGD.has(k))return;LOGD.add(k);sb.rpc("log_search",{p_place:String(p.name).slice(0,60),p_hours:st.slot,p_found:n>0}).then(()=>{},()=>{})}
 /* ---- search results ---- */
 let RL=null;
 function leaveResults(){st.results=false;st.coll=null;st.place=null;st.free=null;st.first=null;st.at=null;$("#at").value="";$("#city").value="";renderGrid()}
@@ -1535,7 +1536,7 @@ $("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;setSlot(+b
 const reachOf=t=>({country:3000,state:400,state_district:90,county:70,city:35,town:30,village:20})[t]||10;   // km around a place that still counts as "in" it
 $("#sForm").onsubmit=async e=>{e.preventDefault();st.coll=null;setTimeout(pushHist,0);const typed=$("#city").value.trim();if(!typed)st.place=null;else if(!st.place||(st.place.name!==typed&&st.place.label!==typed))st.place={name:typed.split(",")[0],ll:null};st.free=null;st.first=null;
  const btn=e.target.querySelector(".go"),old=btn.innerHTML;btn.disabled=true;btn.textContent="Searching…";
- try{
+ let ok=true;try{
  if(st.place&&!st.place.ll&&CITY_LL[st.place.name]){st.place.ll=CITY_LL[st.place.name];st.place.r=35}
  if(st.place&&!st.place.ll){try{const j=await (await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(typed)}&limit=1&lang=en&lat=22.5&lon=79&location_bias_scale=0.2`)).json();const f=j.features?.[0];if(f&&st.place){st.place.ll=[f.geometry.coordinates[1],f.geometry.coordinates[0]];st.place.r=reachOf(f.properties.type)}}catch(x){}}
  let t=$("#at").value||null;const today=dayKey(Date.now());if($("#date").value<today)$("#date").value=today;
@@ -1544,7 +1545,9 @@ $("#sForm").onsubmit=async e=>{e.preventDefault();st.coll=null;setTimeout(pushHi
  if(LIVE){const A=loadAvail(st.slot);if(DSET){const {data,error}=await sb.rpc("search_available",{p_date:d,p_hours:st.slot,p_time:t});
    if(error)toast("Couldn't check free times. Showing all homes.");else{const ok=data.filter(r=>endFits(r.first_start,st.slot,tzOf(H(r.listing_id))));st.free=new Set(ok.map(r=>String(r.listing_id)));st.first=Object.fromEntries(ok.map(r=>[r.listing_id,r.first_start]))}}
   await A}
+ if(!DEMO&&!HOMES.length)ok=await Promise.race([homesIn,new Promise(r=>setTimeout(r,2e4,false))]);   // slow internet: wait, don't say "no homes"
  }finally{btn.disabled=false;btn.innerHTML=old}
+ if(!ok){loadFail();$("#soonW").scrollIntoView({block:"center"});return}
  st.results=true;WK="any";renderGrid();logSearch(list().length);scrollTo(0,0)};
 $("#guests").onchange=renderGrid;
 $("#chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.chip=b.dataset.c;renderChips();renderGrid()};
@@ -2072,18 +2075,18 @@ async function boot(){
  $("#sampleNote")&&($("#sampleNote").hidden=true);
  const route=(location.hash||"").slice(1).split("?")[0],paint=()=>{placePicker();renderChips();$("#grid").removeAttribute("aria-busy");if($("#page").hidden)renderGrid()};
  if(GROUTES[route]&&!["login","signup","reset"].includes(route))page('<p class="sub" role="status" style="padding:30vh 0;text-align:center">Loading…</p>');
- if(!window.supabase){loadFail();try{window.sbLog&&window.sbLog("live-load","supabase library missing")}catch(e){}return}
+ if(!window.supabase){loadFail();homesDone(false);try{window.sbLog&&window.sbLog("live-load","supabase library missing")}catch(e){}return}
  sb=window.supabase.createClient(SB_URL,SB_KEY);LIVE=true;LIVE_AUTH_HOOK();
  let C=null;try{C=JSON.parse(localStorage.getItem("sn_c1")||"null")}catch(e){}
  const cfg=S=>{const g=k=>(S||[]).find(x=>x.key===k)?.value;FX=g("fx_per_inr")||FX;RULES=+g("booking_rules")||1;HCAP=(+g("first_hour_free_cap_paise")||50000)/100};
- if(C&&Date.now()-C.t<3*864e5&&C.homes?.length){cfg(C.set);applyHomes(C);paint();openFromUrl()}
+ if(C&&Date.now()-C.t<3*864e5&&C.homes?.length){cfg(C.set);applyHomes(C);homesDone(true);paint();openFromUrl()}
  const me=loadProfile().catch(()=>{});
  try{
   const [L,SC,ST,LL,DS]=await Promise.all([sb.from("listings").select(HCOLS).eq("status","listed").order("created_at"),sb.from("listing_scores").select("listing_id,static_score"),sb.from("settings").select("key,value").in("key",["fx_per_inr","booking_rules","first_hour_free_cap_paise"]),sb.rpc("public_locations"),sb.rpc("public_discounts")]);
-  if(L.error)throw L.error;const N={t:Date.now(),homes:L.data,score:SC.data,set:ST.data,loc:LL.data,disc:DS.data};cfg(N.set);applyHomes(N);
+  if(L.error)throw L.error;const N={t:Date.now(),homes:L.data,score:SC.data,set:ST.data,loc:LL.data,disc:DS.data};cfg(N.set);applyHomes(N);homesDone(true);
   try{localStorage.setItem("sn_c1",JSON.stringify({...N,homes:N.homes.slice(0,40)}))}catch(e){}
   paint();openFromUrl(true);
- }catch(e){try{window.sbLog&&navigator.onLine!==false&&window.sbLog("live-load",(e&&(e.message||e.details))||String(e))}catch(_){}if(!HOMES.length)loadFail()}
+ }catch(e){try{window.sbLog&&navigator.onLine!==false&&window.sbLog("live-load",(e&&(e.message||e.details))||String(e))}catch(_){}if(!HOMES.length){loadFail();homesDone(false)}}
  loadWeekAvail();sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")setTimeout(loadProfile,0)});
  await me;groute();
 }
