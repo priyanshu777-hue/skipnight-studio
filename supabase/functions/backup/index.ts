@@ -1,7 +1,7 @@
 // SkipNight daily backup: copies key tables as JSON into the private "backups" storage bucket.
 // Runs daily from the database scheduler. Keeps the last 14 days. Never goes to GitHub.
 import { createClient } from "jsr:@supabase/supabase-js@2";
-const TABLES = ["profiles","host_profiles","listings","slot_prices","day_prices","addon_items","bookings","payments","payouts","blocks","block_openings","reviews","threads","messages","coupons","wishlists","tickets","ticket_notes","booking_addons","listing_arrival","audit_log","notifications","newsletter","settings","credits","reward_program","host_rewards"];
+const TABLES = ["profiles","host_profiles","listings","slot_prices","day_prices","addon_items","bookings","payments","payouts","blocks","block_openings","reviews","threads","messages","coupons","wishlists","tickets","ticket_notes","booking_addons","listing_arrival","audit_log","notifications","newsletter","settings","credits","reward_program","host_rewards","host_codes","host_guests","host_invites","host_months","partners","partner_guests","partner_bookings","partner_payouts","metros"];
 Deno.serve(async (req) => {
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
   const { data: k } = await db.from("backup_key").select("k").single();

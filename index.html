@@ -776,7 +776,7 @@ body:has(.co) .toast{bottom:auto;top:72px}body:has(.co) .toast:not(.on){transfor
 .dl{position:absolute;left:0;right:0;bottom:4px;width:148px;margin:0 auto}.dl svg{display:block;width:148px}.dl div{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:700 29px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.dl small{display:block;margin-top:4px;font:500 12px/1 Inter,sans-serif;letter-spacing:0;color:#4b5364}
 @media(max-width:900px){.tdn{display:flex;flex-direction:column;align-items:stretch;gap:0}.tdn>div{display:contents}.tdn>div>*{order:5}.tdn .trs,.tdn .frst{order:1}.tdn .trc{order:2}.tdn .ctl{order:3}}
 @media(min-width:560px){.ctl .skyc,.ct{aspect-ratio:1.72}.ct .ctb{max-width:210px}.dl{left:auto;right:18px;margin:0;bottom:14px}.ct p{max-width:30ch}}@media(min-width:901px){.trs{padding:18px}}
-.ownl{display:flex;gap:10px;align-items:center;margin:10px 0 0;padding:11px 14px;border-radius:14px;background:#eaf5f3;color:#0f4c48;font-size:14px;line-height:1.4}.ownl svg{width:20px;height:20px;flex:none}.cup{flex:none;vertical-align:-4px;margin-right:5px}.chm{display:inline-flex;align-items:center;gap:4px;margin:0 0 10px;padding:6px 13px 6px 9px;border-radius:99px;background:#fff4df;color:#5d3a06;font-size:14px}
+.ownl{display:flex;gap:10px;align-items:center;margin:10px 0 0;padding:11px 14px;border-radius:14px;background:#eaf5f3;color:#0f4c48;font-size:14px;line-height:1.4}.ownl svg{width:20px;height:20px;flex:none}.cup{flex:none;vertical-align:-4px;margin-right:5px}.lvl .cup{margin:0}.chm{display:inline-flex;align-items:center;gap:4px;margin:0 0 10px;padding:6px 13px 6px 9px;border-radius:99px;background:#fff4df;color:#5d3a06;font-size:14px}
 .ptw h1{margin-bottom:14px}.ptl{border-radius:26px;padding:20px;margin-bottom:14px;color:#fff;background:radial-gradient(circle at 84% 10%,rgba(255,226,150,.55),#fff0 46%),linear-gradient(165deg,#0b5a78,#0f7488 58%,#17858c)}.ptl h2{font-size:17px;color:rgba(255,255,255,.86)}.ptu{margin:8px 0 16px;font:700 clamp(20px,5.6vw,27px)/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}.ptl .ctb{width:auto;padding:0 20px;background:#fff;color:#141414}.ptl .btn.sec{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
 .pt{aspect-ratio:auto!important;min-height:0;display:block!important}.pt .cdg{font-size:30px;letter-spacing:-.03em;margin:14px 0 4px}.ptr{margin:0;padding:0 0 0 18px;display:grid;gap:9px;font-size:15px;line-height:1.5;color:#3b4252}
 /* "new" sheet, shown once */
@@ -969,14 +969,14 @@ function splitPay({slot,h,base=slot,add=0,fho=false,code=0,codeHour=false,credit
    Someone who found the home on SkipNight first stays a SkipNight guest, even if they use the link later. */
 let PLAN={},LINKING=false;const OWN={homes:new Set(),pct:0},isOwn=h=>!!h&&OWN.homes.has(String(h.id)),ownPct=h=>isOwn(h)?OWN.pct:null;
 const LK={get(k){try{const v=JSON.parse(localStorage.getItem(k)||"null");return Array.isArray(v)?v.filter(x=>x&&Date.now()-x.t<30*864e5):[]}catch(e){return[]}},set(k,v){try{v.length?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){}}};
-const LINKQ=(()=>{const q=new URLSearchParams(location.search),ok=v=>/^[a-z0-9]{7}$/i.test(v||"")?v.toLowerCase():"";return{h:ok(q.get("h")),p:ok(q.get("p"))}})();LINKING=!!LINKQ.h;
+const LINKQ=(()=>{const q=new URLSearchParams(location.search),ok=v=>/^[a-z0-9]{7}$/i.test(v||"")?v.toLowerCase():"";return{h:ok(q.get("h")),p:ok(q.get("p"))}})();LINKING=!!(LINKQ.h||LK.get("sn_h").length); // true while a kept link is still being checked, so the home isn't taken for one they found here
 if(LINKQ.p&&!LK.get("sn_p").length)LK.set("sn_p",[{c:LINKQ.p,t:Date.now()}]);
 const seenHome=h=>{if(!PLAN.own||LINKING||isOwn(h))return;const L=LK.get("sn_seen"),id=String(h.id);if(!L.some(x=>x.c===id)){L.unshift({c:id,t:Date.now()});LK.set("sn_seen",L.slice(0,80))}};
 async function openLinks(){ // before login: what the kept links are worth
- if(!PLAN.own){LINKING=false;return}const L=LK.get("sn_h"),C=[...new Set([LINKQ.h,...L.map(x=>x.c)].filter(Boolean))].slice(0,5);if(!C.length)return;const seen=new Set(LK.get("sn_seen").map(x=>x.c));
- await Promise.all(C.map(async c=>{const {data:d,error}=await sb.rpc("open_host_link",{p_code:c});if(error||!d)return;if(!d.on||!d.ok||(d.homes||[]).some(i=>seen.has(String(i)))){LK.set("sn_h",LK.get("sn_h").filter(x=>x.c!==c));return}
+ if(!PLAN.own){LINKING=false;return}const L=LK.get("sn_h"),C=[...new Set([LINKQ.h,...L.map(x=>x.c)].filter(Boolean))].slice(0,5);if(!C.length)return;const seen=new Set(LK.get("sn_seen").map(x=>x.c));let miss=false;
+ await Promise.all(C.map(async c=>{const {data:d,error}=await sb.rpc("open_host_link",{p_code:c});if(error||!d){miss=true;return}if(!d.on||!d.ok||(d.homes||[]).some(i=>seen.has(String(i)))){LK.set("sn_h",LK.get("sn_h").filter(x=>x.c!==c));return}
   OWN.pct=+d.pct||0;(d.homes||[]).forEach(i=>OWN.homes.add(String(i)));const K=LK.get("sn_h");if(!K.some(x=>x.c===c))LK.set("sn_h",[{c,t:Date.now()},...K].slice(0,5))}));
- LINKING=false;ownDraw()}
+ LINKING=miss;ownDraw()}
 async function claimLinks(){ // after login: the database remembers who brought this person
  if(!PLAN.own&&!PLAN.partner)return;const {data:d,error}=await sb.rpc("claim_guest_links",{p_codes:LK.get("sn_h").map(x=>x.c),p_partner:LK.get("sn_p")[0]?.c||null});if(error||!d)return;OWN.pct=+d.pct||0;OWN.homes=new Set((d.own||[]).map(String));ownDraw()}
 const ownDraw=()=>{if(SHL&&SHL.redraw)SHL.redraw()};
@@ -1125,6 +1125,7 @@ const chipsOf=h=>[["👥",`${h.guests} guests`],h.rooms?["🛏",`${h.rooms} bedr
 /* host levels (Sapphire, Emerald, Black Diamond): names come from settings, and only while the owner has rewards switched on */
 let LVN=null;const CUP='<svg class="cup" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#ffb14a"/><path d="M7 5H4v1.5a3 3 0 0 0 3 3M17 5h3v1.5a3 3 0 0 1-3 3" fill="none" stroke="#d98a1c" stroke-width="1.7"/><path d="M12 14v3M8.5 20h7l-1-3h-5z" fill="#d98a1c" stroke="#d98a1c" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const lvName=n=>n>0&&LVN?.[n-1]||"",lvLine=n=>lvName(n)?`<span class="lvl"><img src="/img/level-${n}.svg" alt="" width="18" height="18">${esc(lvName(n))} host</span>`:"";
+const chLine=h=>h.champ?`<span class="lvl">${CUP}Host of the month</span>`:"";
 const ibTag=h=>h.inst?`<span class="newb fhn ibt">${IBB}Instant Book</span>`:"";
 const fhTag=h=>h.fho?`<span class="newb fhn">${FHB}First hour free</span>`:h.top?'<span class="newb">⭐ Top host</span>':isNew(h)?'<span class="newb">✨ New here</span>':"";
 function timesHTML(h){const A=AV[st.slot],tz=tzOf(h),any=A?.[h.id]?.soon||[];
@@ -1135,12 +1136,12 @@ function timesHTML(h){const A=AV[st.slot],tz=tzOf(h),any=A?.[h.id]?.soon||[];
  return `<div class="ftl"><b>${miss?"Next free: ":""}${dayName(k)}</b><span>${miss?"Not free "+WTX[WK]:"Tap a start time"}</span></div><div class="ftr">${D.map(x=>`<button type="button" data-spt="${x}" data-id="${h.id}" aria-label="Book ${esc(h.name)}, ${dayName(k)}, ${clock(x,tz)} for ${st.slot} hours">${clock(x,tz)}</button>`).join("")}</div>`}
 function spotHTML(h){const now=priceOn(h,st.slot),was=strikeOf(h,now),off=Math.round((1-now/was)*100);
  return `<article class="spot" data-spot="${h.id}"><button type="button" class="sph" data-id="${h.id}" aria-label="See ${esc(h.name)}">${art(h).replace('loading="lazy"','decoding="async"')}<span class="spn">${(fhTag(h)+ibTag(h)).replaceAll('class="newb','style="position:static" class="newb')}</span>${(h.photos||[]).length>1?`<span class="sphc">${h.photos.length} photos</span>`:""}</button>
- <div class="spb"><h3>${esc(h.name)}</h3><p class="spc">${esc(placeLine(h))}</p>${lvLine(h.lvl)}<ul class="spf">${chipsOf(h).map(([i,t])=>`<li>${i} ${esc(t)}</li>`).join("")}</ul>
+ <div class="spb"><h3>${esc(h.name)}</h3><p class="spc">${esc(placeLine(h))}</p>${chLine(h)}${lvLine(h.lvl)}<ul class="spf">${chipsOf(h).map(([i,t])=>`<li>${i} ${esc(t)}</li>`).join("")}</ul>
  <div class="psg" role="group" aria-label="How long">${[3,6,12].map(n=>`<button type="button" data-sph="${n}" aria-pressed="${n===st.slot}"><small>${n} hours</small><b>${inr(priceOn(h,n))}</b></button>`).join("")}</div>
  <p class="spsv"><s>${inr(was)}</s> ${off}% off nightly rate</p>
  <div class="spt">${timesHTML(h)}</div>
  <div class="spx"><span class="pdl">${PDB}Pay at host's door</span><button type="button" class="btn dark" data-id="${h.id}">See the home</button></div></div></article>`}
-const pcard=h=>`<button class="pcard" data-id="${h.id}"><div class="ph" style="position:relative">${art(h)}${fhTag(h).replace('class="newb','style="left:auto;right:8px" class="newb')}</div><b>${esc(h.name)}</b><span class="sub">${esc(h.city)} · ${dP(h,3)} / 3h${saving(h)>=20?` · <span class="save">${saving(h)}% off nightly rate</span>`:""}<span class="pdl pds">${PDB}Pay at host's door</span>${h.inst?`<span class="pdl pds ibk">${IBB}Instant Book</span>`:""}</span>${lvLine(h.lvl)}${nextLine(h)}</button>`;
+const pcard=h=>`<button class="pcard" data-id="${h.id}"><div class="ph" style="position:relative">${art(h)}${fhTag(h).replace('class="newb','style="left:auto;right:8px" class="newb')}</div><b>${esc(h.name)}</b><span class="sub">${esc(h.city)} · ${dP(h,3)} / 3h${saving(h)>=20?` · <span class="save">${saving(h)}% off nightly rate</span>`:""}<span class="pdl pds">${PDB}Pay at host's door</span>${h.inst?`<span class="pdl pds ibk">${IBB}Instant Book</span>`:""}</span>${chLine(h)}${lvLine(h.lvl)}${nextLine(h)}</button>`;
 let SPOTS=new Set();const FEW=3;   // up to this many homes, each one gets a big card with its free times
 function drawSoon(){const w=$("#soon");if(!w)return;const L=HOMES.slice();w.hidden=!!st.results||!L.length;if(w.hidden)return;
  const few=L.length<=FEW,free=h=>WK==="any"?1:WR&&WR[h.id]?1:0;let S=L.sort((a,b)=>free(b)-free(a)||rankScore(b)-rankScore(a));if(!few)S=(WK==="any"?S.filter(h=>nextFree(h)):S.filter(h=>WR&&WR[h.id])).slice(0,FEW);
@@ -1230,7 +1231,7 @@ function sheet(h,pre={}){
  const tz=tzOf(h),AD=h.addons||(DEMO?ADDONS:[]),cap=h.guests||50,ttl=document.title;
  let PX={...h.price},slot=pre.slot||st.slot,day=pre.day||(pre.iso?dayKey(pre.iso,tz):DSET?$("#date").value:""),want=pre.iso?hm24(pre.iso,tz):pre.at||st.at||"",asked=pre.iso;
  let time=null,off=false,miss=false,free=null,near=null,SEQ=0,DONE=false,jump=!!pre.jump,dayIn=0,adds=new Set(pre.adds||[]),ppl=Math.max(1,Math.min(cap,+pre.ppl||+$("#guests").value||2));
- const ME=SHL=openLayer(()=>{SHL=null;document.title=ttl;$("#ov").classList.remove("on");$("#sheet").innerHTML=""},{url:homePath(h),nopush:pre.nopush});document.title=h.name+" | SkipNight";ME.redraw=()=>{draw();coDraw()};seenHome(h);
+ const ME=SHL=openLayer(()=>{SHL=null;document.title=ttl;$("#ov").classList.remove("on");$("#sheet").innerHTML=""},{url:homePath(h),nopush:pre.nopush});document.title=h.name+" | SkipNight";ME.redraw=()=>{seenHome(h);draw();coDraw()};seenHome(h);
  /* the next free time is picked for the guest, so booking is one tap away. Times from the last check show at once, and the exact list replaces them */
  const at=x=>hm24(x,tz),mins=t=>+t.slice(0,2)*60+ +t.slice(3,5);
  const settle=(L,sure)=>{free=L;const w=want||(time?at(time):"");time=w&&L.find(x=>at(x)===w)||null;if(time||off||!L.length||w&&!sure)return;
@@ -2286,7 +2287,7 @@ async function boot(){
   const [L,SC,ST,LL,DS]=await Promise.all([sb.from("listings").select(HCOLS).eq("status","listed").order("created_at"),sb.from("listing_scores").select("listing_id,static_score"),sb.from("settings").select("key,value").in("key",["fx_per_inr","booking_rules","first_hour_free_cap_paise","host_levels"]),sb.rpc("public_locations"),sb.rpc("public_discounts")]);
   if(L.error)throw L.error;const N={t:Date.now(),homes:L.data,score:SC.data,set:ST.data,loc:LL.data,disc:DS.data};cfg(N.set);applyHomes(N);homesDone(true);
   try{localStorage.setItem("sn_c1",JSON.stringify({...N,homes:N.homes.slice(0,40)}))}catch(e){}
-  const lk=openLinks().catch(()=>{LINKING=false});if(LINKQ.h)await lk;paint();openFromUrl(true);me.then(claimLinks).catch(()=>{});
+  const lk=openLinks().catch(()=>{});if(LINKQ.h)await lk;paint();openFromUrl(true);me.then(claimLinks).catch(()=>{});
  }catch(e){try{window.sbLog&&navigator.onLine!==false&&window.sbLog("live-load",(e&&(e.message||e.details))||String(e))}catch(_){}if(!HOMES.length){loadFail();homesDone(false)}}
  loadWeekAvail();sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")setTimeout(loadProfile,0)});
  await me;groute();
