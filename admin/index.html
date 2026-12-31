@@ -496,7 +496,7 @@ const PAYT={ok:["ok","Your Cashfree keys work","They are live keys, so real mone
  not_allowed:["bad","Cashfree is blocking payments","Your account may not be active yet. Ask Cashfree support."],
  down:["warn","Couldn't reach Cashfree","Try again in a few minutes."],unknown:["warn","Couldn't confirm that payments work","Make one real booking yourself to be sure, then refund it."]};
 const IDT={ok:["ok","Automatic ID check is on","Didit checks the ID photo and a live selfie. Only unclear ones come to you."],
- no_keys:["warn","Automatic ID check is off","You check every ID yourself until you switch it on. Make a free account at Didit, copy the API key there, and add it as DIDIT_API_KEY in "+WHERE+"."],
+ no_keys:["warn","Automatic ID check is off","You check every ID yourself until you switch it on. Sign up at Didit with a work email like hello@skipnight.org (Gmail gets no free checks), copy the API key there, and add it as DIDIT_API_KEY in "+WHERE+". About 30 checks a month are free. After that people send a photo and you check it, so it never costs you money."],
  bad_keys:["bad","Didit refuses the key","Copy the API key again at Didit and replace DIDIT_API_KEY in "+WHERE+"."],
  down:["warn","Couldn't reach Didit","Try again in a few minutes."],unknown:["warn","The automatic ID check may not be working","People can still send a photo. Check those here."]};
 let HL=null;
@@ -512,7 +512,7 @@ async function drawHealth(){const box=$("#hl");if(!box)return;
  if(!$("#hl"))return;const own=!!(s.email_alerts||{}).owner;
  $("#hl").innerHTML=payRow(h.p)+idRow(h.i)
   +stRow(own?["ok","Emails to you are on","We email you when something needs you."]:["warn","Emails to you are off","You only see new IDs, homes and support messages when you open this page."],"",own?"":'<a class="btn sec sm" href="#emails">Switch on</a>')
-  +(paid?stRow(["ok","First online payment received",`${paid} paid so far.`]):stRow(["warn","Cashfree must approve your site","In Cashfree, open Payment Gateway → Developers → Whitelisting → Add New → Website URL and enter https://skipnight.com. Most are approved within 24 hours. Until then guests see an error when they pay. Once approved, book a home yourself for real money and refund it."]));
+  +(paid?stRow(["ok","First online payment received",`${paid} paid so far.`]):stRow(["bad","Guests can't pay online yet","Cashfree didn't approve skipnight.com, so paying ends with an error. Pick another payment company to fix this. Then book a home yourself for real money and refund it."]));
 }
 
 /* ---------- demand: what people look for, who's waiting, which homes are stuck ---------- */
