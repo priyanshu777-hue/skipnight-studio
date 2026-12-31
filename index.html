@@ -985,7 +985,7 @@ async function openLinks(){ // before login: what the kept links are worth
   OWN.pct=+d.pct||0;(d.homes||[]).forEach(i=>OWN.homes.add(String(i)));const K=LK.get("sn_h");if(!K.some(x=>x.c===c))LK.set("sn_h",[{c,t:Date.now()},...K].slice(0,5))}));
  LINKING=miss;ownDraw()}
 async function claimLinks(){ // after login: the database remembers who brought this person
- if(!PLAN.own&&!PLAN.partner)return;const {data:d,error}=await sb.rpc("claim_guest_links",{p_codes:LK.get("sn_h").map(x=>x.c),p_partner:LK.get("sn_p")[0]?.c||null});if(error||!d)return;OWN.pct=+d.pct||0;OWN.homes=new Set((d.own||[]).map(String));ownDraw()}
+ if(!UID||!PLAN.own&&!PLAN.partner)return;const {data:d,error}=await sb.rpc("claim_guest_links",{p_codes:LK.get("sn_h").map(x=>x.c),p_partner:LK.get("sn_p")[0]?.c||null});if(error||!d)return;OWN.pct=+d.pct||0;OWN.homes=new Set((d.own||[]).map(String));ownDraw()}
 const ownDraw=()=>{if(SHL&&SHL.redraw)SHL.redraw()};
 /* a slot that ends exactly at midnight can only be booked once the new rules are on */
 const endFits=(iso,hrs,tz)=>RULES>=2||hm24(new Date(iso).getTime()+hrs*36e5,tz)!=="00:00";
