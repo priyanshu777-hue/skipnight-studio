@@ -2,22 +2,26 @@
 # Fill the CONFIG values; anything in [BRACKETS] is still missing.
 CONFIG = dict(
   company="Red Flag Homes Network Private Limited",
-  address="GH 14, Paschim Vihar, New Delhi, India",
-  cin="", phone="", person="",  # empty = not shown. Filled in here, they appear on every page at the next build
+  address="Flat No. 985, GH 14, Paschim Vihar, Sunder Vihar, New Delhi 110087, India",
+  cin="U55109DC2026PTC472046", phone="+91 88813 06632", person="Priyanshu, Founder",
   email="support@skipnight.com", whatsapp="",
   grievance_name="SkipNight Grievance Officer", grievance_email="support@skipnight.com",
   updated="31 December 2026",
 )
 C = CONFIG
-def who():
-    # Indian companies must show these on the home page of their website: name, registered office, CIN, phone, email and a contact person
-    tel = C["phone"] and f'<a href="tel:{"".join(x for x in C["phone"] if x.isdigit() or x=="+")}">{C["phone"]}</a>'
-    return ". ".join(x for x in [f"SkipNight is run by {C['company']}", C["cin"] and f"CIN {C['cin']}", C["address"], " · ".join(x for x in [tel, f'<a href="mailto:{C["email"]}">{C["email"]}</a>'] if x), C["person"] and f"Questions and complaints: {C['person']}"] if x)
-def sec(h, *ps): return ("<h2 id=\"first-hour\">" if "First hour on us" in h else "<h2>") + f"{h}</h2>" + "".join(p if p.startswith("<") else f"<p>{p}</p>" for p in ps)
+MAIL = f'<a href="mailto:{C["email"]}">{C["email"]}</a>'
+TEL = f'<a href="tel:{"".join(x for x in C["phone"] if x.isdigit() or x=="+")}">{C["phone"]}</a>'
+def foot(terms="/terms.html"):
+    # Priyanshu's choice (31 December 2026): the footer says only this, and the address, company number and phone are in the terms, section 14.
+    # Indian companies are asked to show those on the home page too (rule 26, Companies (Incorporation) Rules 2014), so the name leads straight there.
+    return f'© <a href="{terms}#company">{C["company"]}</a>. All rights reserved.'
+row = lambda *c: "<tr>"+"".join(f"<{'th' if i==0 else 'td'}>{x}</{'th' if i==0 else 'td'}>" for i,x in enumerate(c))+"</tr>"
+IDS = {"First hour on us":"first-hour", "company details":"company"}
+def sec(h, *ps): return "<h2"+"".join(f' id="{v}"' for k,v in IDS.items() if k in h)+f">{h}</h2>" + "".join(p if p.startswith("<") else f"<p>{p}</p>" for p in ps)
 def ul(*items): return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 
 TERMS = ("Terms of Service", "The rules for using SkipNight to book or host homes by the hour.", [
- sec("1. Who we are", f"SkipNight is run by {C['company']} (\"SkipNight\", \"we\"), {C['address']}. SkipNight is launching first in India and will open in more countries; where we operate through a local company, that company is named in your booking confirmation and invoice. SkipNight is an online marketplace. Homes are listed and provided by independent hosts, not by SkipNight. We connect guests and hosts, check identities, and collect SkipNight's own fees online. Guests pay the host's share directly to the host at check-in."),
+ sec("1. Who we are", f"SkipNight is run by {C['company']} (\"SkipNight\", \"we\"). The address, phone number and company number are in <a href=\"#company\">section 14</a>. SkipNight is launching first in India and will open in more countries; where we operate through a local company, that company is named in your booking confirmation and invoice. SkipNight is an online marketplace. Homes are listed and provided by independent hosts, not by SkipNight. We connect guests and hosts, check identities, and collect SkipNight's own fees online. Guests pay the host's share directly to the host at check-in."),
  sec("2. Who can use SkipNight", "You must be at least 18 and able to enter a binding contract. You must give true information and keep your account secure. One person, one account."),
  sec("3. Identity checks", "Guests must verify a government ID before check-in. Hosts are checked before their home goes live. Verification lowers risk but is not a guarantee about anyone's behaviour."),
  sec("4. Booking a slot", ul(
@@ -58,11 +62,11 @@ TERMS = ("Terms of Service", "The rules for using SkipNight to book or host home
  sec("12. Law and disputes", "For bookings of homes in India, these terms are governed by the laws of India and the courts of New Delhi have jurisdiction. For homes in other countries, the law of the country where the home is located applies to the stay, and you keep any mandatory consumer rights of the country you live in (for example in the EU, UK or US states). Please contact us first — most problems can be fixed quickly."),
  sec("12A. Local rules", "Hosts and guests must follow local laws where the home is, including short-stay registration, guest registration or ID checks, taxes and quiet hours. Some countries add extra terms, which we show before you book."),
  sec("13. Changes", "We may update these terms. If changes are important we will tell you before they apply. Using SkipNight after that means you accept them."),
- sec("14. Contact", f"{C['email']} · {C['address']}. See also the <a href=\"/privacy.html\">Privacy Policy</a> and the <a href=\"/host-agreement.html\">Host Agreement</a>."),
+ sec("14. Contact and company details", "<table><tbody>"+row("Company",C['company'])+row("Address",C['address'])+row("Company number (CIN)",C['cin'])+row("Phone",TEL)+row("Email",MAIL)+row("Complaints",f"{C['person']}, is our Grievance Officer. We acknowledge complaints within 24 hours and resolve them within 30 days.")+"</tbody></table>", f"See also the <a href=\"/privacy.html\">Privacy Policy</a> and the <a href=\"/host-agreement.html\">Host Agreement</a>."),
 ])
 
 PRIVACY = ("Privacy Policy", "How SkipNight collects, uses and protects your personal data, under India's Digital Personal Data Protection Act, 2023.", [
- sec("1. Who is responsible", f"{C['company']} ({C['address']}) is the Data Fiduciary (data controller) for SkipNight. This policy is written to meet India's Digital Personal Data Protection Act, 2023, and, for users outside India, the EU/UK GDPR and US state privacy laws such as the California Consumer Privacy Act. Questions or complaints: our Grievance Officer at {C['grievance_email']}."),
+ sec("1. Who is responsible", f"{C['company']} is the Data Fiduciary (data controller) for SkipNight. Its address and phone number are in <a href=\"/terms.html#company\">our terms</a>. This policy is written to meet India's Digital Personal Data Protection Act, 2023, and, for users outside India, the EU/UK GDPR and US state privacy laws such as the California Consumer Privacy Act. Questions or complaints: our Grievance Officer at {C['grievance_email']}."),
  sec("2. What we collect", ul(
    "<b>Account:</b> name, email, phone number, profile photo (optional), language and currency choice.",
    "<b>Identity check (guests and hosts):</b> your name, the type of document, the country it is from and the result. In the automatic check, our partner Didit takes a photo of your ID and a selfie, compares them and tells us the result. If you send a photo to our team instead, we keep that photo.",
@@ -113,7 +117,7 @@ REFUNDS = ("Cancellation & Refund Policy", "What happens to your money if a book
  sec("5. No-shows and late arrival", "If you don't arrive, the online payment is not refunded and half of it goes to the host. If you arrive late, the slot still ends at the booked time and you still pay the host the full amount due."),
  sec("6. How and when refunds arrive", "Refunds go back to the original payment method through our payment provider (in India; local providers in other countries), in the currency you paid. After we send a refund, banks usually take 5–7 working days to show it. You can see refund status in Trips."),
  sec("6A. Your legal rights", "This policy does not remove any rights you have under the consumer law of your country, such as statutory refund rights where a service is not provided as described."),
- sec("7. Contact", who()+"."),
+ sec("7. Contact", f"{MAIL} · {TEL}. The company's address is in <a href=\"/terms.html#company\">our terms</a>."),
 ])
 
 HOST = ("Host Agreement", "The terms for listing a home on SkipNight. These apply in addition to the Terms of Service.", [
@@ -138,13 +142,13 @@ HOST = ("Host Agreement", "The terms for listing a home on SkipNight. These appl
  sec("9. Safety and conduct", "Treat all guests fairly. You may not refuse or treat guests differently based on religion, caste, gender, disability or similar grounds, other than as the law permits. Keep guest data private and use it only for the booking."),
  sec("10. Damage", "There is no security deposit at launch. If a guest damages your home, report it with photos within 24 hours of the slot ending and we will help you claim the cost from the guest."),
  sec("11. Ending this agreement", "You can unlist your home at any time; confirmed bookings must still be honoured. We may suspend or remove listings that break these terms."),
- sec("12. Contact", f"{C['email']} · {C['address']}"),
+ sec("12. Contact", f"{MAIL} · {TEL}. The company's address is in <a href=\"/terms.html#company\">our terms</a>."),
 ])
 
 CONTACT = ("Contact us", f"Get help with a booking, hosting or your account. Email {C['email']} and we reply within 24 hours.", [
- sec("Support", ul(*[x for x in [f"Email: <a href=\"mailto:{C['email']}\">{C['email']}</a>", C["phone"] and f"Phone: {C['phone']}", "In the app: Messages → Contact support"] if x]), "We reply within 24 hours, faster for bookings happening today."),
- sec("Company", f"SkipNight is run by {C['company']}.<br>{C['address']}"+(f"<br>Company number (CIN): {C['cin']}" if C['cin'] else ""), "SkipNight is an online booking service for private homes by the hour. See <a href=\"/pricing.html\">prices and fees</a>, the <a href=\"/refunds.html\">refund policy</a> and the <a href=\"/terms.html\">terms</a>."),
- sec("Grievance Officer", f"{C['person'] or C['grievance_name']} · {C['grievance_email']}{' · '+C['phone'] if C['phone'] else ''}. We acknowledge complaints within 24 hours and resolve them within 30 days."),
+ sec("Support", ul(*[x for x in [f"Email: <a href=\"mailto:{C['email']}\">{C['email']}</a>", f"Phone: {TEL}", "In the app: Messages → Contact support"] if x]), "We reply within 24 hours, faster for bookings happening today."),
+ sec("Company", f"SkipNight is run by {C['company']}. The address and company number are in <a href=\"/terms.html#company\">our terms</a>.", "SkipNight is an online booking service for private homes by the hour. See <a href=\"/pricing.html\">prices and fees</a>, the <a href=\"/refunds.html\">refund policy</a> and the <a href=\"/terms.html\">terms</a>."),
+ sec("Grievance Officer", f"{C['person']} · <a href=\"mailto:{C['grievance_email']}\">{C['grievance_email']}</a> · {TEL}. We acknowledge complaints within 24 hours and resolve them within 30 days."),
 ])
 ABOUT = ("About SkipNight", "SkipNight is a booking site from India for private homes by the hour.", [
  sec("What you can do here", "Rent a whole farmhouse, villa or apartment for 3, 6 or 12 hours instead of a full night. You choose the start time, pay a small part online and pay the host the rest when you arrive.",
@@ -155,10 +159,9 @@ ABOUT = ("About SkipNight", "SkipNight is a booking site from India for private 
    ("If plans change","Free cancellation up to 24 hours before the start"),("ID","Hosts are checked before their home goes live. Guests verify a government ID before check-in. IDs from any country work"),
    ("Couples","Welcome, married or not"),("Age","18 or older"),("What hosts pay","Nothing to list. SkipNight keeps 12% of each booking")])+"</tbody></table>"),
  sec("Where homes are open", "SkipNight is new and opens one city at a time. <a href=\"/hourly-stays/\">See the cities and how many homes are open in each</a>."),
- sec("Who runs it", f"SkipNight is run by {C['company']}, {C['address']}. The homes belong to independent hosts, who set their own prices, hours and house rules."),
+ sec("Who runs it", f"SkipNight is run by {C['company']}. The address and company number are in <a href=\"/terms.html#company\">our terms</a>. The homes belong to independent hosts, who set their own prices, hours and house rules."),
  sec("Talk to us", f"Write to <a href=\"mailto:{C['email']}\">{C['email']}</a>, or read <a href=\"/how-it-works.html\">how booking works</a> and <a href=\"/host.html\">how hosting works</a>."),
 ])
-row = lambda *c: "<tr>"+"".join(f"<{'th' if i==0 else 'td'}>{x}</{'th' if i==0 else 'td'}>" for i,x in enumerate(c))+"</tr>"
 PRICING = ("Prices and fees", "What a private home by the hour costs on SkipNight, in Indian rupees. You see the full price before you pay.", [
  sec("Homes and prices right now", "<div id=\"live\"><p>Every home shows its own price for 3, 6 and 12 hours. <a href=\"/\">See the homes</a>.</p></div>"),
  sec("What guests pay", ul("The host's price for 3, 6 or 12 hours", "SkipNight's service fee: 8% of that price", "Extras, only if you add them"), "There's no deposit and no cleaning fee."),
