@@ -1,6 +1,7 @@
 // /hourly-stays and /hourly-stays/<city>: the fixed text comes from tools/site/build.py, the homes are put in here.
 // A city without a single open home shows the "tell me first" form and isn't offered to Google: a page that promises homes we don't have helps nobody.
 import { SITE, HTML, CITIES, reply, get, liveHomes, homesNear, homePath, esc, money, list, priceText, about, costs, extraCosts, offers } from "../_lib.js";
+import { panel } from "../_plans.js";
 
 const card = h => { const p = h.prices[0], pic = (h.photos || []).find(x => /^https:\/\//.test(x)); return `<a class="home" href="${homePath(h)}"><div class="ph">${pic ? `<img src="${esc(pic)}" alt="${esc(h.title)}, ${esc(h.city)}" loading="lazy">` : ""}</div><h3 style="margin-top:10px">${esc(h.title)}</h3><p class="mut" style="margin:4px 0">${esc(h.city)}${p ? ` · ${money(p.price_paise, h.currency)} for ${p.hours} hours` : ""}${h.review_count ? ` · ★ ${(+h.rating_avg).toFixed(1)}` : ""}</p>${h.month_host ? '<p style="margin:0;font-weight:600;font-size:15px">Host of the month</p>' : ""}</a>`; };
 const facts = h => `<p>${esc(about(h)).replace(esc(h.title), `<b><a href="${homePath(h)}">${esc(h.title)}</a></b>`)}</p><p>${esc(costs(h))}</p>`;
@@ -18,8 +19,9 @@ export async function onRequest({ request, env, params }) {
   const url = new URL(request.url), slug = [].concat(params.city || []).join("/"), c = CITIES.find(x => x.slug === slug);
   if (!["GET", "HEAD"].includes(request.method) || slug && !c) return env.ASSETS.fetch(request); // /lucknow.html goes to /lucknow, an unknown city is a normal 404
   const file = await env.ASSETS.fetch(new URL("/hourly-stays/" + slug, url));
-  let homes, posts; try { [homes, posts] = await Promise.all([liveHomes(env), get(env, "blog_posts?select=slug&published=eq.true&limit=500")]); } catch (e) { return reply(request, file.body, HTML); } // can't check: the page links to the full list
-  const page = new HTMLRewriter(), headers = { ...HTML };
+  let homes, posts, rw; try { [homes, posts, rw] = await Promise.all([liveHomes(env), get(env, "blog_posts?select=slug&published=eq.true&limit=500"), get(env, "rpc/rewards_public").catch(() => null)]); } catch (e) { return reply(request, file.body, HTML); } // can't check: the page links to the full list
+  const page = new HTMLRewriter(), headers = { ...HTML }, own = panel(rw, c ? `Have a home in ${c.name}?` : "Have a home in one of these cities?");
+  if (own) page.on("#hostp", { element(e) { e.replace(own, { html: true }); } }); // what hosts get, with the numbers of today
 
   if (!c) page.on("[data-city]", { element(e) { const n = homesNear(homes, CITIES.find(x => x.slug === e.getAttribute("data-city"))).length; e.setInnerContent(n ? `${n} home${n === 1 ? "" : "s"} open now` : "Not open yet. Be the first to know"); } });
   else {

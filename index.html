@@ -268,7 +268,7 @@ details>summary.btn{list-style:none;text-align:center;margin-top:10px}details>su
 .cmpC .tag{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.cmpC.on .tag{color:var(--acc)}
 .clock{width:120px;height:120px;align-self:center}.cmpC dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}.cmpC dt{color:var(--mut)}.cmpC dd{margin:0;font-weight:700;text-align:right}
 .for4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.for4 a{color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .15s}.for4 a:hover{transform:translateY(-2px)}.for4 span{font-size:28px}.for4 b{display:block;margin:8px 0 4px;font-size:17px}.for4 p{margin:0;color:var(--mut);font-size:15px}
-.ln-dark{background:#141a28;color:#f2f4f8;padding:56px max(5vw,16px)}.ln-host{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.ln-host h2{font-size:clamp(26px,4vw,40px);color:#fff;max-width:560px}.ln-host p{color:#b9bcbf;max-width:520px}.ln-w{background:#fff;color:#141a28;border-color:#fff}.cmpC .btn,.ln-host .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px;padding:0 22px}
+.ln-dark{background:#141a28;color:#f2f4f8;padding:56px max(5vw,16px)}.ln-host{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.ln-host h2{font-size:clamp(26px,4vw,40px);color:#fff;max-width:560px}.ln-host p{color:#b9bcbf;max-width:520px}.ln-w{background:#fff;color:#141a28;border-color:#fff}.ln-hb{display:flex;gap:10px;flex-wrap:wrap;margin:0}.ln-o{background:rgba(255,255,255,.12);color:#fff;border-color:transparent}.cmpC .btn,.ln-host .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px;padding:0 22px}
 .ln-nl{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.ln-nl form{display:flex;gap:8px;flex:1;min-width:260px;max-width:460px}.ln-nl input{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;background:var(--bg);color:var(--ink)}
 .fco{margin:20px 0 0;line-height:1.6}.fco a{color:inherit}.ln-foot{background:#141a28;color:#b9bcbf;padding:48px max(5vw,16px) 28px;font-size:15px}.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;padding-bottom:28px;border-bottom:1px dashed #3a4045}.fcols b{display:block;color:#fff;margin-bottom:10px}.fcols a{display:block;color:#b9bcbf;text-decoration:none;padding:4px 0}.fcols a:hover{color:#fff}.fbot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:20px}.ln-foot .btn.ghost{color:#fff;border-color:#3a4045}
 
@@ -839,6 +839,8 @@ window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason
   <p class="note" id="sampleNote">Sample homes and prices for preview.</p></div>
  </div></section>
 
+ <section class="band" id="promo" aria-labelledby="prH" hidden><div class="wrap" id="promoIn"></div></section>
+
  <section class="band ln-why" aria-labelledby="whyH"><div class="wrap">
   <h2 id="whyH" class="ln-h">Your hours. Your rules.</h2>
   <div class="why4">
@@ -884,7 +886,7 @@ window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason
 
  <section class="ln-dark"><div class="wrap ln-host">
   <div><h2>Your home sits empty most of the day.</h2><p>List it on SkipNight and earn from those hours. Keep your night bookings on BnB sites. Guests pay you at the door.</p></div>
-  <a class="btn ln-w" href="/host">Become a host</a>
+  <p class="ln-hb"><a class="btn ln-w" href="/host">Become a host</a><a class="btn ln-o" href="/rewards">Host rewards</a></p>
  </div></section>
 
  <section class="band" aria-labelledby="nlH"><div class="wrap ln-nl" id="nlW">
@@ -912,8 +914,8 @@ window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason
 
 <footer class="ln-foot"><div class="wrap">
  <div class="fcols">
-  <div><b>SkipNight</b><a href="/about">About</a><a href="/pricing">Prices and fees</a><a href="/how-it-works">How it works</a><a href="/blog/">Blog</a><a href="/host">Become a host</a><a id="ftP" hidden>Partners</a><a href="#help" data-g="help">Help</a><a href="/contact">Contact</a></div>
-  <div><b>Legal</b><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Cancellation &amp; refunds</a><a href="/host-agreement">Host agreement</a></div>
+  <div><b>SkipNight</b><a href="/about">About</a><a href="/pricing">Prices and fees</a><a href="/how-it-works">How it works</a><a href="/blog/">Blog</a><a href="/host">Become a host</a><a href="/rewards">Host rewards</a><a id="ftP" hidden>Partners</a><a href="#help" data-g="help">Help</a><a href="/contact">Contact</a></div>
+  <div><b>Legal</b><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Cancellation &amp; refunds</a><a href="/host-agreement">Host agreement</a><a href="/rewards-terms">Reward terms</a></div>
   <div><b>Cities</b><a href="/hourly-stays/lucknow">Lucknow</a><a href="/hourly-stays/delhi">Delhi</a><a href="/hourly-stays/mumbai">Mumbai</a><a href="/hourly-stays/goa">Goa</a><a href="/hourly-stays/bengaluru">Bengaluru</a><a href="/hourly-stays/delhi-airport">Delhi Airport</a><a href="/hourly-stays/mumbai-airport">Mumbai Airport</a><a href="/hourly-stays/">All cities</a></div>
   <div><b>Reviews</b><a href="https://www.trustpilot.com/review/skipnight.com" target="_blank" rel="noopener">★ Trustpilot</a><a href="#" id="gRevLink" target="_blank" rel="noopener" hidden>★ Google reviews</a></div>
  </div>
@@ -967,6 +969,11 @@ function splitPay({slot,h,base=slot,add=0,fho=false,code=0,codeHour=false,credit
 /* ---- a host's own link (?h=code) and a partner's link (?p=code) ----
    Guests a host brings cost the host no fee, so on those homes only the service fee is paid online. The database decides; this keeps the screen in step.
    Someone who found the home on SkipNight first stays a SkipNight guest, even if they use the link later. */
+/* the panel about the host rewards, right after the homes: only while a plan is on. It comes from /vendor/stage-1.js, the same one as on the city pages, and is only loaded when someone gets close to it */
+const needStage=()=>needStage.p||=["gems-1","stage-1"].reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=`/vendor/${f}.js`;s.onload=ok;s.onerror=no;document.head.append(s)})),Promise.resolve()).then(()=>document.head.insertAdjacentHTML("afterbegin",`<style>${GEM.css}${STAGE.css}${STAGE.promoCss}</style>`)).catch(e=>{needStage.p=null;throw e});
+function promo(N){const box=$("#promo"),has=!!((N.pay||[]).length||N.join||N.own),key=JSON.stringify([N.pay,N.join,N.own,N.ownpct,N.until]);if(promo.key===key)return;promo.key=key;box.hidden=!has;if(!has){$("#promoIn").innerHTML="";return}
+ const go=()=>needStage().then(()=>{if(promo.key!==key)return;const w=$("#promoIn");w.innerHTML=STAGE.promo(N,{id:"prH"});STAGE.promoMount(w.firstElementChild,N)}).catch(()=>{box.hidden=true;promo.key=""});
+ if("IntersectionObserver"in window){const near=new IntersectionObserver(x=>{if(x[0].isIntersecting){near.disconnect();go()}},{rootMargin:"900px"});near.observe(box)}else go()}
 let PLAN={},LINKING=false;const OWN={homes:new Set(),pct:0},isOwn=h=>!!h&&OWN.homes.has(String(h.id)),ownPct=h=>isOwn(h)?OWN.pct:null;
 const LK={get(k){try{const v=JSON.parse(localStorage.getItem(k)||"null");return Array.isArray(v)?v.filter(x=>x&&Date.now()-x.t<30*864e5):[]}catch(e){return[]}},set(k,v){try{v.length?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){}}};
 const LINKQ=(()=>{const q=new URLSearchParams(location.search),ok=v=>/^[a-z0-9]{7}$/i.test(v||"")?v.toLowerCase():"";return{h:ok(q.get("h")),p:ok(q.get("p"))}})();LINKING=!!(LINKQ.h||LK.get("sn_h").length); // true while a kept link is still being checked, so the home isn't taken for one they found here
@@ -2280,7 +2287,8 @@ async function boot(){
  if(!window.supabase){loadFail();homesDone(false);try{window.sbLog&&window.sbLog("live-load","supabase library missing")}catch(e){}return}
  sb=window.supabase.createClient(SB_URL,SB_KEY);LIVE=true;LIVE_AUTH_HOOK();
  let C=null;try{C=JSON.parse(localStorage.getItem("sn_c1")||"null")}catch(e){}
- const cfg=S=>{const g=k=>(S||[]).find(x=>x.key===k)?.value;FX=g("fx_per_inr")||FX;RULES=+g("booking_rules")||1;HCAP=(+g("first_hour_free_cap_paise")||50000)/100;const lv=g("host_levels")||{};PLAN=lv;LVN=lv.on&&lv.names||null;const f=$("#ftP");if(f){f.hidden=!lv.partner;if(lv.partner)f.href="/"+"partners"}};
+ const cfg=S=>{const g=k=>(S||[]).find(x=>x.key===k)?.value;FX=g("fx_per_inr")||FX;RULES=+g("booking_rules")||1;HCAP=(+g("first_hour_free_cap_paise")||50000)/100;const lv=g("host_levels")||{};PLAN=lv;LVN=lv.on&&lv.names||null;const f=$("#ftP");if(f){f.hidden=!lv.partner;if(lv.partner)f.href="/"+"partners"}if(!PVK)promo(lv)};
+ const PVK=(new URLSearchParams(location.search).get("preview")||"").slice(0,64);if(PVK)sb.rpc("rewards_public",{p_key:PVK}).then(({data:P})=>P&&needStage().then(()=>{promo(STAGE.plan(P));$("#promo").scrollIntoView()})).catch(()=>{}); // the owner's look at it from Admin
  if(C&&Date.now()-C.t<3*864e5&&C.homes?.length){cfg(C.set);applyHomes(C);homesDone(true);paint();if(!LINKQ.h)openFromUrl()}
  const me=loadProfile().catch(()=>{});
  try{

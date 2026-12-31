@@ -1,6 +1,6 @@
 // /llms.txt: the facts about SkipNight in plain text for AI assistants, with the homes that are open right now.
 import { SITE, reply, get, liveHomes, homePath, about, costs, hoursText, money } from "./_lib.js";
-import { hostPlans, pc, prize, rs } from "./_plans.js";
+import { hostPlans, num, pc, prize, rs } from "./_plans.js";
 
 export async function onRequest({ request, env }) {
   if (!["GET", "HEAD"].includes(request.method)) return new Response("Method not allowed", { status: 405 });
@@ -20,7 +20,7 @@ export async function onRequest({ request, env }) {
 - Safety: every host's ID is checked before their home goes live, and every guest verifies a government ID before check-in. IDs from any country work. Guests must be 18 or older.
 - Couples: welcome, married or not. Nobody asks for a marriage certificate.
 - Hosts: listing is free. SkipNight keeps 12% of each booking.${rw?.own ? ` On guests a host brings through their own link, the host pays ${pc(rw.own.pct)}.` : ""}
-${hostPlans(rw) ? `- Host rewards: ${[...(rw.starter ? [`${prize(rw.starter, rs)} at ${rs(rw.starter.target_paise)} in finished bookings`] : []), ...(rw.on ? rw.levels.map(l => `${l.name} at ${rs(l.target_paise)} (${prize(l, rs)})`) : []), ...(rw.invite ? [`${rs(rw.invite.cash)} for bringing a new host, once their bookings have paid ${rs(rw.invite.earn)} in fees`] : []), ...(rw.champ ? ["first place in search for a month for the best host in each city"] : [])].join(", ") || "a lower fee on guests a host brings"}. Details: ${SITE}/rewards\n` : ""}${rw?.partner ? `- Partners: photographers, decorators and event planners get ${pc(rw.partner.pct)} of the bookings their customers make in the first 12 months. Details: ${SITE}/partners\n` : ""}- Company: Red Flag Homes Network Private Limited, New Delhi, India. Support: support@skipnight.com
+${hostPlans(rw) ? `- Host rewards: ${[...(rw.join ? [`${rs(rw.join.cash_paise)} joining bonus the day the first home goes live, which can be withdrawn after ${rs(rw.join.target_paise)} in finished bookings`] : []), ...(rw.starter ? [`${prize(rw.starter, rs)} at ${rs(rw.starter.target_paise)} in finished bookings`] : []), ...(rw.on ? rw.levels.map(l => `${l.name} at ${rs(l.target_paise)} (${prize(l, rs)})`) : []), ...(rw.invite ? [`${rs(rw.invite.cash)} for bringing a new host, once their bookings have paid ${rs(rw.invite.earn)} in fees`] : []), ...(rw.champ ? ["first place in search for a month for the best host in each city"] : [])].join(", ") || "a lower fee on guests a host brings"}. Open until SkipNight has ${num(rw.until)} hosts. Details: ${SITE}/rewards. Rules: ${SITE}/rewards-terms\n` : ""}${rw?.partner ? `- Partners: photographers, decorators and event planners get ${pc(rw.partner.pct)} of the bookings their customers make in the first 12 months. Details: ${SITE}/partners\n` : ""}- Company: Red Flag Homes Network Private Limited, New Delhi, India. Support: support@skipnight.com
 - SkipNight is new and opens city by city. The list below is live: a home or city that isn't on it can't be booked yet.
 
 ## Homes you can book now
@@ -33,6 +33,7 @@ ${cities.length ? `\n## Cities\n\n${cities.map(([s, n]) => `- [Private homes by 
 - [How it works](${SITE}/how-it-works): booking a home step by step
 - [Prices and fees](${SITE}/pricing): what guests and hosts pay, with the homes and prices right now
 - [Become a host](${SITE}/host): what owners earn and pay, and how to list a home
+${hostPlans(rw) ? `- [Host rewards](${SITE}/rewards): the cash rewards for hosts, and how long each one takes\n` : ""}- [Reward terms](${SITE}/rewards-terms): the rules for host rewards
 - [Cancellation and refunds](${SITE}/refunds): the full rules
 - [Terms](${SITE}/terms): the rules, with the [first hour free offer](${SITE}/terms#first-hour)
 - [Privacy](${SITE}/privacy): what we store and how to delete it
