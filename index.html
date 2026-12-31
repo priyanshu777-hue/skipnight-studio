@@ -2324,7 +2324,7 @@ boot();
 <button class="ono" id="oNo" type="button">No, thanks</button></div></div></div>
 <script>(function(){var k="sn_offer_seen",d=document.getElementById("oSheet");if(!d||navigator.webdriver)return;try{if(localStorage.getItem(k))return}catch(e){}
 function close(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}}
-setTimeout(function(){if(location.hash&&location.hash!="#explore")return;var o=[].some.call(document.querySelectorAll("[role=dialog]:not(#oSheet)"),function(x){return x.offsetParent!==null});if(o)return;d.hidden=false;document.getElementById("oE").focus()},6000);
+setTimeout(function(){if(location.hash&&location.hash!="#explore"||document.querySelector(".scr.on"))return;/* someone who is scratching the host card has a home, the guest offer can wait */var o=[].some.call(document.querySelectorAll("[role=dialog]:not(#oSheet)"),function(x){return x.offsetParent!==null});if(o)return;d.hidden=false;document.getElementById("oE").focus()},6000);
 document.getElementById("oX").onclick=close;addEventListener("hashchange",function(){if(!d.hidden&&location.hash&&location.hash!="#explore")d.hidden=true});d.onclick=function(e){if(e.target===d)close()};document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!d.hidden)close()});
 document.getElementById("oNo").onclick=close;document.getElementById("oF").onsubmit=function(e){e.preventDefault();var v=document.getElementById("oE").value.trim(),er=document.getElementById("oErr");
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){er.textContent="Enter a valid email";return}er.textContent="";
