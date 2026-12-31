@@ -968,10 +968,10 @@ function splitPay({slot,h,base=slot,add=0,fho=false,code=0,codeHour=false,credit
 /* ---- a host's own link (?h=code) and a partner's link (?p=code) ----
    Guests a host brings cost the host no fee, so on those homes only the service fee is paid online. The database decides; this keeps the screen in step.
    Someone who found the home on SkipNight first stays a SkipNight guest, even if they use the link later. */
-/* the panel about the host rewards, right after the homes: only while a plan is on. It comes from /vendor/stage-1.js, the same one as on the city pages, and is only loaded when someone gets close to it */
-const needStage=()=>needStage.p||=["gems-1","stage-1"].reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=`/vendor/${f}.js`;s.onload=ok;s.onerror=no;document.head.append(s)})),Promise.resolve()).then(()=>document.head.insertAdjacentHTML("afterbegin",`<style>${GEM.css}${STAGE.css}${STAGE.promoCss}</style>`)).catch(e=>{needStage.p=null;throw e});
+/* the panel about the host rewards, right after the homes: only while a plan is on. It comes from /vendor/badge-1.js, the same one as on the city pages, and is only loaded when someone gets close to it */
+const needBadge=()=>needBadge.p||=new Promise((ok,no)=>{const s=document.createElement("script");s.src="/vendor/badge-1.js";s.onload=ok;s.onerror=no;document.head.append(s)}).then(()=>document.head.insertAdjacentHTML("afterbegin",`<style>${BADGE.css}${BADGE.promoCss}</style>`)).catch(e=>{needBadge.p=null;throw e});
 function promo(N){const box=$("#promo"),has=!!((N.pay||[]).length||N.join||N.own),key=JSON.stringify([N.pay,N.join,N.own,N.ownpct,N.until]);if(promo.key===key)return;promo.key=key;box.hidden=!has;if(!has){$("#promoIn").innerHTML="";return}
- const go=()=>needStage().then(()=>{if(promo.key!==key)return;const w=$("#promoIn");w.innerHTML=STAGE.promo(N,{id:"prH"});STAGE.promoMount(w.firstElementChild,N)}).catch(()=>{box.hidden=true;promo.key=""});
+ const go=()=>needBadge().then(()=>{if(promo.key!==key)return;const w=$("#promoIn");w.innerHTML=BADGE.promo(N,{id:"prH"});BADGE.promoMount(w)}).catch(()=>{box.hidden=true;promo.key=""});
  if("IntersectionObserver"in window){const near=new IntersectionObserver(x=>{if(x[0].isIntersecting){near.disconnect();go()}},{rootMargin:"900px"});near.observe(box)}else go()}
 let PLAN={},LINKING=false;const OWN={homes:new Set(),pct:0},isOwn=h=>!!h&&OWN.homes.has(String(h.id)),ownPct=h=>isOwn(h)?OWN.pct:null;
 const LK={get(k){try{const v=JSON.parse(localStorage.getItem(k)||"null");return Array.isArray(v)?v.filter(x=>x&&Date.now()-x.t<30*864e5):[]}catch(e){return[]}},set(k,v){try{v.length?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){}}};
@@ -2287,7 +2287,7 @@ async function boot(){
  sb=window.supabase.createClient(SB_URL,SB_KEY);LIVE=true;LIVE_AUTH_HOOK();
  let C=null;try{C=JSON.parse(localStorage.getItem("sn_c1")||"null")}catch(e){}
  const cfg=S=>{const g=k=>(S||[]).find(x=>x.key===k)?.value;FX=g("fx_per_inr")||FX;RULES=+g("booking_rules")||1;HCAP=(+g("first_hour_free_cap_paise")||50000)/100;const lv=g("host_levels")||{};PLAN=lv;LVN=lv.on&&lv.names||null;const f=$("#ftP");if(f){f.hidden=!lv.partner;if(lv.partner)f.href="/"+"partners"}if(!PVK)promo(lv)};
- const PVK=(new URLSearchParams(location.search).get("preview")||"").slice(0,64);if(PVK)sb.rpc("rewards_public",{p_key:PVK}).then(({data:P})=>P&&needStage().then(()=>{promo(STAGE.plan(P));$("#promo").scrollIntoView()})).catch(()=>{}); // the owner's look at it from Admin
+ const PVK=(new URLSearchParams(location.search).get("preview")||"").slice(0,64);if(PVK)sb.rpc("rewards_public",{p_key:PVK}).then(({data:P})=>P&&needBadge().then(()=>{promo(BADGE.plan(P));$("#promo").scrollIntoView()})).catch(()=>{}); // the owner's look at it from Admin
  if(C&&Date.now()-C.t<3*864e5&&C.homes?.length){cfg(C.set);applyHomes(C);homesDone(true);paint();if(!LINKQ.h)openFromUrl()}
  const me=loadProfile().catch(()=>{});
  try{
