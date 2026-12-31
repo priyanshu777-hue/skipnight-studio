@@ -1,4 +1,4 @@
-/ 2026-12-25
+/ 2026-12-31
 /how-it-works 2026-12-25
 /host 2026-12-25
 /hourly-stays/ 2026-12-25
@@ -16,9 +16,9 @@
 /hourly-stays/mumbai-airport 2026-12-25
 /blog/ 2026-12-25
 /about 2026-12-25
-/pricing 2026-12-25
-/terms 2026-12-25
-/privacy 2026-12-25
-/refunds 2026-12-25
-/host-agreement 2026-12-25
-/contact 2026-12-25
+/pricing 2026-12-31
+/terms 2026-12-31
+/privacy 2026-12-31
+/refunds 2026-12-31
+/host-agreement 2026-12-31
+/contact 2026-12-31

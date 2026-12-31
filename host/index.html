@@ -421,6 +421,7 @@ html,body,#view{overflow-x:clip!important}
 *{scrollbar-width:thin;scrollbar-color:#cfd5e0 transparent}
 .dckt{font-size:14px;line-height:1.5;color:var(--mut,#5a6375);margin:0 0 14px}.dckt b{color:var(--ink,#1b2232)}.lk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ink,#1b2232);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.getl{display:block;margin-top:6px;font-size:14px;font-weight:600;color:#14663c;min-height:20px}
 h1{letter-spacing:-.03em!important}h2{letter-spacing:-.022em!important}h3{letter-spacing:-.015em!important}
+#nowW{margin:0 0 16px}#nowW .skyc-u{background:var(--surface-2)}@media(max-width:600px){#nowW{max-width:none}#nowW .skyc{aspect-ratio:1/.86}}.drw .sk-day{margin-top:14px}
 </style><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/host/site.webmanifest"><meta name="theme-color" content="#ffffff"><script>(function(){var n=0;function rep(src,m){try{if(n++>5||location.protocol==="file:")return;var K="sb_publishable_ujWXK3TI9H-oRcdvlvjVMw_0hC1FzAn",u="https://nohqxxsqeckqgegdoorb.supabase.co/rest/v1/rpc/log_error";fetch(u,{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({p_source:src,p_message:String(m).slice(0,500),p_url:location.href.slice(0,300)})}).catch(function(){})}catch(e){}}
 window.addEventListener("error",function(e){if(e.message)rep("js",e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno)});
 window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason&&e.reason.message)||e.reason)});window.sbLog=rep})();</script></head><body>
@@ -445,7 +446,7 @@ window.addEventListener("unhandledrejection",function(e){rep("promise",(e.reason
 </div>
 <div class="toast" id="toast" role="status"></div><div class="scrim" id="scrim"></div><aside class="drw" id="drw" role="dialog" aria-modal="true" aria-labelledby="dh"></aside>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
-<script src="/vendor/supabase-2.45.4.js"></script><script>window.supabase||document.write('<script src="/vendor/supabase-2.45.4.js?again"><\/script>')</script>
+<script src="/vendor/sky-1.js" defer></script><script src="/vendor/supabase-2.45.4.js"></script><script>window.supabase||document.write('<script src="/vendor/supabase-2.45.4.js?again"><\/script>')</script>
 <script>
 {
 /* ---------- fake data layer: same names as architecture.md so Supabase swaps in later ---------- */
@@ -528,18 +529,27 @@ function drawReqs(el,all){if(!el)return;const R=openReqs(),off=[...new Set(R.map
   if(q.dataset.dec!==undefined){box.className="rqb why";box.innerHTML=`<b>Why not? ${esc(nm)} will see this.</b>${WHYNOT.map((w,i)=>`<button type="button" class="btn sec" data-why="${i}">${w}</button>`).join("")}<div class="rqo"><input class="inp" id="why-${b.id}" maxlength="200" placeholder="Something else" aria-label="Another reason"><button type="button" class="btn sec" data-why="x">Send</button></div><button type="button" class="btn gho" data-back>Back</button>`;$("button",box).focus();return}
   if(q.dataset.back!==undefined){drawReqs(el,all);return}
   const w=q.dataset.why==="x"?$(".rqo input",card).value.trim():WHYNOT[+q.dataset.why];if(!w){toast("Write your reason first");$(".rqo input",card).focus();return}send(false,w)}}
+/* ---- two small cards on top of Today: the weather at your home, and what happens next ---- */
+let NOWN=0,NOWF=null;
+async function nowCards(B){const w=$("#nowW");if(!w||!window.SKY)return;const my=++NOWN,n=Date.now(),nm=b=>String(b.guest||"Your guest").split(" ")[0],at=x=>new Date(x).getTime(),t12=x=>SKY.clock(at(x),"Asia/Kolkata"),ppl=b=>`${b.guests} ${b.guests===1?"person":"people"}`,day=b=>sameDay(b.start,0)?"":new Date(b.start).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}).replace(",","")+", ",go=b=>()=>{window._openRes=b.id;location.hash="#reservations"};
+ const rq=B.find(b=>b.status==="requested"&&at(b.start)>n),on=B.find(b=>["confirmed","checked_in"].includes(b.status)&&at(b.start)<=n&&at(endOf(b))>n),nx=B.filter(b=>b.status==="confirmed"&&at(b.start)>n).sort((a,b)=>at(a.start)-at(b.start))[0],live=STORE.listings.filter(l=>l.status==="listed");
+ const u=rq?{k:"Request waiting",v:"Reply now",s:`${nm(rq)}, ${ppl(rq)}, ${day(rq)}${t12(rq.start)}`,go:()=>{location.hash="#requests"},b:rq}:on?{k:`${nm(on)} leaves in`,v:SKY.span(at(endOf(on))-n),s:`${ppl(on)}, until ${t12(endOf(on))}`,go:go(on),b:on}:nx?{k:"Next guest in",v:SKY.span(at(nx.start)-n),s:`${nm(nx)}, ${ppl(nx)}, ${day(nx)}${t12(nx.start)} to ${t12(endOf(nx))}`,go:go(nx),b:nx}:live[0]?{k:"No guests booked",v:"Share",s:"Send your home's link to people you know.",go:()=>shareKit(live[0],$("#nowW .skyc-u"))}:null;
+ const l=(u&&u.b&&LN(u.b.listing))||live[0]||STORE.listings[0],W=l&&l.lat!=null?await SKY.load(l.lat,l.lng):null;if(my!==NOWN||!$("#nowW"))return;const o=l&&{city:l.city,lat:+l.lat,lng:+l.lng,tz:l.timezone||"Asia/Kolkata"},H=(W?SKY.now(W,o):"")+(u?SKY.update(u):"");
+ w.hidden=!H;if(w.dataset.h!==H){w.dataset.h=H;w.innerHTML=H;w.querySelectorAll(".skyc").forEach(SKY.fit)}const a=w.querySelector(".skyc-w"),b=w.querySelector(".skyc-u");if(b)b.onclick=u.go;
+ if(a)a.onclick=()=>{openDrawer(`<div class="row"><span></span><button class="btn gho sm" id="dx" aria-label="Close">✕</button></div>${SKY.sheet(W,o)}`,a);$("#dx").onclick=closeDrawer};NOWF=()=>nowCards(B)}
+setInterval(()=>{if(!document.hidden&&$("#nowW")&&NOWF)NOWF()},3e4);
 async function today(){
  const v=$("#view");
  const e=await db.earnings();
  const DR=STORE.listings.filter(l=>["draft","rejected","in_review"].includes(l.status)),noLive=!STORE.listings.some(l=>["listed","paused"].includes(l.status));
  if(LIVE&&noLive&&!STORE.bookings.length){v.innerHTML=`<div class="top"><div><h1>Welcome${HOSTNAME?", "+esc(HOSTNAME):""}</h1><p class="mut">${DR.length?"Your home is almost ready.":"List your home and earn from the hours it sits empty."}</p></div></div>${DR.length?DR.map(l=>`<article class="lc lc2" style="max-width:560px;margin-bottom:18px"><div class="ph">${l.photos&&l.photos[0]?`<img src="${esc(l.photos[0].url)}" alt="">`:art(l)}<div class="lco"><h3>${esc(l.title)}</h3><span>📍 ${esc(l.city)}</span></div></div><div class="bd">${checkCard(l)}</div></article>`).join(""):`<div class="dck" style="max-width:560px"><h3>Add your first home</h3><p>Already on Airbnb? Paste your link and we copy the photos and details. It takes about 5 minutes.</p><a class="btn pri" href="#new" onclick="window._freshNew=1">List my home</a></div>`}`;return}
  v.innerHTML=`<div class="top"><div><h1>Good ${D0&&new Date().getHours()<12?"morning":new Date().getHours()<17?"afternoon":"evening"}${HOSTNAME?", "+esc(HOSTNAME):""}</h1><p class="mut">${day(0).toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sec" href="#reservations">All reservations</a><a class="btn sec" href="#calendar">Open calendar</a></div></div>
- <section id="rqs" aria-live="polite"></section>
+ <div class="skyw" id="nowW" hidden></div><section id="rqs" aria-live="polite"></section>
  ${LIVE&&DR.length?DR.map(l=>`<div style="max-width:560px"><b style="display:block;margin:0 0 8px">${esc(l.title)}</b>${checkCard(l)}</div>`).join(""):""}<div class="stats"><div class="stat">Earned this month<b>${inr(e.month)}</b></div><div class="stat">Extras sold this month<b>${inr(e.upsell)}</b></div></div>
  <div class="tabs" role="tablist" id="tabs"></div><div id="list">${loading(3)}</div>${demoBar()}`;
  drawReqs($("#rqs"));const TB=[["today","Today"],["upcoming","Upcoming"],...(LIVE?[]:[["pending","Needs reply"]])];if(!TB.some(t=>t[0]===tab))tab="today";
  let B;
- try{B=await db.hostBookings()}catch(x){$("#list")&&($("#list").innerHTML=errorBox("today"));return}if(!$("#list"))return;
+ try{B=await db.hostBookings()}catch(x){$("#list")&&($("#list").innerHTML=errorBox("today"));return}if(!$("#list"))return;nowCards(B);
  const groups={today:B.filter(b=>sameDay(b.start,0)&&["confirmed","checked_in","completed","no_show"].includes(b.status)),
   upcoming:B.filter(b=>new Date(b.start)>=day(1)&&b.status==="confirmed"),
   pending:B.filter(b=>["pending","requested"].includes(b.status))};

@@ -6,7 +6,7 @@ CONFIG = dict(
   cin="", phone="", person="",  # empty = not shown. Filled in here, they appear on every page at the next build
   email="support@skipnight.com", whatsapp="",
   grievance_name="SkipNight Grievance Officer", grievance_email="support@skipnight.com",
-  updated="25 December 2026",
+  updated="31 December 2026",
 )
 C = CONFIG
 def who():
@@ -69,7 +69,9 @@ PRIVACY = ("Privacy Policy", "How SkipNight collects, uses and protects your per
    "We process data on the basis of your consent and for the legitimate uses the DPDP Act allows, such as performing the booking you asked for and complying with law."),
  sec("4. Who we share it with", ul(
    "<b>The other side of your booking:</b> hosts see a guest's first name, group size and messages; guests see the host's first name, the home, and — after confirmation — the exact address and arrival guide.",
-   "<b>Service providers</b> who process data for us under contract: Supabase (database and storage, servers in Mumbai, India), Didit (automatic identity checks, servers in the European Union), our payment gateway (payments), our email provider, Meta (WhatsApp messages, if you opt in), and OpenStreetMap (map display for hosts).",
+   "<b>Service providers</b> who process data for us under contract: Supabase (database and storage, servers in Mumbai, India), Didit (automatic identity checks, servers in the European Union), our payment gateway (payments), our email provider, Meta (WhatsApp messages, if you opt in), and OpenStreetMap (maps).",
+   "<b>Weather:</b> the forecast for a home comes from the Norwegian Meteorological Institute (MET Norway). Our server asks for it with the rough position of the home. Nothing about you is sent.",
+   "<b>Your location:</b> on your trip page you can see how far away you are. Your phone works that out while the page is open. Your location isn't sent to us or saved.",
    "<b>Authorities</b> when the law requires it.")),
  sec("4A. International transfers", "Our main database is in India. If you book or host in another country, your data may be processed there and by our service providers abroad. We use contracts with recognised safeguards (such as the EU Standard Contractual Clauses) when the law requires them."),
  sec("5. How long we keep it", "We keep account data while your account is open. Booking, payment and tax records are kept for as long as Indian law requires (usually 8 years). ID photos sent to our team are kept only as long as needed for verification, safety and legal duties such as police requests. We delete yours when you ask us or when you close your account, unless the law requires us to keep it. Photos from the automatic identity check stay with Didit for up to one year. Messages are kept while the account is open."),
