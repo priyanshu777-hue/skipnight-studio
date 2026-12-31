@@ -22,7 +22,7 @@ export const get = (env, q) => fetch(`${env.SB_URL || SB_URL}/rest/v1/${q}`, { h
   .then(r => { if (!r.ok) throw new Error(q.split("?")[0] + " " + r.status); return r.json(); });
 
 const km = (a, b, c, d) => { const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return Math.hypot(x, y) * 6371; };
-const COLS = "id,title,description,city,area_label,country,photos,max_guests,bedrooms,beds,bathrooms,amenities,house_rules,open_from,open_to,first_hour_offer,weekend_adjust_pct,rating_avg,review_count,currency,created_at,updated_at,slot_prices(hours,price_paise)";
+const COLS = "id,title,description,city,area_label,country,photos,max_guests,bedrooms,beds,bathrooms,amenities,house_rules,open_from,open_to,first_hour_offer,month_host,weekend_adjust_pct,rating_avg,review_count,currency,created_at,updated_at,slot_prices(hours,price_paise)";
 // every home that is live, with its prices sorted and the big city it belongs to. The public pin is only roughly right, on purpose
 export async function liveHomes(env, filter = "") {
   const [homes, pins] = await Promise.all([get(env, `listings?select=${COLS}&status=eq.listed&is_sample=eq.false&order=created_at.desc&limit=1000${filter}`), get(env, "rpc/public_locations").catch(() => [])]);
@@ -32,7 +32,7 @@ export async function liveHomes(env, filter = "") {
     return { ...h, pin, metro: metro || null, prices: (h.slot_prices || []).filter(x => x.price_paise > 0).sort((a, b) => a.hours - b.hours) };
   });
 }
-export const homesNear = (homes, c) => homes.map(h => ({ h, d: h.pin ? km(...h.pin, c.lat, c.lng) : String(h.city || "").toLowerCase() === c.name.toLowerCase() ? 0 : 1e9 })).filter(x => x.d <= c.km).sort((a, b) => a.d - b.d).map(x => x.h);
+export const homesNear = (homes, c) => homes.map(h => ({ h, d: h.pin ? km(...h.pin, c.lat, c.lng) : String(h.city || "").toLowerCase() === c.name.toLowerCase() ? 0 : 1e9 })).filter(x => x.d <= c.km).sort((a, b) => (b.h.month_host === true) - (a.h.month_host === true) || a.d - b.d).map(x => x.h); // the host of the month comes first
 export const placeOf = h => [h.city || h.area_label, h.metro && h.metro.name !== h.city ? h.metro.name : ""].filter(Boolean).join(", ");
 export const amenities = h => Object.keys(AMEN).filter(k => (h.amenities || []).includes(k)).map(k => AMEN[k]);
 export const priceText = h => list(h.prices.map(p => `${money(p.price_paise, h.currency)} for ${p.hours} hours`));

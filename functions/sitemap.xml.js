@@ -1,5 +1,6 @@
 // /sitemap.xml: every fixed page, plus the homes, open cities and blog posts that are live right now, with the day each one last changed.
 import { SITE, CITIES, reply, get, liveHomes, homesNear, homePath } from "./_lib.js";
+import { hostPlans } from "./_plans.js";
 const xml = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const day = d => d ? new Date(d).toISOString().slice(0, 10) : "", last = (...d) => d.filter(Boolean).sort().at(-1) || "";
 
@@ -17,7 +18,8 @@ export async function onRequest({ request, env }) {
     if (c && !near.length) continue;
     urls.set(path, { d: c ? last(d, ...near.map(h => day(h.updated_at))) : path === "/hourly-stays/" ? last(d, newest) : path === "/blog/" ? last(d, ...posts.map(p => day(p.updated_at || p.created_at))) : d });
   }
-  if (rw?.on) urls.set("/rewards", { d: "" }); // host rewards: only while they're switched on
+  if (hostPlans(rw)) urls.set("/rewards", { d: "" }); // only while a plan for hosts is switched on
+  if (rw?.partner) urls.set("/partners", { d: "" });
   for (const h of homes) urls.set(homePath(h), { d: day(h.updated_at || h.created_at), pics: (h.photos || []).filter(p => /^https:\/\//.test(p)).slice(0, 10) });
   for (const p of posts) urls.set(`/blog/${encodeURIComponent(p.slug)}`, { d: day(p.updated_at || p.created_at) });
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[...urls].map(([u, { d, pics = [] }]) => `  <url><loc>${xml(SITE + u)}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}${pics.map(p => `<image:image><image:loc>${xml(p)}</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`;
